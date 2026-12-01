@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Plus
 // @namespace    haris.ttplus
-// @version      2.0.0
+// @version      2.1.0
 // @description  Small add-on for TikTok in iPhone Safari: swipe to scroll, background play with auto-next, no ads or app banners. Use with "Request Desktop Website" on.
 // @match        https://www.tiktok.com/*
 // @match        https://m.tiktok.com/*
@@ -40,7 +40,7 @@
   try { main(); } catch (err) { fatal('start', err); }
 
   function main() {
-  var VERSION = '2.0.0';
+  var VERSION = '2.1.0';
   var API = window.__ttplus = { version: VERSION };
 
   // ------------------------------------------------------------------
@@ -108,7 +108,14 @@
     }
     return best;
   }
+  // TikTok's single-video viewer (opens from Liked / Favorites / any grid)
+  function browseOpen() {
+    var b = document.querySelector('[data-e2e="browse-video"]');
+    return b && b.getBoundingClientRect().width > 0 ? b : null;
+  }
   function feedVideo() {
+    var bv = browseOpen();
+    if (bv) { var bvv = bv.querySelector('video'); if (bvv) return bvv; }
     var c = currentCard();
     var v = c && c.querySelector('video');
     if (v) return v;
@@ -125,6 +132,11 @@
 
   // dir = +1 next, -1 previous
   function step(dir) {
+    if (browseOpen()) {
+      var ab = document.querySelector(dir > 0 ? '[data-e2e="arrow-right"]' : '[data-e2e="arrow-left"]');
+      if (ab && !ab.disabled) { ab.click(); return true; }
+      return false;
+    }
     var list = feedList();
     var cs = cards();
     var cur = currentCard();
@@ -147,10 +159,20 @@
   // Swipe: follow the finger, then settle on the next / previous video.
   // (Done here so it works the same everywhere, whatever TikTok does with touches.)
   var drag = null;
-  function inUi(t) { return t && t.closest && t.closest('#ttp-btn, #ttp-panel, input, textarea, [contenteditable], [data-e2e*="comment"], [data-e2e="browse-video"], [role="dialog"]'); }
+  function inUi(t) { return t && t.closest && t.closest('#ttp-btn, #ttp-panel, input, textarea, [contenteditable], [data-e2e*="comment"]'); }
   document.addEventListener('touchstart', function (e) {
     drag = null;
-    if (!S.swipe || e.touches.length !== 1) return;
+    if (!S.swipe || e.touches.length !== 1 || inUi(e.target)) return;
+    var t0 = e.touches[0];
+    var bv = browseOpen();
+    if (bv) {
+      // the video viewer: move the video with the finger, then use TikTok's arrows
+      var br = bv.getBoundingClientRect();
+      if (t0.clientX < br.left || t0.clientX > br.right || t0.clientY < br.top || t0.clientY > br.bottom) return;
+      drag = { mode: 'browse', el: bv, x0: t0.clientX, y0: t0.clientY, t0: Date.now(), on: false, dy: 0, pts: [] };
+      return;
+    }
+    if (e.target && e.target.closest && e.target.closest('[role="dialog"]')) return;
     var list = feedList();
     if (!list || inUi(e.target)) return;
     var t = e.touches[0];
@@ -166,20 +188,30 @@
     if (!drag.on) {
       if (Math.abs(dy) < 10 || Math.abs(dy) < Math.abs(dx)) return;
       drag.on = true;
-      drag.list.style.scrollSnapType = 'none';
-      drag.list.style.scrollBehavior = 'auto';
+      if (drag.mode === 'browse') {
+        drag.el.style.transition = 'none';
+        drag.el.style.willChange = 'transform';
+      } else {
+        drag.list.style.scrollSnapType = 'none';
+        drag.list.style.scrollBehavior = 'auto';
+      }
     }
     e.preventDefault();
     drag.dy = dy;
     drag.pts.push([Date.now(), dy]);
     if (drag.pts.length > 12) drag.pts.shift();
-    drag.list.scrollTop = drag.top0 - dy;
+    if (drag.mode === 'browse') {
+      drag.el.style.transform = 'translateY(' + dy + 'px)';
+      drag.el.style.opacity = String(Math.max(0.35, 1 - Math.abs(dy) / 900));
+    } else {
+      drag.list.scrollTop = drag.top0 - dy;
+    }
   }, { capture: true, passive: false });
   function endDrag() {
     var d = drag;
     drag = null;
     if (!d || !d.on) return;
-    var list = d.list, h = list.clientHeight || window.innerHeight;
+    var h = d.mode === 'browse' ? (d.el.getBoundingClientRect().height || window.innerHeight) : (d.list.clientHeight || window.innerHeight);
     // speed over the last ~100 ms of the swipe (a flick), px per ms
     var now = Date.now(), v = 0, pts = d.pts;
     if (pts.length) {
@@ -191,6 +223,31 @@
     var dir = 0;
     if (d.dy < -h * 0.2 || v < -0.35) dir = 1;
     else if (d.dy > h * 0.2 || v > 0.35) dir = -1;
+    if (d.mode === 'browse') {
+      log('swipe ' + Math.round(d.dy) + 'px, speed ' + v.toFixed(2) + ' -> ' + (dir > 0 ? 'next' : dir < 0 ? 'previous' : 'stay') + ' (viewer)');
+      var elb = d.el;
+      elb.style.transition = 'transform .22s ease-out, opacity .22s';
+      if (dir) {
+        elb.style.transform = 'translateY(' + (dir > 0 ? -h : h) + 'px)';
+        elb.style.opacity = '0';
+        setTimeout(function () {
+          var moved = step(dir);
+          if (!moved) toast(dir > 0 ? 'No more videos here' : 'This is the first video');
+          elb.style.transition = 'none';
+          elb.style.transform = 'translateY(' + (dir > 0 ? h * 0.3 : -h * 0.3) + 'px)';
+          requestAnimationFrame(function () {
+            elb.style.transition = 'transform .25s ease-out, opacity .25s';
+            elb.style.transform = ''; elb.style.opacity = '';
+          });
+          setTimeout(function () { elb.style.transition = ''; elb.style.willChange = ''; }, 400);
+        }, 200);
+      } else {
+        elb.style.transform = ''; elb.style.opacity = '';
+        setTimeout(function () { elb.style.transition = ''; elb.style.willChange = ''; }, 300);
+      }
+      return;
+    }
+    var list = d.list;
     var cs = cards();
     var i = d.card ? cs.indexOf(d.card) : -1;
     var target = cs[i + dir] || d.card;
@@ -221,6 +278,7 @@
       var playing = !!(v && !v.paused);
       bg.want = !!v && (playing || Date.now() - bg.lastPlaying < 2500) && !userPausedRecently();
       bg.video = v;
+      bg.wasMuted = !!(v && v.muted);
       log('left Safari: playing=' + playing + ', keep going=' + bg.want);
       if (bg.want && S.background) keepPlaying('left');
     } else {
@@ -239,7 +297,9 @@
       setTimeout(function () {
         if (id !== bg.retryId || !document.hidden || !bg.want) return;
         var v = feedVideo() || bg.video;
-        if (!v || !v.paused || userPausedRecently()) return;
+        if (!v || userPausedRecently()) return;
+        if (v.muted && !bg.wasMuted) { v.muted = false; log('sound back on (' + reason + ')'); }
+        if (!v.paused) return;
         v.play().then(function () { log('resumed (' + reason + ', ' + d + 'ms)'); })
           .catch(function (err) { log('play blocked: ' + (err && err.name) + ' (' + d + 'ms)'); });
       }, d);
@@ -255,6 +315,21 @@
     if (advancing) return;  // we are moving to the next video
     log('paused by Safari/TikTok');
     if (S.background && bg.want) keepPlaying('paused');
+  }, true);
+
+  // TikTok's player mutes the video when Safari stops it in the background,
+  // then plays on silently. Turn the sound back on (unless you had it muted).
+  document.addEventListener('volumechange', function (e) {
+    var v = e.target;
+    if (!(v instanceof HTMLVideoElement) || !document.hidden || !S.background || !bg.want) return;
+    if (v !== feedVideo() && v !== bg.video) return;
+    if (!v.muted || bg.wasMuted) return;
+    setTimeout(function () {
+      if (!v.muted || !document.hidden) return;
+      try { v.muted = false; if (v.volume === 0) v.volume = 1; } catch (er) {}
+      log('TikTok muted it in the background: sound back on');
+      if (v.paused) v.play().catch(function (err) { log('play after unmute blocked: ' + (err && err.name)); });
+    }, 0);
   }, true);
 
   document.addEventListener('play', function (e) {
@@ -300,6 +375,7 @@
       var v = feedVideo();
       if (v && v !== old) {
         bg.video = v;
+        if (document.hidden && v.muted && !bg.wasMuted) { try { v.muted = false; } catch (er) {} }
         if (v.paused) {
           v.play().then(function () { log('next started'); }).catch(function (err) { log('next blocked: ' + (err && err.name)); });
         }
