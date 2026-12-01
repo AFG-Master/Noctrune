@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Plus
 // @namespace    haris.ttplus
-// @version      1.3.1
+// @version      1.4.0
 // @description  App-like TikTok player for iPhone Safari: no ads, smooth swiping, background audio with auto-next, plays your Liked / Favorites / any list. Use with "Request Desktop Website" on.
 // @match        https://www.tiktok.com/*
 // @match        https://m.tiktok.com/*
@@ -40,7 +40,7 @@
   try { main(); } catch (err) { fatal('start', err); }
 
   function main() {
-  var VERSION = '1.3.1';
+  var VERSION = '1.4.0';
   var API = window.__ttplus = { version: VERSION };
 
   // ------------------------------------------------------------------
@@ -56,6 +56,10 @@
     openInPlayer: true,  // tapping a video in a grid plays it in TikTok Plus
     fit: 'auto',         // auto | fill | fit
     speed: 1,
+    autoOpen: true,      // open TikTok Plus as soon as TikTok loads
+    musicMode: false,    // big cover + big buttons (car / listening)
+    lastTab: 'foryou',   // tab to start on
+    myHandle: '',        // your username, for Liked / Favorites
     btnX: -1, btnY: -1, btnLocked: false
   };
   var S = {};
@@ -311,6 +315,16 @@
     bookmark: [['path', { d: 'M6.5 3.5h11a1.5 1.5 0 0 1 1.5 1.5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5z', fill: 'currentColor' }]],
     loop: [['path', { d: 'M4 12a6 6 0 0 1 6-6h8M15 3l3 3-3 3M20 12a6 6 0 0 1-6 6H6M9 21l-3-3 3-3', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }]],
     next: [['path', { d: 'M5 5.5v13l9-6.5zM16 5.5h2.5v13H16z', fill: 'currentColor' }]],
+    prev: [['path', { d: 'M19 5.5v13l-9-6.5zM8 5.5H5.5v13H8z', fill: 'currentColor' }]],
+    pause: [['path', { d: 'M7 5h3.6v14H7zM13.4 5H17v14h-3.6z', fill: 'currentColor' }]],
+    headphones: [['path', { d: 'M4 15v-3a8 8 0 0 1 16 0v3', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round' }],
+      ['rect', { x: '3', y: '14', width: '4.5', height: '7', rx: '1.5', fill: 'currentColor' }],
+      ['rect', { x: '16.5', y: '14', width: '4.5', height: '7', rx: '1.5', fill: 'currentColor' }]],
+    home: [['path', { d: 'M4 11l8-6.5 8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z', fill: 'currentColor' }]],
+    people: [['circle', { cx: '9', cy: '8', r: '3.5', fill: 'currentColor' }],
+      ['path', { d: 'M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6z', fill: 'currentColor' }],
+      ['circle', { cx: '17', cy: '9', r: '2.7', fill: 'currentColor' }],
+      ['path', { d: 'M16.6 14.1c3-.2 5.2 1.9 5.2 5.9h-4.6c0-2.4-.2-4.3-.6-5.9z', fill: 'currentColor' }]],
     logo: [['rect', { x: '6', y: '3', width: '12', height: '18', rx: '3.5', fill: 'none', stroke: '#fe2c55', 'stroke-width': '2' }],
       ['path', { d: 'M10.5 9.2v5.6l4.4-2.8z', fill: '#25f4ee' }],
       ['path', { d: 'M9.5 5.8l2.5-1.6 2.5 1.6M9.5 18.2l2.5 1.6 2.5-1.6', fill: 'none', stroke: '#fff', 'stroke-width': '1.6', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }]]
@@ -353,6 +367,43 @@
     '#ttp-top{position:absolute;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top)) 10px 18px;display:flex;align-items:center;gap:8px;',
     'background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0));pointer-events:none}',
     '#ttp-top > *{pointer-events:auto}',
+    '#ttp-top{z-index:3}',
+    '#ttp-tabs{position:absolute;left:0;right:0;bottom:0;height:calc(56px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);',
+    'display:flex;background:rgba(0,0,0,.94);border-top:1px solid rgba(255,255,255,.08);z-index:3}',
+    '#ttp-tabs button{flex:1;border:0;background:none;color:rgba(255,255,255,.55);font:600 12px -apple-system,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0}',
+    '#ttp-tabs button svg{width:24px;height:24px}',
+    '#ttp-tabs button.on{color:#fff}',
+    '#ttp-feed{bottom:calc(56px + env(safe-area-inset-bottom))!important}',
+    '#ttp-bar{bottom:calc(58px + env(safe-area-inset-bottom))!important}',
+    '#ttp-info{bottom:calc(84px + env(safe-area-inset-bottom))!important}',
+    '#ttp-side{bottom:calc(150px + env(safe-area-inset-bottom))!important}',
+    '#ttp-msg{position:absolute;left:24px;right:24px;top:42%;text-align:center;color:#fff;font:600 16px/1.4 -apple-system,sans-serif;display:none;z-index:4}',
+    '#ttp-root.msg #ttp-msg{display:block}',
+    '#ttp-burst{position:absolute;left:50%;top:42%;width:120px;height:120px;margin:-60px 0 0 -60px;color:#fe2c55;opacity:0;pointer-events:none;z-index:2}',
+    '#ttp-burst svg{width:120px;height:120px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.4))}',
+    '#ttp-burst.go{animation:ttpb .75s ease-out}',
+    '@keyframes ttpb{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.15)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.25) translateY(-40px)}}',
+    '.ttp-round.on{background:#fff;color:#000}',
+    '#ttp-mu{position:absolute;left:0;right:0;top:0;bottom:calc(56px + env(safe-area-inset-bottom));z-index:2;display:none;flex-direction:column;align-items:center;justify-content:center;',
+    'padding:80px 26px 20px;background:#0c0c10;overflow:hidden}',
+    '#ttp-root.music #ttp-mu{display:flex}',
+    '#ttp-root.music #ttp-side, #ttp-root.music #ttp-info, #ttp-root.music #ttp-bar, #ttp-root.music #ttp-paused{display:none}',
+    '#ttp-mu .bg{position:absolute;inset:-60px;background:center/cover no-repeat;filter:blur(40px) brightness(.4);transform:scale(1.2)}',
+    '#ttp-mu .art{position:relative;width:min(74vw,46vh,360px);height:min(74vw,46vh,360px);border-radius:18px;background:#222 center/cover no-repeat;box-shadow:0 18px 50px rgba(0,0,0,.6)}',
+    '#ttp-mu .t1{position:relative;margin-top:24px;font:700 22px/1.25 -apple-system,sans-serif;text-align:center;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
+    '#ttp-mu .t2{position:relative;margin-top:6px;font:500 16px -apple-system,sans-serif;color:rgba(255,255,255,.7);text-align:center}',
+    '#ttp-mu .prog{position:relative;width:100%;max-width:440px;margin-top:22px;padding:10px 0;touch-action:none}',
+    '#ttp-mu .trk{height:6px;border-radius:3px;background:rgba(255,255,255,.22);position:relative}',
+    '#ttp-mu .fil{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:#fff;width:0}',
+    '#ttp-mu .tm{display:flex;justify-content:space-between;font:500 13px -apple-system,sans-serif;color:rgba(255,255,255,.65);margin-top:8px}',
+    '#ttp-mu .ctl{position:relative;display:flex;align-items:center;justify-content:center;gap:38px;margin-top:14px}',
+    '#ttp-mu .ctl button{border:0;background:none;color:#fff;padding:0;display:flex;align-items:center;justify-content:center;width:64px;height:64px}',
+    '#ttp-mu .ctl button svg{width:46px;height:46px}',
+    '#ttp-mu .ctl .big{width:92px;height:92px;border-radius:46px;background:#fff;color:#000}',
+    '#ttp-mu .ctl .big svg{width:44px;height:44px}',
+    '#ttp-mu .row2{position:relative;display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;justify-content:center}',
+    '#ttp-mu .row2 button{height:42px;padding:0 16px;border-radius:21px;border:0;background:rgba(255,255,255,.14);color:#fff;font:600 14px -apple-system,sans-serif}',
+    '#ttp-mu .row2 button.on{background:#fff;color:#000}',
     '#ttp-chips{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}',
     '#ttp-chips::-webkit-scrollbar{display:none}',
     '.ttp-chip{flex:none;height:34px;padding:0 14px;border-radius:17px;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:14px;font-weight:600;white-space:nowrap}',
@@ -494,7 +545,10 @@
     var cnt = P.count = el('div'); cnt.id = 'ttp-count';
     var menuB = el('button', 'ttp-round'); menuB.appendChild(icon('menu')); menuB.setAttribute('aria-label', 'Settings');
     menuB.addEventListener('click', function (e) { e.stopPropagation(); openPanel(); });
-    top.appendChild(closeB); top.appendChild(chips); top.appendChild(cnt); top.appendChild(menuB);
+    var musB = P.musicBtn = el('button', 'ttp-round' + (S.musicMode ? ' on' : ''));
+    musB.appendChild(icon('headphones')); musB.setAttribute('aria-label', 'Music mode');
+    musB.addEventListener('click', function (e) { e.stopPropagation(); setSetting('musicMode', !S.musicMode); });
+    top.appendChild(closeB); top.appendChild(chips); top.appendChild(cnt); top.appendChild(musB); top.appendChild(menuB);
     root.appendChild(top);
 
     var side = el('div'); side.id = 'ttp-side';
@@ -531,6 +585,13 @@
     info.appendChild(P.handleT); info.appendChild(P.descT); info.appendChild(mu);
     root.appendChild(info);
 
+    P.msg = el('div'); P.msg.id = 'ttp-msg';
+    root.appendChild(P.msg);
+    P.burst = el('div'); P.burst.id = 'ttp-burst'; P.burst.appendChild(icon('heart'));
+    root.appendChild(P.burst);
+    buildTabs(root);
+    buildMusic(root);
+    root.classList.toggle('music', !!S.musicMode);
     var pz = el('div'); pz.id = 'ttp-paused'; pz.appendChild(icon('play'));
     root.appendChild(pz);
 
@@ -552,17 +613,25 @@
     bar.addEventListener('pointercancel', function () { dragging = false; bar.classList.remove('drag'); });
     bar.addEventListener('click', function (e) { e.stopPropagation(); });
 
+    // one tap = pause / play, two quick taps = like (like the app)
+    var lastTap = 0, tapT = null;
     feed.addEventListener('click', function () {
       if (Date.now() - P.openedAt < 600) return;  // the tap that opened the player
-      var v = P.video;
-      if (v.paused) { bg.want = true; v.play().catch(function () {}); }
-      else { v.pause(); }
+      var now = Date.now();
+      if (now - lastTap < 300) {
+        clearTimeout(tapT); lastTap = 0;
+        P.burst.classList.remove('go'); void P.burst.offsetWidth; P.burst.classList.add('go');
+        if (P.cur && !P.cur.digged) toggleAction('like');
+        return;
+      }
+      lastTap = now;
+      tapT = setTimeout(togglePlay, 260);
     });
     function wire(x) {
       x.addEventListener('play', function () {
-        if (x !== P.video) return; root.classList.remove('paused'); if (P.cur) setMediaSession(P.cur); });
+        if (x !== P.video) return; root.classList.remove('paused'); syncPlayIcon(); if (P.cur) setMediaSession(P.cur); });
       x.addEventListener('pause', function () {
-        if (x !== P.video) return; root.classList.add('paused'); });
+        if (x !== P.video) return; root.classList.add('paused'); syncPlayIcon(); });
       x.addEventListener('ended', function () {
         if (x !== P.video) return;
         if (!S.autoNext) return;
@@ -609,7 +678,7 @@
         var h = feed.clientHeight || 1;
         var i = Math.round(feed.scrollTop / h);
         if (i !== P.idx) { P.dir = i > P.idx ? 1 : -1; setCurrent(i); }
-        if (i >= ids().length - 1) { loadMore(true); toast('Loading more\u2026'); }
+        if (ids().length && i >= ids().length - 1) { loadMore(true); toast('Loading more\u2026'); }
       }, 90);
     }, { passive: true });
 
@@ -617,6 +686,12 @@
       var v = P.video;
       if (P.open && !dragging && isFinite(v.duration) && v.duration > 0) {
         fil.style.width = (v.currentTime / v.duration * 100) + '%';
+        if (S.musicMode && P.mu && !P.mu.dragging) {
+          P.mu.fil.style.width = (v.currentTime / v.duration * 100) + '%';
+          var a = clock(v.currentTime), b = clock(v.duration);
+          if (P.mu.cur.textContent !== a) P.mu.cur.textContent = a;
+          if (P.mu.dur.textContent !== b) P.mu.dur.textContent = b;
+        }
       }
       requestAnimationFrame(frame);
     }
@@ -625,6 +700,245 @@
   }
 
   function speedLabel() { return (Number(S.speed) || 1) + 'x'; }
+
+  function togglePlay() {
+    unlockSpare();
+    var v = P.video;
+    if (v.paused) { bg.want = true; v.play().catch(function () {}); }
+    else { v.pause(); }
+  }
+  // iPhone only lets a player use sound after a tap; do it for the spare too
+  function unlockSpare() {
+    if (P.spareUnlocked || !P.spare) return;
+    P.spareUnlocked = true;
+    try {
+      var keep = P.spare.muted;
+      P.spare.muted = true;
+      var r = P.spare.play();
+      if (r && r.catch) r.catch(function () {});
+      P.spare.pause();
+      P.spare.muted = keep;
+    } catch (e) {}
+  }
+  function clock(t) {
+    t = Math.max(0, Math.floor(t || 0));
+    return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2);
+  }
+  function setMsg(text) {
+    if (!P.root) return;
+    P.msg.textContent = text || '';
+    P.root.classList.toggle('msg', !!text);
+  }
+
+  // ---- bottom tabs ----
+  var TABS = [['foryou', 'For You', 'home'], ['following', 'Following', 'people'], ['liked', 'Liked', 'heart'], ['favorites', 'Favorites', 'bookmark']];
+  function buildTabs(root) {
+    var bar = el('div'); bar.id = 'ttp-tabs';
+    P.tabBtns = {};
+    TABS.forEach(function (t) {
+      var b = el('button');
+      b.appendChild(icon(t[2]));
+      b.appendChild(el('span', null, t[1]));
+      b.addEventListener('click', function (e) { e.stopPropagation(); goTab(t[0]); });
+      P.tabBtns[t[0]] = b;
+      bar.appendChild(b);
+    });
+    root.appendChild(bar);
+  }
+  function renderTabs() {
+    if (!P.tabBtns) return;
+    for (var k in P.tabBtns) P.tabBtns[k].classList.toggle('on', k === P.tab);
+  }
+
+  // ---- music mode ----
+  function buildMusic(root) {
+    var mu = el('div'); mu.id = 'ttp-mu';
+    var m = P.mu = { root: mu };
+    m.bg = el('div', 'bg'); mu.appendChild(m.bg);
+    m.art = el('div', 'art'); mu.appendChild(m.art);
+    m.t1 = el('div', 't1', ''); mu.appendChild(m.t1);
+    m.t2 = el('div', 't2', ''); mu.appendChild(m.t2);
+    var prog = el('div', 'prog');
+    var trk = el('div', 'trk'); m.fil = el('div', 'fil'); trk.appendChild(m.fil); prog.appendChild(trk);
+    var tm = el('div', 'tm'); m.cur = el('span', null, '0:00'); m.dur = el('span', null, '0:00');
+    tm.appendChild(m.cur); tm.appendChild(m.dur); prog.appendChild(tm);
+    mu.appendChild(prog);
+    function seek(x) {
+      var r = trk.getBoundingClientRect();
+      var f = Math.max(0, Math.min(1, (x - r.left) / (r.width || 1)));
+      var v = P.video;
+      if (isFinite(v.duration)) v.currentTime = f * v.duration;
+      m.fil.style.width = (f * 100) + '%';
+    }
+    prog.addEventListener('pointerdown', function (e) { e.stopPropagation(); m.dragging = true; try { prog.setPointerCapture(e.pointerId); } catch (er) {} seek(e.clientX); });
+    prog.addEventListener('pointermove', function (e) { if (m.dragging) seek(e.clientX); });
+    prog.addEventListener('pointerup', function () { m.dragging = false; });
+    prog.addEventListener('pointercancel', function () { m.dragging = false; });
+    var ctl = el('div', 'ctl');
+    var pv = el('button'); pv.appendChild(icon('prev')); pv.setAttribute('aria-label', 'Previous');
+    m.pp = el('button', 'big'); m.pp.appendChild(icon('pause')); m.pp.setAttribute('aria-label', 'Play or pause');
+    var nx = el('button'); nx.appendChild(icon('next')); nx.setAttribute('aria-label', 'Next');
+    pv.addEventListener('click', function (e) { e.stopPropagation(); bg.want = true; P.dir = -1; go(P.idx - 1, false); });
+    nx.addEventListener('click', function (e) { e.stopPropagation(); bg.want = true; P.dir = 1; go(P.idx + 1, false); });
+    m.pp.addEventListener('click', function (e) { e.stopPropagation(); togglePlay(); });
+    ctl.appendChild(pv); ctl.appendChild(m.pp); ctl.appendChild(nx);
+    mu.appendChild(ctl);
+    var row = el('div', 'row2');
+    m.loopB = el('button');
+    m.loopB.addEventListener('click', function (e) { e.stopPropagation(); setSetting('autoNext', !S.autoNext); });
+    m.sleepB = el('button');
+    m.sleepB.addEventListener('click', function (e) { e.stopPropagation(); setSleep(SLEEPS[(SLEEPS.indexOf(sleepMins) + 1) % SLEEPS.length]); syncMusic(); syncPanel(); });
+    var likeB = m.likeB = el('button', null, 'Like');
+    likeB.addEventListener('click', function (e) { e.stopPropagation(); toggleAction('like'); });
+    var vidB = el('button', null, 'Video');
+    vidB.addEventListener('click', function (e) { e.stopPropagation(); setSetting('musicMode', false); });
+    row.appendChild(m.loopB); row.appendChild(m.sleepB); row.appendChild(likeB); row.appendChild(vidB);
+    mu.appendChild(row);
+    ['click', 'touchstart'].forEach(function (t) { mu.addEventListener(t, function (e) { e.stopPropagation(); }); });
+    root.appendChild(mu);
+    syncMusic();
+  }
+  function syncPlayIcon() {
+    if (!P.mu) return;
+    var want = P.video && !P.video.paused ? 'pause' : 'play';
+    if (P.mu.pp.__ic !== want) { P.mu.pp.replaceChild(icon(want), P.mu.pp.firstChild); P.mu.pp.__ic = want; }
+  }
+  function syncMusic() {
+    if (!P.mu) return;
+    var m = P.mu, it = P.cur;
+    var cover = it ? it.cover : '';
+    var bgv = cover ? 'url("' + cover.replace(/"/g, '%22') + '")' : '';
+    if (m.art.__bg !== bgv) { m.art.style.backgroundImage = bgv; m.bg.style.backgroundImage = bgv; m.art.__bg = bgv; }
+    m.t1.textContent = it ? (it.music && !/^original sound/i.test(it.music) ? it.music : (it.desc || it.music || 'TikTok')) : 'Loading\u2026';
+    m.t2.textContent = it ? (it.handle ? '@' + it.handle : it.name) : '';
+    m.loopB.textContent = S.autoNext ? 'Auto next' : 'Repeat';
+    m.sleepB.textContent = sleepMins ? 'Sleep ' + sleepMins + 'm' : 'Sleep timer';
+    m.sleepB.classList.toggle('on', !!sleepMins);
+    m.likeB.textContent = it && it.digged ? 'Liked' : 'Like';
+    m.likeB.classList.toggle('on', !!(it && it.digged));
+    syncPlayIcon();
+  }
+
+  // ---- the app shell: open TikTok Plus and pick what to play ----
+  function showShell() {
+    buildPlayer();
+    if (!P.open) {
+      P.open = true;
+      P.openedAt = Date.now();
+      // inside a tap this lets both players play sound later
+      [P.video, P.spare].forEach(function (x) { try { var r = x.play(); if (r && r.catch) r.catch(function () {}); x.pause(); } catch (e) {} });
+      P.spareId = null;
+      pauseSiteVideos();
+      document.documentElement.classList.add('ttp-open');
+      applyZoom();
+      bg.want = true;
+    }
+  }
+  function myHandle() {
+    var n = document.querySelector('[data-e2e="nav-profile"]');
+    var a = n && (n.closest('a') || n.querySelector('a') || (n.getAttribute('href') ? n : null));
+    var m = a && (a.getAttribute('href') || '').match(/\/@([^\/?#]+)/);
+    if (!m && /^\/@/.test(location.pathname)) {
+      var btns = document.querySelectorAll('button, a');
+      for (var i = 0; i < btns.length; i++) {
+        if ((btns[i].textContent || '').trim() === 'Edit profile') { m = location.pathname.match(/^\/@([^\/?#]+)/); break; }
+      }
+    }
+    if (m && m[1] !== S.myHandle) { S.myHandle = decodeURIComponent(m[1]); save(); }
+    return S.myHandle || '';
+  }
+  function stopCurrent() {
+    P.token++;
+    try { P.video.pause(); } catch (e) {}
+    P.video.removeAttribute('src'); P.video.__id = null;
+    P.spareId = null;
+    P.cur = null;
+    P.list = null; P.idx = -1;
+    while (P.slides.length) { var s = P.slides.pop(); if (s.parentNode) s.parentNode.removeChild(s); }
+    updateCount();
+    syncMusic();
+  }
+  function navTo(path, navSel) {
+    var n = document.querySelector(navSel);
+    var a = n && (n.closest('a') || n.querySelector('a') || n);
+    if (a) {
+      a.click();
+      setTimeout(function () { if (location.pathname.indexOf(path) !== 0 && P.pending) location.assign(path); }, 3000);
+    } else {
+      location.assign(path);
+    }
+  }
+  function onPath(key) {
+    var p = location.pathname.replace(/\/$/, '') || '/';
+    if (key === 'foryou') return p === '/' || p.indexOf('/foryou') === 0;
+    if (key === 'following') return p.indexOf('/following') === 0;
+    if (key === 'liked' || key === 'favorites') return !!S.myHandle && p.toLowerCase() === ('/@' + S.myHandle).toLowerCase();
+    return true;
+  }
+  function goTab(key) {
+    showShell();
+    P.tab = key;
+    if (key !== 'here') { S.lastTab = key; save(); }
+    renderTabs();
+    stopCurrent();
+    var label = key === 'here' ? 'this page' : (TABS.filter(function (t) { return t[0] === key; })[0] || [0, key])[1];
+    setMsg('Loading ' + label + '\u2026');
+    P.pending = { key: key, at: Date.now(), clickedAt: 0, readyAt: 0 };
+    try { sessionStorage.setItem('ttplus.pending', key); } catch (e) {}
+    if (key === 'foryou' && !onPath('foryou')) navTo('/foryou', '[data-e2e="nav-foryou"]');
+    else if (key === 'following' && !onPath('following')) navTo('/following', '[data-e2e="nav-following"]');
+    else if (key === 'liked' || key === 'favorites') {
+      var h = myHandle();
+      if (!h) { setMsg('Log in to TikTok first, then tap ' + label + ' again.'); P.pending = null; return; }
+      if (!onPath(key)) navTo('/@' + h, '[data-e2e="nav-profile"]');
+    }
+    log('tab: ' + label);
+  }
+  API.goTab = goTab;
+  // runs in the main loop: waits for TikTok to show the list, then plays it
+  function pendingTick() {
+    var pd = P.pending;
+    if (!pd || !P.open) return;
+    if (Date.now() - pd.at > 25000) {
+      setMsg('Could not load this. Tap a tab below to try again.');
+      log('tab load timed out');
+      P.pending = null;
+      try { sessionStorage.removeItem('ttplus.pending'); } catch (e) {}
+      return;
+    }
+    if (pd.key !== 'here' && !onPath(pd.key)) return;
+    if (pd.key === 'liked' || pd.key === 'favorites') {
+      var tab = document.querySelector('[data-e2e="' + pd.key + '-tab"]');
+      if (!tab) return;
+      if (tab.getAttribute('aria-selected') !== 'true') {
+        if (Date.now() - pd.clickedAt > 3000) { tab.click(); pd.clickedAt = Date.now(); pd.readyAt = 0; }
+        return;
+      }
+    }
+    scanPage();
+    if (!page.ids.length) {
+      pd.readyAt = 0;
+      // TikTok sometimes shows "Something went wrong" + Refresh: press it
+      if ((pd.refreshes || 0) < 3 && Date.now() - (pd.refreshAt || pd.at) > 5000) {
+        var bs = document.querySelectorAll('button');
+        for (var i = 0; i < bs.length; i++) {
+          if ((bs[i].textContent || '').trim() === 'Refresh' && !bs[i].closest('#ttp-root, #ttp-panel')) {
+            bs[i].click();
+            pd.refreshes = (pd.refreshes || 0) + 1; pd.refreshAt = Date.now();
+            pd.at = Date.now();  // give it time again
+            log('TikTok showed an error, pressed Refresh');
+            break;
+          }
+        }
+      }
+      return;
+    }
+    if (!pd.readyAt) { pd.readyAt = Date.now(); return; }
+    if (Date.now() - pd.readyAt < 900) return;  // let the grid finish swapping
+    P.pending = null;
+    try { sessionStorage.removeItem('ttplus.pending'); } catch (e) {}
+    loadPageIntoPlayer(null);
+  }
 
   function applyFit() {
     var v = P.video, root = P.root;
@@ -765,7 +1079,13 @@
         P.video.loop = !S.autoNext;
         P.video.src = d.srcs[0];
         var pr = P.video.play();
-        if (pr && pr.catch) pr.catch(function (err) { if (document.hidden) log('next blocked in background: ' + (err && err.name)); });
+        if (pr && pr.catch) pr.catch(function (err) {
+          if (document.hidden) log('next blocked in background: ' + (err && err.name));
+          else if (err && err.name === 'NotAllowedError') {
+            P.root.classList.add('paused'); syncPlayIcon();
+            toast('Tap the video to start');
+          }
+        });
       }
       updateHud(d);
       setMediaSession(d);
@@ -871,6 +1191,7 @@
     P.likeT.parentNode.classList.toggle('liked', !!it.digged);
     P.saveT.parentNode.classList.toggle('saved', !!it.collected);
     P.likeT.parentNode.classList.toggle('busy', !!it._busylike);
+    syncMusic();
     P.saveT.parentNode.classList.toggle('busy', !!it._busysave);
   }
   function toggleAction(kind) {
@@ -965,6 +1286,7 @@
     P.musicT.textContent = it.music || 'original sound';
     P.comT.textContent = fmt(it.comments);
     updateActions(it);
+    syncMusic();
     if (it.avatar) { P.avatar.src = it.avatar; P.avatar.style.visibility = ''; }
   }
 
@@ -1048,6 +1370,13 @@
   }
 
   function openPlayer(startId) {
+    showShell();
+    P.pending = null;
+    P.tab = null;
+    renderTabs();
+    loadPageIntoPlayer(startId);
+  }
+  function loadPageIntoPlayer(startId) {
     // take a fresh list from what is on the page right now (so a profile
     // tab switch never mixes Videos with Liked / Favorites)
     page = newList();
@@ -1062,10 +1391,10 @@
       page.ids.unshift(startId);
     }
     if (!page.ids.length) {
-      openPanel('No videos found on this page yet. Open For You, a profile, or your Liked / Favorites tab, wait for the videos to show, then tap the button again.');
+      setMsg('No videos on this page. Pick a tab below.');
       return;
     }
-    buildPlayer();
+    setMsg('');
     P.coverCache = P.coverCache || {};
     // start at the video that is on screen in the TikTok feed, if any
     var start = 0;
@@ -1085,15 +1414,9 @@
       if (j > 0) start = j;
     }
     if (startId) start = Math.max(0, page.ids.indexOf(startId));
-    P.open = true;
-    P.openedAt = Date.now();
-    // this runs inside your tap, which lets both players play sound later
-    [P.video, P.spare].forEach(function (x) { try { var r = x.play(); if (r && r.catch) r.catch(function () {}); x.pause(); } catch (e) {} });
-    P.spareId = null;
     pauseSiteVideos();
-    document.documentElement.classList.add('ttp-open');
-    applyZoom();
     bg.want = true;
+    P.spareId = null;
     P.list = page;
     P.idx = -1;
     P.video.__id = null;
@@ -1108,6 +1431,8 @@
     P.token++;
     try { P.video.pause(); P.spare.pause(); } catch (e) {}
     closeHelper();
+    P.pending = null;
+    try { sessionStorage.removeItem('ttplus.pending'); } catch (e) {}
     bg.want = false;
     document.documentElement.classList.remove('ttp-open');
   }
@@ -1150,6 +1475,12 @@
       syncPanel();
     }
     if (k === 'fit') applyFit();
+    if (k === 'musicMode') {
+      if (P.root) P.root.classList.toggle('music', !!v);
+      if (P.musicBtn) P.musicBtn.classList.toggle('on', !!v);
+      syncMusic();
+    }
+    if (k === 'autoNext') syncMusic();
     if (k === 'hideUpsells') dropAppBanner();
   }
 
@@ -1162,6 +1493,8 @@
     ['background', 'Background play', 'Keeps playing with Safari closed or screen locked'],
     ['autoNext', 'Auto next', 'Off = repeat the same video'],
     ['openInPlayer', 'Open videos in player', 'Tap a video in Liked / Favorites / any grid to play it here'],
+    ['autoOpen', 'Open TikTok Plus automatically', 'Starts on your last tab when you open TikTok'],
+    ['musicMode', 'Music mode', 'Big cover and buttons, for listening'],
     ['fit', 'Video size', 'Auto fills the screen for tall videos'],
     ['speed', 'Speed', null],
     ['sleep', 'Sleep timer', 'Stops playing after the time']
@@ -1178,6 +1511,7 @@
         if (v) v.pause();
         sleepMins = 0;
         syncPanel();
+        syncMusic();
         log('sleep timer: paused');
         toast('Sleep timer: paused');
       }, m * 60000);
@@ -1416,6 +1750,20 @@
     openPlayer(m[1]);
   }, true);
 
+  var autoOpened = false;
+  function autoOpenTick() {
+    if (autoOpened || !btn || !btn.isConnected) return;
+    var pend = null;
+    try { pend = sessionStorage.getItem('ttplus.pending'); } catch (e) {}
+    if (!S.autoOpen && !pend) { autoOpened = true; return; }
+    autoOpened = true;
+    if (pend) { goTab(pend); return; }
+    var p = location.pathname.replace(/\/$/, '') || '/';
+    if (p === '/' || p.indexOf('/foryou') === 0) goTab(S.lastTab || 'foryou');
+    else if (p.indexOf('/following') === 0) goTab('following');
+    else goTab('here');
+  }
+
   var tickFailed = false, readyShown = false;
   function tick() {
     try {
@@ -1423,6 +1771,9 @@
       mountUi();
       cleanTick();
       scanPage();
+      myHandle();
+      pendingTick();
+      autoOpenTick();
       if (!readyShown && btn && btn.isConnected) {
         readyShown = true;
         document.documentElement.setAttribute('data-ttplus', VERSION);
