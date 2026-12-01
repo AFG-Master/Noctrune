@@ -1,21 +1,26 @@
 // ==UserScript==
 // @name         TikTok Plus
 // @namespace    haris.ttplus
-// @version      1.0.1
+// @version      1.1.0
 // @description  App-like TikTok player for iPhone Safari: no ads, smooth swiping, background audio with auto-next, plays your Liked / Favorites / any list. Use with "Request Desktop Website" on.
 // @match        https://www.tiktok.com/*
 // @match        https://m.tiktok.com/*
 // @run-at       document-start
-// @inject-into  page
+// @inject-into  content
 // @grant        none
 // @noframes
 // @updateURL    https://raw.githubusercontent.com/AFG-Master/Noctrune/main/scripts/tiktok_plus.user.js
 // @downloadURL  https://raw.githubusercontent.com/AFG-Master/Noctrune/main/scripts/tiktok_plus.user.js
 // ==/UserScript==
 
+// Runs in the extension's own space ("content"), because TikTok's security
+// policy blocks scripts that are put into the page itself. From here we can
+// see and change the page, and fetch TikTok pages, but not TikTok's own code.
+
 (function () {
   'use strict';
   if (window.__ttplus) return;
+  try { if (window.top !== window) return; } catch (e) { return; }
   function fatal(where, err) {
     var msg = 'TikTok Plus error (' + where + '): ' + (err && err.message ? err.message : err);
     try { console.error(msg, err); } catch (e) {}
@@ -33,40 +38,21 @@
     show();
   }
   try { main(); } catch (err) { fatal('start', err); }
-  function main() {
-  var VERSION = '1.0.1';
-  var API = window.__ttplus = { version: VERSION };
 
-  // ------------------------------------------------------------------
-  // Native references
-  // ------------------------------------------------------------------
-  var nativeParse = JSON.parse;
-  var nativeStringify = JSON.stringify;
-  var nativeToString = Function.prototype.toString;
-  var disguised = new WeakMap();
-  function disguise(fn, orig) {
-    try { disguised.set(fn, nativeToString.call(orig)); } catch (e) {}
-    return fn;
-  }
-  var patchedToString = function toString() {
-    if (disguised.has(this)) return disguised.get(this);
-    return nativeToString.call(this);
-  };
-  disguise(patchedToString, nativeToString);
-  try { Function.prototype.toString = patchedToString; } catch (e) {}
-  function jparse(t) { return nativeParse.call(JSON, t); }
-  function jstr(o) { return nativeStringify.call(JSON, o); }
+  function main() {
+  var VERSION = '1.1.0';
+  var API = window.__ttplus = { version: VERSION };
 
   // ------------------------------------------------------------------
   // Settings
   // ------------------------------------------------------------------
   var KEY = 'ttplus.settings.v1';
   var DEFAULTS = {
-    adblock: true,       // drop sponsored videos from every feed
-    hidePaid: true,      // "Paid partnership" posts
-    hideUpsells: true,   // "Get the app" / coins / app banners
+    adblock: true,       // hide sponsored videos
+    hidePaid: true,      // hide "Paid partnership" posts
+    hideUpsells: true,   // "Open in app" / get-app / coin banners
     background: true,    // keep playing when Safari is in the background
-    autoNext: true,      // go to the next video when one ends (off = loop)
+    autoNext: true,      // next video when one ends (off = loop)
     fit: 'auto',         // auto | fill | fit
     speed: 1,
     btnX: -1, btnY: -1, btnLocked: false
@@ -76,115 +62,103 @@
     var k;
     for (k in DEFAULTS) S[k] = DEFAULTS[k];
     try {
-      var o = jparse(localStorage.getItem(KEY) || '{}');
+      var o = JSON.parse(localStorage.getItem(KEY) || '{}');
       for (k in o) if (Object.prototype.hasOwnProperty.call(DEFAULTS, k)) S[k] = o[k];
     } catch (e) {}
   })();
-  function save() { try { localStorage.setItem(KEY, jstr(S)); } catch (e) {} }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
   // ------------------------------------------------------------------
-  // Log (owner can screenshot it from the menu)
+  // Log
   // ------------------------------------------------------------------
   var LOG_KEY = 'ttplus.log';
   var logLines = [];
-  try { logLines = jparse(localStorage.getItem(LOG_KEY) || '[]') || []; } catch (e) { logLines = []; }
+  try { logLines = JSON.parse(localStorage.getItem(LOG_KEY) || '[]') || []; } catch (e) { logLines = []; }
   function log(msg) {
     var d = new Date();
     var t = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ':' + ('0' + d.getSeconds()).slice(-2);
     logLines.push(t + '  ' + msg);
     if (logLines.length > 60) logLines.splice(0, logLines.length - 60);
-    try { localStorage.setItem(LOG_KEY, jstr(logLines)); } catch (e) {}
+    try { localStorage.setItem(LOG_KEY, JSON.stringify(logLines)); } catch (e) {}
   }
   API.log = function () { return logLines.slice(); };
+  var adCount = 0;
 
   // ------------------------------------------------------------------
-  // 1. Ads: remove sponsored items from TikTok's data
+  // 1. The list of videos on the current page (feed, profile tab, search...)
   // ------------------------------------------------------------------
-  var adCount = 0;
+  function pageId() {
+    return location.pathname.replace(/\/(video|photo)\/\d+.*$/, '').replace(/\/$/, '') || '/';
+  }
+  function activeTab() {
+    var t = document.querySelector('[data-e2e$="-tab"][aria-selected="true"], [role="tab"][aria-selected="true"]');
+    return t ? (t.textContent || '').trim() : '';
+  }
+  function pageLabel() {
+    var p = location.pathname;
+    if (/\/video\/\d+/.test(p)) return 'This video';
+    if (p === '/' || /^\/foryou/.test(p)) return 'For You';
+    if (/^\/following/.test(p)) return 'Following';
+    if (/^\/friends/.test(p)) return 'Friends';
+    if (/^\/explore/.test(p)) return 'Explore';
+    if (/^\/search/.test(p)) return 'Search';
+    if (/^\/music\//.test(p)) return 'Sound';
+    if (/^\/tag\//.test(p)) return 'Hashtag';
+    if (/^\/@/.test(p)) return activeTab() || 'Videos';
+    return 'Videos';
+  }
+  function newList() {
+    return { sig: pageId() + '|' + activeTab(), label: pageLabel(), ids: [], known: {}, meta: {} };
+  }
+  var page = newList();
+  API.page = function () { return page; };
+
+  var FEED_CARD = '[data-e2e="recommend-list-item-container"]';
+  function scanPage() {
+    var sig = pageId() + '|' + activeTab();
+    if (sig !== page.sig) {
+      page = newList();
+      updateBadge();
+    } else {
+      page.label = pageLabel();
+    }
+    var els = document.querySelectorAll('[id^="xgwrapper-"], a[href*="/video/"]');
+    var added = 0;
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      if (e.closest('#ttp-root, #ttp-panel')) continue;
+      var card = e.closest(FEED_CARD);
+      if (card && card.getAttribute('data-ttp-ad') === '1') continue;
+      var id = '', handle = '';
+      if (e.id && e.id.indexOf('xgwrapper-') === 0) {
+        id = e.id.split('-').pop();
+      } else {
+        var m = (e.getAttribute('href') || '').match(/\/@([^\/?#]+)\/video\/(\d+)/);
+        if (m) { handle = m[1]; id = m[2]; }
+      }
+      if (!/^\d{8,}$/.test(id) || page.known[id]) continue;
+      page.known[id] = 1;
+      var img = e.querySelector && e.querySelector('img');
+      page.meta[id] = { handle: handle, cover: img ? (img.currentSrc || img.src || '') : '' };
+      page.ids.push(id);
+      added++;
+    }
+    if (added) {
+      listChanged(page);
+      updateBadge();
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // 2. Video details: each video's own page holds a playable link
+  // ------------------------------------------------------------------
+  var details = {};
   function isAdItem(it) {
     if (!it || typeof it !== 'object') return false;
-    if (it.isAd === true || it.is_ad === true || it.isAds === true) return true;
-    // "Paid partnership" / sponsored creator posts carry an ad label
+    if (S.adblock && (it.isAd === true || it.is_ad === true || it.isAds === true)) return true;
     if (S.hidePaid && it.adLabelVersion != null && it.adLabelVersion !== 0) return true;
     return false;
   }
-  function stripAdsFrom(arr) {
-    if (!Array.isArray(arr)) return;
-    for (var i = arr.length - 1; i >= 0; i--) {
-      var x = arr[i];
-      if (isAdItem(x) || (x && isAdItem(x.item))) { arr.splice(i, 1); adCount++; }
-    }
-  }
-  function filterAds(o) {
-    if (!S.adblock || !o || typeof o !== 'object' || Array.isArray(o)) return o;
-    try {
-      stripAdsFrom(o.itemList);
-      stripAdsFrom(o.item_list);
-      stripAdsFrom(o.items);
-      if (Array.isArray(o.data)) stripAdsFrom(o.data);
-    } catch (e) {}
-    return o;
-  }
-  API.adsRemoved = function () { return adCount; };
-
-  var patchedParse = function parse(text, reviver) {
-    var r = nativeParse.apply(this, arguments);
-    return (r && typeof r === 'object') ? filterAds(r) : r;
-  };
-  disguise(patchedParse, nativeParse);
-  try { JSON.parse = patchedParse; } catch (e) {}
-
-  if (window.Response && Response.prototype.json) {
-    var nativeJson = Response.prototype.json;
-    var patchedJson = function json() { return nativeJson.apply(this, arguments).then(filterAds); };
-    disguise(patchedJson, nativeJson);
-    try { Response.prototype.json = patchedJson; } catch (e) {}
-  }
-
-  // ------------------------------------------------------------------
-  // 2. Collect the videos the site loads (For You, Liked, Favorites...)
-  // ------------------------------------------------------------------
-  var LABELS = {
-    foryou: 'For You', following: 'Following', explore: 'Explore', liked: 'Liked',
-    favorites: 'Favorites', posts: 'Videos', reposts: 'Reposts', video: 'This video',
-    related: 'Related', sound: 'Sound', tag: 'Hashtag', search: 'Search', other: 'More'
-  };
-  var ORDER = ['video', 'foryou', 'following', 'liked', 'favorites', 'posts', 'reposts', 'search', 'sound', 'tag', 'related', 'explore', 'other'];
-  var PAGE_KEYS = { posts: 1, liked: 1, favorites: 1, reposts: 1, video: 1, related: 1, sound: 1, tag: 1, search: 1, other: 1 };
-  var lists = {};
-  var lastKey = null;
-  var lastKeyAt = 0;
-
-  function keyFor(url) {
-    var p = String(url || '').split('?')[0];
-    if (/recommend|\/preload\/item_list|foryou/.test(p)) return 'foryou';
-    if (/following|friend/.test(p)) return 'following';
-    if (/explore/.test(p)) return 'explore';
-    if (/favorite\/item_list/.test(p)) return 'liked';
-    if (/collect|collection/.test(p)) return 'favorites';
-    if (/repost/.test(p)) return 'reposts';
-    if (/post\/item_list/.test(p)) return 'posts';
-    if (/related/.test(p)) return 'related';
-    if (/music/.test(p)) return 'sound';
-    if (/challenge/.test(p)) return 'tag';
-    if (/search/.test(p)) return 'search';
-    return 'other';
-  }
-
-  function pickItems(j) {
-    if (!j || typeof j !== 'object') return [];
-    if (Array.isArray(j.itemList)) return j.itemList;
-    if (Array.isArray(j.item_list)) return j.item_list;
-    if (Array.isArray(j.items)) return j.items;
-    if (Array.isArray(j.data)) {
-      var out = [];
-      for (var i = 0; i < j.data.length; i++) if (j.data[i] && j.data[i].item) out.push(j.data[i].item);
-      return out;
-    }
-    if (j.itemInfo && j.itemInfo.itemStruct) return [j.itemInfo.itemStruct];
-    return [];
-  }
-
   function srcsOf(v) {
     var out = [];
     function add(u) { if (u && typeof u === 'string' && out.indexOf(u) === -1) out.push(u); }
@@ -196,210 +170,55 @@
     add(v.downloadAddr);
     return out;
   }
-
   function normalize(it) {
     var v = it.video || {}, a = it.author || {}, m = it.music || {}, st = it.statsV2 || it.stats || {};
     var srcs = srcsOf(v);
-    if (!it.id || !srcs.length) return null;
+    if (!srcs.length) return null;
     return {
-      id: String(it.id),
-      srcs: srcs,
-      cover: v.originCover || v.cover || v.dynamicCover || '',
-      w: v.width || 0, h: v.height || 0,
+      id: String(it.id), srcs: srcs,
+      cover: v.originCover || v.cover || '',
       desc: it.desc || '',
-      handle: a.uniqueId || '',
-      name: a.nickname || a.uniqueId || '',
+      handle: a.uniqueId || '', name: a.nickname || a.uniqueId || '',
       avatar: a.avatarThumb || a.avatarMedium || '',
       music: m.title ? (m.title + (m.authorName ? ' · ' + m.authorName : '')) : '',
-      likes: st.diggCount, comments: st.commentCount, shares: st.shareCount
+      likes: st.diggCount, comments: st.commentCount
     };
   }
-
-  var listeners = [];
-  function addItems(key, raw) {
-    var list = lists[key] || (lists[key] = { key: key, items: [], ids: {} });
-    var added = 0;
-    for (var i = 0; i < raw.length; i++) {
-      var it = raw[i];
-      if (!it || isAdItem(it)) { if (it) adCount++; continue; }
+  var DATA_RE = /<script id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>([\s\S]*?)<\/script>/;
+  function getDetail(id, handle) {
+    if (details[id]) return details[id];
+    var url = location.origin + '/@' + (handle || '_') + '/video/' + id;
+    var p = fetch(url, { credentials: 'include' }).then(function (r) { return r.text(); }).then(function (html) {
+      var m = html.match(DATA_RE);
+      if (!m) throw new Error('no data');
+      var j = JSON.parse(m[1]);
+      var vd = (j.__DEFAULT_SCOPE__ || {})['webapp.video-detail'];
+      var it = vd && vd.itemInfo && vd.itemInfo.itemStruct;
+      if (!it) throw new Error('not available' + (vd && vd.statusCode ? ' (' + vd.statusCode + ')' : ''));
+      if (isAdItem(it)) { adCount++; return { skip: 'ad' }; }
       var n = normalize(it);
-      if (!n || list.ids[n.id]) continue;
-      list.ids[n.id] = 1;
-      list.items.push(n);
-      added++;
-    }
-    if (added) {
-      if (key !== 'related' && key !== 'explore') { lastKey = key; lastKeyAt = Date.now(); }
-      if (key === 'related' && lists.video) addItems('video', raw);
-      listeners.forEach(function (f) { try { f(key, added); } catch (e) {} });
-    }
-    return added;
+      return n || { skip: 'photo post' };
+    });
+    details[id] = p;
+    p.catch(function () { setTimeout(function () { if (details[id] === p) delete details[id]; }, 30000); });
+    return p;
   }
-  API.lists = lists;
-  API.addItems = addItems;
-
-  function handleData(url, j) {
-    var items = pickItems(j);
-    if (items.length) addItems(keyFor(url), items);
-  }
-  var WATCH = /\/api\/.*(item_list|search|item\/detail|related)/;
-
-  // fetch
-  if (window.fetch) {
-    var nativeFetch = window.fetch;
-    var patchedFetch = function fetch(input, init) {
-      var url = typeof input === 'string' ? input : (input && input.url) || '';
-      var p = nativeFetch.apply(this, arguments);
-      if (WATCH.test(url)) {
-        p.then(function (res) {
-          try {
-            res.clone().text().then(function (t) {
-              if (!t) return;
-              try { handleData(url, jparse(t)); } catch (e) {}
-            }).catch(function () {});
-          } catch (e) {}
-        }).catch(function () {});
-      }
-      return p;
-    };
-    disguise(patchedFetch, nativeFetch);
-    try { window.fetch = patchedFetch; } catch (e) {}
-  }
-  // XHR
-  (function () {
-    var XP = XMLHttpRequest.prototype;
-    var nOpen = XP.open, nSend = XP.send;
-    var pOpen = function open(method, url) { this.__ttpUrl = String(url || ''); return nOpen.apply(this, arguments); };
-    var pSend = function send() {
-      var x = this;
-      if (WATCH.test(x.__ttpUrl || '')) {
-        x.addEventListener('load', function () {
-          try {
-            var j = (x.responseType === 'json') ? x.response : jparse(x.responseText);
-            handleData(x.__ttpUrl, j);
-          } catch (e) {}
-        });
-      }
-      return nSend.apply(this, arguments);
-    };
-    disguise(pOpen, nOpen); disguise(pSend, nSend);
-    XP.open = pOpen; XP.send = pSend;
-  })();
-
-  // Video pages: the first video is in the page itself
-  function readPageData() {
-    try {
-      var s = document.getElementById('__UNIVERSAL_DATA_FOR_REHYDRATION__');
-      if (!s) return;
-      var scope = jparse(s.textContent).__DEFAULT_SCOPE__ || {};
-      var vd = scope['webapp.video-detail'];
-      if (vd && vd.itemInfo && vd.itemInfo.itemStruct) addItems('video', [vd.itemInfo.itemStruct]);
-    } catch (e) {}
-  }
-
-  // Page changes: profile / search / sound lists belong to the page they came from
-  function pageId() {
-    return location.pathname.replace(/\/(video|photo)\/\d+.*$/, '').replace(/\/$/, '') || '/';
-  }
-  var curPage = pageId();
-  function onUrlChange() {
-    var id = pageId();
-    if (id === curPage) return;
-    curPage = id;
-    for (var k in PAGE_KEYS) {
-      if (lists[k] && !(P.open && P.key === k)) delete lists[k];
-    }
-    if (lastKey && !lists[lastKey]) lastKey = null;
-  }
-  ['pushState', 'replaceState'].forEach(function (fn) {
-    var orig = history[fn];
-    var patched = function () { var r = orig.apply(this, arguments); try { onUrlChange(); } catch (e) {} return r; };
-    disguise(patched, orig);
-    history[fn] = patched;
-  });
-  window.addEventListener('popstate', onUrlChange);
-
-  function defaultKey() {
-    var path = location.pathname;
-    var prefs;
-    if (/\/(video|photo)\/\d+/.test(path)) prefs = ['video'];
-    else if (path === '/' || /^\/foryou/.test(path)) prefs = ['foryou', 'explore'];
-    else if (/^\/following/.test(path)) prefs = ['following'];
-    else if (/^\/explore/.test(path)) prefs = ['explore'];
-    else if (/^\/search/.test(path)) prefs = ['search'];
-    else if (/^\/music\//.test(path)) prefs = ['sound'];
-    else if (/^\/tag\//.test(path)) prefs = ['tag'];
-    else if (/^\/@/.test(path)) prefs = [lastKey, 'liked', 'favorites', 'posts', 'reposts'];
-    else prefs = [lastKey];
-    for (var i = 0; i < prefs.length; i++) {
-      var k = prefs[i];
-      if (k && lists[k] && lists[k].items.length) return k;
-    }
-    if (lastKey && lists[lastKey] && lists[lastKey].items.length) return lastKey;
-    for (var j = 0; j < ORDER.length; j++) if (lists[ORDER[j]] && lists[ORDER[j]].items.length) return ORDER[j];
-    return null;
-  }
+  API.getDetail = getDetail;
 
   // ------------------------------------------------------------------
-  // 3. Background play (site videos and our player)
+  // 3. Background play
   // ------------------------------------------------------------------
-  var DP = Document.prototype;
-  var realHidden = Object.getOwnPropertyDescriptor(DP, 'hidden');
-  function reallyHidden() {
-    try { return realHidden && realHidden.get ? realHidden.get.call(document) : false; } catch (e) { return false; }
-  }
-  function spoofProp(prop, fake) {
-    var d = Object.getOwnPropertyDescriptor(DP, prop);
-    if (!d || !d.get) return;
-    var g = function () { return S.background ? fake : d.get.call(this); };
-    disguise(g, d.get);
-    try { Object.defineProperty(DP, prop, { configurable: true, enumerable: d.enumerable, get: g }); } catch (e) {}
-  }
-  spoofProp('hidden', false);
-  spoofProp('webkitHidden', false);
-  spoofProp('visibilityState', 'visible');
-  spoofProp('webkitVisibilityState', 'visible');
-  if (DP.hasFocus) {
-    var nHasFocus = DP.hasFocus;
-    var pHasFocus = function hasFocus() { return S.background ? true : nHasFocus.call(this); };
-    disguise(pHasFocus, nHasFocus);
-    try { DP.hasFocus = pHasFocus; } catch (e) {}
-  }
-  window.addEventListener('blur', function (e) {
-    if (S.background && e.target === window) e.stopImmediatePropagation();
-  }, true);
-
   var bg = { want: false, lastPlaying: 0, lastUserPause: 0, retryId: 0 };
   ['click', 'keydown'].forEach(function (t) {
     window.addEventListener(t, function () { bg.lastUserPause = Date.now(); }, true);
   });
   function userPausedRecently() { return Date.now() - bg.lastUserPause < 1500; }
-
   var lastSiteVideo = null;
-  function activeVideo() {
-    if (P.open && P.video) return P.video;
-    return lastSiteVideo;
-  }
-
-  // Lock screen buttons. While our player is open, it owns them.
+  function activeVideo() { return (P.open && P.video) ? P.video : lastSiteVideo; }
   var ms = navigator.mediaSession;
-  var msSet = null;
   function noteMediaAction(a) {
     if (a === 'pause' || a === 'stop') { bg.lastUserPause = Date.now(); bg.want = false; }
     if (a === 'play' || a === 'nexttrack' || a === 'previoustrack') { bg.want = true; bg.lastUserPause = 0; }
-  }
-  if (ms && typeof ms.setActionHandler === 'function') {
-    msSet = ms.setActionHandler.bind(ms);
-    var pSet = function setActionHandler(action, handler) {
-      if (P.open) return;  // our player is in charge
-      var wrapped = handler;
-      if (typeof handler === 'function') {
-        wrapped = function () { noteMediaAction(action); return handler.apply(this, arguments); };
-      }
-      return msSet(action, wrapped);
-    };
-    disguise(pSet, ms.setActionHandler);
-    try { ms.setActionHandler = pSet; } catch (e) {}
   }
 
   function keepPlaying(reason) {
@@ -408,59 +227,49 @@
     var id = ++bg.retryId;
     [0, 250, 700, 1500, 3000, 6000].forEach(function (d) {
       setTimeout(function () {
-        if (id !== bg.retryId || !reallyHidden() || !bg.want) return;
+        if (id !== bg.retryId || !document.hidden || !bg.want) return;
         if (!v.paused || v.ended || userPausedRecently()) return;
         v.play().then(function () { log('resumed (' + reason + ', ' + d + 'ms)'); })
           .catch(function (err) { log('play blocked: ' + (err && err.name) + ' (' + d + 'ms)'); });
       }, d);
     });
   }
-
   document.addEventListener('timeupdate', function (e) {
     var v = e.target;
     if (v instanceof HTMLVideoElement && !v.paused && v === activeVideo()) bg.lastPlaying = Date.now();
   }, true);
-
-  ['visibilitychange', 'webkitvisibilitychange'].forEach(function (type) {
-    window.addEventListener(type, function (e) {
-      if (type === 'visibilitychange') {
-        var v = activeVideo();
-        if (reallyHidden()) {
-          var playing = !!(v && !v.paused);
-          bg.want = !!v && (playing || Date.now() - bg.lastPlaying < 2500) && !userPausedRecently();
-          log('left Safari: playing=' + playing + ', keep going=' + bg.want);
-          if (bg.want && S.background) keepPlaying('left');
-        } else {
-          log('back in Safari');
-        }
-      }
-      if (S.background) e.stopImmediatePropagation();
-    }, true);
-  });
-
+  document.addEventListener('visibilitychange', function () {
+    var v = activeVideo();
+    if (document.hidden) {
+      var playing = !!(v && !v.paused);
+      bg.want = !!v && (playing || Date.now() - bg.lastPlaying < 2500) && !userPausedRecently();
+      log('left Safari: playing=' + playing + ', keep going=' + bg.want);
+      if (bg.want && S.background) keepPlaying('left');
+    } else {
+      log('back in Safari');
+    }
+  }, true);
   document.addEventListener('play', function (e) {
     var v = e.target;
     if (!(v instanceof HTMLMediaElement)) return;
     if (P.open && v !== P.video) {
-      // the site's own videos stay quiet while our player is open
       try { v.muted = true; v.pause(); } catch (err) {}
       return;
     }
     if (v !== P.video && v instanceof HTMLVideoElement) lastSiteVideo = v;
-    if (reallyHidden()) log('playing in background');
+    if (document.hidden) log('playing in background');
   }, true);
-
   document.addEventListener('pause', function (e) {
     var v = e.target;
     if (!(v instanceof HTMLVideoElement) || v !== activeVideo()) return;
-    var hidden = reallyHidden();
+    var hidden = document.hidden;
     if (userPausedRecently()) { bg.want = false; if (hidden) log('paused by you'); return; }
     if (hidden) log('paused by Safari/TikTok');
     if (S.background && (bg.want || !hidden)) keepPlaying('paused');
   }, true);
 
   // ------------------------------------------------------------------
-  // 4. Looks: zoom our UI so it is phone-sized even on the desktop site
+  // 4. Looks
   // ------------------------------------------------------------------
   function uiZoom() {
     var sw = (window.screen && screen.width) || window.innerWidth;
@@ -468,7 +277,6 @@
     var f = window.innerWidth / sw;
     return (touch && f > 1.15) ? f : 1;
   }
-
   var SVGNS = 'http://www.w3.org/2000/svg';
   // Clean drawn icons (no emoji)
   var ICONS = {
@@ -602,11 +410,21 @@
     var root = document.head || document.documentElement;
     if (root && styleEl.parentNode !== root) root.appendChild(styleEl);
   }
+  // Safari's own "Open in the TikTok app" bar comes from this tag
+  function dropAppBanner() {
+    if (!S.hideUpsells) return;
+    var m = document.querySelectorAll('meta[name="apple-itunes-app"]');
+    for (var i = 0; i < m.length; i++) m[i].remove();
+  }
+  new MutationObserver(function (muts, obs) {
+    dropAppBanner();
+    if (document.readyState !== 'loading') obs.disconnect();
+  }).observe(document, { childList: true, subtree: true });
 
   // ------------------------------------------------------------------
   // 5. The player
   // ------------------------------------------------------------------
-  var P = { open: false, key: null, idx: -1, srcTry: 0, built: false, pos: {}, slides: [] };
+  var P = { open: false, list: null, idx: -1, dir: 1, srcTry: 0, built: false, slides: [], token: 0, openedAt: 0, coverCache: {}, cur: null };
   API.player = P;
   var toastEl, toastTimer;
   function toast(msg) {
@@ -618,8 +436,7 @@
   }
   API.toast = toast;
 
-  function curList() { return (P.key && lists[P.key]) ? lists[P.key].items : []; }
-  function curItem() { return curList()[P.idx] || null; }
+  function ids() { return P.list ? P.list.ids : []; }
 
   function buildPlayer() {
     if (P.built) return;
@@ -633,22 +450,21 @@
     v.playsInline = true; v.preload = 'auto';
     v.setAttribute('x-webkit-airplay', 'allow');
 
-    // top bar
     var top = el('div'); top.id = 'ttp-top';
     var closeB = el('button', 'ttp-round'); closeB.appendChild(icon('close')); closeB.setAttribute('aria-label', 'Close player');
     closeB.addEventListener('click', function (e) { e.stopPropagation(); closePlayer(); });
-    var chips = P.chips = el('div'); chips.id = 'ttp-chips';
+    var chips = el('div'); chips.id = 'ttp-chips';
+    P.label = el('button', 'ttp-chip on', '');
+    chips.appendChild(P.label);
     var cnt = P.count = el('div'); cnt.id = 'ttp-count';
     var menuB = el('button', 'ttp-round'); menuB.appendChild(icon('menu')); menuB.setAttribute('aria-label', 'Settings');
     menuB.addEventListener('click', function (e) { e.stopPropagation(); openPanel(); });
     top.appendChild(closeB); top.appendChild(chips); top.appendChild(cnt); top.appendChild(menuB);
     root.appendChild(top);
 
-    // side buttons
     var side = el('div'); side.id = 'ttp-side';
     var av = P.avatar = document.createElement('img'); av.id = 'ttp-avatar'; av.alt = '';
-    av.referrerPolicy = 'no-referrer';
-    av.addEventListener('click', function (e) { e.stopPropagation(); var it = curItem(); if (it) openOnTikTok(it, true); });
+    av.addEventListener('click', function (e) { e.stopPropagation(); if (P.cur) openOnTikTok(P.cur, true); });
     function act(name, label, fn, cls) {
       var b = el('button', 'ttp-act' + (cls ? ' ' + cls : ''));
       b.appendChild(icon(name));
@@ -659,24 +475,18 @@
       return t;
     }
     side.appendChild(av);
-    P.likeT = act('heart', '', function () { var it = curItem(); if (it) openOnTikTok(it); });
-    P.comT = act('comment', '', function () { var it = curItem(); if (it) openOnTikTok(it); });
-    P.shareT = act('share', 'Share', function () { var it = curItem(); if (it) shareItem(it); });
+    P.likeT = act('heart', '', function () { if (P.cur) openOnTikTok(P.cur); });
+    P.comT = act('comment', '', function () { if (P.cur) openOnTikTok(P.cur); });
+    act('share', 'Share', function () { if (P.cur) shareItem(P.cur); });
     P.loopT = act(S.autoNext ? 'next' : 'loop', S.autoNext ? 'Auto' : 'Loop', function (b, t) {
       setSetting('autoNext', !S.autoNext);
-      b.replaceChild(icon(S.autoNext ? 'next' : 'loop'), b.firstChild);
-      t.textContent = S.autoNext ? 'Auto' : 'Loop';
       toast(S.autoNext ? 'Plays the next video when one ends' : 'Repeats the same video');
     }, 'small');
-    P.speedT = act('play', speedLabel(), function (b, t) {
-      var list = [1, 1.25, 1.5, 2, 0.75];
-      var i = list.indexOf(Number(S.speed));
-      setSetting('speed', list[(i + 1) % list.length]);
-      t.textContent = speedLabel();
+    P.speedT = act('play', speedLabel(), function () {
+      setSetting('speed', SPEEDS[(SPEEDS.indexOf(Number(S.speed)) + 1) % SPEEDS.length]);
     }, 'small');
     root.appendChild(side);
 
-    // info
     var info = el('div'); info.id = 'ttp-info';
     P.handleT = el('div'); P.handleT.id = 'ttp-handle';
     P.descT = el('div'); P.descT.id = 'ttp-desc';
@@ -685,11 +495,9 @@
     info.appendChild(P.handleT); info.appendChild(P.descT); info.appendChild(mu);
     root.appendChild(info);
 
-    // pause icon
     var pz = el('div'); pz.id = 'ttp-paused'; pz.appendChild(icon('play'));
     root.appendChild(pz);
 
-    // progress bar (drag to seek)
     var bar = el('div'); bar.id = 'ttp-bar';
     var trk = el('div', 'trk'); var fil = P.fill = el('div', 'fil');
     trk.appendChild(fil); bar.appendChild(trk);
@@ -707,41 +515,38 @@
     bar.addEventListener('pointercancel', function () { dragging = false; bar.classList.remove('drag'); });
     bar.addEventListener('click', function (e) { e.stopPropagation(); });
 
-    // tap = pause / play
     feed.addEventListener('click', function () {
       if (Date.now() - P.openedAt < 600) return;  // the tap that opened the player
       if (v.paused) { bg.want = true; v.play().catch(function () {}); }
       else { v.pause(); }
     });
-    v.addEventListener('play', function () { root.classList.remove('paused'); });
+    v.addEventListener('play', function () { root.classList.remove('paused'); if (P.cur) setMediaSession(P.cur); });
     v.addEventListener('pause', function () { root.classList.add('paused'); });
     v.addEventListener('ended', function () {
       if (!S.autoNext) return;
-      if (P.idx < curList().length - 1) { log('ended, next' + (reallyHidden() ? ' (background)' : '')); go(P.idx + 1, !reallyHidden()); }
+      if (P.idx < ids().length - 1) { log('ended, next' + (document.hidden ? ' (background)' : '')); P.dir = 1; go(P.idx + 1, !document.hidden); }
       else {
-        // wait for more from TikTok; if nothing comes, start the list again
         loadMore(true);
-        var endIdx = P.idx, endKey = P.key;
+        var endIdx = P.idx, endList = P.list;
         setTimeout(function () {
-          if (P.open && P.key === endKey && P.idx === endIdx && P.video.ended && S.autoNext) {
-            log('end of list, starting again');
-            go(0, !reallyHidden());
-          }
+          if (!P.open || P.list !== endList || P.idx !== endIdx || !P.video.ended || !S.autoNext) return;
+          if (P.idx < ids().length - 1) { go(P.idx + 1, !document.hidden); return; }
+          log('end of list, starting again');
+          go(0, !document.hidden);
         }, 5000);
       }
     });
     v.addEventListener('error', function () {
-      var it = curItem();
-      if (!it) return;
+      var it = P.cur;
+      if (!it || P.video.__id !== it.id) return;
       P.srcTry++;
       if (P.srcTry < it.srcs.length) {
         log('video error, trying another link');
         v.src = it.srcs[P.srcTry];
         v.play().catch(function () {});
       } else {
-        toast('Video unavailable, skipping');
         log('video unavailable: ' + it.id);
-        setTimeout(function () { if (curItem() === it) go(P.idx + 1, true); }, 900);
+        dropCurrent('unavailable');
       }
     });
     v.addEventListener('loadedmetadata', function () {
@@ -749,18 +554,16 @@
       try { v.playbackRate = Number(S.speed) || 1; } catch (e) {}
     });
 
-    // which slide is showing
     var settle = null;
     feed.addEventListener('scroll', function () {
       clearTimeout(settle);
       settle = setTimeout(function () {
         var h = feed.clientHeight || 1;
         var i = Math.round(feed.scrollTop / h);
-        if (i !== P.idx) setCurrent(i);
+        if (i !== P.idx) { P.dir = i > P.idx ? 1 : -1; setCurrent(i); }
       }, 90);
     }, { passive: true });
 
-    // progress animation
     function frame() {
       if (P.open && !dragging && isFinite(v.duration) && v.duration > 0) {
         fil.style.width = (v.currentTime / v.duration * 100) + '%';
@@ -768,7 +571,6 @@
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
-
     document.body.appendChild(root);
   }
 
@@ -781,7 +583,6 @@
     if (S.fit === 'fill') fill = true;
     else if (S.fit === 'fit') fill = false;
     else {
-      // fill the screen when the video is (nearly) as tall as the screen, like the app
       var vr = (v.videoWidth || 9) / (v.videoHeight || 16);
       var sr = (root.clientWidth || 9) / (root.clientHeight || 16);
       fill = Math.abs(vr - sr) / sr < 0.3;
@@ -789,73 +590,114 @@
     root.classList.toggle('fill', !!fill);
   }
 
-  function renderChips() {
-    if (!P.chips) return;
-    while (P.chips.firstChild) P.chips.removeChild(P.chips.firstChild);
-    ORDER.forEach(function (k) {
-      if (!lists[k] || !lists[k].items.length) return;
-      var c = el('button', 'ttp-chip' + (k === P.key ? ' on' : ''), LABELS[k] || k);
-      c.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (k !== P.key) switchList(k);
-      });
-      P.chips.appendChild(c);
-    });
-  }
-
   function renderSlides() {
-    var items = curList();
-    var feed = P.feed;
-    while (P.slides.length > items.length) feed.removeChild(P.slides.pop());
-    for (var i = P.slides.length; i < items.length; i++) {
+    var list = ids();
+    while (P.slides.length > list.length) P.feed.removeChild(P.slides.pop());
+    for (var i = P.slides.length; i < list.length; i++) {
       var s = el('div', 'ttp-slide');
-      s.setAttribute('data-i', String(i));
-      feed.appendChild(s);
+      P.feed.appendChild(s);
       P.slides.push(s);
     }
     updateCovers();
-    if (P.count) P.count.textContent = items.length ? ((P.idx + 1) + '/' + items.length) : '';
+    updateCount();
   }
-
+  function updateCount() {
+    if (P.count) P.count.textContent = ids().length ? ((P.idx + 1) + '/' + ids().length) : '';
+    if (P.label && P.list) P.label.textContent = P.list.label;
+  }
+  function coverFor(id) {
+    var d = P.coverCache[id];
+    if (d) return d;
+    var m = P.list && P.list.meta[id];
+    return m && m.cover ? m.cover : '';
+  }
   function updateCovers() {
-    var items = curList();
+    var list = ids();
     for (var i = 0; i < P.slides.length; i++) {
       var near = Math.abs(i - P.idx) <= 3;
-      var want = near && items[i] && items[i].cover ? 'url("' + items[i].cover.replace(/"/g, '%22') + '")' : '';
+      var c = near ? coverFor(list[i]) : '';
+      var want = c ? 'url("' + c.replace(/"/g, '%22') + '")' : '';
       if (P.slides[i].__bg !== want) { P.slides[i].style.backgroundImage = want; P.slides[i].__bg = want; }
     }
   }
 
+  function prefetch(i) {
+    var list = ids();
+    for (var k = 1; k <= 2; k++) {
+      var id = list[i + k];
+      if (!id) break;
+      getDetail(id, P.list.meta[id] && P.list.meta[id].handle).then(function (d) {
+        if (d && d.cover) { P.coverCache[d.id] = d.cover; updateCovers(); }
+      }).catch(function () {});
+    }
+  }
+
+  // Remove a video that can't be played (ad, photo post, deleted) and move on
+  function dropCurrent(why) {
+    var list = ids();
+    var i = P.idx;
+    if (i < 0 || i >= list.length) return;
+    log('skipped ' + list[i] + ' (' + why + ')');
+    list.splice(i, 1);
+    var s = P.slides.splice(i, 1)[0];
+    if (s && s.parentNode) {
+      if (P.video.parentNode === s) s.removeChild(P.video);
+      s.parentNode.removeChild(s);
+    }
+    P.video.__id = null;
+    P.idx = -1;
+    if (!list.length) { toast('Nothing playable here'); return; }
+    var next = P.dir < 0 ? Math.max(0, i - 1) : Math.min(i, list.length - 1);
+    go(next, false);
+  }
+
   function setCurrent(i) {
-    var items = curList();
-    if (!items.length) return;
-    i = Math.max(0, Math.min(items.length - 1, i));
-    var it = items[i];
-    var changed = i !== P.idx || P.video.__id !== it.id;
+    var list = ids();
+    if (!list.length) return;
+    i = Math.max(0, Math.min(list.length - 1, i));
+    var id = list[i];
     P.idx = i;
-    P.pos[P.key] = i;
     var slide = P.slides[i];
     if (slide && P.video.parentNode !== slide) slide.appendChild(P.video);
-    if (changed) {
-      P.srcTry = 0;
-      P.video.__id = it.id;
-      P.video.loop = !S.autoNext;
-      P.video.src = it.srcs[0];
-      try { P.video.load(); } catch (e) {}
-      var pr = P.video.play();
-      if (pr && pr.catch) pr.catch(function (err) { if (reallyHidden()) log('next blocked in background: ' + (err && err.name)); });
-    }
-    updateHud(it);
+    updateCount();
     updateCovers();
-    setMediaSession(it);
-    if (P.count) P.count.textContent = (i + 1) + '/' + items.length;
-    if (i >= items.length - 4) loadMore(false);
+    prefetch(i);
+    if (i >= list.length - 4) loadMore(false);
+    if (P.video.__id === id) return;
+    var tok = ++P.token;
+    var meta = P.list.meta[id] || {};
+    P.cur = null;
+    try { P.video.pause(); } catch (e) {}
+    P.video.removeAttribute('src');
+    P.handleT.textContent = meta.handle ? '@' + meta.handle : '';
+    P.descT.textContent = '';
+    P.musicT.textContent = 'Loading…';
+    P.likeT.textContent = ''; P.comT.textContent = '';
+    P.avatar.style.visibility = 'hidden';
+    getDetail(id, meta.handle).then(function (d) {
+      if (tok !== P.token) return;
+      if (d.skip) { dropCurrent(d.skip); return; }
+      P.cur = d;
+      if (d.cover) { P.coverCache[id] = d.cover; updateCovers(); }
+      P.srcTry = 0;
+      P.video.__id = id;
+      P.video.loop = !S.autoNext;
+      P.video.src = d.srcs[0];
+      var pr = P.video.play();
+      if (pr && pr.catch) pr.catch(function (err) { if (document.hidden) log('next blocked in background: ' + (err && err.name)); });
+      updateHud(d);
+      setMediaSession(d);
+    }).catch(function (err) {
+      if (tok !== P.token) return;
+      log('could not load ' + id + ': ' + (err && err.message));
+      dropCurrent('could not load');
+    });
   }
 
   function go(i, smooth) {
     var feed = P.feed;
     var h = feed.clientHeight || 1;
-    i = Math.max(0, Math.min(curList().length - 1, i));
+    i = Math.max(0, Math.min(ids().length - 1, i));
     try { feed.scrollTo({ top: i * h, behavior: smooth ? 'smooth' : 'auto' }); } catch (e) { feed.scrollTop = i * h; }
     setCurrent(i);
   }
@@ -868,7 +710,6 @@
     P.likeT.textContent = fmt(it.likes);
     P.comT.textContent = fmt(it.comments);
     if (it.avatar) { P.avatar.src = it.avatar; P.avatar.style.visibility = ''; }
-    else P.avatar.style.visibility = 'hidden';
   }
 
   function setMediaSession(it) {
@@ -878,20 +719,19 @@
         ms.metadata = new MediaMetadata({
           title: (it.desc || it.music || 'TikTok').slice(0, 120),
           artist: it.handle ? '@' + it.handle : it.name,
-          album: 'TikTok Plus · ' + (LABELS[P.key] || ''),
+          album: 'TikTok Plus',
           artwork: it.cover ? [{ src: it.cover, sizes: '720x1280', type: 'image/jpeg' }] : []
         });
       }
     } catch (e) {}
-    if (!msSet) return;
     var h = {
       play: function () { noteMediaAction('play'); P.video.play().catch(function () {}); },
       pause: function () { noteMediaAction('pause'); P.video.pause(); },
-      nexttrack: function () { noteMediaAction('nexttrack'); go(P.idx + 1, false); },
-      previoustrack: function () { noteMediaAction('previoustrack'); go(P.idx - 1, false); },
+      nexttrack: function () { noteMediaAction('nexttrack'); P.dir = 1; go(P.idx + 1, false); },
+      previoustrack: function () { noteMediaAction('previoustrack'); P.dir = -1; go(P.idx - 1, false); },
       seekto: function (d) { if (d && isFinite(d.seekTime)) P.video.currentTime = d.seekTime; }
     };
-    for (var k in h) { try { msSet(k, h[k]); } catch (e) {} }
+    for (var k in h) { try { ms.setActionHandler(k, h[k]); } catch (e) {} }
   }
 
   var moreAt = 0;
@@ -899,31 +739,24 @@
     var now = Date.now();
     if (!force && now - moreAt < 2500) return;
     moreAt = now;
-    // Make the site underneath fetch its next page
     try {
-      if (P.key === 'foryou' || P.key === 'following') {
-        var nb = document.querySelector('[data-e2e="feed-navigation-next"]');
-        if (nb) { nb.click(); setTimeout(function () { nb.click(); }, 400); setTimeout(function () { nb.click(); }, 800); }
+      var nb = document.querySelector('[data-e2e="feed-navigation-next"]');
+      if (nb && /^(For You|Following|Friends)$/.test(P.list ? P.list.label : '')) {
+        nb.click(); setTimeout(function () { nb.click(); }, 400); setTimeout(function () { nb.click(); }, 800);
       }
-      var cands = document.querySelectorAll('[data-e2e="recommend-list-item-container"], [data-e2e$="-item"], [data-e2e*="item-list"] > div, [class*="DivItemContainer"]');
-      var last = cands[cands.length - 1];
-      if (last && last.scrollIntoView) last.scrollIntoView({ block: 'end' });
+      var links = document.querySelectorAll(FEED_CARD + ', a[href*="/video/"]');
+      var last = links[links.length - 1];
+      if (last && !last.closest('#ttp-root') && last.scrollIntoView) last.scrollIntoView({ block: 'end' });
       window.scrollTo(0, (document.documentElement.scrollHeight || 0) + 1000);
     } catch (e) {}
   }
 
-  function onListGrow(key) {
-    if (P.open) {
-      renderChips();
-      if (key === P.key) {
-        renderSlides();
-        // the last video ended while we were waiting for more
-        if (S.autoNext && P.video.ended && P.idx < curList().length - 1) go(P.idx + 1, false);
-      }
+  function listChanged(list) {
+    if (P.open && list === P.list) {
+      renderSlides();
+      if (S.autoNext && P.video.ended && P.idx < ids().length - 1) go(P.idx + 1, false);
     }
-    updateBadge();
   }
-  listeners.push(onListGrow);
 
   function pauseSiteVideos() {
     var vs = document.querySelectorAll('video');
@@ -932,22 +765,33 @@
     }
   }
 
-  function switchList(k) {
-    P.key = k;
-    P.video.__id = null;
-    P.idx = -1;
-    renderChips();
-    renderSlides();
-    var i = P.pos[k] || 0;
-    go(i, false);
-  }
-
-  function openPlayer(key) {
-    buildPlayer();
-    key = key || defaultKey();
-    if (!key) {
-      openPanel('No videos yet. Open For You, Following, a profile, or your Liked / Favorites tab first, then tap the button again.');
+  function openPlayer() {
+    // take a fresh list from what is on the page right now (so a profile
+    // tab switch never mixes Videos with Liked / Favorites)
+    page = newList();
+    scanPage();
+    if (!page.ids.length) {
+      openPanel('No videos found on this page yet. Open For You, a profile, or your Liked / Favorites tab, wait for the videos to show, then tap the button again.');
       return;
+    }
+    buildPlayer();
+    P.coverCache = P.coverCache || {};
+    // start at the video that is on screen in the TikTok feed, if any
+    var start = 0;
+    var cur = document.querySelector(FEED_CARD + ' video');
+    if (cur) {
+      var w = cur.closest('[id^="xgwrapper-"]') || (cur.closest(FEED_CARD) || document).querySelector('[id^="xgwrapper-"]');
+      var vid = w && w.id.split('-').pop();
+      var j = vid ? page.ids.indexOf(vid) : -1;
+      var best = null, bestD = 1e9;
+      var cards = document.querySelectorAll('[id^="xgwrapper-"]');
+      for (var c = 0; c < cards.length; c++) {
+        var r = cards[c].getBoundingClientRect();
+        var dist = Math.abs(r.top + r.height / 2 - window.innerHeight / 2);
+        if (dist < bestD) { bestD = dist; best = cards[c]; }
+      }
+      if (best) j = page.ids.indexOf(best.id.split('-').pop());
+      if (j > 0) start = j;
     }
     P.open = true;
     P.openedAt = Date.now();
@@ -955,13 +799,18 @@
     document.documentElement.classList.add('ttp-open');
     applyZoom();
     bg.want = true;
-    P.key = null;
-    switchList(key);
-    log('player opened: ' + (LABELS[key] || key) + ' (' + curList().length + ')');
+    P.list = page;
+    P.idx = -1;
+    P.video.__id = null;
+    while (P.slides.length) { var s = P.slides.pop(); if (s.parentNode) s.parentNode.removeChild(s); }
+    renderSlides();
+    go(start, false);
+    log('player opened: ' + page.label + ' (' + page.ids.length + ')');
   }
   function closePlayer() {
     if (!P.open) return;
     P.open = false;
+    P.token++;
     try { P.video.pause(); } catch (e) {}
     bg.want = false;
     document.documentElement.classList.remove('ttp-open');
@@ -969,10 +818,10 @@
   API.open = openPlayer;
   API.close = closePlayer;
 
-  function videoUrl(it) { return 'https://www.tiktok.com/@' + (it.handle || 'user') + '/video/' + it.id; }
+  function videoUrl(it) { return location.origin + '/@' + (it.handle || '_') + '/video/' + it.id; }
   function openOnTikTok(it, profile) {
     closePlayer();
-    location.href = profile && it.handle ? 'https://www.tiktok.com/@' + it.handle : videoUrl(it);
+    location.href = profile && it.handle ? location.origin + '/@' + it.handle : videoUrl(it);
   }
   function shareItem(it) {
     var url = videoUrl(it);
@@ -984,30 +833,42 @@
   // 6. Floating button + settings panel
   // ------------------------------------------------------------------
   var btn, badge, panel, panelMsg, sleepTimer = null, sleepMins = 0;
+  var FITS = ['auto', 'fill', 'fit'];
+  var FIT_NAMES = { auto: 'Auto', fill: 'Fill', fit: 'Fit' };
+  var SPEEDS = [1, 1.25, 1.5, 2, 0.75];
+  var SLEEPS = [0, 15, 30, 60, 90];
 
   function setSetting(k, v) {
     S[k] = v; save(); buildCss();
-    if (k === 'speed' && P.video) { try { P.video.playbackRate = Number(v) || 1; } catch (e) {} if (P.speedT) P.speedT.textContent = speedLabel(); }
-    if (k === 'autoNext' && P.video) P.video.loop = !v;
+    if (k === 'speed') {
+      if (P.video) { try { P.video.playbackRate = Number(v) || 1; } catch (e) {} }
+      if (P.speedT) P.speedT.textContent = speedLabel();
+    }
+    if (k === 'autoNext') {
+      if (P.video) P.video.loop = !v;
+      if (P.loopT) {
+        var b = P.loopT.parentNode;
+        b.replaceChild(icon(v ? 'next' : 'loop'), b.firstChild);
+        P.loopT.textContent = v ? 'Auto' : 'Loop';
+      }
+      syncPanel();
+    }
     if (k === 'fit') applyFit();
+    if (k === 'hideUpsells') dropAppBanner();
   }
 
   var ROWS = [
     ['sec', 'Feed'],
     ['adblock', 'Block ads', 'Removes sponsored videos'],
     ['hidePaid', 'Hide paid partnerships', 'Posts marked "Paid partnership"'],
-    ['hideUpsells', 'Hide app / coin banners', null],
+    ['hideUpsells', 'Hide app banners', '"Open in app", get app, coins'],
     ['sec', 'Playback'],
     ['background', 'Background play', 'Keeps playing with Safari closed or screen locked'],
     ['autoNext', 'Auto next', 'Off = repeat the same video'],
     ['fit', 'Video size', 'Auto fills the screen for tall videos'],
     ['speed', 'Speed', null],
-    ['sleep', 'Sleep timer', 'Stops playing after the time'],
+    ['sleep', 'Sleep timer', 'Stops playing after the time']
   ];
-  var FITS = ['auto', 'fill', 'fit'];
-  var FIT_NAMES = { auto: 'Auto', fill: 'Fill', fit: 'Fit' };
-  var SPEEDS = [1, 1.25, 1.5, 2, 0.75];
-  var SLEEPS = [0, 15, 30, 60, 90];
 
   function setSleep(m) {
     sleepMins = m;
@@ -1019,11 +880,15 @@
         bg.lastUserPause = Date.now();
         if (v) v.pause();
         sleepMins = 0;
+        syncPanel();
         log('sleep timer: paused');
         toast('Sleep timer: paused');
       }, m * 60000);
     }
   }
+
+  var panelSync = [];
+  function syncPanel() { panelSync.forEach(function (f) { f(); }); }
 
   function buildPanel() {
     panel = el('div'); panel.id = 'ttp-panel';
@@ -1053,31 +918,28 @@
           if (k === 'speed') return speedLabel();
           return sleepMins ? sleepMins + ' min' : 'Off';
         };
-        c.textContent = label();
         c.addEventListener('click', function (e) {
           e.stopPropagation();
           if (k === 'fit') setSetting('fit', FITS[(FITS.indexOf(S.fit) + 1) % FITS.length]);
           else if (k === 'speed') setSetting('speed', SPEEDS[(SPEEDS.indexOf(Number(S.speed)) + 1) % SPEEDS.length]);
-          else { setSleep(SLEEPS[(SLEEPS.indexOf(sleepMins) + 1) % SLEEPS.length]); }
-          c.textContent = label();
+          else setSleep(SLEEPS[(SLEEPS.indexOf(sleepMins) + 1) % SLEEPS.length]);
+          syncPanel();
         });
+        panelSync.push(function () { c.textContent = label(); });
       } else {
-        c = el('button', 'sw' + (S[k] ? ' on' : ''));
+        c = el('button', 'sw');
         c.setAttribute('role', 'switch'); c.setAttribute('aria-label', r[1]);
         c.addEventListener('click', function (e) {
           e.stopPropagation();
           setSetting(k, !S[k]);
-          c.classList.toggle('on', !!S[k]);
-          if (k === 'autoNext' && P.loopT) {
-            var b = P.loopT.parentNode;
-            b.replaceChild(icon(S.autoNext ? 'next' : 'loop'), b.firstChild);
-            P.loopT.textContent = S.autoNext ? 'Auto' : 'Loop';
-          }
+          syncPanel();
         });
+        panelSync.push(function () { c.classList.toggle('on', !!S[k]); });
       }
       row.appendChild(c);
       panel.appendChild(row);
     });
+    syncPanel();
 
     var b1 = el('div', 'btns');
     var playB = el('button', 'act main', 'Open player');
@@ -1100,8 +962,7 @@
       e.stopPropagation();
       var show = pre.style.display !== 'block';
       pre.style.display = show ? 'block' : 'none';
-      var head = 'ads removed: ' + adCount + '\nlists: ' + ORDER.filter(function (k) { return lists[k]; })
-        .map(function (k) { return (LABELS[k] || k) + ' ' + lists[k].items.length; }).join(', ') + '\n\n';
+      var head = 'ads hidden: ' + adCount + '\nthis page: ' + page.label + ', ' + page.ids.length + ' videos\n\n';
       pre.textContent = head + (logLines.length ? logLines.slice().reverse().join('\n') : 'Nothing yet.');
     });
     clrB.addEventListener('click', function (e) {
@@ -1120,6 +981,7 @@
   }
   function openPanel(msg) {
     mountUi();
+    syncPanel();
     if (msg) { panelMsg.textContent = msg; panelMsg.style.display = 'block'; }
     else panelMsg.style.display = 'none';
     panel.classList.add('open');
@@ -1139,8 +1001,7 @@
 
   function updateBadge() {
     if (!badge) return;
-    var k = defaultKey();
-    var n = k && lists[k] ? lists[k].items.length : 0;
+    var n = page.ids.length;
     badge.textContent = n ? (n > 99 ? '99+' : String(n)) : '';
     badge.style.display = n ? '' : 'none';
   }
@@ -1159,7 +1020,6 @@
       start = { x: e.clientX / z, y: e.clientY / z, l: parseFloat(btn.style.left) || 0, t: parseFloat(btn.style.top) || 0 };
       moved = false;
       try { btn.setPointerCapture(e.pointerId); } catch (er) {}
-      // long press = settings
       clearTimeout(pressT);
       pressT = setTimeout(function () { if (start && !moved) { start = null; openPanel(); } }, 600);
     });
@@ -1191,7 +1051,6 @@
     var zs = z === 1 ? '' : String(z);
     [btn, panel, toastEl].forEach(function (x) { if (x && x.style.zoom !== zs) x.style.zoom = zs; });
     if (P.root) {
-      // the player covers the screen; inside it everything is phone-sized
       if (P.root.style.zoom !== zs) P.root.style.zoom = zs;
       P.root.style.width = (window.innerWidth / z) + 'px';
       P.root.style.height = (window.innerHeight / z) + 'px';
@@ -1208,7 +1067,7 @@
         if (P.open) { var i = P.idx; setTimeout(function () { go(i, false); }, 60); }
       });
     }
-    if (!btn.isConnected) { document.body.appendChild(btn); }
+    if (!btn.isConnected) document.body.appendChild(btn);
     if (!panel.isConnected) document.body.appendChild(panel);
     if (!toastEl.isConnected) document.body.appendChild(toastEl);
     if (P.root && !P.root.isConnected) document.body.appendChild(P.root);
@@ -1220,28 +1079,29 @@
   // 7. Page clean-up + main loop
   // ------------------------------------------------------------------
   var DISMISS = '[data-e2e="alt-middle-cta-cancel-btn"]';
+  var AD_LABELS = { 'Sponsored': 1, 'Ad': 1, 'Promoted': 1 };
   function cleanTick() {
+    dropAppBanner();
     if (S.hideUpsells) {
       var d = document.querySelector(DISMISS);
       if (d && d.offsetParent !== null) { try { d.click(); } catch (e) {} }
     }
-    if (S.adblock) {
-      // fallback: a feed card that still shows a "Sponsored" / "Ad" label
-      var cards = document.querySelectorAll('[data-e2e="recommend-list-item-container"]:not([data-ttp-checked])');
-      for (var i = 0; i < cards.length; i++) {
-        var c = cards[i];
-        if (!c.querySelector('[data-e2e="video-desc"], [data-e2e="video-author-avatar"]')) continue;  // not filled in yet
-        c.setAttribute('data-ttp-checked', '1');
-        var tags = c.querySelectorAll('span, div, p');
-        for (var j = 0; j < tags.length; j++) {
-          var t = tags[j];
-          if (t.childElementCount === 0) {
-            var s = (t.textContent || '').trim();
-            if (s === 'Sponsored' || s === 'Ad' || s === 'Promoted' || (S.hidePaid && s === 'Paid partnership')) {
-              c.style.display = 'none'; adCount++; log('hid a feed card: ' + s);
-              break;
-            }
-          }
+    var cards = document.querySelectorAll(FEED_CARD + ':not([data-ttp-checked])');
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      if (!c.querySelector('[data-e2e="video-desc"], [data-e2e="video-author-avatar"]')) continue;  // not filled in yet
+      c.setAttribute('data-ttp-checked', '1');
+      var tags = c.querySelectorAll('span, div, p');
+      for (var j = 0; j < tags.length; j++) {
+        var t = tags[j];
+        if (t.childElementCount !== 0) continue;
+        var s = (t.textContent || '').trim();
+        if ((S.adblock && AD_LABELS[s]) || (S.hidePaid && s === 'Paid partnership')) {
+          c.setAttribute('data-ttp-ad', '1');
+          c.style.display = 'none';
+          adCount++;
+          log('hid a feed card: ' + s);
+          break;
         }
       }
     }
@@ -1253,8 +1113,7 @@
       attachStyle();
       mountUi();
       cleanTick();
-      onUrlChange();
-      updateBadge();
+      scanPage();
       if (!readyShown && btn && btn.isConnected) {
         readyShown = true;
         document.documentElement.setAttribute('data-ttplus', VERSION);
@@ -1267,7 +1126,7 @@
 
   buildCss();
   attachStyle();
-  document.addEventListener('DOMContentLoaded', function () { readPageData(); tick(); });
+  document.addEventListener('DOMContentLoaded', tick);
   setInterval(tick, 700);
   }
 })();
