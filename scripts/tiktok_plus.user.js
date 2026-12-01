@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Plus
 // @namespace    haris.ttplus
-// @version      1.2.0
+// @version      1.3.0
 // @description  App-like TikTok player for iPhone Safari: no ads, smooth swiping, background audio with auto-next, plays your Liked / Favorites / any list. Use with "Request Desktop Website" on.
 // @match        https://www.tiktok.com/*
 // @match        https://m.tiktok.com/*
@@ -40,7 +40,7 @@
   try { main(); } catch (err) { fatal('start', err); }
 
   function main() {
-  var VERSION = '1.2.0';
+  var VERSION = '1.3.0';
   var API = window.__ttplus = { version: VERSION };
 
   // ------------------------------------------------------------------
@@ -184,7 +184,8 @@
       handle: a.uniqueId || '', name: a.nickname || a.uniqueId || '',
       avatar: a.avatarThumb || a.avatarMedium || '',
       music: m.title ? (m.title + (m.authorName ? ' · ' + m.authorName : '')) : '',
-      likes: st.diggCount, comments: st.commentCount
+      likes: st.diggCount, comments: st.commentCount, saves: st.collectCount,
+      digged: !!it.digged, collected: !!it.collected
     };
   }
   var DATA_RE = /<script id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>([\s\S]*?)<\/script>/;
@@ -255,7 +256,7 @@
   document.addEventListener('play', function (e) {
     var v = e.target;
     if (!(v instanceof HTMLMediaElement)) return;
-    if (P.open && v !== P.video) {
+    if (P.open && v !== P.video && v !== P.spare) {
       try { v.muted = true; v.pause(); } catch (err) {}
       return;
     }
@@ -295,6 +296,7 @@
       ['circle', { cx: '6.5', cy: '18', r: '2.5', fill: 'currentColor' }],
       ['circle', { cx: '16.5', cy: '16', r: '2.5', fill: 'currentColor' }]],
     play: [['path', { d: 'M8 5.5v13l11-6.5z', fill: 'currentColor' }]],
+    bookmark: [['path', { d: 'M6.5 3.5h11a1.5 1.5 0 0 1 1.5 1.5v16l-7-4.6L5 21V5a1.5 1.5 0 0 1 1.5-1.5z', fill: 'currentColor' }]],
     loop: [['path', { d: 'M4 12a6 6 0 0 1 6-6h8M15 3l3 3-3 3M20 12a6 6 0 0 1-6 6H6M9 21l-3-3 3-3', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }]],
     next: [['path', { d: 'M5 5.5v13l9-6.5zM16 5.5h2.5v13H16z', fill: 'currentColor' }]],
     logo: [['rect', { x: '6', y: '3', width: '12', height: '18', rx: '3.5', fill: 'none', stroke: '#fe2c55', 'stroke-width': '2' }],
@@ -352,6 +354,18 @@
     '.ttp-act svg{width:34px;height:34px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}',
     '.ttp-act.small svg{width:28px;height:28px}',
     '.ttp-act.on{color:#25f4ee}',
+    '.ttp-act.liked{color:#fe2c55}',
+    '.ttp-act.saved{color:#facd00}',
+    '.ttp-act.busy svg{opacity:.55}',
+    '#ttp-helper{border:0;background:#000}',
+    '#ttp-helper.hid{position:fixed;left:-20000px;top:0;width:430px;height:900px;opacity:0;pointer-events:none}',
+    '#ttp-helper.sheet{position:fixed;left:0;bottom:0;width:100vw;height:68vh;z-index:2147483646;opacity:1}',
+    '#ttp-cbar{position:fixed;left:0;right:0;bottom:68vh;height:50px;z-index:2147483646;background:#141418;color:#fff;display:none;',
+    'align-items:center;justify-content:space-between;padding:0 10px 0 16px;border-radius:16px 16px 0 0;font:700 16px -apple-system,sans-serif}',
+    '#ttp-cbar.show{display:flex}',
+    '#ttp-cbar button{width:38px;height:38px;border-radius:19px;border:0;background:#2a2a33;color:#fff;display:flex;align-items:center;justify-content:center;padding:0}',
+    '#ttp-cbar button svg{width:18px;height:18px}',
+    '.ttp-slide video.spare{opacity:1}',
     '#ttp-avatar{width:46px;height:46px;border-radius:23px;border:2px solid #fff;object-fit:cover;background:#333}',
     '#ttp-info{position:absolute;left:12px;right:76px;bottom:calc(30px + env(safe-area-inset-bottom));pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.7)}',
     '#ttp-handle{font-weight:700;font-size:16px;margin-bottom:4px}',
@@ -449,10 +463,16 @@
     var feed = P.feed = el('div'); feed.id = 'ttp-feed';
     root.appendChild(feed);
 
-    var v = P.video = document.createElement('video');
-    v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
-    v.playsInline = true; v.preload = 'auto';
-    v.setAttribute('x-webkit-airplay', 'allow');
+    function makeVideo() {
+      var x = document.createElement('video');
+      x.setAttribute('playsinline', ''); x.setAttribute('webkit-playsinline', '');
+      x.playsInline = true; x.preload = 'auto';
+      x.setAttribute('x-webkit-airplay', 'allow');
+      return x;
+    }
+    P.video = makeVideo();
+    P.spare = makeVideo();   // loads the next video while this one plays
+    P.spare.muted = true;
 
     var top = el('div'); top.id = 'ttp-top';
     var closeB = el('button', 'ttp-round'); closeB.appendChild(icon('close')); closeB.setAttribute('aria-label', 'Close player');
@@ -478,10 +498,11 @@
       return t;
     }
     side.appendChild(av);
-    P.likeT = act('heart', '', function () { toast('To like it, tap Open (goes to TikTok)'); });
-    P.comT = act('comment', '', function () { toast('To read comments, tap Open (goes to TikTok)'); });
-    act('open', 'Open', function () { if (P.cur) openOnTikTok(P.cur); }, 'small');
+    P.likeT = act('heart', '', function () { toggleAction('like'); });
+    P.comT = act('comment', '', function () { openComments(); });
+    P.saveT = act('bookmark', '', function () { toggleAction('save'); });
     act('share', 'Share', function () { if (P.cur) shareItem(P.cur); });
+    act('open', 'Open', function () { if (P.cur) openOnTikTok(P.cur); }, 'small');
     P.loopT = act(S.autoNext ? 'next' : 'loop', S.autoNext ? 'Auto' : 'Loop', function (b, t) {
       setSetting('autoNext', !S.autoNext);
       toast(S.autoNext ? 'Plays the next video when one ends' : 'Repeats the same video');
@@ -510,6 +531,7 @@
     function seekAt(x) {
       var r = trk.getBoundingClientRect();
       var f = Math.max(0, Math.min(1, (x - r.left) / (r.width || 1)));
+      var v = P.video;
       if (isFinite(v.duration)) v.currentTime = f * v.duration;
       fil.style.width = (f * 100) + '%';
     }
@@ -521,42 +543,51 @@
 
     feed.addEventListener('click', function () {
       if (Date.now() - P.openedAt < 600) return;  // the tap that opened the player
+      var v = P.video;
       if (v.paused) { bg.want = true; v.play().catch(function () {}); }
       else { v.pause(); }
     });
-    v.addEventListener('play', function () { root.classList.remove('paused'); if (P.cur) setMediaSession(P.cur); });
-    v.addEventListener('pause', function () { root.classList.add('paused'); });
-    v.addEventListener('ended', function () {
-      if (!S.autoNext) return;
-      if (P.idx < ids().length - 1) { log('ended, next' + (document.hidden ? ' (background)' : '')); P.dir = 1; go(P.idx + 1, !document.hidden); }
-      else {
-        loadMore(true);
-        var endIdx = P.idx, endList = P.list;
-        setTimeout(function () {
-          if (!P.open || P.list !== endList || P.idx !== endIdx || !P.video.ended || !S.autoNext) return;
-          if (P.idx < ids().length - 1) { go(P.idx + 1, !document.hidden); return; }
-          log('end of list, starting again');
-          go(0, !document.hidden);
-        }, 5000);
-      }
-    });
-    v.addEventListener('error', function () {
-      var it = P.cur;
-      if (!it || P.video.__id !== it.id) return;
-      P.srcTry++;
-      if (P.srcTry < it.srcs.length) {
-        log('video error, trying another link');
-        v.src = it.srcs[P.srcTry];
-        v.play().catch(function () {});
-      } else {
-        log('video unavailable: ' + it.id);
-        dropCurrent('unavailable');
-      }
-    });
-    v.addEventListener('loadedmetadata', function () {
-      applyFit();
-      try { v.playbackRate = Number(S.speed) || 1; } catch (e) {}
-    });
+    function wire(x) {
+      x.addEventListener('play', function () {
+        if (x !== P.video) return; root.classList.remove('paused'); if (P.cur) setMediaSession(P.cur); });
+      x.addEventListener('pause', function () {
+        if (x !== P.video) return; root.classList.add('paused'); });
+      x.addEventListener('ended', function () {
+        if (x !== P.video) return;
+        if (!S.autoNext) return;
+        if (P.idx < ids().length - 1) { log('ended, next' + (document.hidden ? ' (background)' : '')); P.dir = 1; go(P.idx + 1, !document.hidden); }
+        else {
+          loadMore(true);
+          var endIdx = P.idx, endList = P.list;
+          setTimeout(function () {
+            if (!P.open || P.list !== endList || P.idx !== endIdx || !P.video.ended || !S.autoNext) return;
+            if (P.idx < ids().length - 1) { go(P.idx + 1, !document.hidden); return; }
+            log('end of list, starting again');
+            go(0, !document.hidden);
+          }, 5000);
+        }
+      });
+      x.addEventListener('error', function () {
+        if (x !== P.video) { if (x === P.spare) P.spareId = null; return; }
+        var it = P.cur;
+        if (!it || P.video.__id !== it.id) return;
+        P.srcTry++;
+        if (P.srcTry < it.srcs.length) {
+          log('video error, trying another link');
+          x.src = it.srcs[P.srcTry];
+          x.play().catch(function () {});
+        } else {
+          log('video unavailable: ' + it.id);
+          dropCurrent('unavailable');
+        }
+      });
+      x.addEventListener('loadedmetadata', function () {
+        if (x !== P.video) return;
+        applyFit();
+        try { x.playbackRate = Number(S.speed) || 1; } catch (e) {}
+      });
+    }
+    wire(P.video); wire(P.spare);
 
     var settle = null;
     feed.addEventListener('scroll', function () {
@@ -569,6 +600,7 @@
     }, { passive: true });
 
     function frame() {
+      var v = P.video;
       if (P.open && !dragging && isFinite(v.duration) && v.duration > 0) {
         fil.style.width = (v.currentTime / v.duration * 100) + '%';
       }
@@ -627,7 +659,7 @@
 
   function prefetch(i) {
     var list = ids();
-    for (var k = 1; k <= 2; k++) {
+    for (var k = 1; k <= 3; k++) {
       var id = list[i + k];
       if (!id) break;
       getDetail(id, P.list.meta[id] && P.list.meta[id].handle).then(function (d) {
@@ -646,6 +678,7 @@
     var s = P.slides.splice(i, 1)[0];
     if (s && s.parentNode) {
       if (P.video.parentNode === s) s.removeChild(P.video);
+      if (P.spare.parentNode === s) s.removeChild(P.spare);
       s.parentNode.removeChild(s);
     }
     P.video.__id = null;
@@ -676,7 +709,9 @@
     P.handleT.textContent = meta.handle ? '@' + meta.handle : '';
     P.descT.textContent = '';
     P.musicT.textContent = 'Loading…';
-    P.likeT.textContent = ''; P.comT.textContent = '';
+    P.likeT.textContent = ''; P.comT.textContent = ''; P.saveT.textContent = '';
+    P.likeT.parentNode.classList.remove('liked'); P.saveT.parentNode.classList.remove('saved');
+    hideComments();
     P.avatar.style.visibility = 'hidden';
     getDetail(id, meta.handle).then(function (d) {
       if (tok !== P.token) return;
@@ -684,19 +719,222 @@
       P.cur = d;
       if (d.cover) { P.coverCache[id] = d.cover; updateCovers(); }
       P.srcTry = 0;
-      P.video.__id = id;
-      P.video.loop = !S.autoNext;
-      P.video.src = d.srcs[0];
-      var pr = P.video.play();
-      if (pr && pr.catch) pr.catch(function (err) { if (document.hidden) log('next blocked in background: ' + (err && err.name)); });
+      var slideNow = P.slides[P.idx];
+      if (!P.noSwap && !document.hidden && P.spareId === id && P.spare.getAttribute('src') === d.srcs[0]) {
+        // instant start: the spare already loaded this video
+        var old = P.video;
+        P.video = P.spare; P.spare = old; P.spareId = null;
+        try { old.pause(); } catch (e) {}
+        old.muted = true; old.removeAttribute('src');
+        try { old.load(); } catch (e) {}
+        if (old.parentNode) old.parentNode.removeChild(old);
+        if (slideNow && P.video.parentNode !== slideNow) slideNow.appendChild(P.video);
+        P.video.classList.remove('spare');
+        P.video.__id = id;
+        P.video.loop = !S.autoNext;
+        P.video.muted = false;
+        try { P.video.currentTime = 0; P.video.playbackRate = Number(S.speed) || 1; } catch (e) {}
+        applyFit();
+        P.video.play().catch(function (err) {
+          if (tok !== P.token) return;
+          log('quick start blocked (' + (err && err.name) + '), using main player');
+          P.noSwap = true;
+          var t = P.video; P.video = P.spare; P.spare = t;
+          t.pause(); t.muted = true;
+          if (t.parentNode) t.parentNode.removeChild(t);
+          if (slideNow) slideNow.appendChild(P.video);
+          P.video.__id = id; P.video.loop = !S.autoNext; P.video.src = d.srcs[0];
+          P.video.play().catch(function () {});
+        });
+      } else {
+        P.video.__id = id;
+        P.video.loop = !S.autoNext;
+        P.video.src = d.srcs[0];
+        var pr = P.video.play();
+        if (pr && pr.catch) pr.catch(function (err) { if (document.hidden) log('next blocked in background: ' + (err && err.name)); });
+      }
       updateHud(d);
       setMediaSession(d);
+      preloadSpare();
     }).catch(function (err) {
       if (tok !== P.token) return;
       log('could not load ' + id + ': ' + (err && err.message));
       dropCurrent('could not load');
     });
   }
+
+  // Load the next video into the spare player so a swipe starts instantly
+  function preloadSpare() {
+    if (P.noSwap || document.hidden) return;
+    var list = ids();
+    var i = P.idx + 1;
+    var id = list[i];
+    if (!id || P.spareId === id) return;
+    getDetail(id, P.list.meta[id] && P.list.meta[id].handle).then(function (d) {
+      if (d.skip || ids()[P.idx + 1] !== id || document.hidden) return;
+      var x = P.spare;
+      x.muted = true; x.loop = false; x.preload = 'auto';
+      x.src = d.srcs[0];
+      try { x.load(); } catch (e) {}
+      x.classList.add('spare');
+      P.spareId = id;
+      var slide = P.slides[P.idx + 1];
+      if (slide && x.parentNode !== slide) slide.appendChild(x);
+    }).catch(function () {});
+  }
+
+  // ---- Like / Favorite / Comments through TikTok's own page ----
+  // TikTok only accepts these from its own code, so we open the video's real
+  // TikTok page in a hidden frame (same site, your login) and press its buttons.
+  var H = { frame: null, id: null, ready: null, silence: null };
+  function silenceHelper() {
+    if (!H.frame) return;
+    try {
+      var d = H.frame.contentDocument;
+      if (!d) return;
+      var vs = d.querySelectorAll('video, audio');
+      for (var i = 0; i < vs.length; i++) {
+        if (!vs[i].muted) vs[i].muted = true;
+        if (!vs[i].paused) vs[i].pause();
+      }
+    } catch (e) {}
+  }
+  function closeHelper() {
+    hideComments();
+    if (H.frame && H.frame.parentNode) H.frame.parentNode.removeChild(H.frame);
+    clearInterval(H.silence);
+    H.frame = null; H.id = null; H.ready = null;
+  }
+  var LIKE_SEL = '[data-e2e="like-icon"], [data-e2e="browse-like-icon"]';
+  function helperFor(it) {
+    if (H.frame && H.id === it.id && H.ready) return H.ready;
+    closeHelper();
+    var f = document.createElement('iframe');
+    f.id = 'ttp-helper';
+    f.className = 'hid';
+    f.setAttribute('aria-hidden', 'true');
+    f.src = videoUrl(it);
+    document.body.appendChild(f);
+    H.frame = f; H.id = it.id;
+    H.silence = setInterval(silenceHelper, 200);
+    var t0 = Date.now();
+    log('opening TikTok page for ' + it.id);
+    H.ready = new Promise(function (res, rej) {
+      (function poll() {
+        if (H.frame !== f) { rej(new Error('cancelled')); return; }
+        var d = null;
+        try { d = f.contentDocument; } catch (e) { rej(e); return; }
+        silenceHelper();
+        if (d && d.querySelector(LIKE_SEL)) { log('TikTok page ready (' + (Date.now() - t0) + 'ms)'); res(d); return; }
+        if (Date.now() - t0 > 25000) { rej(new Error('TikTok page did not load')); return; }
+        setTimeout(poll, 250);
+      })();
+    });
+    H.ready.catch(function () {});
+    return H.ready;
+  }
+  function waitFor(fn, ms) {
+    return new Promise(function (res) {
+      var t0 = Date.now();
+      (function chk() {
+        var ok = false;
+        try { ok = fn(); } catch (e) {}
+        if (ok) { res(true); return; }
+        if (Date.now() - t0 > ms) { res(false); return; }
+        setTimeout(chk, 200);
+      })();
+    });
+  }
+  var ACTIONS = {
+    like: { sel: LIKE_SEL, field: 'digged', count: 'likes', on: 'Liked', off: 'Like removed', verb: 'like' },
+    save: { sel: '[data-e2e$="favorite-icon"], [data-e2e="browse-collect-icon"]', field: 'collected', count: 'saves',
+      on: 'Added to Favorites', off: 'Removed from Favorites', verb: 'save' }
+  };
+  function updateActions(it) {
+    if (!P.likeT) return;
+    P.likeT.textContent = fmt(it.likes);
+    P.saveT.textContent = fmt(it.saves);
+    P.likeT.parentNode.classList.toggle('liked', !!it.digged);
+    P.saveT.parentNode.classList.toggle('saved', !!it.collected);
+    P.likeT.parentNode.classList.toggle('busy', !!it._busylike);
+    P.saveT.parentNode.classList.toggle('busy', !!it._busysave);
+  }
+  function toggleAction(kind) {
+    var it = P.cur;
+    if (!it) return;
+    var c = ACTIONS[kind];
+    if (it['_busy' + kind]) return;
+    it['_busy' + kind] = true;
+    var want = !it[c.field];
+    it[c.field] = want;
+    it[c.count] = (Number(it[c.count]) || 0) + (want ? 1 : -1);
+    updateActions(it);
+    helperFor(it).then(function (d) {
+      var b = d.querySelector(c.sel);
+      if (!b) throw new Error('button not found');
+      if (!b.hasAttribute('aria-pressed')) {
+        b.click();
+        return new Promise(function (r) { setTimeout(function () { r(true); }, 1200); });
+      }
+      if ((b.getAttribute('aria-pressed') === 'true') === want) return true;
+      b.click();
+      return waitFor(function () {
+        var x = d.querySelector(c.sel);
+        return x && (x.getAttribute('aria-pressed') === 'true') === want;
+      }, 6000);
+    }).then(function (ok) {
+      if (!ok) throw new Error('TikTok did not confirm. Are you logged in?');
+      toast(want ? c.on : c.off);
+      log(c.verb + (want ? ' on ' : ' off ') + it.id);
+    }).catch(function (err) {
+      it[c.field] = !want;
+      it[c.count] = (Number(it[c.count]) || 0) + (want ? -1 : 1);
+      toast('Could not ' + c.verb + ': ' + (err && err.message));
+      log(c.verb + ' failed: ' + (err && err.message));
+    }).then(function () {
+      it['_busy' + kind] = false;
+      if (P.cur === it) { updateActions(it); setMediaSession(it); }
+    });
+  }
+
+  var cbar = null;
+  function openComments() {
+    var it = P.cur;
+    if (!it) return;
+    if (!cbar) {
+      cbar = el('div'); cbar.id = 'ttp-cbar';
+      P.cbarT = el('span', null, 'Comments');
+      var x = el('button'); x.appendChild(icon('close')); x.setAttribute('aria-label', 'Close comments');
+      x.addEventListener('click', function (e) { e.stopPropagation(); hideComments(); });
+      cbar.appendChild(P.cbarT); cbar.appendChild(x);
+      document.body.appendChild(cbar);
+    }
+    P.commentsOpen = true;
+    P.cbarT.textContent = 'Loading comments\u2026';
+    cbar.classList.add('show');
+    helperFor(it).then(function (d) {
+      if (!P.commentsOpen || !H.frame) return;
+      P.cbarT.textContent = 'Comments \u00b7 ' + fmt(it.comments);
+      H.frame.className = 'sheet';
+      var ci = d.querySelector('[data-e2e="comment-icon"], [data-e2e="browse-comment-icon"]');
+      if (ci && !d.querySelector('[data-e2e="comment-level-1"]')) ci.click();
+      setTimeout(function () {
+        var l = d.querySelector('[data-e2e="comment-level-1"], [data-e2e="comment-list"], [data-e2e="comment-input"]');
+        if (l && l.scrollIntoView) l.scrollIntoView({ block: 'start' });
+      }, 1500);
+    }).catch(function (err) {
+      P.cbarT.textContent = 'Could not load comments';
+      log('comments failed: ' + (err && err.message));
+    });
+  }
+  function hideComments() {
+    P.commentsOpen = false;
+    if (cbar) cbar.classList.remove('show');
+    if (H.frame) H.frame.className = 'hid';
+  }
+  API.helper = H;
+  API.toggleAction = toggleAction;
+  API.openComments = openComments;
 
   function go(i, smooth) {
     var feed = P.feed;
@@ -711,8 +949,8 @@
     P.handleT.textContent = it.handle ? '@' + it.handle : it.name;
     P.descT.textContent = it.desc;
     P.musicT.textContent = it.music || 'original sound';
-    P.likeT.textContent = fmt(it.likes);
     P.comT.textContent = fmt(it.comments);
+    updateActions(it);
     if (it.avatar) { P.avatar.src = it.avatar; P.avatar.style.visibility = ''; }
   }
 
@@ -765,7 +1003,7 @@
   function pauseSiteVideos() {
     var vs = document.querySelectorAll('video');
     for (var i = 0; i < vs.length; i++) {
-      if (vs[i] !== P.video) { try { vs[i].muted = true; vs[i].pause(); } catch (e) {} }
+      if (vs[i] !== P.video && vs[i] !== P.spare) { try { vs[i].muted = true; vs[i].pause(); } catch (e) {} }
     }
   }
 
@@ -809,6 +1047,9 @@
     if (startId) start = Math.max(0, page.ids.indexOf(startId));
     P.open = true;
     P.openedAt = Date.now();
+    // this runs inside your tap, which lets both players play sound later
+    [P.video, P.spare].forEach(function (x) { try { var r = x.play(); if (r && r.catch) r.catch(function () {}); x.pause(); } catch (e) {} });
+    P.spareId = null;
     pauseSiteVideos();
     document.documentElement.classList.add('ttp-open');
     applyZoom();
@@ -825,7 +1066,8 @@
     if (!P.open) return;
     P.open = false;
     P.token++;
-    try { P.video.pause(); } catch (e) {}
+    try { P.video.pause(); P.spare.pause(); } catch (e) {}
+    closeHelper();
     bg.want = false;
     document.documentElement.classList.remove('ttp-open');
   }
@@ -1064,7 +1306,7 @@
   function applyZoom() {
     var z = uiZoom();
     var zs = z === 1 ? '' : String(z);
-    [btn, panel, toastEl].forEach(function (x) { if (x && x.style.zoom !== zs) x.style.zoom = zs; });
+    [btn, panel, toastEl, cbar].forEach(function (x) { if (x && x.style.zoom !== zs) x.style.zoom = zs; });
     if (P.root) {
       if (P.root.style.zoom !== zs) P.root.style.zoom = zs;
       P.root.style.width = (window.innerWidth / z) + 'px';
