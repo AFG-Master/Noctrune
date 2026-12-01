@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Plus
 // @namespace    haris.ttplus
-// @version      1.1.1
+// @version      1.2.0
 // @description  App-like TikTok player for iPhone Safari: no ads, smooth swiping, background audio with auto-next, plays your Liked / Favorites / any list. Use with "Request Desktop Website" on.
 // @match        https://www.tiktok.com/*
 // @match        https://m.tiktok.com/*
@@ -40,7 +40,7 @@
   try { main(); } catch (err) { fatal('start', err); }
 
   function main() {
-  var VERSION = '1.1.1';
+  var VERSION = '1.2.0';
   var API = window.__ttplus = { version: VERSION };
 
   // ------------------------------------------------------------------
@@ -53,6 +53,7 @@
     hideUpsells: true,   // "Open in app" / get-app / coin banners
     background: true,    // keep playing when Safari is in the background
     autoNext: true,      // next video when one ends (off = loop)
+    openInPlayer: true,  // tapping a video in a grid plays it in TikTok Plus
     fit: 'auto',         // auto | fill | fit
     speed: 1,
     btnX: -1, btnY: -1, btnLocked: false
@@ -96,7 +97,7 @@
   }
   function pageLabel() {
     var p = location.pathname;
-    if (/\/video\/\d+/.test(p)) return 'This video';
+    if (/\/video\/\d+/.test(p)) return activeTab() || 'This video';
     if (p === '/' || /^\/foryou/.test(p)) return 'For You';
     if (/^\/following/.test(p)) return 'Following';
     if (/^\/friends/.test(p)) return 'Friends';
@@ -114,6 +115,7 @@
   API.page = function () { return page; };
 
   var FEED_CARD = '[data-e2e="recommend-list-item-container"]';
+  var POPUP_SEL = '[role="dialog"], [class*="BrowserMode"], [class*="Modal"], [data-e2e="browse-video"]';
   function scanPage() {
     var sig = pageId() + '|' + activeTab();
     if (sig !== page.sig) {
@@ -127,6 +129,7 @@
     for (var i = 0; i < els.length; i++) {
       var e = els[i];
       if (e.closest('#ttp-root, #ttp-panel')) continue;
+      if (e.closest(POPUP_SEL)) continue;  // TikTok's own video viewer / popups
       var card = e.closest(FEED_CARD);
       if (card && card.getAttribute('data-ttp-ad') === '1') continue;
       var id = '', handle = '';
@@ -465,7 +468,6 @@
 
     var side = el('div'); side.id = 'ttp-side';
     var av = P.avatar = document.createElement('img'); av.id = 'ttp-avatar'; av.alt = '';
-    av.addEventListener('click', function (e) { e.stopPropagation(); if (P.cur) openOnTikTok(P.cur, true); });
     function act(name, label, fn, cls) {
       var b = el('button', 'ttp-act' + (cls ? ' ' + cls : ''));
       b.appendChild(icon(name));
@@ -476,8 +478,9 @@
       return t;
     }
     side.appendChild(av);
-    P.likeT = act('heart', '', function () { if (P.cur) openOnTikTok(P.cur); });
-    P.comT = act('comment', '', function () { if (P.cur) openOnTikTok(P.cur); });
+    P.likeT = act('heart', '', function () { toast('To like it, tap Open (goes to TikTok)'); });
+    P.comT = act('comment', '', function () { toast('To read comments, tap Open (goes to TikTok)'); });
+    act('open', 'Open', function () { if (P.cur) openOnTikTok(P.cur); }, 'small');
     act('share', 'Share', function () { if (P.cur) shareItem(P.cur); });
     P.loopT = act(S.autoNext ? 'next' : 'loop', S.autoNext ? 'Auto' : 'Loop', function (b, t) {
       setSetting('autoNext', !S.autoNext);
@@ -766,11 +769,20 @@
     }
   }
 
-  function openPlayer() {
+  function openPlayer(startId) {
     // take a fresh list from what is on the page right now (so a profile
     // tab switch never mixes Videos with Liked / Favorites)
     page = newList();
     scanPage();
+    if (!startId) {
+      var um = location.pathname.match(/\/video\/(\d+)/);
+      if (um) startId = um[1];
+    }
+    if (startId && !page.known[startId]) {
+      page.known[startId] = 1;
+      page.meta[startId] = { handle: '', cover: '' };
+      page.ids.unshift(startId);
+    }
     if (!page.ids.length) {
       openPanel('No videos found on this page yet. Open For You, a profile, or your Liked / Favorites tab, wait for the videos to show, then tap the button again.');
       return;
@@ -794,6 +806,7 @@
       if (best) j = page.ids.indexOf(best.id.split('-').pop());
       if (j > 0) start = j;
     }
+    if (startId) start = Math.max(0, page.ids.indexOf(startId));
     P.open = true;
     P.openedAt = Date.now();
     pauseSiteVideos();
@@ -866,6 +879,7 @@
     ['sec', 'Playback'],
     ['background', 'Background play', 'Keeps playing with Safari closed or screen locked'],
     ['autoNext', 'Auto next', 'Off = repeat the same video'],
+    ['openInPlayer', 'Open videos in player', 'Tap a video in Liked / Favorites / any grid to play it here'],
     ['fit', 'Video size', 'Auto fills the screen for tall videos'],
     ['speed', 'Speed', null],
     ['sleep', 'Sleep timer', 'Stops playing after the time']
@@ -1107,6 +1121,18 @@
       }
     }
   }
+
+  window.addEventListener('click', function (e) {
+    if (!S.openInPlayer || P.open) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="/video/"]') : null;
+    if (!a || a.closest('#ttp-root, #ttp-panel, #ttp-btn') || a.closest(POPUP_SEL)) return;
+    var m = (a.getAttribute('href') || '').match(/\/video\/(\d+)/);
+    if (!m) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    log('grid tap: open ' + m[1] + ' in player');
+    openPlayer(m[1]);
+  }, true);
 
   var tickFailed = false, readyShown = false;
   function tick() {
