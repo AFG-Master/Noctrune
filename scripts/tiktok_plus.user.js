@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Plus
 // @namespace    haris.ttplus
-// @version      1.1.0
+// @version      1.1.1
 // @description  App-like TikTok player for iPhone Safari: no ads, smooth swiping, background audio with auto-next, plays your Liked / Favorites / any list. Use with "Request Desktop Website" on.
 // @match        https://www.tiktok.com/*
 // @match        https://m.tiktok.com/*
@@ -40,7 +40,7 @@
   try { main(); } catch (err) { fatal('start', err); }
 
   function main() {
-  var VERSION = '1.1.0';
+  var VERSION = '1.1.1';
   var API = window.__ttplus = { version: VERSION };
 
   // ------------------------------------------------------------------
@@ -294,8 +294,9 @@
     play: [['path', { d: 'M8 5.5v13l11-6.5z', fill: 'currentColor' }]],
     loop: [['path', { d: 'M4 12a6 6 0 0 1 6-6h8M15 3l3 3-3 3M20 12a6 6 0 0 1-6 6H6M9 21l-3-3 3-3', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }]],
     next: [['path', { d: 'M5 5.5v13l9-6.5zM16 5.5h2.5v13H16z', fill: 'currentColor' }]],
-    logo: [['rect', { x: '3', y: '3', width: '18', height: '18', rx: '5', fill: '#fe2c55' }],
-      ['path', { d: 'M10 8v8l6.5-4z', fill: '#fff' }]]
+    logo: [['rect', { x: '6', y: '3', width: '12', height: '18', rx: '3.5', fill: 'none', stroke: '#fe2c55', 'stroke-width': '2' }],
+      ['path', { d: 'M10.5 9.2v5.6l4.4-2.8z', fill: '#25f4ee' }],
+      ['path', { d: 'M9.5 5.8l2.5-1.6 2.5 1.6M9.5 18.2l2.5 1.6 2.5-1.6', fill: 'none', stroke: '#fff', 'stroke-width': '1.6', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }]]
   };
   function icon(name) {
     var s = document.createElementNS(SVGNS, 'svg');
