@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Plus
 // @namespace    haris.ttplus
-// @version      1.4.0
+// @version      1.5.0
 // @description  App-like TikTok player for iPhone Safari: no ads, smooth swiping, background audio with auto-next, plays your Liked / Favorites / any list. Use with "Request Desktop Website" on.
 // @match        https://www.tiktok.com/*
 // @match        https://m.tiktok.com/*
@@ -40,7 +40,7 @@
   try { main(); } catch (err) { fatal('start', err); }
 
   function main() {
-  var VERSION = '1.4.0';
+  var VERSION = '1.5.0';
   var API = window.__ttplus = { version: VERSION };
 
   // ------------------------------------------------------------------
@@ -60,6 +60,7 @@
     musicMode: false,    // big cover + big buttons (car / listening)
     lastTab: 'foryou',   // tab to start on
     myHandle: '',        // your username, for Liked / Favorites
+    recent: [],          // recent searches
     btnX: -1, btnY: -1, btnLocked: false
   };
   var S = {};
@@ -93,7 +94,9 @@
   // 1. The list of videos on the current page (feed, profile tab, search...)
   // ------------------------------------------------------------------
   function pageId() {
-    return location.pathname.replace(/\/(video|photo)\/\d+.*$/, '').replace(/\/$/, '') || '/';
+    var id = location.pathname.replace(/\/(video|photo)\/\d+.*$/, '').replace(/\/$/, '') || '/';
+    if (id.indexOf('/search') === 0) id += location.search;  // each search is its own list
+    return id;
   }
   function activeTab() {
     // only the page's own tabs (Videos / Liked / Favorites...), never the
@@ -118,7 +121,11 @@
     if (/^\/following/.test(p)) return 'Following';
     if (/^\/friends/.test(p)) return 'Friends';
     if (/^\/explore/.test(p)) return 'Explore';
-    if (/^\/search/.test(p)) return 'Search';
+    if (/^\/search/.test(p)) {
+      var q = '';
+      try { q = new URLSearchParams(location.search).get('q') || ''; } catch (e) {}
+      return q ? 'Search: ' + (q.length > 18 ? q.slice(0, 17) + '\u2026' : q) : 'Search';
+    }
     if (/^\/music\//.test(p)) return 'Sound';
     if (/^\/tag\//.test(p)) return 'Hashtag';
     if (/^\/@/.test(p)) return activeTab() || 'Videos';
@@ -320,6 +327,8 @@
     headphones: [['path', { d: 'M4 15v-3a8 8 0 0 1 16 0v3', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round' }],
       ['rect', { x: '3', y: '14', width: '4.5', height: '7', rx: '1.5', fill: 'currentColor' }],
       ['rect', { x: '16.5', y: '14', width: '4.5', height: '7', rx: '1.5', fill: 'currentColor' }]],
+    search: [['circle', { cx: '10.5', cy: '10.5', r: '6.5', fill: 'none', stroke: 'currentColor', 'stroke-width': '2.4' }],
+      ['path', { d: 'M15.5 15.5L21 21', fill: 'none', stroke: 'currentColor', 'stroke-width': '2.6', 'stroke-linecap': 'round' }]],
     home: [['path', { d: 'M4 11l8-6.5 8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z', fill: 'currentColor' }]],
     people: [['circle', { cx: '9', cy: '8', r: '3.5', fill: 'currentColor' }],
       ['path', { d: 'M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6z', fill: 'currentColor' }],
@@ -373,6 +382,20 @@
     '#ttp-tabs button{flex:1;border:0;background:none;color:rgba(255,255,255,.55);font:600 12px -apple-system,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0}',
     '#ttp-tabs button svg{width:24px;height:24px}',
     '#ttp-tabs button.on{color:#fff}',
+    '#ttp-search{position:absolute;inset:0;z-index:5;background:rgba(10,10,14,.97);display:none;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 14px 14px}',
+    '#ttp-search.open{display:flex}',
+    '#ttp-search .sr{display:flex;gap:8px;align-items:center}',
+    '#ttp-search input{flex:1;min-width:0;height:48px;border-radius:24px;border:0;background:#24242c;color:#fff;font:17px -apple-system,sans-serif;padding:0 18px;outline:none;-webkit-appearance:none}',
+    '#ttp-search .go{flex:none;height:48px;padding:0 18px;border-radius:24px;border:0;background:#fe2c55;color:#fff;font:700 15px -apple-system,sans-serif}',
+    '#ttp-search .cx{flex:none;width:44px;height:44px;border-radius:22px;border:0;background:#24242c;color:#fff;display:flex;align-items:center;justify-content:center;padding:0}',
+    '#ttp-search .cx svg{width:20px;height:20px}',
+    '#ttp-search .hd{margin:20px 4px 10px;font:700 12px -apple-system,sans-serif;color:#9a9aa5;text-transform:uppercase;letter-spacing:.06em}',
+    '#ttp-search .rc{display:flex;flex-wrap:wrap;gap:8px}',
+    '#ttp-search .rc button{height:40px;padding:0 15px;border-radius:20px;border:0;background:#24242c;color:#fff;font:15px -apple-system,sans-serif;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+    '#ttp-search .opt{display:flex;align-items:center;gap:10px;margin:18px 4px 0;color:#d6d6de;font:15px -apple-system,sans-serif}',
+    '#ttp-search .opt button{height:36px;padding:0 14px;border-radius:18px;border:0;background:#24242c;color:#fff;font:600 14px -apple-system,sans-serif}',
+    '#ttp-search .opt button.on{background:#fff;color:#000}',
+    '#ttp-search .tip{margin-top:auto;color:#77777f;font:13px/1.4 -apple-system,sans-serif;text-align:center;padding-bottom:env(safe-area-inset-bottom)}',
     '#ttp-feed{bottom:calc(56px + env(safe-area-inset-bottom))!important}',
     '#ttp-bar{bottom:calc(58px + env(safe-area-inset-bottom))!important}',
     '#ttp-info{bottom:calc(84px + env(safe-area-inset-bottom))!important}',
@@ -731,7 +754,7 @@
   }
 
   // ---- bottom tabs ----
-  var TABS = [['foryou', 'For You', 'home'], ['following', 'Following', 'people'], ['liked', 'Liked', 'heart'], ['favorites', 'Favorites', 'bookmark']];
+  var TABS = [['foryou', 'For You', 'home'], ['following', 'Following', 'people'], ['search', 'Search', 'search'], ['liked', 'Liked', 'heart'], ['favorites', 'Favorites', 'bookmark']];
   function buildTabs(root) {
     var bar = el('div'); bar.id = 'ttp-tabs';
     P.tabBtns = {};
@@ -739,11 +762,101 @@
       var b = el('button');
       b.appendChild(icon(t[2]));
       b.appendChild(el('span', null, t[1]));
-      b.addEventListener('click', function (e) { e.stopPropagation(); goTab(t[0]); });
+      b.addEventListener('click', function (e) { e.stopPropagation(); if (t[0] === 'search') openSearch(); else goTab(t[0]); });
       P.tabBtns[t[0]] = b;
       bar.appendChild(b);
     });
     root.appendChild(bar);
+    buildSearch(root);
+  }
+
+  // ---- search ----
+  function buildSearch(root) {
+    var box = P.search = el('div'); box.id = 'ttp-search';
+    var row = el('div', 'sr');
+    var cx = el('button', 'cx'); cx.appendChild(icon('close')); cx.setAttribute('aria-label', 'Close search');
+    var form = document.createElement('form');
+    form.style.cssText = 'flex:1;display:flex;gap:8px;min-width:0';
+    var inp = P.searchInput = document.createElement('input');
+    inp.type = 'search'; inp.placeholder = 'Search songs, people, anything';
+    inp.setAttribute('enterkeyhint', 'search'); inp.autocomplete = 'off';
+    var go = el('button', 'go', 'Search'); go.type = 'submit';
+    form.appendChild(inp); form.appendChild(go);
+    row.appendChild(cx); row.appendChild(form);
+    box.appendChild(row);
+    var opt = el('div', 'opt');
+    opt.appendChild(el('span', null, 'Play results as'));
+    var bVid = el('button', null, 'Videos'), bMus = el('button', null, 'Music');
+    function syncOpt() { bVid.classList.toggle('on', !S.musicMode); bMus.classList.toggle('on', !!S.musicMode); }
+    bVid.addEventListener('click', function (e) { e.preventDefault(); setSetting('musicMode', false); syncOpt(); });
+    bMus.addEventListener('click', function (e) { e.preventDefault(); setSetting('musicMode', true); syncOpt(); });
+    opt.appendChild(bVid); opt.appendChild(bMus);
+    box.appendChild(opt);
+    box.appendChild(el('div', 'hd', 'Recent'));
+    P.recentBox = el('div', 'rc');
+    box.appendChild(P.recentBox);
+    box.appendChild(el('div', 'tip', 'Tip: search a song name and pick Music to listen with the screen off.'));
+    cx.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); closeSearch(); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var q = (inp.value || '').trim();
+      if (q) doSearch(q);
+    });
+    ['click', 'touchstart', 'pointerdown'].forEach(function (t) { box.addEventListener(t, function (e) { e.stopPropagation(); }); });
+    P.syncSearchOpt = syncOpt;
+    root.appendChild(box);
+  }
+  function renderRecent() {
+    var rc = P.recentBox;
+    while (rc.firstChild) rc.removeChild(rc.firstChild);
+    var list = Array.isArray(S.recent) ? S.recent : [];
+    if (!list.length) { rc.appendChild(el('span', null, '')); return; }
+    list.forEach(function (q) {
+      var b = el('button', null, q);
+      b.addEventListener('click', function (e) { e.preventDefault(); P.searchInput.value = q; doSearch(q); });
+      rc.appendChild(b);
+    });
+  }
+  function openSearch() {
+    showShell();
+    renderRecent();
+    P.syncSearchOpt();
+    P.search.classList.add('open');
+    P.searchInput.value = P.searchQ || '';
+    try { P.searchInput.focus(); } catch (e) {}
+  }
+  function closeSearch() {
+    if (P.search) P.search.classList.remove('open');
+    try { P.searchInput.blur(); } catch (e) {}
+  }
+  function doSearch(q) {
+    var list = (Array.isArray(S.recent) ? S.recent : []).filter(function (x) { return x.toLowerCase() !== q.toLowerCase(); });
+    list.unshift(q);
+    S.recent = list.slice(0, 12); save();
+    P.searchQ = q;
+    try { sessionStorage.setItem('ttplus.q', q); } catch (e) {}
+    closeSearch();
+    unlockSpare();
+    goTab('search');
+  }
+  API.search = doSearch;
+  // type into TikTok's own search box (keeps the page, so sound keeps working);
+  // if that is not possible, open the search page directly
+  function tiktokSearch(q) {
+    var inp = document.querySelector('[data-e2e="search-user-input"], form[data-e2e="search-box"] input, input[name="q"]');
+    if (inp && !inp.closest('#ttp-root')) {
+      try {
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(inp, q);
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+        var btn = document.querySelector('[data-e2e="search-box-button"]');
+        var form = inp.closest('form');
+        if (btn) btn.click();
+        else if (form && form.requestSubmit) form.requestSubmit();
+      } catch (e) {}
+    }
+    setTimeout(function () {
+      if (P.pending && P.pending.key === 'search' && !onPath('search')) location.assign('/search?q=' + encodeURIComponent(q));
+    }, 3000);
   }
   function renderTabs() {
     if (!P.tabBtns) return;
@@ -873,20 +986,30 @@
     if (key === 'foryou') return p === '/' || p.indexOf('/foryou') === 0;
     if (key === 'following') return p.indexOf('/following') === 0;
     if (key === 'liked' || key === 'favorites') return !!S.myHandle && p.toLowerCase() === ('/@' + S.myHandle).toLowerCase();
+    if (key === 'search') {
+      var q = null;
+      try { q = new URLSearchParams(location.search).get('q'); } catch (e) {}
+      return (p === '/search' || p.indexOf('/search/video') === 0) && !!q && !!P.searchQ && q.trim().toLowerCase() === P.searchQ.trim().toLowerCase();
+    }
     return true;
   }
   function goTab(key) {
     showShell();
     P.tab = key;
-    if (key !== 'here') { S.lastTab = key; save(); }
+    if (key !== 'here' && key !== 'search') { S.lastTab = key; save(); }
     renderTabs();
     stopCurrent();
-    var label = key === 'here' ? 'this page' : (TABS.filter(function (t) { return t[0] === key; })[0] || [0, key])[1];
+    if (key === 'search' && !P.searchQ) {
+      try { P.searchQ = sessionStorage.getItem('ttplus.q') || ''; } catch (e) {}
+      if (!P.searchQ) { openSearch(); return; }
+    }
+    var label = key === 'here' ? 'this page' : key === 'search' ? '"' + P.searchQ + '"' : (TABS.filter(function (t) { return t[0] === key; })[0] || [0, key])[1];
     setMsg('Loading ' + label + '\u2026');
     P.pending = { key: key, at: Date.now(), clickedAt: 0, readyAt: 0 };
     try { sessionStorage.setItem('ttplus.pending', key); } catch (e) {}
     if (key === 'foryou' && !onPath('foryou')) navTo('/foryou', '[data-e2e="nav-foryou"]');
     else if (key === 'following' && !onPath('following')) navTo('/following', '[data-e2e="nav-following"]');
+    else if (key === 'search' && !onPath('search')) tiktokSearch(P.searchQ);
     else if (key === 'liked' || key === 'favorites') {
       var h = myHandle();
       if (!h) { setMsg('Log in to TikTok first, then tap ' + label + ' again.'); P.pending = null; return; }
@@ -904,6 +1027,22 @@
       log('tab load timed out');
       P.pending = null;
       try { sessionStorage.removeItem('ttplus.pending'); } catch (e) {}
+      return;
+    }
+    if (pd.key === 'search' && !onPath('search') && /^\/search\/./.test(location.pathname)) {
+      // TikTok opened another results tab (Users, LIVE...): switch to Videos
+      if (Date.now() - (pd.tabAt || 0) > 3000) {
+        pd.tabAt = Date.now();
+        pd.tabTries = (pd.tabTries || 0) + 1;
+        var tabs = document.querySelectorAll('[role="tab"], [data-e2e*="search"][data-e2e*="tab"], a[href*="/search/video"]');
+        var hit = null;
+        for (var t = 0; t < tabs.length; t++) {
+          var tx = (tabs[t].textContent || '').trim();
+          if (tx === 'Videos' || /\/search\/video/.test(tabs[t].getAttribute('href') || '')) { hit = tabs[t]; break; }
+        }
+        if (hit && pd.tabTries < 3) { hit.click(); log('search: switched to Videos results'); }
+        else location.assign('/search/video?q=' + encodeURIComponent(P.searchQ));
+      }
       return;
     }
     if (pd.key !== 'here' && !onPath(pd.key)) return;
@@ -1759,6 +1898,10 @@
     autoOpened = true;
     if (pend) { goTab(pend); return; }
     var p = location.pathname.replace(/\/$/, '') || '/';
+    if (p.indexOf('/search') === 0) {
+      try { P.searchQ = new URLSearchParams(location.search).get('q') || ''; } catch (e) {}
+      if (P.searchQ) { goTab('search'); return; }
+    }
     if (p === '/' || p.indexOf('/foryou') === 0) goTab(S.lastTab || 'foryou');
     else if (p.indexOf('/following') === 0) goTab('following');
     else goTab('here');
