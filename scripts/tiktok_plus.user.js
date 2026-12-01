@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Plus
 // @namespace    haris.ttplus
-// @version      1.0.0
+// @version      1.0.1
 // @description  App-like TikTok player for iPhone Safari: no ads, smooth swiping, background audio with auto-next, plays your Liked / Favorites / any list. Use with "Request Desktop Website" on.
 // @match        https://www.tiktok.com/*
 // @match        https://m.tiktok.com/*
@@ -16,7 +16,25 @@
 (function () {
   'use strict';
   if (window.__ttplus) return;
-  var VERSION = '1.0.0';
+  function fatal(where, err) {
+    var msg = 'TikTok Plus error (' + where + '): ' + (err && err.message ? err.message : err);
+    try { console.error(msg, err); } catch (e) {}
+    var show = function () {
+      if (!document.body) { setTimeout(show, 300); return; }
+      if (document.getElementById('ttp-fatal')) return;
+      var d = document.createElement('div');
+      d.id = 'ttp-fatal';
+      d.textContent = msg + '  (tap to hide)';
+      d.style.cssText = 'position:fixed;left:8px;right:8px;top:8px;z-index:2147483647;background:#b00020;color:#fff;' +
+        'font:14px -apple-system,sans-serif;padding:10px 12px;border-radius:10px;white-space:pre-wrap';
+      d.addEventListener('click', function () { d.remove(); });
+      document.body.appendChild(d);
+    };
+    show();
+  }
+  try { main(); } catch (err) { fatal('start', err); }
+  function main() {
+  var VERSION = '1.0.1';
   var API = window.__ttplus = { version: VERSION };
 
   // ------------------------------------------------------------------
@@ -45,6 +63,7 @@
   var KEY = 'ttplus.settings.v1';
   var DEFAULTS = {
     adblock: true,       // drop sponsored videos from every feed
+    hidePaid: true,      // "Paid partnership" posts
     hideUpsells: true,   // "Get the app" / coins / app banners
     background: true,    // keep playing when Safari is in the background
     autoNext: true,      // go to the next video when one ends (off = loop)
@@ -83,7 +102,11 @@
   // ------------------------------------------------------------------
   var adCount = 0;
   function isAdItem(it) {
-    return !!(it && typeof it === 'object' && (it.isAd === true || it.is_ad === true || it.isAds === true));
+    if (!it || typeof it !== 'object') return false;
+    if (it.isAd === true || it.is_ad === true || it.isAds === true) return true;
+    // "Paid partnership" / sponsored creator posts carry an ad label
+    if (S.hidePaid && it.adLabelVersion != null && it.adLabelVersion !== 0) return true;
+    return false;
   }
   function stripAdsFrom(arr) {
     if (!Array.isArray(arr)) return;
@@ -972,6 +995,7 @@
   var ROWS = [
     ['sec', 'Feed'],
     ['adblock', 'Block ads', 'Removes sponsored videos'],
+    ['hidePaid', 'Hide paid partnerships', 'Posts marked "Paid partnership"'],
     ['hideUpsells', 'Hide app / coin banners', null],
     ['sec', 'Playback'],
     ['background', 'Background play', 'Keeps playing with Safari closed or screen locked'],
@@ -1206,29 +1230,44 @@
       var cards = document.querySelectorAll('[data-e2e="recommend-list-item-container"]:not([data-ttp-checked])');
       for (var i = 0; i < cards.length; i++) {
         var c = cards[i];
+        if (!c.querySelector('[data-e2e="video-desc"], [data-e2e="video-author-avatar"]')) continue;  // not filled in yet
         c.setAttribute('data-ttp-checked', '1');
         var tags = c.querySelectorAll('span, div, p');
         for (var j = 0; j < tags.length; j++) {
           var t = tags[j];
           if (t.childElementCount === 0) {
             var s = (t.textContent || '').trim();
-            if (s === 'Sponsored' || s === 'Ad' || s === 'Promoted') { c.style.display = 'none'; adCount++; break; }
+            if (s === 'Sponsored' || s === 'Ad' || s === 'Promoted' || (S.hidePaid && s === 'Paid partnership')) {
+              c.style.display = 'none'; adCount++; log('hid a feed card: ' + s);
+              break;
+            }
           }
         }
       }
     }
   }
 
+  var tickFailed = false, readyShown = false;
   function tick() {
-    attachStyle();
-    mountUi();
-    cleanTick();
-    onUrlChange();
-    updateBadge();
+    try {
+      attachStyle();
+      mountUi();
+      cleanTick();
+      onUrlChange();
+      updateBadge();
+      if (!readyShown && btn && btn.isConnected) {
+        readyShown = true;
+        document.documentElement.setAttribute('data-ttplus', VERSION);
+        toast('TikTok Plus ' + VERSION + ' ready');
+      }
+    } catch (err) {
+      if (!tickFailed) { tickFailed = true; fatal('loop', err); log('error: ' + err.message); }
+    }
   }
 
   buildCss();
   attachStyle();
   document.addEventListener('DOMContentLoaded', function () { readPageData(); tick(); });
   setInterval(tick, 700);
+  }
 })();
