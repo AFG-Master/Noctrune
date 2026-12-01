@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Plus
 // @namespace    haris.ttplus
-// @version      1.3.0
+// @version      1.3.1
 // @description  App-like TikTok player for iPhone Safari: no ads, smooth swiping, background audio with auto-next, plays your Liked / Favorites / any list. Use with "Request Desktop Website" on.
 // @match        https://www.tiktok.com/*
 // @match        https://m.tiktok.com/*
@@ -40,7 +40,7 @@
   try { main(); } catch (err) { fatal('start', err); }
 
   function main() {
-  var VERSION = '1.3.0';
+  var VERSION = '1.3.1';
   var API = window.__ttplus = { version: VERSION };
 
   // ------------------------------------------------------------------
@@ -92,8 +92,20 @@
     return location.pathname.replace(/\/(video|photo)\/\d+.*$/, '').replace(/\/$/, '') || '/';
   }
   function activeTab() {
-    var t = document.querySelector('[data-e2e$="-tab"][aria-selected="true"], [role="tab"][aria-selected="true"]');
-    return t ? (t.textContent || '').trim() : '';
+    // only the page's own tabs (Videos / Liked / Favorites...), never the
+    // ones inside TikTok's notification or other side panels
+    var sels = ['[data-e2e$="-tab"][aria-selected="true"]', '[role="tab"][aria-selected="true"]'];
+    for (var k = 0; k < sels.length; k++) {
+      var all = document.querySelectorAll(sels[k]);
+      for (var i = 0; i < all.length; i++) {
+        var t = all[i];
+        if (t.offsetParent === null) continue;
+        if (t.closest('[data-e2e*="inbox"], [class*="Inbox"], [class*="Notification"], [class*="SidePanel"], ' + POPUP_SEL)) continue;
+        var txt = (t.textContent || '').trim();
+        if (txt && txt.length <= 24) return txt;
+      }
+    }
+    return '';
   }
   function pageLabel() {
     var p = location.pathname;
@@ -333,7 +345,6 @@
     '#ttp-root{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:2147483640;background:#000;display:none;',
     'font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#fff;-webkit-user-select:none;user-select:none;overscroll-behavior:contain}',
     'html.ttp-open #ttp-root{display:block}',
-    'html.ttp-open, html.ttp-open body{overflow:hidden!important}',
     '#ttp-feed{position:absolute;inset:0;overflow-y:scroll;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain}',
     '#ttp-feed::-webkit-scrollbar{display:none}',
     '.ttp-slide{position:relative;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#000 center/contain no-repeat;overflow:hidden}',
@@ -557,14 +568,16 @@
         if (!S.autoNext) return;
         if (P.idx < ids().length - 1) { log('ended, next' + (document.hidden ? ' (background)' : '')); P.dir = 1; go(P.idx + 1, !document.hidden); }
         else {
-          loadMore(true);
-          var endIdx = P.idx, endList = P.list;
-          setTimeout(function () {
+          // keep asking TikTok for more for a while before starting over
+          var endIdx = P.idx, endList = P.list, tries = 0;
+          if (!document.hidden) toast('Loading more\u2026');
+          (function again() {
             if (!P.open || P.list !== endList || P.idx !== endIdx || !P.video.ended || !S.autoNext) return;
             if (P.idx < ids().length - 1) { go(P.idx + 1, !document.hidden); return; }
+            if (tries++ < 5) { loadMore(true); setTimeout(again, 2500); return; }
             log('end of list, starting again');
             go(0, !document.hidden);
-          }, 5000);
+          })();
         }
       });
       x.addEventListener('error', function () {
@@ -596,6 +609,7 @@
         var h = feed.clientHeight || 1;
         var i = Math.round(feed.scrollTop / h);
         if (i !== P.idx) { P.dir = i > P.idx ? 1 : -1; setCurrent(i); }
+        if (i >= ids().length - 1) { loadMore(true); toast('Loading more\u2026'); }
       }, 90);
     }, { passive: true });
 
@@ -986,10 +1000,36 @@
       if (nb && /^(For You|Following|Friends)$/.test(P.list ? P.list.label : '')) {
         nb.click(); setTimeout(function () { nb.click(); }, 400); setTimeout(function () { nb.click(); }, 800);
       }
+      // TikTok loads the next page when its list reaches the bottom of the
+      // screen, so scroll the page (and any inner scroll box) to the end,
+      // then nudge it up and down again so TikTok notices
       var links = document.querySelectorAll(FEED_CARD + ', a[href*="/video/"]');
-      var last = links[links.length - 1];
-      if (last && !last.closest('#ttp-root') && last.scrollIntoView) last.scrollIntoView({ block: 'end' });
-      window.scrollTo(0, (document.documentElement.scrollHeight || 0) + 1000);
+      var last = null;
+      for (var i = links.length - 1; i >= 0; i--) {
+        if (!links[i].closest('#ttp-root, #ttp-panel') && !links[i].closest(POPUP_SEL)) { last = links[i]; break; }
+      }
+      var boxes = [];
+      for (var n = last && last.parentElement; n && n !== document.body && n !== document.documentElement; n = n.parentElement) {
+        var oy = getComputedStyle(n).overflowY;
+        if ((oy === 'auto' || oy === 'scroll') && n.scrollHeight > n.clientHeight + 20) boxes.push(n);
+      }
+      var se = document.scrollingElement || document.documentElement;
+      var toEnd = function () {
+        if (last && last.scrollIntoView) last.scrollIntoView({ block: 'end' });
+        boxes.forEach(function (b) { b.scrollTop = b.scrollHeight; b.dispatchEvent(new Event('scroll')); });
+        se.scrollTop = se.scrollHeight;
+        window.dispatchEvent(new Event('scroll'));
+        document.dispatchEvent(new Event('scroll'));
+      };
+      var upABit = function () {
+        boxes.forEach(function (b) { b.scrollTop = Math.max(0, b.scrollHeight - b.clientHeight * 2); b.dispatchEvent(new Event('scroll')); });
+        se.scrollTop = Math.max(0, se.scrollHeight - window.innerHeight * 2);
+        window.dispatchEvent(new Event('scroll'));
+      };
+      toEnd();
+      setTimeout(upABit, 350);
+      setTimeout(toEnd, 700);
+      log('asking TikTok for more (' + ids().length + ' so far)');
     } catch (e) {}
   }
 
