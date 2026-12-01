@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YT Plus
 // @namespace    haris.ytplus
-// @version      1.0.0
+// @version      1.1.0
 // @description  YouTube without ads, plus background play, Picture-in-Picture, sponsor skipping and clean-up options. Made for the Userscripts app in iPhone Safari.
 // @match        https://m.youtube.com/*
 // @match        https://www.youtube.com/*
@@ -10,12 +10,14 @@
 // @inject-into  page
 // @grant        none
 // @noframes
+// @updateURL    https://raw.githubusercontent.com/AFG-Master/Noctrune/main/scripts/youtube_plus.user.js
+// @downloadURL  https://raw.githubusercontent.com/AFG-Master/Noctrune/main/scripts/youtube_plus.user.js
 // ==/UserScript==
 
 (function () {
   'use strict';
   if (window.__ytplus) return;
-  window.__ytplus = { version: '1.0.0' };
+  window.__ytplus = { version: '1.1.0' };
 
   // ------------------------------------------------------------------
   // Native references (taken before YouTube or we patch anything)
@@ -48,6 +50,7 @@
     hideUpsells: true,    // Premium / "open app" popups
     background: true,     // keep playing when Safari is in the background / screen locked
     allowPip: true,       // let the video go Picture-in-Picture
+    autoPip: false,       // float the video automatically when leaving Safari
     stillWatching: true,  // never ask "Video paused. Continue watching?"
     sponsorblock: false,  // skip sponsor / self-promo / subscribe-reminder segments
     hideShorts: false,
@@ -201,31 +204,52 @@
   spoofProp('visibilityState', 'visible');
   spoofProp('webkitVisibilityState', 'visible');
 
-  var wasPlayingWhenHidden = false;
-  ['visibilitychange', 'webkitvisibilitychange'].forEach(function (type) {
-    window.addEventListener(type, function (e) {
-      if (reallyHidden()) {
-        var v = mainVideo();
-        wasPlayingWhenHidden = !!(v && !v.paused);
-      }
-      if (S.background) e.stopImmediatePropagation();
-    }, true);
-  });
+  // Also hide focus loss (some players pause on window blur)
+  window.addEventListener('blur', function (e) {
+    if (S.background && e.target === window) e.stopImmediatePropagation();
+  }, true);
+  if (DP.hasFocus) {
+    var nativeHasFocus = DP.hasFocus;
+    var patchedHasFocus = function hasFocus() { return S.background ? true : nativeHasFocus.call(this); };
+    disguise(patchedHasFocus, nativeHasFocus);
+    try { DP.hasFocus = patchedHasFocus; } catch (e) {}
+  }
 
-  // Know when a pause came from the owner (tap or lock-screen controls)
-  var lastUserAction = 0;
-  ['touchstart', 'pointerdown', 'mousedown', 'keydown', 'click'].forEach(function (t) {
-    window.addEventListener(t, function () { lastUserAction = Date.now(); }, true);
+  // Background keeper state + a small log the owner can screenshot
+  var bg = { want: false, lastPlaying: 0, lastUserPause: 0, retryId: 0 };
+  var BGLOG_KEY = 'ytplus.bglog';
+  var bgLog = [];
+  try { bgLog = nativeParse.call(JSON, localStorage.getItem(BGLOG_KEY) || '[]') || []; } catch (e) { bgLog = []; }
+  function blog(msg) {
+    var d = new Date();
+    var t = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ':' + ('0' + d.getSeconds()).slice(-2);
+    bgLog.push(t + '  ' + msg);
+    if (bgLog.length > 40) bgLog.splice(0, bgLog.length - 40);
+    try { localStorage.setItem(BGLOG_KEY, nativeStringify.call(JSON, bgLog)); } catch (e) {}
+  }
+  window.__ytplus.bglog = function () { return bgLog.slice(); };
+
+  // Owner intent: only finished taps/clicks and keys count (a swipe home is
+  // not a tap, so it no longer looks like "you paused it").
+  ['click', 'keydown'].forEach(function (t) {
+    window.addEventListener(t, function () { bg.lastUserPause = Date.now(); }, true);
   });
+  function userPausedRecently() { return Date.now() - bg.lastUserPause < 1500; }
+
+  // Lock-screen / Control Center buttons
   var ms = navigator.mediaSession;
   var msSet = null;
+  function noteMediaAction(action) {
+    if (action === 'pause' || action === 'stop') { bg.lastUserPause = Date.now(); bg.want = false; }
+    if (action === 'play') { bg.want = true; bg.lastUserPause = 0; }
+  }
   if (ms && typeof ms.setActionHandler === 'function') {
     msSet = ms.setActionHandler.bind(ms);
     var patchedSet = function setActionHandler(action, handler) {
       var wrapped = handler;
       if (typeof handler === 'function') {
         wrapped = function () {
-          lastUserAction = Date.now();
+          noteMediaAction(action);
           return handler.apply(this, arguments);
         };
       }
@@ -235,24 +259,72 @@
     try { ms.setActionHandler = patchedSet; } catch (e) {}
   }
   var mediaHandlersSet = false;
-  function ensureMediaHandlers(v) {
+  function ensureMediaHandlers() {
     if (mediaHandlersSet || !msSet) return;
     mediaHandlersSet = true;
     try {
-      msSet('play', function () { lastUserAction = Date.now(); var x = mainVideo(); if (x) x.play().catch(function () {}); });
-      msSet('pause', function () { lastUserAction = Date.now(); var x = mainVideo(); if (x) x.pause(); });
+      msSet('play', function () { noteMediaAction('play'); var x = mainVideo(); if (x) x.play().catch(function () {}); });
+      msSet('pause', function () { noteMediaAction('pause'); var x = mainVideo(); if (x) x.pause(); });
     } catch (e) {}
   }
 
-  // If something other than the owner pauses the video while Safari is
-  // in the background, start it again.
+  // Try to start playback again, several times, while Safari is in the background
+  function keepPlaying(reason) {
+    var v = mainVideo();
+    if (!v || !S.background) return;
+    var id = ++bg.retryId;
+    [0, 250, 700, 1500, 3000, 6000].forEach(function (d) {
+      setTimeout(function () {
+        if (id !== bg.retryId || !reallyHidden() || !bg.want) return;
+        if (!v.paused || v.ended || isAdShowing() || userPausedRecently()) return;
+        v.play().then(function () {
+          blog('resumed (' + reason + ', after ' + d + 'ms)');
+        }).catch(function (err) {
+          blog('play blocked: ' + (err && err.name ? err.name : 'error') + ' (' + d + 'ms)');
+        });
+      }, d);
+    });
+  }
+
+  document.addEventListener('timeupdate', function (e) {
+    var v = e.target;
+    if (v instanceof HTMLVideoElement && !v.paused) bg.lastPlaying = Date.now();
+  }, true);
+
+  ['visibilitychange', 'webkitvisibilitychange'].forEach(function (type) {
+    window.addEventListener(type, function (e) {
+      if (type === 'visibilitychange') {
+        var v = mainVideo();
+        if (reallyHidden()) {
+          var playing = !!(v && !v.paused);
+          // Safari may pause the video a moment before this event fires
+          var recently = Date.now() - bg.lastPlaying < 2500;
+          bg.want = !!v && (playing || recently) && !userPausedRecently();
+          blog('left Safari: playing=' + playing + ', keep going=' + bg.want);
+          if (bg.want && S.background) keepPlaying('left');
+        } else {
+          blog('back in Safari');
+        }
+      }
+      if (S.background) e.stopImmediatePropagation();
+    }, true);
+  });
+
   document.addEventListener('pause', function (e) {
     var v = e.target;
-    if (!S.background || !(v instanceof HTMLMediaElement)) return;
-    if (!reallyHidden() || v.ended || isAdShowing()) return;
-    if (Date.now() - lastUserAction < 1500) return;
-    if (!wasPlayingWhenHidden) return;
-    setTimeout(function () { if (v.paused) v.play().catch(function () {}); }, 60);
+    if (!(v instanceof HTMLVideoElement) || v !== mainVideo()) return;
+    var hidden = reallyHidden();
+    if (userPausedRecently()) {
+      bg.want = false;
+      if (hidden) blog('paused by you');
+      return;
+    }
+    if (hidden) blog('paused by Safari/YouTube');
+    if (S.background && (bg.want || !hidden)) keepPlaying('paused');
+  }, true);
+
+  document.addEventListener('play', function (e) {
+    if (e.target instanceof HTMLVideoElement && reallyHidden()) blog('playing in background');
   }, true);
 
   // ------------------------------------------------------------------
@@ -320,7 +392,7 @@
         box.remove();
         var bd = document.querySelector('tp-yt-iron-overlay-backdrop');
         if (bd) bd.remove();
-        if (v && v.paused && Date.now() - lastUserAction > 1500) v.play().catch(function () {});
+        if (v && v.paused && !userPausedRecently()) v.play().catch(function () {});
       }
     }
   }
@@ -425,7 +497,7 @@
   }
   document.addEventListener('loadedmetadata', function (e) {
     if (e.target instanceof HTMLVideoElement) {
-      ensureMediaHandlers(e.target);
+      ensureMediaHandlers();
       setTimeout(applyPlayback, 300);
     }
   }, true);
@@ -435,6 +507,11 @@
     if (v.hasAttribute('disablepictureinpicture')) v.removeAttribute('disablepictureinpicture');
     try { if (v.disablePictureInPicture) v.disablePictureInPicture = false; } catch (e) {}
     try { if (v.hasAttribute('x-webkit-airplay') === false) v.setAttribute('x-webkit-airplay', 'allow'); } catch (e) {}
+    var auto = !!S.autoPip;
+    try { if (v.autoPictureInPicture !== auto) v.autoPictureInPicture = auto; } catch (e) {}
+    if (auto !== v.hasAttribute('autopictureinpicture')) {
+      if (auto) v.setAttribute('autopictureinpicture', ''); else v.removeAttribute('autopictureinpicture');
+    }
   }
 
   function togglePip() {
@@ -557,6 +634,7 @@
     '#ytplus-panel .yp-act{flex:1;height:48px;border-radius:12px;border:0;background:#2a2a33;color:#fff;font-size:15px;font-weight:600}',
     '#ytplus-panel .yp-act.main{background:#ff4e45}',
     '#ytplus-panel .yp-x{width:40px;height:40px;border-radius:20px;border:0;background:#2a2a33;color:#fff;font-size:22px;line-height:40px;padding:0}',
+    '#ytplus-panel .yp-log{display:none;margin:10px 0 0;padding:10px;background:#0b0b0e;border-radius:10px;color:#cfcfd6;font:12px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;max-height:40vh;overflow-y:auto}',
     '#ytplus-toast{position:fixed;z-index:2147483647;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);',
     'background:rgba(20,20,24,.92);color:#fff;padding:9px 16px;border-radius:20px;',
     'font:14px -apple-system,BlinkMacSystemFont,sans-serif;pointer-events:none;opacity:0;transition:opacity .2s}',
@@ -604,6 +682,7 @@
     ['sec', 'Playback'],
     ['background', 'Background play', 'Keeps audio going with Safari closed or screen locked'],
     ['allowPip', 'Allow Picture-in-Picture', null],
+    ['autoPip', 'Auto PiP when leaving Safari', 'Video floats on the home screen (if iPhone allows)'],
     ['stillWatching', 'Skip "Continue watching?"', null],
     ['sponsorblock', 'Skip sponsors', 'SponsorBlock: sponsors, self-promo, subscribe reminders'],
     ['speed', 'Default speed', null],
@@ -688,6 +767,27 @@
     });
     btns.appendChild(pipB); btns.appendChild(lockB);
     panel.appendChild(btns);
+
+    var logBtns = el('div', 'yp-btns');
+    var logB = el('button', 'yp-act', 'Background log');
+    var clrB = el('button', 'yp-act', 'Clear log');
+    var logBox = el('pre', 'yp-log');
+    logB.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = logBox.style.display !== 'block';
+      logBox.style.display = open ? 'block' : 'none';
+      logBox.textContent = bgLog.length ? bgLog.slice().reverse().join('\n') : 'Nothing yet. Play a video, leave Safari, come back.';
+      if (open) logBox.scrollIntoView({ block: 'nearest' });
+    });
+    clrB.addEventListener('click', function (e) {
+      e.stopPropagation();
+      bgLog.length = 0;
+      try { localStorage.removeItem(BGLOG_KEY); } catch (err) {}
+      logBox.textContent = 'Cleared';
+    });
+    logBtns.appendChild(logB); logBtns.appendChild(clrB);
+    panel.appendChild(logBtns);
+    panel.appendChild(logBox);
 
     ['click', 'touchstart', 'pointerdown'].forEach(function (t) {
       panel.addEventListener(t, function (e) { e.stopPropagation(); });
