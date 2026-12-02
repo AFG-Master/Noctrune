@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Plus
 // @namespace    haris.ttplus
-// @version      2.1.0
+// @version      2.2.0
 // @description  Small add-on for TikTok in iPhone Safari: swipe to scroll, background play with auto-next, no ads or app banners. Use with "Request Desktop Website" on.
 // @match        https://www.tiktok.com/*
 // @match        https://m.tiktok.com/*
@@ -40,7 +40,7 @@
   try { main(); } catch (err) { fatal('start', err); }
 
   function main() {
-  var VERSION = '2.1.0';
+  var VERSION = '2.2.0';
   var API = window.__ttplus = { version: VERSION };
 
   // ------------------------------------------------------------------
@@ -52,6 +52,7 @@
     background: true,     // keep playing when Safari is in the background
     autoNextBg: true,     // next video by itself when the screen is off / Safari closed
     autoNextAlways: false,// next video by itself also while watching
+    alwaysSound: true,    // unmute videos by itself (unless you muted with TikTok's button)
     adblock: true,        // hide sponsored videos
     hidePaid: true,       // hide "Paid partnership" posts
     hideUpsells: true,    // "Open in app" / get app / coin banners
@@ -278,8 +279,10 @@
       var playing = !!(v && !v.paused);
       bg.want = !!v && (playing || Date.now() - bg.lastPlaying < 2500) && !userPausedRecently();
       bg.video = v;
-      bg.wasMuted = !!(v && v.muted);
-      log('left Safari: playing=' + playing + ', keep going=' + bg.want);
+      bg.wasMuted = S.alwaysSound ? snd.userMuted : !!(v && v.muted);
+      // TikTok may have muted it earlier (e.g. the last time you left): sound back on now
+      if (v && v.muted && !bg.wasMuted && bg.want) { try { v.muted = false; if (v.volume === 0) v.volume = 1; } catch (er) {} log('sound back on (leaving Safari)'); }
+      log('left Safari: playing=' + playing + ', muted=' + !!(v && v.muted) + ', keep going=' + bg.want);
       if (bg.want && S.background) keepPlaying('left');
     } else {
       log('back in Safari');
@@ -331,6 +334,73 @@
       if (v.paused) v.play().catch(function (err) { log('play after unmute blocked: ' + (err && err.name)); });
     }, 0);
   }, true);
+
+  // ---- Sound always on ----
+  var VOL_SEL = '[data-e2e="browse-sound"], [data-e2e*="volume"], [data-e2e*="sound-button"], button[aria-label="Volume"], [aria-label*="mute" i]';
+  var snd = { userMuted: false, ourClick: false, pendingTap: false, busy: false };
+  // you tapping TikTok's volume button decides: muted stays muted until you unmute
+  document.addEventListener('click', function (e) {
+    if (snd.ourClick || !e.target || !e.target.closest || !e.target.closest(VOL_SEL)) return;
+    setTimeout(function () {
+      var v = feedVideo();
+      if (!v) return;
+      snd.userMuted = !!v.muted;
+      log(snd.userMuted ? 'you muted it: staying muted' : 'you unmuted it');
+    }, 250);
+  }, true);
+  function volButtonFor(v) {
+    var scope = v.closest('[data-e2e="browse-video"]') ? (v.closest('[data-e2e="browse-video"]').parentElement || document)
+      : (v.closest(CARD) || document);
+    return scope.querySelector(VOL_SEL) || (browseOpen() ? document.querySelector('[data-e2e="browse-sound"]') : null);
+    // (the For You feed's volume control is shared; then we just unmute the video directly)
+  }
+  function makeAudible(v, why) {
+    if (!S.alwaysSound || snd.userMuted || !v || !v.muted || snd.busy) return;
+    if (v !== feedVideo()) return;
+    if (document.hidden && bg.wasMuted) return;
+    snd.busy = true;
+    var wasPlaying = !v.paused;
+    // first try TikTok's own button (keeps its speaker icon right)
+    var b = document.hidden ? null : volButtonFor(v);
+    if (b) { snd.ourClick = true; try { b.click(); } catch (e) {} snd.ourClick = false; }
+    setTimeout(function () {
+      if (v.muted) { try { v.muted = false; if (v.volume === 0) v.volume = 1; } catch (e) {} }
+      setTimeout(function () {
+        snd.busy = false;
+        if (v.muted) return;
+        if (wasPlaying && v.paused) {
+          v.play().then(function () { log('sound on (' + why + ')'); }).catch(function () {
+            // Safari wants a tap first: stay muted and playing, sound on at the next tap
+            try { v.muted = true; } catch (e) {}
+            v.play().catch(function () {});
+            snd.pendingTap = true;
+            if (!document.hidden) toast('Tap anywhere for sound');
+            log('sound needs a tap');
+          });
+        } else {
+          log('sound on (' + why + ')');
+        }
+      }, 120);
+    }, b ? 250 : 0);
+  }
+  ['touchend', 'click'].forEach(function (t) {
+    document.addEventListener(t, function () {
+      if (!snd.pendingTap || snd.userMuted) return;
+      snd.pendingTap = false;
+      var v = feedVideo();
+      if (v && v.muted) { try { v.muted = false; } catch (e) {} if (v.paused) v.play().catch(function () {}); log('sound on (your tap)'); }
+    }, true);
+  });
+  document.addEventListener('volumechange', function (e) {
+    var v = e.target;
+    if (!(v instanceof HTMLVideoElement) || !v.muted || document.hidden) return;
+    setTimeout(function () { makeAudible(v, 'muted'); }, 50);
+  }, true);
+  document.addEventListener('playing', function (e) {
+    var v = e.target;
+    if (v instanceof HTMLVideoElement && v.muted) setTimeout(function () { makeAudible(v, 'new video'); }, 150);
+  }, true);
+  API.sound = snd;
 
   document.addEventListener('play', function (e) {
     var v = e.target;
@@ -506,6 +576,7 @@
   var ROWS = [
     ['sec', 'Feed'],
     ['swipe', 'Swipe to scroll', 'Swipe up / down like the app, instead of the arrows'],
+    ['alwaysSound', 'Sound always on', 'Unmutes videos by itself. Mute with TikTok\'s button to keep it quiet'],
     ['adblock', 'Block ads', 'Hides sponsored videos'],
     ['hidePaid', 'Hide paid partnerships', 'Posts marked "Paid partnership"'],
     ['hideUpsells', 'Hide app banners', '"Open in app", get app, coins'],
