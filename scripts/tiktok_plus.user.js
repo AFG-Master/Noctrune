@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Plus
 // @namespace    haris.ttplus
-// @version      2.2.0
+// @version      2.3.0
 // @description  Small add-on for TikTok in iPhone Safari: swipe to scroll, background play with auto-next, no ads or app banners. Use with "Request Desktop Website" on.
 // @match        https://www.tiktok.com/*
 // @match        https://m.tiktok.com/*
@@ -40,7 +40,7 @@
   try { main(); } catch (err) { fatal('start', err); }
 
   function main() {
-  var VERSION = '2.2.0';
+  var VERSION = '2.3.0';
   var API = window.__ttplus = { version: VERSION };
 
   // ------------------------------------------------------------------
@@ -283,7 +283,7 @@
       // TikTok may have muted it earlier (e.g. the last time you left): sound back on now
       if (v && v.muted && !bg.wasMuted && bg.want) { try { v.muted = false; if (v.volume === 0) v.volume = 1; } catch (er) {} log('sound back on (leaving Safari)'); }
       log('left Safari: playing=' + playing + ', muted=' + !!(v && v.muted) + ', keep going=' + bg.want);
-      if (bg.want && S.background) keepPlaying('left');
+      if (bg.want && S.background) { keepPlaying('left'); kickSound(); }
     } else {
       log('back in Safari');
     }
@@ -292,6 +292,31 @@
   window.addEventListener('blur', function (e) {
     if (S.background && e.target === window) e.stopImmediatePropagation();
   }, true);
+
+  // iPhone switches off TikTok's sound system (it levels the volume) when Safari
+  // goes to the background, so the video plays on silently. TikTok switches it
+  // back on whenever a video starts, so restart the current one: pause + play.
+  var kicking = false;
+  function kickSound() {
+    if (!S.alwaysSound) return;
+    [500, 1800].forEach(function (d, n) {
+      setTimeout(function () {
+        if (!document.hidden || !bg.want || userPausedRecently()) return;
+        var v = feedVideo() || bg.video;
+        if (!v || v.paused || v.ended) return;
+        kicking = true;
+        var t = v.currentTime;
+        try { v.pause(); } catch (e) {}
+        setTimeout(function () {
+          try { if (Math.abs(v.currentTime - t) > 1) v.currentTime = t; } catch (e) {}
+          if (v.muted && !bg.wasMuted) { try { v.muted = false; } catch (e) {} }
+          v.play().then(function () { log('sound restart ' + (n + 1) + ' done'); })
+            .catch(function (err) { log('sound restart blocked: ' + (err && err.name)); keepPlaying('restart'); })
+            .then(function () { setTimeout(function () { kicking = false; }, 300); });
+        }, 90);
+      }, d);
+    });
+  }
 
   function keepPlaying(reason) {
     if (!S.background) return;
@@ -315,7 +340,7 @@
     if (!document.hidden) return;
     if (v !== feedVideo() && v !== bg.video) return;
     if (userPausedRecently()) { bg.want = false; log('paused by you'); return; }
-    if (advancing) return;  // we are moving to the next video
+    if (advancing || kicking) return;  // our own next-video / sound restart
     log('paused by Safari/TikTok');
     if (S.background && bg.want) keepPlaying('paused');
   }, true);
