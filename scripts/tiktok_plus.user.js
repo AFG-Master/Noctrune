@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Plus
 // @namespace    haris.ttplus
-// @version      3.0.0
+// @version      3.1.0
 // @description  Clean full-screen TikTok player for iPhone Safari: just the video, thumb swiping, background play with auto-next, no ads. Opens on For You and on any video you tap (profiles, Liked, Favorites, Reposts). Use with "Request Desktop Website" on.
 // @match        https://www.tiktok.com/*
 // @match        https://m.tiktok.com/*
@@ -45,7 +45,7 @@
   try { main(); } catch (err) { fatal('start', err); }
 
   function main() {
-  var VERSION = '3.0.0';
+  var VERSION = '3.1.0';
   var API = window.__ttplus = { version: VERSION };
 
   // ------------------------------------------------------------------
@@ -225,13 +225,23 @@
     var v = activeVideo();
     if (!v || !S.background) return;
     var id = ++bg.retryId;
-    [0, 250, 700, 1500, 3000, 6000].forEach(function (d) {
+    [0, 250, 700, 1500, 3000, 6000, 10000, 15000, 22000, 30000].forEach(function (d, n) {
       setTimeout(function () {
         if (id !== bg.retryId || !document.hidden || !bg.want) return;
         var x = activeVideo();
         if (!x || !x.paused || x.ended || userPausedRecently()) return;
         x.play().then(function () { log('resumed (' + reason + ', ' + d + 'ms)'); })
-          .catch(function (err) { log('play blocked: ' + (err && err.name) + ' (' + d + 'ms)'); });
+          .catch(function (err) {
+            log('play blocked: ' + (err && err.name) + ' (' + d + 'ms)');
+            if (n % 2 === 1) {
+              // iPhone sometimes allows a muted start; then turn the sound on
+              x.muted = true;
+              x.play().then(function () {
+                x.muted = false;
+                log('started muted, sound on again: ' + (x.paused ? 'paused after unmute' : 'playing'));
+              }).catch(function (e2) { x.muted = false; log('muted start blocked too: ' + (e2 && e2.name)); });
+            }
+          });
       }, d);
     });
   }
@@ -244,7 +254,8 @@
     if (document.hidden) {
       var playing = !!(v && !v.paused);
       bg.want = !!v && (playing || Date.now() - bg.lastPlaying < 2500) && !userPausedRecently();
-      log('left Safari: playing=' + playing + ', keep going=' + bg.want);
+      dropSpare();
+      log('left Safari: playing=' + playing + ', keep going=' + bg.want + ', open=' + P.open);
       if (bg.want && S.background) keepPlaying('left');
     } else {
       log('back in Safari');
@@ -415,9 +426,12 @@
       }, 80);
     }, { passive: true });
 
-    // tap = pause / play
-    feed.addEventListener('click', function () {
+    // tap = pause / play; a tap in the top-left corner closes (invisible spot)
+    feed.addEventListener('click', function (e) {
       if (Date.now() - P.openedAt < 500 || Date.now() < (P.noClickUntil || 0)) return;
+      var r = root.getBoundingClientRect(), z = uiZoom();
+      var cx = (e.clientX - r.left) / (z || 1), cy = (e.clientY - r.top) / (z || 1);
+      if (cx < 80 && cy < 110) { log('corner tap: closing'); closePlayer(); return; }
       togglePlay();
     });
     gestures(root);
@@ -683,6 +697,16 @@
     } else P.switching = false;
   }
 
+  // only one video element may hold a video while Safari is in the background
+  function dropSpare() {
+    if (!P.spare) return;
+    try { P.spare.pause(); } catch (e) {}
+    if (P.spare.getAttribute('src')) { P.spare.removeAttribute('src'); try { P.spare.load(); } catch (e) {} }
+    if (P.spare.parentNode) P.spare.parentNode.removeChild(P.spare);
+    P.spareId = null;
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && P.open) setTimeout(preloadSpare, 800); });
+
   // load the next video into the spare player so a swipe starts instantly
   function preloadSpare() {
     if (P.noSwap || document.hidden) return;
@@ -819,6 +843,7 @@
     }
     P.open = true;
     P.openedAt = Date.now();
+    try { if (!(history.state && history.state.ttplus)) history.pushState({ ttplus: 1 }, '', location.href); } catch (e) {}
     // inside a tap this lets both players use sound later
     [P.video, P.spare].forEach(function (x) { try { var rr = x.play(); if (rr && rr.catch) rr.catch(function () {}); x.pause(); } catch (e) {} });
     P.spareId = null;
@@ -836,13 +861,21 @@
     log('player opened (' + page.ids.length + ' videos)');
     if ((S.hints || 0) < 3) {
       S.hints = (S.hints || 0) + 1; save();
-      setTimeout(function () { toast('Swipe right to close · Hold for settings', 2600); }, 700);
+      setTimeout(function () { toast('Back swipe or top-left tap closes · Hold for settings', 3000); }, 700);
     }
     return true;
   }
-  function closePlayer() {
+  // the Back swipe from the left edge / Safari's back button closes the player
+  window.addEventListener('popstate', function (e) {
+    if (!P.open) return;
+    e.stopImmediatePropagation();
+    log('back: closing player');
+    closePlayer(true);
+  }, true);
+  function closePlayer(fromBack) {
     if (!P.open) return;
     P.open = false;
+    if (fromBack !== true && history.state && history.state.ttplus) { try { history.back(); } catch (e) {} }
     P.token++;
     try { P.video.pause(); P.spare.pause(); } catch (e) {}
     bg.want = false;
@@ -892,7 +925,7 @@
     x.addEventListener('click', function (e) { e.stopPropagation(); closePanel(); });
     hd.appendChild(ht); hd.appendChild(x);
     panel.appendChild(hd);
-    panel.appendChild(el('div', 'info', 'Swipe up / down for videos. Tap to pause. Swipe right to close. Hold on a video for this menu.'));
+    panel.appendChild(el('div', 'info', 'Swipe up / down for videos. Tap to pause. To close: swipe back from the left edge, swipe right, or tap the top-left corner. Hold on a video for this menu.'));
     ROWS.forEach(function (r) {
       if (r[0] === 'sec') { panel.appendChild(el('div', 'sec', r[1])); return; }
       var k = r[0];
