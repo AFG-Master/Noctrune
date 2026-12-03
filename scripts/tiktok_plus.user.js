@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Plus
 // @namespace    haris.ttplus
-// @version      3.1.0
+// @version      3.1.1
 // @description  Clean full-screen TikTok player for iPhone Safari: just the video, thumb swiping, background play with auto-next, no ads. Opens on For You and on any video you tap (profiles, Liked, Favorites, Reposts). Use with "Request Desktop Website" on.
 // @match        https://www.tiktok.com/*
 // @match        https://m.tiktok.com/*
@@ -45,7 +45,7 @@
   try { main(); } catch (err) { fatal('start', err); }
 
   function main() {
-  var VERSION = '3.1.0';
+  var VERSION = '3.1.1';
   var API = window.__ttplus = { version: VERSION };
 
   // ------------------------------------------------------------------
@@ -313,7 +313,7 @@
   }
 
   var CSS = [
-    '#ttp-root{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:2147483640;background:#000;display:none;',
+    '#ttp-root{position:fixed;left:0;top:0;right:0;bottom:0;width:auto;height:auto;z-index:2147483640;background:#000;display:none;',
     '-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:contain;touch-action:pan-y}',
     'html.ttp-open #ttp-root{display:block}',
     '#ttp-root.closing{transition:transform .22s ease-out}',
@@ -324,8 +324,8 @@
     '.ttp-slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent;pointer-events:none}',
     '#ttp-root.fill .ttp-slide video{object-fit:cover}',
     '#ttp-root.fill .ttp-slide{background-size:cover}',
-    '#ttp-paused{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;color:rgba(255,255,255,.8);display:none;pointer-events:none}',
-    '#ttp-paused svg{width:78px;height:78px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))}',
+    '#ttp-paused{position:absolute;left:50%;top:50%;width:18vmin;height:18vmin;transform:translate(-50%,-50%);color:rgba(255,255,255,.8);display:none;pointer-events:none}',
+    '#ttp-paused svg{width:100%;height:100%;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))}',
     '#ttp-root.paused #ttp-paused{display:block}',
     '#ttp-panel{position:fixed;z-index:2147483645;left:0;right:0;bottom:0;max-height:86vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#141418;color:#f1f1f1;',
     'border-radius:18px 18px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.6);padding:14px 16px calc(18px + env(safe-area-inset-bottom));',
@@ -429,9 +429,9 @@
     // tap = pause / play; a tap in the top-left corner closes (invisible spot)
     feed.addEventListener('click', function (e) {
       if (Date.now() - P.openedAt < 500 || Date.now() < (P.noClickUntil || 0)) return;
-      var r = root.getBoundingClientRect(), z = uiZoom();
-      var cx = (e.clientX - r.left) / (z || 1), cy = (e.clientY - r.top) / (z || 1);
-      if (cx < 80 && cy < 110) { log('corner tap: closing'); closePlayer(); return; }
+      var r = root.getBoundingClientRect();
+      var cx = (e.clientX - r.left) / (r.width || 1), cy = (e.clientY - r.top) / (r.height || 1);
+      if (cx < 0.18 && cy < 0.11) { log('corner tap: closing'); closePlayer(); return; }
       togglePlay();
     });
     gestures(root);
@@ -975,11 +975,8 @@
     var z = uiZoom();
     var zs = z === 1 ? '' : String(z);
     [panel, toastEl].forEach(function (x) { if (x && x.style.zoom !== zs) x.style.zoom = zs; });
-    if (P.root) {
-      if (P.root.style.zoom !== zs) P.root.style.zoom = zs;
-      P.root.style.width = (window.innerWidth / z) + 'px';
-      P.root.style.height = (window.innerHeight / z) + 'px';
-    }
+    // the player always covers the whole screen by its edges (no sizing, no zoom)
+    if (P.root && (P.root.style.zoom || P.root.style.width)) { P.root.style.zoom = ''; P.root.style.width = ''; P.root.style.height = ''; }
   }
   function mountUi() {
     if (!document.body) return;
