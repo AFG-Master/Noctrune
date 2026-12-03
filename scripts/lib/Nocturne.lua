@@ -1,5 +1,5 @@
 -- NOCTURNE UI · protected build. Copying or reselling is not allowed.
-return (function(...) local l11l11l1={};local lIlI1I11={123,153,9,43,85,254,203,247,104,146,15,224,8,108,29,225};local function lI1I1IlII1(ll1Il1lI,lIIlI1111I1) local ll11lIIl=ll1Il1lI..lIIlI1111I1;local ll11Ill1l1=l11l11l1[ll11lIIl];if ll11Ill1l1 then return ll11Ill1l1 end;ll11Ill1l1={};for l1I11ll1Il111=1,#ll1Il1lI do local l1lllIll1l=string.byte(ll1Il1lI,l1I11ll1Il111);ll11Ill1l1[l1I11ll1Il111]=string.char(bit32.bxor(bit32.bxor(l1lllIll1l,lIlI1I11[((l1I11ll1Il111-1+lIIlI1111I1)%16)+1]),((l1I11ll1Il111-1)*7+lIIlI1111I1)%256)) end;ll11Ill1l1=table.concat(ll11Ill1l1);l11l11l1[ll11lIIl]=ll11Ill1l1;return ll11Ill1l1 end;
+return (function(...) local ll1l1l1Il={};local lIlII1I1lI1={153,145,87,95,223,16,175,63,222,25,97,24,122,51,252,249};local function l1II11I1lllII(l1lllIl1lI,l11Ill1ll11ll) local lIIlII1Illl=l1lllIl1lI..l11Ill1ll11ll;local llI1lIlIllI=ll1l1l1Il[lIIlII1Illl];if llI1lIlIllI then return llI1lIlIllI end;llI1lIlIllI={};for lIIlIl1l1=1,#l1lllIl1lI do local llIlI1IllIIll=string.byte(l1lllIl1lI,lIIlIl1l1);llI1lIlIllI[lIIlIl1l1]=string.char(bit32.bxor(bit32.bxor(llIlI1IllIIll,lIlII1I1lI1[((lIIlIl1l1-1+l11Ill1ll11ll)%16)+1]),((lIIlIl1l1-1)*7+l11Ill1ll11ll)%256)) end;llI1lIlIllI=table.concat(llI1lIlIllI);ll1l1l1Il[lIIlII1Illl]=llI1lIlIllI;return llI1lIlIllI end;
 
 
 
@@ -13,28 +13,28 @@ return (function(...) local l11l11l1={};local lIlI1I11={123,153,9,43,85,254,203,
 
 
 
-local lI1IlIIIIII=game:GetService(lI1I1IlII1("\91\78\36\144\176\160\55",2));
-local llIIlIIIllI=game:GetService(lI1I1IlII1("\135\67\194\31\141\137\200\115\187\147\31\236",206));
-local lll1IIlIl1ll=game:GetService(lI1I1IlII1("\224\82\165\209\130\82\239\7\143\129\48\139\179\139\23\212",186));
-local lI1Illl1l1IlI=game:GetService(lI1I1IlII1("\235\80\195\58\128\175\207\103\84\105\9",190));
-local lIlI1llllllIl=game:GetService(lI1I1IlII1("\185\162\186\17\198\69\169\39\66\44",21));
+local lI11ll1I1I=game:GetService(l1II11I1lllII("\59\199\12\143\107\188\204",180));
+local lIIIl1l11=game:GetService(l1II11I1lllII("\210\71\147\141\239\221\20\0\157\66\142\19",252));
+local lI1lIlI1Illl=game:GetService(l1II11I1lllII("\119\111\16\16\228\48\167\106\205\113\159\64\37\72\89\17",222));
+local lIIllllIIl111=game:GetService(l1II11I1lllII("\202\8\97\114\158\155\5\201\112\225\127",126));
+local lIll1I1ll=game:GetService(l1II11I1lllII("\80\137\251\209\40\12\129\86\250\103",254));
 
-local llllll1lI1=lI1IlIIIIII.LocalPlayer;
+local lI1l1I1llI1=lI11ll1I1I.LocalPlayer;
 
 
 
-local function ll1lIIllll() 
-local lIIIIl1l=lll1IIlIl1ll.TouchEnabled and (not lll1IIlIl1ll.KeyboardEnabled);
+local function l111lII11Ill() 
+local l1Ill1Il1lI1=lI1lIlI1Illl.TouchEnabled and (not lI1lIlI1Illl.KeyboardEnabled);
 pcall(function() 
-local l1I1llI1=lll1IIlIl1ll:GetPlatform();
-if (l1I1llI1 == Enum.Platform.IOS) or (l1I1llI1 == Enum.Platform.Android) then 
-lIIIIl1l=true end end);
+local lIIIII1l=lI1lIlI1Illl:GetPlatform();
+if (lIIIII1l == Enum.Platform.IOS) or (lIIIII1l == Enum.Platform.Android) then 
+l1Ill1Il1lI1=true end end);
 
 
-return lIIIIl1l end;
+return l1Ill1Il1lI1 end;
 
 
-local lI1llII1I1={Version=lI1I1IlII1("\24\224\103\96\9",80),Flags={},Options={},Theme={},ThemeName=lI1I1IlII1("\80\18\247\105\69\5\185\158",255),_accentOverride=nil,_themed={},_gradients={},_connections={},_unloadCallbacks={},Window=nil,Gui=nil};
+local lllIIIll11I1l={Version=l1II11I1lllII("\120\7\114\34\138",42),Flags={},Options={},Theme={},ThemeName=l1II11I1lllII("\206\174\220\160\243\50\84\54",153),_accentOverride=nil,_themed={},_gradients={},_connections={},_unloadCallbacks={},Window=nil,Gui=nil};
 
 
 
@@ -48,15 +48,15 @@ local lI1llII1I1={Version=lI1I1IlII1("\24\224\103\96\9",80),Flags={},Options={},
 
 
 
-lI1llII1I1.IsMobile=ll1lIIllll();
+lllIIIll11I1l.IsMobile=l111lII11Ill();
 
 
 
 
 
-local l11ll1lll=Color3.fromRGB;
+local l11lll1l11II=Color3.fromRGB;
 
-lI1llII1I1.Themes={Nocturne={Background=l11ll1lll(9,9,11),Sidebar=l11ll1lll(13,12,14),Surface=l11ll1lll(21,20,23),SurfaceHover=l11ll1lll(30,27,30),Inset=l11ll1lll(15,14,16),Stroke=l11ll1lll(44,38,41),Text=l11ll1lll(242,240,241),SubText=l11ll1lll(166,160,164),Muted=l11ll1lll(104,98,102),Off=l11ll1lll(56,50,53),Accent=l11ll1lll(230,28,48),Accent2=l11ll1lll(255,72,72),OnAccent=l11ll1lll(255,255,255)},Mint={Background=l11ll1lll(15,16,21),Sidebar=l11ll1lll(18,19,25),Surface=l11ll1lll(24,26,33),SurfaceHover=l11ll1lll(31,34,43),Inset=l11ll1lll(17,18,23),Stroke=l11ll1lll(37,40,51),Text=l11ll1lll(236,237,241),SubText=l11ll1lll(154,157,170),Muted=l11ll1lll(94,98,114),Off=l11ll1lll(53,56,69),Accent=l11ll1lll(61,220,151),Accent2=l11ll1lll(43,181,200),OnAccent=l11ll1lll(11,12,16)},Aurora={Background=l11ll1lll(14,11,26),Sidebar=l11ll1lll(17,14,31),Surface=l11ll1lll(25,20,42),SurfaceHover=l11ll1lll(33,27,54),Inset=l11ll1lll(16,13,29),Stroke=l11ll1lll(44,37,70),Text=l11ll1lll(240,236,255),SubText=l11ll1lll(163,154,196),Muted=l11ll1lll(100,92,135),Off=l11ll1lll(58,50,88),Accent=l11ll1lll(155,123,255),Accent2=l11ll1lll(79,209,255),OnAccent=l11ll1lll(12,10,22)},Sakura={Background=l11ll1lll(18,13,17),Sidebar=l11ll1lll(22,16,21),Surface=l11ll1lll(30,21,27),SurfaceHover=l11ll1lll(40,28,36),Inset=l11ll1lll(20,14,18),Stroke=l11ll1lll(54,38,49),Text=l11ll1lll(250,236,244),SubText=l11ll1lll(190,155,175),Muted=l11ll1lll(128,96,115),Off=l11ll1lll(72,50,64),Accent=l11ll1lll(255,143,184),Accent2=l11ll1lll(196,139,255),OnAccent=l11ll1lll(26,10,18)},[lI1I1IlII1("\215\111\93\59",1)]={Background=l11ll1lll(0,0,0),Sidebar=l11ll1lll(5,5,5),Surface=l11ll1lll(12,12,12),SurfaceHover=l11ll1lll(19,19,19),Inset=l11ll1lll(3,3,3),Stroke=l11ll1lll(28,28,28),Text=l11ll1lll(244,244,247),SubText=l11ll1lll(150,150,160),Muted=l11ll1lll(92,92,102),Off=l11ll1lll(42,42,42),Accent=l11ll1lll(236,236,242),Accent2=l11ll1lll(150,156,172),OnAccent=l11ll1lll(0,0,0)},[lI1I1IlII1("\253\79\163\61\234\5\117\17",71)]={Background=l11ll1lll(0,1,4),Sidebar=l11ll1lll(5,6,9),Surface=l11ll1lll(12,13,16),SurfaceHover=l11ll1lll(19,20,23),Inset=l11ll1lll(3,4,7),Stroke=l11ll1lll(28,29,32),Text=l11ll1lll(244,244,247),SubText=l11ll1lll(150,150,160),Muted=l11ll1lll(92,92,102),Off=l11ll1lll(42,43,46),Accent=l11ll1lll(64,140,255),Accent2=l11ll1lll(0,212,255),OnAccent=l11ll1lll(0,6,20)},[lI1I1IlII1("\80\149\21\216\76\116",14)]={Background=l11ll1lll(3,0,0),Sidebar=l11ll1lll(8,5,5),Surface=l11ll1lll(15,12,12),SurfaceHover=l11ll1lll(22,19,19),Inset=l11ll1lll(6,3,3),Stroke=l11ll1lll(31,28,28),Text=l11ll1lll(244,244,247),SubText=l11ll1lll(150,150,160),Muted=l11ll1lll(92,92,102),Off=l11ll1lll(45,42,42),Accent=l11ll1lll(255,59,72),Accent2=l11ll1lll(200,24,72),OnAccent=l11ll1lll(20,0,4)},[lI1I1IlII1("\126\197\37\131\180\200\106",207)]={Background=l11ll1lll(2,0,4),Sidebar=l11ll1lll(7,5,9),Surface=l11ll1lll(14,12,16),SurfaceHover=l11ll1lll(21,19,23),Inset=l11ll1lll(5,3,7),Stroke=l11ll1lll(30,28,32),Text=l11ll1lll(244,244,247),SubText=l11ll1lll(150,150,160),Muted=l11ll1lll(92,92,102),Off=l11ll1lll(44,42,46),Accent=l11ll1lll(168,92,255),Accent2=l11ll1lll(255,79,216),OnAccent=l11ll1lll(14,0,24)},[lI1I1IlII1("\249\235\197\81\152\71\200\17\125\253",69)]={Background=l11ll1lll(3,2,0),Sidebar=l11ll1lll(8,7,5),Surface=l11ll1lll(15,14,12),SurfaceHover=l11ll1lll(22,21,19),Inset=l11ll1lll(6,5,3),Stroke=l11ll1lll(31,30,28),Text=l11ll1lll(244,244,247),SubText=l11ll1lll(150,150,160),Muted=l11ll1lll(92,92,102),Off=l11ll1lll(45,44,42),Accent=l11ll1lll(240,200,110),Accent2=l11ll1lll(196,140,52),OnAccent=l11ll1lll(20,14,0)},[lI1I1IlII1("\137\37\92\44\218",59)]={Background=l11ll1lll(10,13,28),Sidebar=l11ll1lll(13,16,34),Surface=l11ll1lll(19,24,46),SurfaceHover=l11ll1lll(26,32,60),Inset=l11ll1lll(11,14,30),Stroke=l11ll1lll(34,42,74),Text=l11ll1lll(238,240,250),SubText=l11ll1lll(158,166,198),Muted=l11ll1lll(98,106,140),Off=l11ll1lll(48,56,92),Accent=l11ll1lll(240,196,96),Accent2=l11ll1lll(255,150,70),OnAccent=l11ll1lll(20,14,2)},[lI1I1IlII1("\111\190\60\220\2",72)]={Background=l11ll1lll(7,17,23),Sidebar=l11ll1lll(9,21,28),Surface=l11ll1lll(13,29,38),SurfaceHover=l11ll1lll(18,38,50),Inset=l11ll1lll(8,19,25),Stroke=l11ll1lll(24,48,62),Text=l11ll1lll(232,246,250),SubText=l11ll1lll(146,180,192),Muted=l11ll1lll(88,120,134),Off=l11ll1lll(36,66,80),Accent=l11ll1lll(0,210,200),Accent2=l11ll1lll(0,140,255),OnAccent=l11ll1lll(0,16,20)},[lI1I1IlII1("\27\203\86\28\117",48)]={Background=l11ll1lll(246,242,238),Sidebar=l11ll1lll(238,232,226),Surface=l11ll1lll(255,253,250),SurfaceHover=l11ll1lll(248,243,238),Inset=l11ll1lll(240,235,229),Stroke=l11ll1lll(224,214,205),Text=l11ll1lll(30,24,22),SubText=l11ll1lll(104,92,86),Muted=l11ll1lll(150,138,130),Off=l11ll1lll(210,200,192),Accent=l11ll1lll(196,120,110),Accent2=l11ll1lll(222,170,120),OnAccent=l11ll1lll(255,255,255)},[lI1I1IlII1("\89\77\54\140\245\149\43\205\81",2)]={Background=l11ll1lll(0,0,0),Sidebar=l11ll1lll(6,4,4),Surface=l11ll1lll(14,11,11),SurfaceHover=l11ll1lll(21,17,17),Inset=l11ll1lll(3,2,2),Stroke=l11ll1lll(32,26,25),Text=l11ll1lll(248,240,238),SubText=l11ll1lll(170,152,150),Muted=l11ll1lll(110,96,95),Off=l11ll1lll(46,38,37),Accent=l11ll1lll(240,180,160),Accent2=l11ll1lll(196,120,130),OnAccent=l11ll1lll(24,10,8)},[lI1I1IlII1("\188\108\230\206\161\52\21\35",128)]={Background=l11ll1lll(17,18,20),Sidebar=l11ll1lll(21,22,25),Surface=l11ll1lll(28,29,33),SurfaceHover=l11ll1lll(36,37,42),Inset=l11ll1lll(19,20,23),Stroke=l11ll1lll(44,46,52),Text=l11ll1lll(238,240,244),SubText=l11ll1lll(158,162,172),Muted=l11ll1lll(100,104,114),Off=l11ll1lll(56,58,66),Accent=l11ll1lll(220,228,240),Accent2=l11ll1lll(140,170,220),OnAccent=l11ll1lll(12,14,18)}};
+lllIIIll11I1l.Themes={Nocturne={Background=l11lll1l11II(9,9,11),Sidebar=l11lll1l11II(13,12,14),Surface=l11lll1l11II(21,20,23),SurfaceHover=l11lll1l11II(30,27,30),Inset=l11lll1l11II(15,14,16),Stroke=l11lll1l11II(44,38,41),Text=l11lll1l11II(242,240,241),SubText=l11lll1l11II(166,160,164),Muted=l11lll1l11II(104,98,102),Off=l11lll1l11II(56,50,53),Accent=l11lll1l11II(230,28,48),Accent2=l11lll1l11II(255,72,72),OnAccent=l11lll1l11II(255,255,255)},Mint={Background=l11lll1l11II(15,16,21),Sidebar=l11lll1l11II(18,19,25),Surface=l11lll1l11II(24,26,33),SurfaceHover=l11lll1l11II(31,34,43),Inset=l11lll1l11II(17,18,23),Stroke=l11lll1l11II(37,40,51),Text=l11lll1l11II(236,237,241),SubText=l11lll1l11II(154,157,170),Muted=l11lll1l11II(94,98,114),Off=l11lll1l11II(53,56,69),Accent=l11lll1l11II(61,220,151),Accent2=l11lll1l11II(43,181,200),OnAccent=l11lll1l11II(11,12,16)},Aurora={Background=l11lll1l11II(14,11,26),Sidebar=l11lll1l11II(17,14,31),Surface=l11lll1l11II(25,20,42),SurfaceHover=l11lll1l11II(33,27,54),Inset=l11lll1l11II(16,13,29),Stroke=l11lll1l11II(44,37,70),Text=l11lll1l11II(240,236,255),SubText=l11lll1l11II(163,154,196),Muted=l11lll1l11II(100,92,135),Off=l11lll1l11II(58,50,88),Accent=l11lll1l11II(155,123,255),Accent2=l11lll1l11II(79,209,255),OnAccent=l11lll1l11II(12,10,22)},Sakura={Background=l11lll1l11II(18,13,17),Sidebar=l11lll1l11II(22,16,21),Surface=l11lll1l11II(30,21,27),SurfaceHover=l11lll1l11II(40,28,36),Inset=l11lll1l11II(20,14,18),Stroke=l11lll1l11II(54,38,49),Text=l11lll1l11II(250,236,244),SubText=l11lll1l11II(190,155,175),Muted=l11lll1l11II(128,96,115),Off=l11lll1l11II(72,50,64),Accent=l11lll1l11II(255,143,184),Accent2=l11lll1l11II(196,139,255),OnAccent=l11lll1l11II(26,10,18)},[l1II11I1lllII("\105\62\239\240",92)]={Background=l11lll1l11II(0,0,0),Sidebar=l11lll1l11II(5,5,5),Surface=l11lll1l11II(12,12,12),SurfaceHover=l11lll1l11II(19,19,19),Inset=l11lll1l11II(3,3,3),Stroke=l11lll1l11II(28,28,28),Text=l11lll1l11II(244,244,247),SubText=l11lll1l11II(150,150,160),Muted=l11lll1l11II(92,92,102),Off=l11lll1l11II(42,42,42),Accent=l11lll1l11II(236,236,242),Accent2=l11lll1l11II(150,156,172),OnAccent=l11lll1l11II(0,0,0)},[l1II11I1lllII("\40\186\216\58\225\158\239\168",117)]={Background=l11lll1l11II(0,1,4),Sidebar=l11lll1l11II(5,6,9),Surface=l11lll1l11II(12,13,16),SurfaceHover=l11lll1l11II(19,20,23),Inset=l11lll1l11II(3,4,7),Stroke=l11lll1l11II(28,29,32),Text=l11lll1l11II(244,244,247),SubText=l11lll1l11II(150,150,160),Muted=l11lll1l11II(92,92,102),Off=l11lll1l11II(42,43,46),Accent=l11lll1l11II(64,140,255),Accent2=l11lll1l11II(0,212,255),OnAccent=l11lll1l11II(0,6,20)},[l1II11I1lllII("\181\193\20\58\94\80",140)]={Background=l11lll1l11II(3,0,0),Sidebar=l11lll1l11II(8,5,5),Surface=l11lll1l11II(15,12,12),SurfaceHover=l11lll1l11II(22,19,19),Inset=l11lll1l11II(6,3,3),Stroke=l11lll1l11II(31,28,28),Text=l11lll1l11II(244,244,247),SubText=l11lll1l11II(150,150,160),Muted=l11lll1l11II(92,92,102),Off=l11lll1l11II(45,42,42),Accent=l11lll1l11II(255,59,72),Accent2=l11lll1l11II(200,24,72),OnAccent=l11lll1l11II(20,0,4)},[l1II11I1lllII("\208\39\33\151\73\244\105",17)]={Background=l11lll1l11II(2,0,4),Sidebar=l11lll1l11II(7,5,9),Surface=l11lll1l11II(14,12,16),SurfaceHover=l11lll1l11II(21,19,23),Inset=l11lll1l11II(5,3,7),Stroke=l11lll1l11II(30,28,32),Text=l11lll1l11II(244,244,247),SubText=l11lll1l11II(150,150,160),Muted=l11lll1l11II(92,92,102),Off=l11lll1l11II(44,42,46),Accent=l11lll1l11II(168,92,255),Accent2=l11lll1l11II(255,79,216),OnAccent=l11lll1l11II(14,0,24)},[l1II11I1lllII("\43\10\200\57\184\35\242\113\154\82",240)]={Background=l11lll1l11II(3,2,0),Sidebar=l11lll1l11II(8,7,5),Surface=l11lll1l11II(15,14,12),SurfaceHover=l11lll1l11II(22,21,19),Inset=l11lll1l11II(6,5,3),Stroke=l11lll1l11II(31,30,28),Text=l11lll1l11II(244,244,247),SubText=l11lll1l11II(150,150,160),Muted=l11lll1l11II(92,92,102),Off=l11lll1l11II(45,44,42),Accent=l11lll1l11II(240,200,110),Accent2=l11lll1l11II(196,140,52),OnAccent=l11lll1l11II(20,14,0)},[l1II11I1lllII("\144\211\172\163\97",62)]={Background=l11lll1l11II(10,13,28),Sidebar=l11lll1l11II(13,16,34),Surface=l11lll1l11II(19,24,46),SurfaceHover=l11lll1l11II(26,32,60),Inset=l11lll1l11II(11,14,30),Stroke=l11lll1l11II(34,42,74),Text=l11lll1l11II(238,240,250),SubText=l11lll1l11II(158,166,198),Muted=l11lll1l11II(98,106,140),Off=l11lll1l11II(48,56,92),Accent=l11lll1l11II(240,196,96),Accent2=l11lll1l11II(255,150,70),OnAccent=l11lll1l11II(20,14,2)},[l1II11I1lllII("\138\165\26\214\111",146)]={Background=l11lll1l11II(7,17,23),Sidebar=l11lll1l11II(9,21,28),Surface=l11lll1l11II(13,29,38),SurfaceHover=l11lll1l11II(18,38,50),Inset=l11lll1l11II(8,19,25),Stroke=l11lll1l11II(24,48,62),Text=l11lll1l11II(232,246,250),SubText=l11lll1l11II(146,180,192),Muted=l11lll1l11II(88,120,134),Off=l11lll1l11II(36,66,80),Accent=l11lll1l11II(0,210,200),Accent2=l11lll1l11II(0,140,255),OnAccent=l11lll1l11II(0,16,20)},[l1II11I1lllII("\204\112\160\5\140",195)]={Background=l11lll1l11II(246,242,238),Sidebar=l11lll1l11II(238,232,226),Surface=l11lll1l11II(255,253,250),SurfaceHover=l11lll1l11II(248,243,238),Inset=l11lll1l11II(240,235,229),Stroke=l11lll1l11II(224,214,205),Text=l11lll1l11II(30,24,22),SubText=l11lll1l11II(104,92,86),Muted=l11lll1l11II(150,138,130),Off=l11lll1l11II(210,200,192),Accent=l11lll1l11II(196,120,110),Accent2=l11lll1l11II(222,170,120),OnAccent=l11lll1l11II(255,255,255)},[l1II11I1lllII("\76\167\177\190\248\64\103\237\17",45)]={Background=l11lll1l11II(0,0,0),Sidebar=l11lll1l11II(6,4,4),Surface=l11lll1l11II(14,11,11),SurfaceHover=l11lll1l11II(21,17,17),Inset=l11lll1l11II(3,2,2),Stroke=l11lll1l11II(32,26,25),Text=l11lll1l11II(248,240,238),SubText=l11lll1l11II(170,152,150),Muted=l11lll1l11II(110,96,95),Off=l11lll1l11II(46,38,37),Accent=l11lll1l11II(240,180,160),Accent2=l11lll1l11II(196,120,130),OnAccent=l11lll1l11II(24,10,8)},[l1II11I1lllII("\27\167\96\199\72\145\64\48",3)]={Background=l11lll1l11II(17,18,20),Sidebar=l11lll1l11II(21,22,25),Surface=l11lll1l11II(28,29,33),SurfaceHover=l11lll1l11II(36,37,42),Inset=l11lll1l11II(19,20,23),Stroke=l11lll1l11II(44,46,52),Text=l11lll1l11II(238,240,244),SubText=l11lll1l11II(158,162,172),Muted=l11lll1l11II(100,104,114),Off=l11lll1l11II(56,58,66),Accent=l11lll1l11II(220,228,240),Accent2=l11lll1l11II(140,170,220),OnAccent=l11lll1l11II(12,14,18)}};
 
 
 
@@ -143,15 +143,15 @@ lI1llII1I1.Themes={Nocturne={Background=l11ll1lll(9,9,11),Sidebar=l11ll1lll(13,1
 
 
 
-lI1llII1I1.ThemeOrder={lI1I1IlII1("\116\209\46\206",169),lI1I1IlII1("\22\14\32\188\58\160\71\170",165),lI1I1IlII1("\139\222\125\81\103\0",227),lI1I1IlII1("\96\165\8\227\8\120\242",88),lI1I1IlII1("\183\141\97\0\96\220\24\221\87\118",250),lI1I1IlII1("\218\144\60\22\104\233\48\183\95",163),lI1I1IlII1("\85\93\22\173\144\176\58\180",18),lI1I1IlII1("\205\127\121\247",119),lI1I1IlII1("\48\76\184\38\210\40",29),lI1I1IlII1("\137\81\222\255\133",160),lI1I1IlII1("\75\28\98\161\61",12),lI1I1IlII1("\106\104\253\25\101\128\108\30",230),lI1I1IlII1("\203\96\79\54\145\142",1),lI1I1IlII1("\145\0\8\44\180",148)};
+lllIIIll11I1l.ThemeOrder={l1II11I1lllII("\211\123\184\15",195),l1II11I1lllII("\91\191\211\171\247\191\102\116",200),l1II11I1lllII("\248\152\224\190\101\106",218),l1II11I1lllII("\242\244\148\140\89\177\58",94),l1II11I1lllII("\167\138\126\180\10\202\69\149\231\141",178),l1II11I1lllII("\30\170\66\226\48\175\75\73\55",19),l1II11I1lllII("\136\159\85\92\52\60\223\215",188),l1II11I1lllII("\84\235\116\166",182),l1II11I1lllII("\136\39\216\13\145\240",102),l1II11I1lllII("\123\221\51\227\175",134),l1II11I1lllII("\179\22\196\118\238",163),l1II11I1lllII("\220\107\19\76\130\141\201\223",250),l1II11I1lllII("\79\244\42\130\18\217",67),l1II11I1lllII("\25\183\75\144\15",230)};
 
-lI1llII1I1.ThemeGroups={{lI1I1IlII1("\57\198\164\206\61",155),{lI1I1IlII1("\23\175\157\251",193),lI1I1IlII1("\229\182\11\61\1\169\87\207",131),lI1I1IlII1("\55\142\229\18\140\104",124),lI1I1IlII1("\171\23\246\24\157\254\31",105),lI1I1IlII1("\198\147\230\35\184\22\248\249\253\81",140),lI1I1IlII1("\105\125\102\220\165\229\91\157\1",50)}},{lI1I1IlII1("\197\68\91\117",212),{lI1I1IlII1("\118\32\188\151\173\44\193\46",19),lI1I1IlII1("\163\4\234\89",15),lI1I1IlII1("\242\33\181\53\177\155",174),lI1I1IlII1("\90\254\205\146\63",145),lI1I1IlII1("\132\89\48\60\200",43),lI1I1IlII1("\73\255\5\125\72\46\147\142",239),lI1I1IlII1("\19\220\82\168\62\70",40)}},{lI1I1IlII1("\247\251\242\81\113",178),{lI1I1IlII1("\141\143\45\203\81",22)}}};
+lllIIIll11I1l.ThemeGroups={{l1II11I1lllII("\41\199\12\149\101",180),{l1II11I1lllII("\70\104\176\130",144),l1II11I1lllII("\175\181\209\204\4\121\255\43",30),l1II11I1lllII("\31\180\115\213\79\150",3),l1II11I1lllII("\30\16\19\101\124\152\149",125),l1II11I1lllII("\135\31\189\87\131\185\160\19\82\140",213),l1II11I1lllII("\142\58\242\82\128\63\219\185\199",131)}},{l1II11I1lllII("\148\208\189\207",201),{l1II11I1lllII("\69\6\97\56\15\6\99\111",106),l1II11I1lllII("\164\143\71\174",112),l1II11I1lllII("\153\69\158\242\105\17",231),l1II11I1lllII("\57\196\20\151\98",180),l1II11I1lllII("\196\40\168\55\192",84),l1II11I1lllII("\60\75\51\108\162\173\169\191",26),l1II11I1lllII("\88\8\105\57\8\21",106)}},{l1II11I1lllII("\249\223\72\143\37",226),{l1II11I1lllII("\75\190\28\148\82",196)}}};
 
 
 
 
 
-lI1llII1I1.Swatches={{lI1I1IlII1("\233\226\192",69),l11ll1lll(230,28,48)},{lI1I1IlII1("\13\191\57\183",183),l11ll1lll(61,220,151)},{lI1I1IlII1("\205\150\109",127),l11ll1lll(90,180,255)},{lI1I1IlII1("\37\114\5\5\129",108),l11ll1lll(255,181,71)},{lI1I1IlII1("\44\178\71\216",159),l11ll1lll(255,122,144)},{lI1I1IlII1("\84\14\201\230\214\90\170\25",51),l11ll1lll(185,166,255)},{lI1I1IlII1("\38\102\150\61",13),l11ll1lll(232,193,112)},{lI1I1IlII1("\67\39\94\164\38",28),l11ll1lll(240,240,245)},{lI1I1IlII1("\243\172\94",205),l11ll1lll(255,59,72)},{lI1I1IlII1("\84\64\20\183\130\167",18),l11ll1lll(255,128,64)},{lI1I1IlII1("\162\4\233\72",15),l11ll1lll(170,255,60)},{lI1I1IlII1("\210\96\139\7",253),l11ll1lll(0,220,230)},{lI1I1IlII1("\153\158\192\124",210),l11ll1lll(64,120,255)},{lI1I1IlII1("\155\79\39\45\202\80",43),l11ll1lll(168,92,255)},{lI1I1IlII1("\107\123\123\210",50),l11ll1lll(255,79,216)}};
+lllIIIll11I1l.Swatches={{l1II11I1lllII("\41\222\121",164),l11lll1l11II(230,28,48)},{l1II11I1lllII("\116\95\151\158",160),l11lll1l11II(61,220,151)},{l1II11I1lllII("\187\107\133",215),l11lll1l11II(90,180,255)},{l1II11I1lllII("\159\101\96\254\234",237),l11lll1l11II(255,181,71)},{l1II11I1lllII("\94\234\2\162",83),l11lll1l11II(255,122,144)},{l1II11I1lllII("\133\167\127\95\221\7\176\204",80),l11lll1l11II(185,166,255)},{l1II11I1lllII("\82\121\227\35",66),l11lll1l11II(232,193,112)},{l1II11I1lllII("\231\23\25\157\72",33),l11lll1l11II(240,240,245)},{l1II11I1lllII("\105\28\118",90),l11lll1l11II(255,59,72)},{l1II11I1lllII("\122\241\109\138\63\76",37),l11lll1l11II(255,128,64)},{l1II11I1lllII("\142\213\184\167",62),l11lll1l11II(170,255,60)},{l1II11I1lllII("\21\239\150\235",136),l11lll1l11II(0,220,230)},{l1II11I1lllII("\36\124\163\173",28),l11lll1l11II(64,120,255)},{l1II11I1lllII("\16\116\13\100\42\229",89),l11lll1l11II(168,92,255)},{l1II11I1lllII("\86\246\242\40",255),l11lll1l11II(255,79,216)}};
 
 
 
@@ -172,10 +172,10 @@ lI1llII1I1.Swatches={{lI1I1IlII1("\233\226\192",69),l11ll1lll(230,28,48)},{lI1I1
 
 
 
-local function l11IIlIl1l(l1II1II111) 
-return lI1I1IlII1("\105\156\31\63\90\14\36\18\153\105\147\98\147",96) .. l1II1II111 end;
+local function lIl1I1ll(llII11lll11ll) 
+return l1II11I1lllII("\27\4\209\59\160\112\208\106\159\82\109\10\17",240) .. llII11lll11ll end;
 
-lI1llII1I1.IconIds={home=l11IIlIl1l(10723407389),user=l11IIlIl1l(10747373176),[lI1I1IlII1("\45\183\39\238\67\187\227",183)]=l11IIlIl1l(10734886004),eye=l11IIlIl1l(10723346959),globe=l11IIlIl1l(10723404337),grid=l11IIlIl1l(10723424838),settings=l11IIlIl1l(10734950309),gamepad=l11IIlIl1l(10723395215),search=l11IIlIl1l(10734943674),camera=l11IIlIl1l(10709789686),wand=l11IIlIl1l(10747376349),plane=l11IIlIl1l(10734922971),ghost=l11IIlIl1l(10723396107),video=l11IIlIl1l(10747374938),lock=l11IIlIl1l(10723434711),crosshair=l11IIlIl1l(10709818534),[lI1I1IlII1("\119\85\211\36\192\96\150",198)]=l11IIlIl1l(10747384552),save=l11IIlIl1l(10734941499),[lI1I1IlII1("\237\216\24\134\102\229\82\193\177\204\52",117)]=l11IIlIl1l(10723386277),download=l11IIlIl1l(10723344270),upload=l11IIlIl1l(10747366434),[lI1I1IlII1("\122\64\7\182\146\239\33\161",18)]=l11IIlIl1l(10709768939),[lI1I1IlII1("\35\190\50\181\65\189\227\134\35\248\20",183)]=l11IIlIl1l(10709797622),sun=l11IIlIl1l(10734974297),cloud=l11IIlIl1l(10709806740),[lI1I1IlII1("\96\215\219\241\111\200\3\12\227\151\243",84)]=l11IIlIl1l(10709768347),anchor=l11IIlIl1l(10709761530),pointer=l11IIlIl1l(10734898355),aperture=l11IIlIl1l(10709761813),[lI1I1IlII1("\65\38\66\141\92\176\57",44)]=l11IIlIl1l(10723346871),snowflake=l11IIlIl1l(10734964600),[lI1I1IlII1("\55\222\36\82\15\233\34\129\252",74)]=l11IIlIl1l(10734940654),gauge=l11IIlIl1l(10723395708),wind=l11IIlIl1l(10747382750),feather=l11IIlIl1l(10723354671),navigation=l11IIlIl1l(10734906744),compass=l11IIlIl1l(10709811445),walk=l11IIlIl1l(10734920149),timer=l11IIlIl1l(10734984606),flashlight=l11IIlIl1l(10723376471),menu=l11IIlIl1l(10734887784),sliders=l11IIlIl1l(10734963191),rocket=l11IIlIl1l(10734934585),move=l11IIlIl1l(10734900011),waves=l11IIlIl1l(10747376931),shield=l11IIlIl1l(10734951847),[lI1I1IlII1("\162\35\193\65\198\49\85\104\221\106",39)]=l11IIlIl1l(10734933222),mountain=l11IIlIl1l(10734897956),loader=l11IIlIl1l(10723434070),[lI1I1IlII1("\60\169\64\158\74\172",167)]=l11IIlIl1l(10723434830),music=l11IIlIl1l(10734905958),smile=l11IIlIl1l(10734964441),hand=l11IIlIl1l(10723405508),party=l11IIlIl1l(10734918735),message=l11IIlIl1l(10734888000),flame=l11IIlIl1l(10723376114),layers=l11IIlIl1l(10723424505),plus=l11IIlIl1l(10734924532),minus=l11IIlIl1l(10734896206),x=l11IIlIl1l(10747384394),[lI1I1IlII1("\32\151\155\177\47\136\85\202\51\81",20)]=l11IIlIl1l(10709767827),[lI1I1IlII1("\184\143\161\36\161\40\193\115\68\9",37)]=l11IIlIl1l(10709791523),[lI1I1IlII1("\24\151\114\128\27\126\156\76\220\78\115\13",233)]=l11IIlIl1l(10709790948),pencil=l11IIlIl1l(10734919691),check=l11IIlIl1l(10709790644),[lI1I1IlII1("\33\209\87\159\2\46",78)]=l11IIlIl1l(10734933966),heart=l11IIlIl1l(10723406885),[lI1I1IlII1("\149\110\252\15\129\191",136)]=l11IIlIl1l(10747372992),[lI1I1IlII1("\119\23\110\165\63\210\18\117\121\208\250\197",12)]=l11IIlIl1l(10734951367)};
+lllIIIll11I1l.IconIds={home=lIl1I1ll(10723407389),user=lIl1I1ll(10747373176),[l1II11I1lllII("\212\215\9\71\147\58\139",32)]=lIl1I1ll(10734886004),eye=lIl1I1ll(10723346959),globe=lIl1I1ll(10723404337),grid=lIl1I1ll(10723424838),settings=lIl1I1ll(10734950309),gamepad=lIl1I1ll(10723395215),search=lIl1I1ll(10734943674),camera=lIl1I1ll(10709789686),wand=lIl1I1ll(10747376349),plane=lIl1I1ll(10734922971),ghost=lIl1I1ll(10723396107),video=lIl1I1ll(10747374938),lock=lIl1I1ll(10723434711),crosshair=lIl1I1ll(10709818534),[l1II11I1lllII("\177\198\173\225\23\93\35",170)]=lIl1I1ll(10747384552),save=lIl1I1ll(10734941499),[l1II11I1lllII("\197\215\150\72\75\53\89\212\220\64\127",187)]=lIl1I1ll(10723386277),download=lIl1I1ll(10723344270),upload=lIl1I1ll(10747366434),[l1II11I1lllII("\116\209\94\171\79\100\66\60",5)]=lIl1I1ll(10709768939),[l1II11I1lllII("\43\200\249\155\249\143\252\39\123\90\92",119)]=lIl1I1ll(10709797622),sun=lIl1I1ll(10734974297),cloud=lIl1I1ll(10709806740),[l1II11I1lllII("\210\186\248\83\73\122\54\226\219\93\149",171)]=lIl1I1ll(10709768347),anchor=lIl1I1ll(10709761530),pointer=lIl1I1ll(10734898355),aperture=lIl1I1ll(10709761813),[l1II11I1lllII("\27\209\199\214\151\65\78",77)]=lIl1I1ll(10723346871),snowflake=lIl1I1ll(10734964600),[l1II11I1lllII("\250\15\168\204\191\197\255\119\97",183)]=lIl1I1ll(10734940654),gauge=lIl1I1ll(10723395708),wind=lIl1I1ll(10747382750),feather=lIl1I1ll(10723354671),navigation=lIl1I1ll(10734906744),compass=lIl1I1ll(10709811445),walk=lIl1I1ll(10734920149),timer=lIl1I1ll(10734984606),flashlight=lIl1I1ll(10723376471),menu=lIl1I1ll(10734887784),sliders=lIl1I1ll(10734963191),rocket=lIl1I1ll(10734934585),move=lIl1I1ll(10734900011),waves=lIl1I1ll(10747376931),shield=lIl1I1ll(10734951847),[l1II11I1lllII("\34\250\246\123\168\56\188\1\131\22",193)]=lIl1I1ll(10734933222),mountain=lIl1I1ll(10734897956),loader=lIl1I1ll(10723434070),[l1II11I1lllII("\110\147\242\175\36\16",254)]=lIl1I1ll(10723434830),music=lIl1I1ll(10734905958),smile=lIl1I1ll(10734964441),hand=lIl1I1ll(10723405508),party=lIl1I1ll(10734918735),message=lIl1I1ll(10734888000),flame=lIl1I1ll(10723376114),layers=lIl1I1ll(10723424505),plus=lIl1I1ll(10734924532),minus=lIl1I1ll(10734896206),x=lIl1I1ll(10747384394),[l1II11I1lllII("\120\240\104\189\196\236\254\187\101\98",182)]=lIl1I1ll(10709767827),[l1II11I1lllII("\186\42\63\228\129\238\180\185\39\60",118)]=lIl1I1ll(10709791523),[l1II11I1lllII("\127\253\36\129\18\215\26\56\7\151\205\2",67)]=lIl1I1ll(10709790948),pencil=lIl1I1ll(10734919691),check=lIl1I1ll(10709790644),[l1II11I1lllII("\124\221\194\174\169\67",61)]=lIl1I1ll(10734933966),heart=lIl1I1ll(10723406885),[l1II11I1lllII("\156\149\76\168\126\251",112)]=lIl1I1ll(10747372992),[l1II11I1lllII("\53\238\174\208\162\236\19\83\33\35\234\209",152)]=lIl1I1ll(10734951367)};
 
 
 
@@ -198,86 +198,86 @@ lI1llII1I1.IconIds={home=l11IIlIl1l(10723407389),user=l11IIlIl1l(10747373176),[l
 
 
 
-local l1I1lI1I1=lI1llII1I1.IconIds;
-lI1llII1I1.Icons={home=l1I1lI1I1.home,player=l1I1lI1I1.user,farm=l1I1lI1I1.wand,teleport=l1I1lI1I1[lI1I1IlII1("\61\167\87\158\83\171\211",167)],visual=l1I1lI1I1.eye,world=l1I1lI1I1.globe,misc=l1I1lI1I1.grid,settings=l1I1lI1I1.settings,game=l1I1lI1I1.gamepad,search=l1I1lI1I1.search,camera=l1I1lI1I1.camera,music=lI1I1IlII1("\76\195\245\228\9\114\89\249\18\156",177)};
+local lI1l1I1l1l1l1=lllIIIll11I1l.IconIds;
+lllIIIll11I1l.Icons={home=lI1l1I1l1l1l1.home,player=lI1l1I1l1l1l1.user,farm=lI1l1I1l1l1l1.wand,teleport=lI1l1I1l1l1l1[l1II11I1lllII("\159\141\245\159\13\7\137",14)],visual=lI1l1I1l1l1l1.eye,world=lI1l1I1l1l1l1.globe,misc=lI1l1I1l1l1l1.grid,settings=lI1l1I1l1l1l1.settings,game=lI1l1I1l1l1l1.gamepad,search=lI1l1I1l1l1l1.search,camera=lI1l1I1l1l1l1.camera,music=l1II11I1lllII("\205\64\171\117\121\92\63\119\171\223",6)};
 
 
 
 
 
 
-local function lI1l11IIl1lI1(lII11l11l1l,lIIIlI111I) 
-local llIIIIII1,lll1lI11l11,lI1l1111ll1II=lII11l11l1l:ToHSV();
-return Color3.fromHSV((llIIIIII1 + lIIIlI111I) % 1,lll1lI11l11,lI1l1111ll1II) end;
+local function lIl111I1I1lI(ll11llll1,ll1l11111Ill1) 
+local l1IIII1lIl,l1Il1llI,llIIl1l11Il1=ll11llll1:ToHSV();
+return Color3.fromHSV((l1IIII1lIl + ll1l11111Ill1) % 1,l1Il1llI,llIIl1l11Il1) end;
 
 
-local function llIllIIl1IIl() 
-local lIlll11llIl11=lI1llII1I1.Themes[lI1llII1I1.ThemeName] or lI1llII1I1.Themes.Nocturne;
-local l1lI1llI11l={};
-for ll1lI1ll1I,lII1l1l1lI in pairs(lIlll11llIl11) do 
-l1lI1llI11l[ll1lI1ll1I]=lII1l1l1lI end;
+local function ll1Il11l() 
+local lII111II1=lllIIIll11I1l.Themes[lllIIIll11I1l.ThemeName] or lllIIIll11I1l.Themes.Nocturne;
+local llIIII11I1={};
+for ll1llIIl,lI1IlIIlll11 in pairs(lII111II1) do 
+llIIII11I1[ll1llIIl]=lI1IlIIlll11 end;
 
-if lI1llII1I1._accentOverride then 
-l1lI1llI11l.Accent=lI1llII1I1._accentOverride;
-l1lI1llI11l.Accent2=lI1l11IIl1lI1(lI1llII1I1._accentOverride,0.07) end;
+if lllIIIll11I1l._accentOverride then 
+llIIII11I1.Accent=lllIIIll11I1l._accentOverride;
+llIIII11I1.Accent2=lIl111I1I1lI(lllIIIll11I1l._accentOverride,0.07) end;
 
-if lI1llII1I1._accent2Override then 
-l1lI1llI11l.Accent2=lI1llII1I1._accent2Override end;
+if lllIIIll11I1l._accent2Override then 
+llIIII11I1.Accent2=lllIIIll11I1l._accent2Override end;
 
 
-local ll1l1111l=math.clamp((lI1llII1I1.Depth or 0) / 100,0,1);
-if ll1l1111l > 0 then 
-for llIlI1IlI,l1llIIlII1l in ipairs({lI1I1IlII1("\41\54\55\169\68\197\48\187\207\173",149),lI1I1IlII1("\19\191\51\166\81\179\255",183),lI1I1IlII1("\109\232\6\155\177\52\146",223),lI1I1IlII1("\32\225\117\124\226\217\168\41\2\44\185\91",110),lI1I1IlII1("\12\223\35\86\15",74),lI1I1IlII1("\23\75\53\239\120\147",76),lI1I1IlII1("\7\89\233",99)}) do 
-l1lI1llI11l[l1llIIlII1l]=l1lI1llI11l[l1llIIlII1l]:Lerp(Color3.new(0,0,0),ll1l1111l * 0.7) end end;
+local lIIII1II1=math.clamp((lllIIIll11I1l.Depth or 0) / 100,0,1);
+if lIIII1II1 > 0 then 
+for llll1111,llII11llI11Il in ipairs({l1II11I1lllII("\100\49\245\227\134\156\190\167\37\239",92),l1II11I1lllII("\216\34\169\51\204\15\109",84),l1II11I1lllII("\218\103\152\68\66\50\79",38),l1II11I1lllII("\195\132\253\130\247\51\47\107\63\233\245\123",137),l1II11I1lllII("\75\146\230\231\57",254),l1II11I1lllII("\136\173\192\147\65\65",186),l1II11I1lllII("\191\89\86",97)}) do 
+llIIII11I1[llII11llI11Il]=llIIII11I1[llII11llI11Il]:Lerp(Color3.new(0,0,0),lIIII1II1 * 0.7) end end;
 
 
-lI1llII1I1.Theme=l1lI1llI11l end;
+lllIIIll11I1l.Theme=llIIII11I1 end;
 
-llIllIIl1IIl();
+ll1Il11l();
 
 
 
 
 
-local lIlI1l11l1=TweenInfo.new(0.16,Enum.EasingStyle.Quad,Enum.EasingDirection.Out);
-local lI1IllIl11l11=TweenInfo.new(0.28,Enum.EasingStyle.Quint,Enum.EasingDirection.Out);
-local l1I1I111llI1=TweenInfo.new(0.35,Enum.EasingStyle.Back,Enum.EasingDirection.Out);
-local l111l111ll=TweenInfo.new(0);
+local ll11IIII11I1l=TweenInfo.new(0.16,Enum.EasingStyle.Quad,Enum.EasingDirection.Out);
+local l1lII11llI=TweenInfo.new(0.28,Enum.EasingStyle.Quint,Enum.EasingDirection.Out);
+local lIIl11lI=TweenInfo.new(0.35,Enum.EasingStyle.Back,Enum.EasingDirection.Out);
+local llI11111l1=TweenInfo.new(0);
 
 
-local function lIIII1II(lI1lllII1,ll111ll1I11Il,llll1I1lI) 
-ll111ll1I11Il=ll111ll1I11Il or lIlI1l11l1;
-local lI111llIl=lI1llII1I1.MotionScale or 1;
-if (lI111llIl ~= 1) and (ll111ll1I11Il.RepeatCount == 0) then 
-ll111ll1I11Il=TweenInfo.new(ll111ll1I11Il.Time * lI111llIl,ll111ll1I11Il.EasingStyle,ll111ll1I11Il.EasingDirection,0,ll111ll1I11Il.Reverses,ll111ll1I11Il.DelayTime * lI111llIl) end;
+local function l1I1II1I1I1(l1I1ll11IIIIl,ll11l11l,lIll1llII1Il1) 
+ll11l11l=ll11l11l or ll11IIII11I1l;
+local l11I1lII1ll=lllIIIll11I1l.MotionScale or 1;
+if (l11I1lII1ll ~= 1) and (ll11l11l.RepeatCount == 0) then 
+ll11l11l=TweenInfo.new(ll11l11l.Time * l11I1lII1ll,ll11l11l.EasingStyle,ll11l11l.EasingDirection,0,ll11l11l.Reverses,ll11l11l.DelayTime * l11I1lII1ll) end;
 
-local l1lIl11II11l1=llIIlIIIllI:Create(lI1lllII1,ll111ll1I11Il,llll1I1lI);
-l1lIl11II11l1:Play();
-return l1lIl11II11l1 end;
+local l1111111I1=lIIIl1l11:Create(l1I1ll11IIIIl,ll11l11l,lIll1llII1Il1);
+l1111111I1:Play();
+return l1111111I1 end;
 
 
-local function l11l1lIIll1I(lIIlI111,lll1I11lI) 
-local lIIIIlIII=Instance.new(lIIlI111);
-local l1IlIIIII11l1;
-for l1I11I1I1l1,lIlll1ll1 in pairs(lll1I11lI or {}) do 
-if l1I11I1I1l1 == lI1I1IlII1("\227\53\181\63\173\142",174) then 
-l1IlIIIII11l1=lIlll1ll1 else 
+local function llIII1llIl1Il(llllI11lIIIlI,lIlI1111IlIl1) 
+local ll11Il1IllI=Instance.new(llllI11lIIIlI);
+local lIII111l1l;
+for l1ll1I1l1l,lII1l1IIlIl in pairs(lIlI1111IlIl1 or {}) do 
+if l1ll1I1l1l == l1II11I1lllII("\232\49\254\152\213\164",135) then 
+lIII111l1l=lII1l1IIlIl else 
 
-lIIIIlIII[l1I11I1I1l1]=lIlll1ll1 end end;
+ll11Il1IllI[l1ll1I1l1l]=lII1l1IIlIl end end;
 
 
-if l1IlIIIII11l1 then 
-lIIIIlIII.Parent=l1IlIIIII11l1 end;
+if lIII111l1l then 
+ll11Il1IllI.Parent=lIII111l1l end;
 
-return lIIIIlIII end;
+return ll11Il1IllI end;
 
 
-local function lI1I1I11(ll1l1Illl1l,lIlIlllI) 
-return l11l1lIIll1I(lI1I1IlII1("\164\240\9\166\82\167\137\233",157),{CornerRadius=UDim.new(0,lIlIlllI or 10),Parent=ll1l1Illl1l}) end;
+local function ll1llIIIl1(l11III1lI,lll1lll1) 
+return llIII1llIl1Il(l1II11I1lllII("\189\73\191\226\153\238\87\134",215),{CornerRadius=UDim.new(0,lll1lll1 or 10),Parent=l11III1lI}) end;
 
 
-local function l1II111l1l1I1(llllIII1Ill,l1lI1l1lI1,llllI11l,lI1ll11I,l11Il11Ill) 
-return l11l1lIIll1I(lI1I1IlII1("\117\148\9\220\8\99\6\246\156",72),{PaddingLeft=UDim.new(0,l1lI1l1lI1 or 0),PaddingRight=UDim.new(0,(llllI11l or l1lI1l1lI1) or 0),PaddingTop=UDim.new(0,lI1ll11I or 0),PaddingBottom=UDim.new(0,(l11Il11Ill or lI1ll11I) or 0),Parent=llllIII1Ill}) end;
+local function lllI1lII11II(llI1ll1l1,ll1IlI1llI,lIIIll1l1ll,llIllI1I,lIII11lI1lI1) 
+return llIII1llIl1Il(l1II11I1lllII("\160\10\156\69\124\13\126\2\73",229),{PaddingLeft=UDim.new(0,ll1IlI1llI or 0),PaddingRight=UDim.new(0,(lIIIll1l1ll or ll1IlI1llI) or 0),PaddingTop=UDim.new(0,llIllI1I or 0),PaddingBottom=UDim.new(0,(lIII11lI1lI1 or llIllI1I) or 0),Parent=llI1ll1l1}) end;
 
 
 
@@ -286,8 +286,8 @@ return l11l1lIIll1I(lI1I1IlII1("\117\148\9\220\8\99\6\246\156",72),{PaddingLeft=
 
 
 
-local function lII111111l1l(llIl1I1I1I,lllIllIIIl1,l111IlIlI) 
-return l11l1lIIll1I(lI1I1IlII1("\205\166\115\106\75\202\3\138\114\149\224\105",179),{Padding=UDim.new(0,lllIllIIIl1 or 0),FillDirection=(l111IlIlI and Enum.FillDirection.Horizontal) or Enum.FillDirection.Vertical,SortOrder=Enum.SortOrder.LayoutOrder,VerticalAlignment=(l111IlIlI and Enum.VerticalAlignment.Center) or Enum.VerticalAlignment.Top,Parent=llIl1I1I1I}) end;
+local function l1I1lIl111l(ll111lIIl1I,l1l1l11II1,ll1IIll1) 
+return llIII1llIl1Il(l1II11I1lllII("\85\8\115\61\117\180\246\178\185\96\117\205",25),{Padding=UDim.new(0,l1l1l11II1 or 0),FillDirection=(ll1IIll1 and Enum.FillDirection.Horizontal) or Enum.FillDirection.Vertical,SortOrder=Enum.SortOrder.LayoutOrder,VerticalAlignment=(ll1IIll1 and Enum.VerticalAlignment.Center) or Enum.VerticalAlignment.Top,Parent=ll111lIIl1I}) end;
 
 
 
@@ -298,61 +298,61 @@ return l11l1lIIll1I(lI1I1IlII1("\205\166\115\106\75\202\3\138\114\149\224\105",1
 
 
 
-local l1IlIllI1Il={Surface=0.55,SurfaceHover=0.45,Inset=0.5,Sidebar=0.65};
-lI1llII1I1.GlassOn=false;
-lI1llII1I1.GlassStrength=0.7;
-lI1llII1I1._glass={};
-local function llIII11l(lIlll11lI,l1IlI1111I) 
-if (not lI1llII1I1.GlassOn) or (lIlll11lI >= 0.99) then 
-return lIlll11lI end;
+local llIlIl1l1lI={Surface=0.55,SurfaceHover=0.45,Inset=0.5,Sidebar=0.65};
+lllIIIll11I1l.GlassOn=false;
+lllIIIll11I1l.GlassStrength=0.7;
+lllIIIll11I1l._glass={};
+local function lI11l1ll11(ll11l1l111l,lII1I1I1I1l) 
+if (not lllIIIll11I1l.GlassOn) or (ll11l1l111l >= 0.99) then 
+return ll11l1l111l end;
 
-return lIlll11lI + (((1 - lIlll11lI) * l1IlIllI1Il[l1IlI1111I]) * lI1llII1I1.GlassStrength) end;
+return ll11l1l111l + (((1 - ll11l1l111l) * llIlIl1l1lI[lII1I1I1I1l]) * lllIIIll11I1l.GlassStrength) end;
 
-lI1llII1I1.GlassTransparency=llIII11l;
+lllIIIll11I1l.GlassTransparency=lI11l1ll11;
 
-local function ll1I1I11II(llIlII1l,lIlI1IIIll,l1lIllll1lI) 
-table.insert(lI1llII1I1._themed,{llIlII1l,lIlI1IIIll,l1lIllll1lI});
-if (l1lIllll1lI == lI1I1IlII1("\154\145\214\124\75\118",210)) or (l1lIllll1lI == lI1I1IlII1("\144\186\73\204\46\157\254",189)) then 
-lI1llII1I1._accentThemed=nil end;
+local function lI1IlI1I1III(lllIlIl1II1l,l1llII111Il1l,lI1Ill1Il1) 
+table.insert(lllIIIll11I1l._themed,{lllIlIl1II1l,l1llII111Il1l,lI1Ill1Il1});
+if (lI1Ill1Il1 == l1II11I1lllII("\180\149\12\194\127\142",162)) or (lI1Ill1Il1 == l1II11I1lllII("\23\245\148\224\176\236\124",136)) then 
+lllIIIll11I1l._accentThemed=nil end;
 
-llIlII1l[lIlI1IIIll]=lI1llII1I1.Theme[l1lIllll1lI];
-if (lIlI1IIIll == lI1I1IlII1("\10\176\151\216\116\77\99\31\245\123\180\121\37\94\160\114",209)) and l1IlIllI1Il[l1lIllll1lI] then 
-local lll111lI=llIlII1l.BackgroundTransparency;
-llIlII1l:SetAttribute(lI1I1IlII1("\115\101\15\219\124\138\77",246),lll111lI);
-table.insert(lI1llII1I1._glass,{llIlII1l,l1lIllll1lI});
-if lI1llII1I1.GlassOn then 
-llIlII1l.BackgroundTransparency=llIII11l(lll111lI,l1lIllll1lI) end end;
+lllIlIl1II1l[l1llII111Il1l]=lllIIIll11I1l.Theme[lI1Ill1Il1];
+if (l1llII111Il1l == l1II11I1lllII("\132\145\85\67\38\60\222\199\69\143\238\89\162\97\13\14",188)) and llIlIl1l1lI[lI1Ill1Il1] then 
+local lI1lI11IIl1=lllIlIl1II1l.BackgroundTransparency;
+lllIlIl1II1l:SetAttribute(l1II11I1lllII("\39\157\105\128\226\130\239",198),lI1lI11IIl1);
+table.insert(lllIIIll11I1l._glass,{lllIlIl1II1l,lI1Ill1Il1});
+if lllIIIll11I1l.GlassOn then 
+lllIlIl1II1l.BackgroundTransparency=lI11l1ll11(lI1lI11IIl1,lI1Ill1Il1) end end;
 
 
-return llIlII1l end;
+return lllIlIl1II1l end;
 
-lI1llII1I1.Themed=ll1I1I11II;
+lllIIIll11I1l.Themed=lI1IlI1I1III;
 
-local function lIllll1I1(lIII1lI1,l1IIII1l1,l1III111) 
-local ll111llIlllI=l11l1lIIll1I(lI1I1IlII1("\96\232\19\87\57\211\116\151",58),{Thickness=1,Transparency=l1III111 or 0,ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Parent=lIII1lI1});
+local function ll1Illl11llI(ll1ll1Ill,l1II1III,lIlIIIlIIl) 
+local l1IlIl1l11I1=llIII1llIl1Il(l1II11I1lllII("\144\143\44\195\115\229\9\191",146),{Thickness=1,Transparency=lIlIIIlIIl or 0,ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Parent=ll1ll1Ill});
 
 
 
 
 
-ll1I1I11II(ll111llIlllI,lI1I1IlII1("\8\13\105\198\231",66),l1IIII1l1 or lI1I1IlII1("\104\102\103\214\238\199",50));
-return ll111llIlllI end;
+lI1IlI1I1III(l1IlIl1l11I1,l1II11I1lllII("\42\157\102\173\241",198),l1II1III or l1II11I1lllII("\211\59\50\150\86\254",17));
+return l1IlIl1l11I1 end;
 
 
 
-local function ll11llIlllI(ll1IlIl1ll,llII1Il1Il) 
-local llI11Ill1=l11l1lIIll1I(lI1I1IlII1("\53\191\112\209\50\214\196\176\64\217",151),{Rotation=llII1Il1Il or 0,Color=ColorSequence.new(lI1llII1I1.Theme.Accent,lI1llII1I1.Theme.Accent2),Parent=ll1IlIl1ll});
+local function l1IIII1ll(llIlII1I1lIII,ll11lII1l1ll) 
+local ll1ll1I1l=llIII1llIl1Il(l1II11I1lllII("\144\143\56\197\96\238\11\191\197\189",146),{Rotation=ll11lII1l1ll or 0,Color=ColorSequence.new(lllIIIll11I1l.Theme.Accent,lllIIIll11I1l.Theme.Accent2),Parent=llIlII1I1lIII});
 
 
 
 
-table.insert(lI1llII1I1._gradients,llI11Ill1);
-return llI11Ill1 end;
+table.insert(lllIIIll11I1l._gradients,ll1ll1I1l);
+return ll1ll1I1l end;
 
-lI1llII1I1.AccentGradient=ll11llIlllI;
+lllIIIll11I1l.AccentGradient=l1IIII1ll;
 
-local function llllIlI1(lll1l11l) 
-local l1Ill1lIlII=l11l1lIIll1I(lI1I1IlII1("\207\215\141\45\41\35\182\52\169",146),{BackgroundTransparency=1,Font=lll1l11l.Font or Enum.Font.GothamMedium,TextSize=lll1l11l.TextSize or 13,TextXAlignment=lll1l11l.Align or Enum.TextXAlignment.Left,TextYAlignment=lll1l11l.AlignY or Enum.TextYAlignment.Center,TextTruncate=(lll1l11l.Wrap and Enum.TextTruncate.None) or Enum.TextTruncate.AtEnd,TextWrapped=lll1l11l.Wrap == true,Text=lll1l11l.Text or lI1I1IlII1("",72),Size=lll1l11l.Size or UDim2.new(1,0,0,18),Position=lll1l11l.Position or UDim2.new(),AnchorPoint=lll1l11l.AnchorPoint or Vector2.new(),AutomaticSize=lll1l11l.AutoSize or Enum.AutomaticSize.None,RichText=lll1l11l.RichText == true,LayoutOrder=lll1l11l.Order or 0,ZIndex=lll1l11l.ZIndex or 1,Parent=lll1l11l.Parent});
+local function lI1I11l1II1Il(lII1IlIlllIIl) 
+local lllIIII1I11ll=llIII1llIl1Il(l1II11I1lllII("\132\212\183\208\154\113\104\6\252",201),{BackgroundTransparency=1,Font=lII1IlIlllIIl.Font or Enum.Font.GothamMedium,TextSize=lII1IlIlllIIl.TextSize or 13,TextXAlignment=lII1IlIlllIIl.Align or Enum.TextXAlignment.Left,TextYAlignment=lII1IlIlllIIl.AlignY or Enum.TextYAlignment.Center,TextTruncate=(lII1IlIlllIIl.Wrap and Enum.TextTruncate.None) or Enum.TextTruncate.AtEnd,TextWrapped=lII1IlIlllIIl.Wrap == true,Text=lII1IlIlllIIl.Text or l1II11I1lllII("",118),Size=lII1IlIlllIIl.Size or UDim2.new(1,0,0,18),Position=lII1IlIlllIIl.Position or UDim2.new(),AnchorPoint=lII1IlIlllIIl.AnchorPoint or Vector2.new(),AutomaticSize=lII1IlIlllIIl.AutoSize or Enum.AutomaticSize.None,RichText=lII1IlIlllIIl.RichText == true,LayoutOrder=lII1IlIlllIIl.Order or 0,ZIndex=lII1IlIlllIIl.ZIndex or 1,Parent=lII1IlIlllIIl.Parent});
 
 
 
@@ -370,28 +370,28 @@ local l1Ill1lIlII=l11l1lIIll1I(lI1I1IlII1("\207\215\141\45\41\35\182\52\169",146
 
 
 
-ll1I1I11II(l1Ill1lIlII,lI1I1IlII1("\95\202\63\210\154\206\78\222\58\226",153),lll1l11l.Color or lI1I1IlII1("\15\175\221\185",187));
-return l1Ill1lIlII end;
+lI1IlI1I1III(lllIIII1I11ll,l1II11I1lllII("\113\67\39\227\98\197\46\213\185\154",114),lII1IlIlllIIl.Color or l1II11I1lllII("\173\147\65\94",96));
+return lllIIII1I11ll end;
 
 
 
-local function llI1lll1I1(l1II1ll1III,lII111l1llII,l11lIIIl,ll11I1IIIl1I) 
-local ll1l1Illl=((lI1llII1I1.Icons[lII111l1llII] or lI1llII1I1.IconIds[lII111l1llII]) or lII111l1llII) or lI1I1IlII1("\122\129\134",1);
-if ll1l1Illl == lI1I1IlII1("\255\12\134\169\147\144\180\149\25\238",224) then 
-ll1l1Illl=lI1llII1I1.IconIds.music end;
+local function lllIl1I1IIIl1(llIlI11Ill,lIl1I111II,l1I1I1IllII1,llIIlIlII1) 
+local ll11I1II1=((lllIIIll11I1l.Icons[lIl1I111II] or lllIIIll11I1l.IconIds[lIl1I111II]) or lIl1I111II) or l1II11I1lllII("\250\112\142",39);
+if ll11I1II1 == l1II11I1lllII("\125\240\123\165\137\172\239\167\123\111",182) then 
+ll11I1II1=lllIIIll11I1l.IconIds.music end;
 
-if (type(ll1l1Illl) == lI1I1IlII1("\88\187\85\175\215\166",185)) and string.find(ll1l1Illl,lI1I1IlII1("\121\85\140\3\240\100\154\90",245)) then 
-local lIll1II1l1l=l11l1lIIll1I(lI1I1IlII1("\50\146\118\145\12\93\147\3\221\77",233),{BackgroundTransparency=1,Image=ll1l1Illl,ScaleType=Enum.ScaleType.Fit,Size=UDim2.new(0,l11lIIIl + 4,0,l11lIIIl + 4),Parent=l1II1ll1III});
+if (type(ll11I1II1) == l1II11I1lllII("\85\36\228\225\143\137",92)) and string.find(ll11I1II1,l1II11I1lllII("\209\218\130\77\93\52\17\207",187)) then 
+local lllI1l1I1l=llIII1llIl1Il(l1II11I1lllII("\57\124\14\99\211\60\11\97\85\147",105),{BackgroundTransparency=1,Image=ll11I1II1,ScaleType=Enum.ScaleType.Fit,Size=UDim2.new(0,l1I1I1IllII1 + 4,0,l1I1I1IllII1 + 4),Parent=llIlI11Ill});
 
 
 
 
 
 
-ll1I1I11II(lIll1II1l1l,lI1I1IlII1("\105\176\56\218\9\68\0\244\148\108\180",72),ll11I1IIIl1I or lI1I1IlII1("\82\28\248\173\117\225\200",109));
-return lIll1II1l1l,lI1I1IlII1("\121\203\38\180\102\161\242\137\113\15\167",199) end;
+lI1IlI1I1III(lllI1l1I1l,l1II11I1lllII("\39\245\243\140\141\148\183\61\234\65\175",93),llIIlIlII1 or l1II11I1lllII("\117\147\5\65\11\80\170",248));
+return lllI1l1I1l,l1II11I1lllII("\194\38\172\49\203\45\112\241\153\210\85",84) end;
 
-local lll1lI111=llllIlI1({Parent=l1II1ll1III,Text=ll1l1Illl,Font=Enum.Font.GothamBold,TextSize=l11lIIIl,Align=Enum.TextXAlignment.Center,Size=UDim2.new(0,l11lIIIl + 6,0,l11lIIIl + 6),Color=ll11I1IIIl1I or lI1I1IlII1("\247\170\197\116\214\46\171",172)});
+local l1I11lI1I1l1=lI1I11l1II1Il({Parent=llIlI11Ill,Text=ll11I1II1,Font=Enum.Font.GothamBold,TextSize=l1I1I1IllII1,Align=Enum.TextXAlignment.Center,Size=UDim2.new(0,l1I1I1IllII1 + 6,0,l1I1I1IllII1 + 6),Color=llIIlIlII1 or l1II11I1lllII("\31\176\83\211\117\144\80",19)});
 
 
 
@@ -400,406 +400,377 @@ local lll1lI111=llllIlI1({Parent=l1II1ll1III,Text=ll1l1Illl,Font=Enum.Font.Gotha
 
 
 
-return lll1lI111,lI1I1IlII1("\68\136\241\25\223\152\211\39\185\29",120) end;
+return l1I11lI1I1l1,l1II11I1lllII("\145\22\164\64\171\246\139\19\76\219",213) end;
 
 
-local function llII1l1111IlI(l1lIlII1lIl) 
-table.insert(lI1llII1I1._connections,l1lIlII1lIl);
-return l1lIlII1lIl end;
+local function l11l11I1Il1I(lIll1I11) 
+table.insert(lllIIIll11I1l._connections,lIll1I11);
+return lIll1I11 end;
 
-lI1llII1I1.Track=llII1l1111IlI;
+lllIIIll11I1l.Track=l11l11I1Il1I;
 
-local function lI1II1111I(llllIIlll,...) 
-if type(llllIIlll) ~= lI1I1IlII1("\253\210\234\113\103\238\0\240",101) then 
+local function lII1l1llll1l(llIIIl1I1I,...) 
+if type(llIIIl1I1I) ~= l1II11I1lllII("\54\234\254\106\185\34\187\66",193) then 
 return  end;
 
-local lII1l1l1II1Il=table.pack(...);
+local lIIl1lIllIlI=table.pack(...);
 task.spawn(function() 
-local l1IIIIlI1,l1l1I1IIl1=pcall(llllIIlll,table.unpack(lII1l1l1II1Il,1,lII1l1l1II1Il.n));
-if not l1IIIIlI1 then 
-warn(lI1I1IlII1("\112\76\10\170\129\199\86\175\48\220\64",34) .. tostring(l1l1I1IIl1)) end end) end;
+local l1111l1ll1l,llI1ll11I=pcall(llIIIl1I1I,table.unpack(lIIl1lIllIlI,1,lIIl1lIllIlI.n));
+if not l1111l1ll1l then 
+warn(l1II11I1lllII("\176\101\130\21\250\59\77\19\115\29\166",52) .. tostring(llI1ll11I)) end end) end;
 
 
 
-lI1llII1I1.SafeCall=lI1II1111I;
+lllIIIll11I1l.SafeCall=lII1l1llll1l;
 
-local function l11l1I1lIl(l11II1lIlI1) 
-return (l11II1lIlI1.UserInputType == Enum.UserInputType.MouseButton1) or (l11II1lIlI1.UserInputType == Enum.UserInputType.Touch) end;
+local function lIIll1l11lI(lll111l1II) 
+return (lll111l1II.UserInputType == Enum.UserInputType.MouseButton1) or (lll111l1II.UserInputType == Enum.UserInputType.Touch) end;
 
-local function llIIl11I1l11(l11I1lIl1lI) 
-return (l11I1lIl1lI.UserInputType == Enum.UserInputType.MouseMovement) or (l11I1lIl1lI.UserInputType == Enum.UserInputType.Touch) end;
+local function l11I1l11l1(llI1I1l1111) 
+return (llI1I1l1111.UserInputType == Enum.UserInputType.MouseMovement) or (llI1I1l1111.UserInputType == Enum.UserInputType.Touch) end;
 
 
 
-local function lIlI1IIlllIII(lI1l11III1l1,llIIIllllI1,l1llll11II11) 
-local l1IIllIIlI,lIIlIIII1I1,ll1lIllI1Ill,llII11I11II1;
-lI1l11III1l1.InputBegan:Connect(function(l1l1I11llI) 
-if not l11l1I1lIl(l1l1I11llI) then 
+local function l11IIlI1l1l1l(llI1lIlIl1,ll1111lll,ll11Ill11lI1l) 
+local llIIlI1I,llIllII1,l1IIIlIl1l1I,lIl1I1Il1I;
+llI1lIlIl1.InputBegan:Connect(function(l1Il11lI) 
+if not lIIll1l11lI(l1Il11lI) then 
 return  end;
 
-l1IIllIIlI,llII11I11II1=true,false;
-lIIlIIII1I1,ll1lIllI1Ill=l1l1I11llI.Position,llIIIllllI1.Position;
-local l1ll1l1IlI1;
-l1ll1l1IlI1=l1l1I11llI.Changed:Connect(function() 
-if l1l1I11llI.UserInputState == Enum.UserInputState.End then 
-l1IIllIIlI=false;
-l1ll1l1IlI1:Disconnect();
-if l1llll11II11 then 
-l1llll11II11(llII11I11II1) end end end) end);
+llIIlI1I,lIl1I1Il1I=true,false;
+llIllII1,l1IIIlIl1l1I=l1Il11lI.Position,ll1111lll.Position;
+local lI1lII1l1ll;
+lI1lII1l1ll=l1Il11lI.Changed:Connect(function() 
+if l1Il11lI.UserInputState == Enum.UserInputState.End then 
+llIIlI1I=false;
+lI1lII1l1ll:Disconnect();
+if ll11Ill11lI1l then 
+ll11Ill11lI1l(lIl1I1Il1I) end end end) end);
 
 
 
 
-llII1l1111IlI(lll1IIlIl1ll.InputChanged:Connect(function(l111l1Ill) 
-if (not l1IIllIIlI) or (not llIIl11I1l11(l111l1Ill)) then 
+l11l11I1Il1I(lI1lIlI1Illl.InputChanged:Connect(function(lIlII111l) 
+if (not llIIlI1I) or (not l11I1l11l1(lIlII111l)) then 
 return  end;
 
-local lll1lII1I1lI=l111l1Ill.Position - lIIlIIII1I1;
-if lll1lII1I1lI.Magnitude > 5 then 
-llII11I11II1=true end;
+local lI1Il1llIIII1=lIlII111l.Position - llIllII1;
+if lI1Il1llIIII1.Magnitude > 5 then 
+lIl1I1Il1I=true end;
 
-if llII11I11II1 then 
-llIIIllllI1.Position=UDim2.new(ll1lIllI1Ill.X.Scale,ll1lIllI1Ill.X.Offset + lll1lII1I1lI.X,ll1lIllI1Ill.Y.Scale,ll1lIllI1Ill.Y.Offset + lll1lII1I1lI.Y) end end)) end;
-
-
-
-
-local function lll11ll11(lIIlI1IIIlII,ll1Ill1lIlI,llllIII11I,lllll1l1) 
-ll1Ill1lIlI.MouseEnter:Connect(function() 
-lIIII1II(lIIlI1IIIlII,lIlI1l11l1,{BackgroundColor3=lI1llII1I1.Theme[lllll1l1 or lI1I1IlII1("\27\74\253\213\233\141\122\211\20\220\160\223",99)]}) end);
-
-ll1Ill1lIlI.MouseLeave:Connect(function() 
-lIIII1II(lIIlI1IIIlII,lIlI1l11l1,{BackgroundColor3=lI1llII1I1.Theme[llllIII11I or lI1I1IlII1("\168\178\150\20\210\68\170",5)]}) end) end;
+if lIl1I1Il1I then 
+ll1111lll.Position=UDim2.new(l1IIIlIl1l1I.X.Scale,l1IIIlIl1l1I.X.Offset + lI1Il1llIIII1.X,l1IIIlIl1l1I.Y.Scale,l1IIIlIl1l1I.Y.Offset + lI1Il1llIIII1.Y) end end)) end;
 
 
 
-local function ll1lIl1I(lII11I1lIlIll) 
-if lI1llII1I1.Window and lI1llII1I1.Window._phone then 
+
+local function ll1I1l1l1I1(lIl1llll,l1I1l1l1llIll,llIIl11l,ll1lI1lI1l) 
+l1I1l1l1llIll.MouseEnter:Connect(function() 
+l1I1II1I1I1(lIl1llll,ll11IIII11I1l,{BackgroundColor3=lllIIIll11I1l.Theme[ll1lI1lI1l or l1II11I1lllII("\150\6\174\82\137\250\130\52\81\158\135\201",213)]}) end);
+
+l1I1l1l1llIll.MouseLeave:Connect(function() 
+l1I1II1I1I1(lIl1llll,ll11IIII11I1l,{BackgroundColor3=lllIIIll11I1l.Theme[llIIl11l or l1II11I1lllII("\208\173\232\42\47\68\49",155)]}) end) end;
+
+
+
+local function lI11I11II1(lIl11lllIIII) 
+if lllIIIll11I1l.Window and lllIIIll11I1l.Window._phone then 
 return  end;
 
-lIIII1II(lII11I1lIlIll,TweenInfo.new(0.07),{Scale=0.96});
+l1I1II1I1I1(lIl11lllIIII,TweenInfo.new(0.07),{Scale=0.96});
 task.delay(0.07,function() 
-lIIII1II(lII11I1lIlIll,l1I1I111llI1,{Scale=1}) end) end;
+l1I1II1I1I1(lIl11lllIIII,lIIl11lI,{Scale=1}) end) end;
 
 
 
 
 
 
-local function lll1ll1lIll1(lIl11lIllIl,l1lII1lI) 
-local lI1l111lIl,l1IllllIll=0,false;
-lIl11lIllIl.InputBegan:Connect(function(l1III1IIl1IIl) 
-if not l11l1I1lIl(l1III1IIl1IIl) then 
+local function llIllI1I111II(lIIlI1lII,lI1IIlIII) 
+local l11llI111,ll11l11III=0,false;
+lIIlI1lII.InputBegan:Connect(function(l1ll1Il1I) 
+if not lIIll1l11lI(l1ll1Il1I) then 
 return  end;
 
-lI1l111lIl=lI1l111lIl + 1;
-local l1ll1l1I1I11l=lI1l111lIl;
-l1IllllIll=false;
-local l1II11lIIl=l1III1IIl1IIl.Position;
-local l1IIlIlIll1l;
-l1IIlIlIll1l=l1III1IIl1IIl.Changed:Connect(function() 
-local ll11111l11Ill=l1III1IIl1IIl.UserInputState;
-if (ll11111l11Ill == Enum.UserInputState.End) or (ll11111l11Ill == Enum.UserInputState.Cancel) then 
-if lI1l111lIl == l1ll1l1I1I11l then 
-lI1l111lIl=lI1l111lIl + 1 end;
+l11llI111=l11llI111 + 1;
+local llIllI1I1I=l11llI111;
+ll11l11III=false;
+local l11l1lll1=l1ll1Il1I.Position;
+local lIIIl1lIlI;
+lIIIl1lIlI=l1ll1Il1I.Changed:Connect(function() 
+local lIllIIl1ll1=l1ll1Il1I.UserInputState;
+if (lIllIIl1ll1 == Enum.UserInputState.End) or (lIllIIl1ll1 == Enum.UserInputState.Cancel) then 
+if l11llI111 == llIllI1I1I then 
+l11llI111=l11llI111 + 1 end;
 
-l1IIlIlIll1l:Disconnect() elseif (lI1l111lIl == l1ll1l1I1I11l) and ((l1III1IIl1IIl.Position - l1II11lIIl).Magnitude > 12) then 
+lIIIl1lIlI:Disconnect() elseif (l11llI111 == llIllI1I1I) and ((l1ll1Il1I.Position - l11l1lll1).Magnitude > 12) then 
 
-lI1l111lIl=lI1l111lIl + 1 end end);
+l11llI111=l11llI111 + 1 end end);
 
 
 task.delay(0.5,function() 
-if lI1l111lIl ~= l1ll1l1I1I11l then 
+if l11llI111 ~= llIllI1I1I then 
 return  end;
 
-lI1l111lIl=lI1l111lIl + 1;
-local l11lI1lI11IIl,l1I1l11l=pcall(l1lII1lI);
-if not l11lI1lI11IIl then 
-warn(lI1I1IlII1("\48\192\120\109\13\184\131\216\69\128\121",16) .. tostring(l1I1l11l)) end;
+l11llI111=l11llI111 + 1;
+local ll111lIl,lllIlIIl1llI=pcall(lI1IIlIII);
+if not ll111lIl then 
+warn(l1II11I1lllII("\168\198\165\159\138\226\246\37\25\168\1",235) .. tostring(lllIlIIl1llI)) end;
 
-l1IllllIll=l11lI1lI11IIl and (l1I1l11l ~= false) end) end);
+ll11l11III=ll111lIl and (lllIlIIl1llI ~= false) end) end);
 
 
 return function() 
-local lIl1l1Illll1=l1IllllIll;
-l1IllllIll=false;
-return lIl1l1Illll1 end end;
+local lII1lIlII=ll11l11III;
+ll11l11III=false;
+return lII1lIlII end end;
 
 
 
-local function lIIII1Il() 
-local l1111lIllI1lI,ll1II1111II=pcall(function() 
+local function lI111I1IIll() 
+local l11IlllIIlI11,llIllI1l1IlI=pcall(function() 
 return gethui and gethui() end);
 
-if l1111lIllI1lI and ll1II1111II then 
-return ll1II1111II end;
+if l11IlllIIlI11 and llIllI1l1IlI then 
+return llIllI1l1IlI end;
 
-local lIl1IIlIll1ll,l1l1lIllII=pcall(function() 
-return game:GetService(lI1I1IlII1("\232\33\165\171\254\120\88",208)) end);
+local llIll11Il1l1l,llll1I11lI=pcall(function() 
+return game:GetService(l1II11I1lllII("\230\124\142\113\143\204\174",181)) end);
 
-if lIl1IIlIll1ll and l1l1lIllII then 
-return l1l1lIllII end;
+if llIll11Il1l1l and llll1I11lI then 
+return llll1I11lI end;
 
-return llllll1lI1:WaitForChild(lI1I1IlII1("\81\201\200\231\125\151\54\16\237",84)) end;
-
-
-local function lIIl1111Illl() 
-local lIlI1IIl=workspace.CurrentCamera;
-return (lIlI1IIl and lIlI1IIl.ViewportSize) or Vector2.new(1280,720) end;
+return lI1l1I1llI1:WaitForChild(l1II11I1lllII("\249\94\171\123\38\67\13\113\171",6)) end;
 
 
+local function ll1lI1II1lIII() 
+local l1lIIIIl=workspace.CurrentCamera;
+return (l1lIIIIl and l1lIIIIl.ViewportSize) or Vector2.new(1280,720) end;
 
 
 
 
-local llIl1ll1l1l1I=((type(writefile) == lI1I1IlII1("\141\183\203\106\65\155\11\239",226)) and (type(readfile) == lI1I1IlII1("\72\216\42\142\180\206\104\165",207))) and (type(isfile) == lI1I1IlII1("\146\26\121\147\23\239\64\104",252));
-lI1llII1I1.CanSave=llIl1ll1l1l1I;
-lI1llII1I1.Folder=lI1I1IlII1("\62\137\100\231\54\208\179\192",135);
-
-local function llII1IllIl1(l11IllIl) 
-if (type(makefolder) == lI1I1IlII1("\150\19\233\112\183\75\50\75",7)) and (type(isfolder) == lI1I1IlII1("\70\195\25\128\103\155\2\123",215)) then 
-local l1lIlIIl1Illl,lIl111l1=pcall(isfolder,l11IllIl);
-if l1lIlIIl1Illl and (not lIl111l1) then 
-pcall(makefolder,l11IllIl) end end end;
 
 
+local llIIlII1Il=((type(writefile) == l1II11I1lllII("\148\153\235\209\9\7\136\65",14)) and (type(readfile) == l1II11I1lllII("\176\245\40\91\37\55\238\236",172))) and (type(isfile) == l1II11I1lllII("\160\170\178\96\112\212\22\177",63));
+lllIIIll11I1l.CanSave=llIIlII1Il;
+lllIIIll11I1l.Folder=l1II11I1lllII("\237\215\153\88\91\53\26\222",187);
+
+local function lIllI1ll11(ll1I1l11I) 
+if (type(makefolder) == l1II11I1lllII("\99\115\209\20\181\35\205\244",82)) and (type(isfolder) == l1II11I1lllII("\243\86\194\39\204\160\216\162",133)) then 
+local l1IlI1I1Il,l1l1l1Il1l1=pcall(isfolder,ll1I1l11I);
+if l1IlI1I1Il and (not l1l1l1Il1l1) then 
+pcall(makefolder,ll1I1l11I) end end end;
 
 
-function lI1llII1I1:WriteJSON(ll11IlIIl11I,l1111Ill) 
-if not llIl1ll1l1l1I then 
+
+
+function lllIIIll11I1l:WriteJSON(l1llll1l,ll11lI1IIl1I) 
+if not llIIlII1Il then 
 return false end;
 
-local lll1I1IlIl=lI1I1IlII1("",211);
-for l11I1I1I in string.gmatch(ll11IlIIl11I,lI1I1IlII1("\11\255\105\229\14\97\20\190",62)) do 
-lll1I1IlIl=((lll1I1IlIl == lI1I1IlII1("",253)) and l11I1I1I) or (lll1I1IlIl .. (lI1I1IlII1("\103",209) .. l11I1I1I));
-llII1IllIl1(lll1I1IlIl) end;
+local lIlllIl1I1I=l1II11I1lllII("",32);
+for l1lIlIIlII in string.gmatch(l1llll1l,l1II11I1lllII("\13\125\1\184\124\129\107\149",114)) do 
+lIlllIl1I1I=((lIlllIl1I1I == l1II11I1lllII("",126)) and l1lIlIIlII) or (lIlllIl1I1I .. (l1II11I1lllII("\169",88) .. l1lIlIIlII));
+lIllI1ll11(lIlllIl1I1I) end;
 
-return pcall(writefile,ll11IlIIl11I,lI1Illl1l1IlI:JSONEncode(l1111Ill)) end;
+return pcall(writefile,l1llll1l,lIIllllIIl111:JSONEncode(ll11lI1IIl1I)) end;
 
 
-function lI1llII1I1:ReadJSON(l1Ill11lllI) 
-if not llIl1ll1l1l1I then 
+function lllIIIll11I1l:ReadJSON(ll1llII1) 
+if not llIIlII1Il then 
 return nil end;
 
-local l1l1lIlIIll1,l111lIl11IIII=pcall(isfile,l1Ill11lllI);
-if (not l1l1lIlIIll1) or (not l111lIl11IIII) then 
+local lIIl1ll11,ll1I1ll1ll1l=pcall(isfile,ll1llII1);
+if (not lIIl1ll11) or (not ll1I1ll1ll1l) then 
 return nil end;
 
-local llIIl1lll,lI1I1Illl=pcall(readfile,l1Ill11lllI);
-if not llIIl1lll then 
+local l1IIl1I1,lI1lIlI1ll=pcall(readfile,ll1llII1);
+if not l1IIl1I1 then 
 return nil end;
 
-local lIIIIIIIIIl1I,l1I1lllI1=pcall(lI1Illl1l1IlI.JSONDecode,lI1Illl1l1IlI,lI1I1Illl);
-return (lIIIIIIIIIl1I and l1I1lllI1) or nil end;
+local l1lIllll1111,l11II11IlI1=pcall(lIIllllIIl111.JSONDecode,lIIllllIIl111,lI1lIlI1ll);
+return (l1lIllll1111 and l11II11IlI1) or nil end;
 
 
 
 
 
 
-local function lIIll1lI1I(l1l1II11lll) 
-llIllIIl1IIl();
+local function lI11lll1Il1(llllI1ll1lll1) 
+ll1Il11l();
 
-local lllIllI11l=lI1llII1I1.Window;
-local ll1ll1llIlII=((l1l1II11lll or (lllIllI11l and (not lllIllI11l._visible))) and l111l111ll) or lI1IllIl11l11;
-local llIIIIl1Il1II={};
-for lIlIIlll,l1lIl11I111 in ipairs(lI1llII1I1._themed) do 
-local llIllIIIl1I,lIIIl111lI,l11llIIIlllI=l1lIl11I111[1],l1lIl11I111[2],l1lIl11I111[3];
-if llIllIIIl1I.Parent then 
-table.insert(llIIIIl1Il1II,l1lIl11I111);
-if ll1ll1llIlII == l111l111ll then 
-llIllIIIl1I[lIIIl111lI]=lI1llII1I1.Theme[l11llIIIlllI] else 
+local ll1IIIIII=lllIIIll11I1l.Window;
+local l11IlllII1I=((llllI1ll1lll1 or (ll1IIIIII and (not ll1IIIIII._visible))) and llI11111l1) or l1lII11llI;
+local ll1111ll1lI1={};
+for l1II1Il1,lIlll1I1IlI in ipairs(lllIIIll11I1l._themed) do 
+local lllI1llllII1l,lllIIIIl1,lIl1III1=lIlll1I1IlI[1],lIlll1I1IlI[2],lIlll1I1IlI[3];
+if lllI1llllII1l.Parent then 
+table.insert(ll1111ll1lI1,lIlll1I1IlI);
+if l11IlllII1I == llI11111l1 then 
+lllI1llllII1l[lllIIIIl1]=lllIIIll11I1l.Theme[lIl1III1] else 
 
-lIIII1II(llIllIIIl1I,ll1ll1llIlII,{[lIIIl111lI]=lI1llII1I1.Theme[l11llIIIlllI]}) end end end;
-
-
+l1I1II1I1I1(lllI1llllII1l,l11IlllII1I,{[lllIIIIl1]=lllIIIll11I1l.Theme[lIl1III1]}) end end end;
 
 
-lI1llII1I1._themed=llIIIIl1Il1II;
-lI1llII1I1._accentThemed=nil;
-local llII1lIl=ColorSequence.new(lI1llII1I1.Theme.Accent,lI1llII1I1.Theme.Accent2);
-local ll1lIllll1={};
-for l1II1l1Il1I,lI1IlII11II1 in ipairs(lI1llII1I1._gradients) do 
-if lI1IlII11II1.Parent then 
-lI1IlII11II1.Color=llII1lIl;
-table.insert(ll1lIllll1,lI1IlII11II1) end end;
 
 
-lI1llII1I1._gradients=ll1lIllll1;
-for llIIIllll,l11lII1I1Ill1 in pairs(lI1llII1I1.Options) do 
-if l11lII1I1Ill1._refresh then 
-l11lII1I1Ill1._refresh(true) end end;
+lllIIIll11I1l._themed=ll1111ll1lI1;
+lllIIIll11I1l._accentThemed=nil;
+local l11IIlII1111l=ColorSequence.new(lllIIIll11I1l.Theme.Accent,lllIIIll11I1l.Theme.Accent2);
+local l111lI1I={};
+for lI1llIIllI11,lII11I1I in ipairs(lllIIIll11I1l._gradients) do 
+if lII11I1I.Parent then 
+lII11I1I.Color=l11IIlII1111l;
+table.insert(l111lI1I,lII11I1I) end end;
 
 
-if lI1llII1I1.Window then 
-lI1llII1I1.Window:_refreshChrome();
-if ll1ll1llIlII ~= l111l111ll then 
+lllIIIll11I1l._gradients=l111lI1I;
+for ll1I1lIl111Il,l1I1l1III in pairs(lllIIIll11I1l.Options) do 
+if l1I1l1III._refresh then 
+l1I1l1III._refresh(true) end end;
+
+
+if lllIIIll11I1l.Window then 
+lllIIIll11I1l.Window:_refreshChrome();
+if l11IlllII1I ~= llI11111l1 then 
 
 task.delay(0.32,function() 
-if lI1llII1I1.Window then 
-lI1llII1I1.Window:_refreshChrome() end end) end end end;
+if lllIIIll11I1l.Window then 
+lllIIIll11I1l.Window:_refreshChrome() end end) end end end;
 
 
 
 
 
 
-function lI1llII1I1:SetTheme(lI1Il1Ill) 
-if not lI1llII1I1.Themes[lI1Il1Ill] then 
+function lllIIIll11I1l:SetTheme(l111I1Il) 
+if not lllIIIll11I1l.Themes[l111I1Il] then 
 return  end;
 
-lI1llII1I1.ThemeName=lI1Il1Ill;
-lI1llII1I1._accentOverride=nil;
-lI1llII1I1._accent2Override=nil;
-lIIll1lI1I() end;
+lllIIIll11I1l.ThemeName=l111I1Il;
+lllIIIll11I1l._accentOverride=nil;
+lllIIIll11I1l._accent2Override=nil;
+lI11lll1Il1() end;
 
 
 
-function lI1llII1I1:SetAccent2(lllIIlI111I1) 
-lI1llII1I1._accent2Override=lllIIlI111I1;
-lIIll1lI1I() end;
+function lllIIIll11I1l:SetAccent2(lIlI1I11l) 
+lllIIIll11I1l._accent2Override=lIlI1I11l;
+lI11lll1Il1() end;
 
 
-function lI1llII1I1:SetDepth(l1IIl1lIl) 
-lI1llII1I1.Depth=l1IIl1lIl;
-lIIll1lI1I() end;
-
-
-
-function lI1llII1I1:SetGlow(l1ll11II) 
-lI1llII1I1.Glow=l1ll11II;
-local llll1llIl11l=lI1llII1I1.Window;
-if llll1llIl11l and llll1llIl11l._glowGradient then 
-local l11II1Il11=math.clamp(1 - ((0.14 * (l1ll11II or 100)) / 100),0.45,1);
-llll1llIl11l._glowGradient.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,l11II1Il11),NumberSequenceKeypoint.new(1,1)}) end end;
+function lllIIIll11I1l:SetDepth(l1111II1I1l) 
+lllIIIll11I1l.Depth=l1111II1I1l;
+lI11lll1Il1() end;
 
 
 
+function lllIIIll11I1l:SetGlow(lI1l1IlIlI1l1) 
+lllIIIll11I1l.Glow=lI1l1IlIlI1l1;
+local lll1I1l1I1II1=lllIIIll11I1l.Window;
+if lll1I1l1I1II1 and lll1I1l1I1II1._glowGradient then 
+local l1I1IlllII=math.clamp(1 - ((0.14 * (lI1l1IlIlI1l1 or 100)) / 100),0.45,1);
+lll1I1l1I1II1._glowGradient.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,l1I1IlllII),NumberSequenceKeypoint.new(1,1)}) end end;
 
 
-function lI1llII1I1:SetAccent(ll11IlIl,lIII1III11) 
-lI1llII1I1._accentOverride=ll11IlIl;
-if not lIII1III11 then 
-lI1llII1I1._accent2Override=nil;
-lIIll1lI1I();
+
+
+
+function lllIIIll11I1l:SetAccent(l1lIII1I1l,ll1Il1II1) 
+lllIIIll11I1l._accentOverride=l1lIII1I1l;
+if not ll1Il1II1 then 
+lllIIIll11I1l._accent2Override=nil;
+lI11lll1Il1();
 return  end;
 
-llIllIIl1IIl();
-local lIll1l1lI=lI1llII1I1.Theme;
-local lIIII1lI1I1ll=ColorSequence.new(lIll1l1lI.Accent,lIll1l1lI.Accent2);
-local l11lIIll11={};
-for lll1I1Il,ll11IIII1I in ipairs(lI1llII1I1._gradients) do 
-if ll11IIII1I.Parent then 
-ll11IIII1I.Color=lIIII1lI1I1ll;
-table.insert(l11lIIll11,ll11IIII1I) end end;
+ll1Il11l();
+local lII111lI=lllIIIll11I1l.Theme;
+local lIIl111l11=ColorSequence.new(lII111lI.Accent,lII111lI.Accent2);
+local llllIlIl={};
+for l1II1I11I1l,llIlI1lll11I1 in ipairs(lllIIIll11I1l._gradients) do 
+if llIlI1lll11I1.Parent then 
+llIlI1lll11I1.Color=lIIl111l11;
+table.insert(llllIlIl,llIlI1lll11I1) end end;
 
 
-lI1llII1I1._gradients=l11lIIll11;
-local lII11I11l1II1=lI1llII1I1._accentThemed;
-if not lII11I11l1II1 then 
-lII11I11l1II1={};
-for l1I11lll1,lIII1II1l1I in ipairs(lI1llII1I1._themed) do 
-if (lIII1II1l1I[3] == lI1I1IlII1("\84\162\67\38\69\168",26)) or (lIII1II1l1I[3] == lI1I1IlII1("\85\44\84\181\45\210\125",28)) then 
-table.insert(lII11I11l1II1,lIII1II1l1I) end end;
+lllIIIll11I1l._gradients=llllIlIl;
+local llIIl1IlI1=lllIIIll11I1l._accentThemed;
+if not llIIl1IlI1 then 
+llIIl1IlI1={};
+for lI1IllllIl,l1l1lII11l in ipairs(lllIIIll11I1l._themed) do 
+if (l1l1lII11l[3] == l1II11I1lllII("\42\200\14\147\96\186",180)) or (l1l1lII11l[3] == l1II11I1lllII("\135\188\191\102\106\201\75",63)) then 
+table.insert(llIIl1IlI1,l1l1lII11l) end end;
 
 
-lI1llII1I1._accentThemed=lII11I11l1II1 end;
+lllIIIll11I1l._accentThemed=llIIl1IlI1 end;
 
-for l11III1IIIl1,l1lIlll1 in ipairs(lII11I11l1II1) do 
-if l1lIlll1[1].Parent then 
-l1lIlll1[1][l1lIlll1[2]]=lIll1l1lI[l1lIlll1[3]] end end;
-
-
-local llIIl1IIll=lI1llII1I1.Window;
-if (llIIl1IIll and llIIl1IIll.ActiveTab) and llIIl1IIll.ActiveTab._glyph then 
-llIIl1IIll.ActiveTab._glyph[llIIl1IIll.ActiveTab._glyphProp]=lIll1l1lI.OnAccent end;
-
-if (llIIl1IIll and llIIl1IIll._settingsButton) and (llIIl1IIll.ActiveTab == llIIl1IIll._settingsTab) then 
-llIIl1IIll._settingsButton.TextColor3=lIll1l1lI.Accent end end;
+for lIIIll1Il1,ll1l11l1ll1lI in ipairs(llIIl1IlI1) do 
+if ll1l11l1ll1lI[1].Parent then 
+ll1l11l1ll1lI[1][ll1l11l1ll1lI[2]]=lII111lI[ll1l11l1ll1lI[3]] end end;
 
 
+local l1I11I11=lllIIIll11I1l.Window;
+if (l1I11I11 and l1I11I11.ActiveTab) and l1I11I11.ActiveTab._glyph then 
+l1I11I11.ActiveTab._glyph[l1I11I11.ActiveTab._glyphProp]=lII111lI.OnAccent end;
 
-
-
-
-
-local lIIllI11l1I={success=l11ll1lll(61,220,151),info=l11ll1lll(90,180,255),warning=l11ll1lll(255,181,71),error=l11ll1lll(255,92,110)};
+if (l1I11I11 and l1I11I11._settingsButton) and (l1I11I11.ActiveTab == l1I11I11._settingsTab) then 
+l1I11I11._settingsButton.TextColor3=lII111lI.Accent end end;
 
 
 
 
 
 
-local llllII1lll={success=lI1I1IlII1("\27\137\161\192\104",225),error=lI1I1IlII1("\121",109),warning=lI1I1IlII1("\192",141),info=lI1I1IlII1("\130",11)};
 
-function lI1llII1I1:Notify(l11IIll1III) 
-if type(l11IIll1III) == lI1I1IlII1("\2\161\139\167\70\178",36) then 
-l11IIll1III={Content=l11IIll1III} end;
+local l1Ill1I111I1={success=l11lll1l11II(61,220,151),info=l11lll1l11II(90,180,255),warning=l11lll1l11II(255,181,71),error=l11lll1l11II(255,92,110)};
 
-l11IIll1III=l11IIll1III or {};
-local lI1lIlIIlI=lI1llII1I1.Window;
-if ((not lI1lIlIIlI) or (not lI1lIlIIlI._notifyHolder)) or ((lI1lIlIIlI.Settings and (lI1lIlIIlI.Settings.notifications == false)) and (not l11IIll1III.Force)) then 
+
+
+
+
+
+local llIIlI11I11l1={success=l1II11I1lllII("\230\238\90\148\42",210),error=l1II11I1lllII("\67",90),warning=l1II11I1lllII("\120",192),info=l1II11I1lllII("\193",151)};
+
+function lllIIIll11I1l:Notify(lI1l1l1I1lII1) 
+if type(lI1l1l1I1lII1) == l1II11I1lllII("\214\210\173\126\207\77",242) then 
+lI1l1l1I1lII1={Content=lI1l1l1I1lII1} end;
+
+lI1l1l1I1lII1=lI1l1l1I1lII1 or {};
+local l1IIl11I11l=lllIIIll11I1l.Window;
+if ((not l1IIl11I11l) or (not l1IIl11I11l._notifyHolder)) or ((l1IIl11I11l.Settings and (l1IIl11I11l.Settings.notifications == false)) and (not lI1l1l1I1lII1.Force)) then 
 return  end;
 
 
-local lIIIll1l11=tostring(l11IIll1III.Title) .. (lI1I1IlII1("\231",9) .. tostring(l11IIll1III.Content));
-local llIllll11IIl=os.clock();
-if (lI1lIlIIlI._lastNotify == lIIIll1l11) and ((llIllll11IIl - (lI1lIlIIlI._lastNotifyAt or 0)) < 1.5) then 
+local lIII111I=tostring(lI1l1l1I1lII1.Title) .. (l1II11I1lllII("\122",124) .. tostring(lI1l1l1I1lII1.Content));
+local lI1IIllIlll1=os.clock();
+if (l1IIl11I11l._lastNotify == lIII111I) and ((lI1IIllIlll1 - (l1IIl11I11l._lastNotifyAt or 0)) < 1.5) then 
 return  end;
 
-lI1lIlIIlI._lastNotify,lI1lIlIIlI._lastNotifyAt=lIIIll1l11,llIllll11IIl;
+l1IIl11I11l._lastNotify,l1IIl11I11l._lastNotifyAt=lIII111I,lI1IIllIlll1;
 
-local l11IlIIllll1={};
-for lIlI111l1lll,l1l1I1Ill in ipairs(lI1lIlIIlI._notifyCards or {}) do 
-if l1l1I1Ill.Parent then 
-table.insert(l11IlIIllll1,l1l1I1Ill) end end;
+local ll1ll1l1I1I1={};
+for l11IlII1Il,l1lI1lllIl in ipairs(l1IIl11I11l._notifyCards or {}) do 
+if l1lI1lllIl.Parent then 
+table.insert(ll1ll1l1I1I1,l1lI1lllIl) end end;
 
 
-while (# l11IlIIllll1) >= 3 do 
-table.remove(l11IlIIllll1,1):Destroy() end;
+while (# ll1ll1l1I1I1) >= 3 do 
+table.remove(ll1ll1l1I1I1,1):Destroy() end;
 
-lI1lIlIIlI._notifyCount=(lI1lIlIIlI._notifyCount or 0) + 1;
+l1IIl11I11l._notifyCount=(l1IIl11I11l._notifyCount or 0) + 1;
 
-if (lI1lIlIIlI._phone and lI1lIlIIlI._visible) and lI1lIlIIlI._banner then 
-lI1lIlIIlI:_phoneBanner(l11IIll1III);
+if (l1IIl11I11l._phone and l1IIl11I11l._visible) and l1IIl11I11l._banner then 
+l1IIl11I11l:_phoneBanner(lI1l1l1I1lII1);
 return  end;
 
-local lII1I11I1ll=l11IIll1III.Type or lI1I1IlII1("\178\220\57\218\53\170\143",173);
-local lIl11lIIII=((lII1I11I1ll == lI1I1IlII1("\199\218\180\83\198\53\156",188)) and lI1llII1I1.Theme.Accent) or (lIIllI11l1I[lII1I11I1ll] or lI1llII1I1.Theme.Accent);
-local lIllIl1IlIlI=lI1lIlIIlI.Settings.notifyPos or lI1I1IlII1("\64\32\71",28);
-local l1IIlII1I=((lIllIl1IlIlI == lI1I1IlII1("\210\20\158\117\120",232)) and UDim2.new(0,40,0,0)) or (((lIllIl1IlIlI == lI1I1IlII1("\146\41\211\71\204\47",39)) and UDim2.new(0,0,0,18)) or UDim2.new(0,0,0,- 18));
+local llI1IlllIIll=lI1l1l1I1lII1.Type or l1II11I1lllII("\198\195\76\132\52\73\161",226);
+local lllIlI1ll1I=((llI1IlllIIll == l1II11I1lllII("\0\125\41\31\27\100\119",107)) and lllIIIll11I1l.Theme.Accent) or (l1Ill1I111I1[llI1IlllIIll] or lllIIIll11I1l.Theme.Accent);
+local l1I1IlII=l1IIl11I11l.Settings.notifyPos or l1II11I1lllII("\231\167\250",171);
+local lIIII1ll11III=((l1I1IlII == l1II11I1lllII("\4\105\161\208\165",44)) and UDim2.new(0,40,0,0)) or (((l1I1IlII == l1II11I1lllII("\194\174\203\160\233\45",153)) and UDim2.new(0,0,0,18)) or UDim2.new(0,0,0,- 18));
 
 
-local lIlI11lI=l11l1lIIll1I(lI1I1IlII1("\106\248\12\137\146\34\131\175\143\24",223),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,Text=lI1I1IlII1("",63),AutoButtonColor=false,LayoutOrder=lI1lIlIIlI._notifyCount,Parent=lI1lIlIIlI._notifyHolder});
-
-
-
-
-
-
-
-
-table.insert(l11IlIIllll1,lIlI11lI);
-lI1lIlIIlI._notifyCards=l11IlIIllll1;
-local lllIl1II1=l11l1lIIll1I(lI1I1IlII1("\119\78\57\198\66\181\40\52\78\240\57",60),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,Position=l1IIlII1I,GroupTransparency=1,Parent=lIlI11lI});
-
-
-
-
-
-
-ll1I1I11II(lllIl1II1,lI1I1IlII1("\247\64\163\200\172\78\240\7\149\182\22\150\169\141\6\130",186),lI1I1IlII1("\9\3\102\194\242\224\107\148\27\5",66));
-lI1I1I11(lllIl1II1,14);
-lIllll1I1(lllIl1II1);
-l1II111l1l1I1(lllIl1II1,12,14,10,0);
-lII111111l1l(lllIl1II1,9);
-
-local l1l11IIlIl1=l11l1lIIll1I(lI1I1IlII1("\23\43\203\68\165",61),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=1,Parent=lllIl1II1});
-local llIl1l1l=l11l1lIIll1I(lI1I1IlII1("\189\160\52\148\160",242),{Size=UDim2.new(0,28,0,28),BackgroundColor3=lIl11lIIII,BackgroundTransparency=0.82,Parent=l1l11IIlIl1});
-lI1I1I11(llIl1l1l,14);
-local ll111I1I=llllII1lll[lII1I11I1ll] or lI1I1IlII1("\71\55\66\195\88",44);
-if l1I1lI1I1[ll111I1I] then 
-l11l1lIIll1I(lI1I1IlII1("\194\218\21\133\102\219\30\204\164\197",117),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.new(0,15,0,15),BackgroundTransparency=1,Image=l1I1lI1I1[ll111I1I],ImageColor3=lIl11lIIII,Parent=llIl1l1l}) else 
+local lIIlIlIll11=llIII1llIl1Il(l1II11I1lllII("\177\54\68\160\74\12\115\40\113\166",245),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,Text=l1II11I1lllII("",200),AutoButtonColor=false,LayoutOrder=l1IIl11I11l._notifyCount,Parent=l1IIl11I11l._notifyHolder});
 
 
 
@@ -808,21 +779,27 @@ l11l1lIIll1I(lI1I1IlII1("\194\218\21\133\102\219\30\204\164\197",117),{AnchorPoi
 
 
 
-
-l11l1lIIll1I(lI1I1IlII1("\212\115\111\247\63\243\175\208\34",119),{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text=ll111I1I,Font=Enum.Font.GothamBlack,TextSize=14,TextColor3=lIl11lIIII,Parent=llIl1l1l}) end;
-
-local lI1IllI1I=(l11IIll1III.Content ~= nil) and (l11IIll1III.Content ~= lI1I1IlII1("",31));
-local lIIllIII11llI=l11l1lIIll1I(lI1I1IlII1("\35\227\17\126\254",106),{Size=UDim2.new(1,- 40,0,0),Position=UDim2.new(0,40,0,(lI1IllI1I and 0) or 6),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,Parent=l1l11IIlIl1});
+table.insert(ll1ll1l1I1I1,lIIlIlIll11);
+l1IIl11I11l._notifyCards=ll1ll1l1I1I1;
+local lI111II11I=llIII1llIl1Il(l1II11I1lllII("\230\114\146\98\169\202\128\238\177\125\114",181),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,Position=lIIII1ll11III,GroupTransparency=1,Parent=lIIlIlIll11});
 
 
 
 
 
 
-lII111111l1l(lIIllIII11llI,2);
-llllIlI1({Parent=lIIllIII11llI,Text=l11IIll1III.Title or (lI1lIlIIlI.Name or lI1I1IlII1("\207\74\74\106\237\23\159\128",212)),Font=Enum.Font.GothamBold,TextSize=13,Size=UDim2.new(1,0,0,16),Order=1});
-if lI1IllI1I then 
-llllIlI1({Parent=lIIllIII11llI,Text=l11IIll1III.Content,TextSize=12,Font=Enum.Font.Gotham,Wrap=true,AutoSize=Enum.AutomaticSize.Y,Size=UDim2.new(1,0,0,0),Color=lI1I1IlII1("\227\83\165\7\230\26\105",71),Order=2}) end;
+lI1IlI1I1III(lI111II11I,l1II11I1lllII("\114\158\147\2\202\25\155\121\174\229\188\251\170\111\136\160",161),l1II11I1lllII("\135\18\191\95\143\235\136\9\80\140",213));
+ll1llIIIl1(lI111II11I,14);
+ll1Illl11llI(lI111II11I);
+lllI1lII11II(lI111II11I,12,14,10,0);
+l1I1lIl111l(lI111II11I,9);
+
+local l11l11l1=llIII1llIl1Il(l1II11I1lllII("\19\145\13\233\29",69),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=1,Parent=lI111II11I});
+local ll1IIIll=llIII1llIl1Il(l1II11I1lllII("\109\59\67\1\255",74),{Size=UDim2.new(0,28,0,28),BackgroundColor3=lllIlI1ll1I,BackgroundTransparency=0.82,Parent=l11l11l1});
+ll1llIIIl1(ll1IIIll,14);
+local lI1lIl11II=llIIlI11I11l1[llI1IlllIIll] or l1II11I1lllII("\104\163\40\181\69",212);
+if lI1l1I1l1l1l1[lI1lIl11II] then 
+llIII1llIl1Il(l1II11I1lllII("\44\190\221\51\237\181\230\190\251\36",117),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.new(0,15,0,15),BackgroundTransparency=1,Image=lI1l1I1l1l1l1[lI1lIl11II],ImageColor3=lllIlI1ll1I,Parent=ll1IIIll}) else 
 
 
 
@@ -832,104 +809,127 @@ llllIlI1({Parent=lIIllIII11llI,Text=l11IIll1III.Content,TextSize=12,Font=Enum.Fo
 
 
 
+llIII1llIl1Il(l1II11I1lllII("\1\51\183\115\253\123\144\79\55",2),{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text=lI1lIl11II,Font=Enum.Font.GothamBlack,TextSize=14,TextColor3=lllIlI1ll1I,Parent=ll1IIIll}) end;
 
-
-local lll1llII1I11=l11l1lIIll1I(lI1I1IlII1("\246\84\166\62\230",71),{Size=UDim2.new(1,0,0,3),BackgroundTransparency=1,LayoutOrder=2,Parent=lllIl1II1});
-local llI1l11Ill1I=l11l1lIIll1I(lI1I1IlII1("\203\200\93\164\8",70),{Size=UDim2.new(1,26,1,0),Position=UDim2.new(0,- 12,0,0),BackgroundColor3=lIl11lIIII,BackgroundTransparency=0.25,BorderSizePixel=0,Parent=lll1llII1I11});
-
-
+local l1lI11lI1=(lI1l1l1I1lII1.Content ~= nil) and (lI1l1l1I1lII1.Content ~= l1II11I1lllII("",101));
+local l11IlIl1II=llIII1llIl1Il(l1II11I1lllII("\244\222\164\159\88",78),{Size=UDim2.new(1,- 40,0,0),Position=UDim2.new(0,40,0,(l1lI11lI1 and 0) or 6),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,Parent=l11l11l1});
 
 
 
 
 
 
-local lIIlI1111IIIl=false;
-local function l1IlIIlIlIIl() 
-if lIIlI1111IIIl or (not lIlI11lI.Parent) then 
+l1I1lIl111l(l11IlIl1II,2);
+lI1I11l1II1Il({Parent=l11IlIl1II,Text=lI1l1l1I1lII1.Title or (l1IIl11I11l.Name or l1II11I1lllII("\173\23\89\152\155\245\218\30",251)),Font=Enum.Font.GothamBold,TextSize=13,Size=UDim2.new(1,0,0,16),Order=1});
+if l1lI11lI1 then 
+lI1I11l1II1Il({Parent=l11IlIl1II,Text=lI1l1l1I1lII1.Content,TextSize=12,Font=Enum.Font.Gotham,Wrap=true,AutoSize=Enum.AutomaticSize.Y,Size=UDim2.new(1,0,0,0),Color=l1II11I1lllII("\175\0\195\67\229\96\160",163),Order=2}) end;
+
+
+
+
+
+
+
+
+
+
+
+local lIIIlII11II1l=llIII1llIl1Il(l1II11I1lllII("\142\82\125\0\110",247),{Size=UDim2.new(1,0,0,3),BackgroundTransparency=1,LayoutOrder=2,Parent=lI111II11I});
+local lIl1Il1I1I=llIII1llIl1Il(l1II11I1lllII("\31\36\248\231\102",192),{Size=UDim2.new(1,26,1,0),Position=UDim2.new(0,- 12,0,0),BackgroundColor3=lllIlI1ll1I,BackgroundTransparency=0.25,BorderSizePixel=0,Parent=lIIIlII11II1l});
+
+
+
+
+
+
+
+
+local l1IIIl1ll=false;
+local function llIllI1ll1ll1() 
+if l1IIIl1ll or (not lIIlIlIll11.Parent) then 
 return  end;
 
-lIIlI1111IIIl=true;
-lIIII1II(lllIl1II1,lI1IllIl11l11,{Position=l1IIlII1I,GroupTransparency=1});
+l1IIIl1ll=true;
+l1I1II1I1I1(lI111II11I,l1lII11llI,{Position=lIIII1ll11III,GroupTransparency=1});
 task.delay(0.3,function() 
-lIlI11lI:Destroy() end) end;
+lIIlIlIll11:Destroy() end) end;
 
 
-lIlI11lI.MouseButton1Click:Connect(l1IlIIlIlIIl);
+lIIlIlIll11.MouseButton1Click:Connect(llIllI1ll1ll1);
 
-lIIII1II(lllIl1II1,lI1IllIl11l11,{Position=UDim2.new(),GroupTransparency=0});
-local lll11111lII=l11IIll1III.Duration or 3.5;
-lIIII1II(llI1l11Ill1I,TweenInfo.new(lll11111lII,Enum.EasingStyle.Linear),{Size=UDim2.new(0,0,1,0)});
-task.delay(lll11111lII,l1IlIIlIlIIl) end;
-
-
-
-
-
-
-local llIII1l1l={};
-llIII1l1l.__index=llIII1l1l;
-local l1llIllI1l={};
-l1llIllI1l.__index=l1llIllI1l;
-local ll11lI11lll={};
-ll11lI11lll.__index=ll11lI11lll;
-
-
-
-lI1llII1I1.IsTouch=lI1llII1I1.IsMobile;
-
-function lI1llII1I1:CreateWindow(llIll1l1I1Ill) 
-llIll1l1I1Ill=llIll1l1I1Ill or {};
-
-
-if (type(llIll1l1I1Ill.Whitelist) == lI1I1IlII1("\92\62\141\191\141",3)) and ((# llIll1l1I1Ill.Whitelist) > 0) then 
-local lII1l11l111l=false;
-for ll1II11IIl11I,l11I1lII1l in ipairs(llIll1l1I1Ill.Whitelist) do 
-if l11I1lII1l == llllll1lI1.UserId then 
-lII1l11l111l=true end end;
-
-
-if not lII1l11l111l then 
-error(lI1I1IlII1("\163\193\112\64\108\235\29\101\142\71\85\105\174\60\223\21\10\106\198\255\204\46\150\8\187\250\151\228\0\132\72\192\182",211),0) end end;
+l1I1II1I1I1(lI111II11I,l1lII11llI,{Position=UDim2.new(),GroupTransparency=0});
+local lIIII1Il11=lI1l1l1I1lII1.Duration or 3.5;
+l1I1II1I1I1(lIl1Il1I1I,TweenInfo.new(lIIII1Il11,Enum.EasingStyle.Linear),{Size=UDim2.new(0,0,1,0)});
+task.delay(lIIII1Il11,llIllI1ll1ll1) end;
 
 
 
 
-local l1111I1I1IIIl=(getgenv and getgenv()) or _G;
-if l1111I1I1IIIl.Nocturne_Unload then 
-pcall(l1111I1I1IIIl.Nocturne_Unload) end;
-
-l1111I1I1IIIl.Nocturne_Unload=function() 
-lI1llII1I1:Unload() end;
 
 
-if llIll1l1I1Ill.Theme and lI1llII1I1.Themes[llIll1l1I1Ill.Theme] then 
-lI1llII1I1.ThemeName=llIll1l1I1Ill.Theme;
-llIllIIl1IIl() end;
+local l11lll111l={};
+l11lll111l.__index=l11lll111l;
+local llIIIIl1IIl1={};
+llIIIIl1IIl1.__index=llIIIIl1IIl1;
+local lllI1III={};
+lllI1III.__index=lllI1III;
 
 
-local lllIIlI111IIl=setmetatable({},llIII1l1l);
-lI1llII1I1.Window=lllIIlI111IIl;
-lllIIlI111IIl.Name=llIll1l1I1Ill.Name or lI1I1IlII1("\14\242\122\137\25\117\1\253",40);
-lllIIlI111IIl.Tag=llIll1l1I1Ill.Tag or lI1I1IlII1("\203\77\190\64\8\101\151\97\154\20\45\79\231",9);
-lllIIlI111IIl.ConfigFolder=lI1llII1I1.Folder .. (lI1I1IlII1("\220",238) .. (llIll1l1I1Ill.ConfigFolder or lI1I1IlII1("\94\148\252\107\131\7\255\116\100",235)));
 
-lllIIlI111IIl._only=((type(llIll1l1I1Ill.OnlyTabs) == lI1I1IlII1("\236\96\70\47\134",1)) and llIll1l1I1Ill.OnlyTabs) or nil;
-lllIIlI111IIl.ToggleKey=llIll1l1I1Ill.ToggleKey or Enum.KeyCode.RightShift;
-lllIIlI111IIl.Tabs={};
-lllIIlI111IIl._index={};
-lllIIlI111IIl._allSections={};
-lllIIlI111IIl._visible=false;
-lllIIlI111IIl.Settings={notifications=true,blur=false,opacity=0.97,scale=1,buttonSide=lI1I1IlII1("\71\159\243\105",235),streamer=false,notifyPos=lI1I1IlII1("\111\133\245",219)};
+lllIIIll11I1l.IsTouch=lllIIIll11I1l.IsMobile;
 
-local lII11Il1I1=lIIl1111Illl();
-local lllIIl1111lI1=math.min(llIll1l1I1Ill.Width or 640,lII11Il1I1.X - 24);
-local ll1lII1l1l1=math.min(llIll1l1I1Ill.Height or 370,lII11Il1I1.Y - 20);
-local l1II111ll=lllIIl1111lI1 < 560;
-local lll1IllI;
-lllIIlI111IIl._railOnly=l1II111ll;
+function lllIIIll11I1l:CreateWindow(ll1I1Illl1l) 
+ll1I1Illl1l=ll1I1Illl1l or {};
 
-local l1Il11III1llI=l11l1lIIll1I(lI1I1IlII1("\231\204\165\85\198\40\168\179\200",188),{Name=lI1Illl1l1IlI:GenerateGUID(false),ResetOnSpawn=false,IgnoreGuiInset=true,ZIndexBehavior=Enum.ZIndexBehavior.Sibling,DisplayOrder=100000});
+
+if (type(ll1I1Illl1l.Whitelist) == l1II11I1lllII("\191\106\239\122\139",20)) and ((# ll1I1Illl1l.Whitelist) > 0) then 
+local lII111II=false;
+for ll1lIl1lIl,lIlI1l111I in ipairs(ll1I1Illl1l.Whitelist) do 
+if lIlI1l111I == lI1l1I1llI1.UserId then 
+lII111II=true end end;
+
+
+if not lII111II then 
+error(l1II11I1lllII("\254\93\147\119\188\204\181\242\187\85\34\207\240\46\59\225\87\246\101\136\60\9\62\95\78\232\224\130\158\182\172\52\171",181),0) end end;
+
+
+
+
+local l1l1l1ll1I=(getgenv and getgenv()) or _G;
+if l1l1l1ll1I.Nocturne_Unload then 
+pcall(l1l1l1ll1I.Nocturne_Unload) end;
+
+l1l1l1ll1I.Nocturne_Unload=function() 
+lllIIIll11I1l:Unload() end;
+
+
+if ll1I1Illl1l.Theme and lllIIIll11I1l.Themes[ll1I1Illl1l.Theme] then 
+lllIIIll11I1l.ThemeName=ll1I1Illl1l.Theme;
+ll1Il11l() end;
+
+
+local lI1llll11=setmetatable({},l11lll111l);
+lllIIIll11I1l.Window=lI1llll11;
+lI1llll11.Name=ll1I1Illl1l.Name or l1II11I1lllII("\85\214\177\232\63\54\115\127",122);
+lI1llll11.Tag=ll1I1Illl1l.Tag or l1II11I1lllII("\67\58\99\138\159\227\225\75\94\192\8\187\36",11);
+lI1llll11.ConfigFolder=lllIIIll11I1l.Folder .. (l1II11I1lllII("\246",64) .. (ll1I1Illl1l.ConfigFolder or l1II11I1lllII("\135\162\204\164\120\124\244\46\165",46)));
+
+lI1llll11._only=((type(ll1I1Illl1l.OnlyTabs) == l1II11I1lllII("\172\81\142\241\126",231)) and ll1I1Illl1l.OnlyTabs) or nil;
+lI1llll11.ToggleKey=ll1I1Illl1l.ToggleKey or Enum.KeyCode.RightShift;
+lI1llll11.Tabs={};
+lI1llll11._index={};
+lI1llll11._allSections={};
+lI1llll11._visible=false;
+lI1llll11.Settings={notifications=true,blur=false,opacity=0.97,scale=1,buttonSide=l1II11I1lllII("\220\148\233\144",137),streamer=false,notifyPos=l1II11I1lllII("\132\112\96",65)};
+
+local l1lll1IlII=ll1lI1II1lIII();
+local lIIl11l1I=math.min(ll1I1Illl1l.Width or 640,l1lll1IlII.X - 24);
+local llI1IIll=math.min(ll1I1Illl1l.Height or 370,l1lll1IlII.Y - 20);
+local l1I111l11l=lIIl11l1I < 560;
+local l1l1l1IlII;
+lI1llll11._railOnly=l1I111l11l;
+
+local lIIl11lI11Il=llIII1llIl1Il(l1II11I1lllII("\24\74\48\105\223\218\138\191\92",42),{Name=lIIllllIIl111:GenerateGUID(false),ResetOnSpawn=false,IgnoreGuiInset=true,ZIndexBehavior=Enum.ZIndexBehavior.Sibling,DisplayOrder=100000});
 
 
 
@@ -940,15 +940,15 @@ local l1Il11III1llI=l11l1lIIll1I(lI1I1IlII1("\231\204\165\85\198\40\168\179\200"
 
 pcall(function() 
 if syn and syn.protect_gui then 
-syn.protect_gui(l1Il11III1llI) end end);
+syn.protect_gui(lIIl11lI11Il) end end);
 
 
-l1Il11III1llI.Parent=lIIII1Il();
-lllIIlI111IIl.Gui=l1Il11III1llI;
-lI1llII1I1.Gui=l1Il11III1llI;
+lIIl11lI11Il.Parent=lI111I1IIll();
+lI1llll11.Gui=lIIl11lI11Il;
+lllIIIll11I1l.Gui=lIIl11lI11Il;
 
 
-local lI111l1l1l=l11l1lIIll1I(lI1I1IlII1("\168\111\249\248\152\62\54\68\207\40\169",144),{Name=lI1I1IlII1("\227\198\185\84\204\49",188),AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.new(0,lllIIl1111lI1,0,ll1lII1l1l1),GroupTransparency=1,Visible=false,BackgroundTransparency=1 - lllIIlI111IIl.Settings.opacity,Parent=l1Il11III1llI});
+local lllI1l1IlIll=llIII1llIl1Il(l1II11I1lllII("\86\194\66\178\89\58\112\62\97\205\194",5),{Name=l1II11I1lllII("\210\239\81\147\46\189",210),AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.new(0,lIIl11l1I,0,llI1IIll),GroupTransparency=1,Visible=false,BackgroundTransparency=1 - lI1llll11.Settings.opacity,Parent=lIIl11lI11Il});
 
 
 
@@ -958,20 +958,20 @@ local lI111l1l1l=l11l1lIIll1I(lI1I1IlII1("\168\111\249\248\152\62\54\68\207\40\1
 
 
 
-ll1I1I11II(lI111l1l1l,lI1I1IlII1("\12\172\71\166\135\245\72\94\126\226\36\156\143\109\15\54",175),lI1I1IlII1("\217\211\150\50\2\48\187\36\171\85",146));
-lI1I1I11(lI111l1l1l,16);
-lllIIlI111IIl._mainStroke=lIllll1I1(lI111l1l1l);
-lllIIlI111IIl.Main=lI111l1l1l;
+lI1IlI1I1III(lllI1l1IlIll,l1II11I1lllII("\164\241\53\35\70\92\254\231\101\175\14\185\66\129\237\46",156),l1II11I1lllII("\160\189\214\201\10\108\248\42\151\6",30));
+ll1llIIIl1(lllI1l1IlIll,16);
+lI1llll11._mainStroke=ll1Illl11llI(lllI1l1IlIll);
+lI1llll11.Main=lllI1l1IlIll;
 
-local ll1lIl11IlIll=l11l1lIIll1I(lI1I1IlII1("\182\20\230\126\166",7),{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.new(1,1,1),BorderSizePixel=0,Visible=false,Parent=lI111l1l1l});
+local l11IllII1lI=llIII1llIl1Il(l1II11I1lllII("\40\234\243\134\141",93),{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.new(1,1,1),BorderSizePixel=0,Visible=false,Parent=lllI1l1IlIll});
 
 
 
 
 
 
-lI1I1I11(ll1lIl11IlIll,16);
-l11l1lIIll1I(lI1I1IlII1("\49\86\32\18\146\114\246\211\159\33",108),{Rotation=35,Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0.86),NumberSequenceKeypoint.new(0.35,0.95),NumberSequenceKeypoint.new(1,1)}),Parent=ll1lIl11IlIll});
+ll1llIIIl1(l11IllII1lI,16);
+llIII1llIl1Il(l1II11I1lllII("\133\86\87\251\44\175\61\201\14\149",65),{Rotation=35,Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0.86),NumberSequenceKeypoint.new(0.35,0.95),NumberSequenceKeypoint.new(1,1)}),Parent=l11IllII1lI});
 
 
 
@@ -980,40 +980,40 @@ l11l1lIIll1I(lI1I1IlII1("\49\86\32\18\146\114\246\211\159\33",108),{Rotation=35,
 
 
 
-lllIIlI111IIl._sheen=ll1lIl11IlIll;
-lllIIlI111IIl._scale=l11l1lIIll1I(lI1I1IlII1("\225\230\132\83\194\42\138",188),{Parent=lI111l1l1l});
+lI1llll11._sheen=l11IllII1lI;
+lI1llll11._scale=llIII1llIl1Il(l1II11I1lllII("\55\21\102\65\140\242\114",158),{Parent=lllI1l1IlIll});
 
 
-local l1IlIlI1llI1I=l11l1lIIll1I(lI1I1IlII1("\183\203\43\164\69",157),{Size=UDim2.new(1,0,0,120),BackgroundColor3=Color3.new(1,1,1),BorderSizePixel=0,Parent=lI111l1l1l});
+local l111IlI1l111=llIII1llIl1Il(l1II11I1lllII("\127\68\152\135\6",160),{Size=UDim2.new(1,0,0,120),BackgroundColor3=Color3.new(1,1,1),BorderSizePixel=0,Parent=lllI1l1IlIll});
 
 
 
 
 
 
-local l1llIIl1l=ll11llIlllI(l1IlIlI1llI1I,90);
-l1llIIl1l.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0.86),NumberSequenceKeypoint.new(1,1)});
+local l1ll1I11I1I=l1IIII1ll(l111IlI1l111,90);
+l1ll1I11I1I.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0.86),NumberSequenceKeypoint.new(1,1)});
 
 
 
-lllIIlI111IIl._glowGradient=l1llIIl1l;
+lI1llll11._glowGradient=l1ll1I11I1I;
 
 
 
-lll1IllI=(l1II111ll and 64) or 152;
-local lI1IlllllIlI1=l11l1lIIll1I(lI1I1IlII1("\155\152\45\212\88",22),{Size=UDim2.new(0,lll1IllI,1,0),BorderSizePixel=0,BackgroundTransparency=0.15,ClipsDescendants=true,Parent=lI111l1l1l});
+l1l1l1IlII=(l1I111l11l and 64) or 152;
+local l1I1I11llll=llIII1llIl1Il(l1II11I1lllII("\149\218\139\113\123",203),{Size=UDim2.new(0,l1l1l1IlII,1,0),BorderSizePixel=0,BackgroundTransparency=0.15,ClipsDescendants=true,Parent=lllI1l1IlIll});
 
 
 
 
 
 
-ll1I1I11II(lI1IlllllIlI1,lI1I1IlII1("\167\112\147\248\124\158\0\247\69\102\38\166\153\221\86\242",234),lI1I1IlII1("\50\172\237\219\90\164\35",52));
-lI1I1I11(lI1IlllllIlI1,16);
-ll1I1I11II(l11l1lIIll1I(lI1I1IlII1("\133\118\246\7\150",222),{Size=UDim2.new(0,1,1,0),Position=UDim2.new(1,- 1,0,0),BorderSizePixel=0,Parent=lI1IlllllIlI1}),lI1I1IlII1("\225\69\212\33\180\184\210\100\83\110\47\246\113\150\90\120",190),lI1I1IlII1("\91\11\189\156\163\75",35));
+lI1IlI1I1III(l1I1I11llll,l1II11I1lllII("\73\170\46\189\73\156\240\104\24\68\165\183\221\209\19\81",212),l1II11I1lllII("\177\181\209\199\15\127\229",30));
+ll1llIIIl1(l1I1I11llll,16);
+lI1IlI1I1III(llIII1llIl1Il(l1II11I1lllII("\122\199\0\186\37",99),{Size=UDim2.new(0,1,1,0),Position=UDim2.new(1,- 1,0,0),BorderSizePixel=0,Parent=l1I1I11llll}),l1II11I1lllII("\241\169\233\87\89\37\43\254\210\81\162\56\172\183\102\70",171),l1II11I1lllII("\189\108\96\4\3\50",221));
 
-for llII1l1IIl1,lIIIlII11I1lI in ipairs({{- 40,0.62,3},{- 10,0.78,2},{25,0.86,1}}) do 
-local lI11lIIlII=l11l1lIIll1I(lI1I1IlII1("\198\15\152\112\105",232),{AnchorPoint=Vector2.new(0.5,0.5),Size=UDim2.new(0,260,0,lIIIlII11I1lI[3]),Position=UDim2.new(0,lIIIlII11I1lI[1] + 40,1,(- 60) - (llII1l1IIl1 * 26)),Rotation=- 58,BorderSizePixel=0,BackgroundColor3=Color3.new(1,1,1),Parent=lI1IlllllIlI1});
+for llllI1ll1I1,llll1l1l1l1ll in ipairs({{- 40,0.62,3},{- 10,0.78,2},{25,0.86,1}}) do 
+local lllIlllI=llIII1llIl1Il(l1II11I1lllII("\111\84\136\247\118",176),{AnchorPoint=Vector2.new(0.5,0.5),Size=UDim2.new(0,260,0,llll1l1l1l1ll[3]),Position=UDim2.new(0,llll1l1l1l1ll[1] + 40,1,(- 60) - (llllI1ll1I1 * 26)),Rotation=- 58,BorderSizePixel=0,BackgroundColor3=Color3.new(1,1,1),Parent=l1I1I11llll});
 
 
 
@@ -1022,8 +1022,8 @@ local lI11lIIlII=l11l1lIIll1I(lI1I1IlII1("\198\15\152\112\105",232),{AnchorPoint
 
 
 
-local lIIII1111IIIl=ll11llIlllI(lI11lIIlII,0);
-lIIII1111IIIl.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(0.5,lIIIlII11I1lI[2]),NumberSequenceKeypoint.new(1,1)}) end;
+local lIII1l11II=l1IIII1ll(lllIlllI,0);
+lIII1l11II.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(0.5,llll1l1l1l1ll[2]),NumberSequenceKeypoint.new(1,1)}) end;
 
 
 
@@ -1031,17 +1031,17 @@ lIIII1111IIIl.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1),N
 
 
 
-local lIIIIl1I1l1I=l11l1lIIll1I(lI1I1IlII1("\14\77\238\222\237",99),{Size=UDim2.new(1,0,0,(l1II111ll and 64) or 78),BackgroundTransparency=1,Parent=lI1IlllllIlI1});
-local l1lIlllIII=l11l1lIIll1I(lI1I1IlII1("\34\109\6\13\150",108),{Size=UDim2.new(0,36,0,36),Position=(l1II111ll and UDim2.new(0.5,- 18,0,14)) or UDim2.new(0,14,0,18),BackgroundColor3=Color3.new(1,1,1),Rotation=- 6,Parent=lIIIIl1I1l1I});
+local lIIII1l11=llIII1llIl1Il(l1II11I1lllII("\221\41\156\11\219",68),{Size=UDim2.new(1,0,0,(l1I111l11l and 64) or 78),BackgroundTransparency=1,Parent=l1I1I11llll});
+local l1IlIIl1=llIII1llIl1Il(l1II11I1lllII("\128\130\87\69\36",188),{Size=UDim2.new(0,36,0,36),Position=(l1I111l11l and UDim2.new(0.5,- 18,0,14)) or UDim2.new(0,14,0,18),BackgroundColor3=Color3.new(1,1,1),Rotation=- 6,Parent=lIIII1l11});
 
 
 
 
 
 
-lI1I1I11(l1lIlllIII,10);
-ll11llIlllI(l1lIlllIII,45);
-llllIlI1({Parent=l1lIlllIII,Text=llIll1l1I1Ill.Logo or string.sub(lllIIlI111IIl.Name,1,1),Font=Enum.Font.GothamBlack,TextSize=20,Align=Enum.TextXAlignment.Center,Size=UDim2.new(1,0,1,0),Color=lI1I1IlII1("\36\44\100\234\214\23\138\117",98)}).Rotation=6;
+ll1llIIIl1(l1IlIIl1,10);
+l1IIII1ll(l1IlIIl1,45);
+lI1I11l1II1Il({Parent=l1IlIIl1,Text=ll1I1Illl1l.Logo or string.sub(lI1llll11.Name,1,1),Font=Enum.Font.GothamBlack,TextSize=20,Align=Enum.TextXAlignment.Center,Size=UDim2.new(1,0,1,0),Color=l1II11I1lllII("\154\13\173\103\155\236\153\248",197)}).Rotation=6;
 
 
 
@@ -1050,23 +1050,23 @@ llllIlI1({Parent=l1lIlllIII,Text=llIll1l1I1Ill.Logo or string.sub(lllIIlI111IIl.
 
 
 
-local lll1llll1=l11l1lIIll1I(lI1I1IlII1("\199\155\123\20\245",237),{Size=UDim2.new(1,- 60,0,40),Position=UDim2.new(0,58,0,16),BackgroundTransparency=1,Visible=not l1II111ll,Parent=lIIIIl1I1l1I});
+local lIII111II=llIII1llIl1Il(l1II11I1lllII("\64\194\23\5\100",124),{Size=UDim2.new(1,- 60,0,40),Position=UDim2.new(0,58,0,16),BackgroundTransparency=1,Visible=not l1I111l11l,Parent=lIIII1l11});
 
 
 
 
 
 
-local llI1lI11II11=llllIlI1({Parent=lll1llll1,Text=string.upper(lllIIlI111IIl.Name),Font=Enum.Font.GothamBlack,TextSize=15,Position=UDim2.new(0,0,0,2),Size=UDim2.new(1,0,0,20)});
-llI1lI11II11.TextScaled=true;
-l11l1lIIll1I(lI1I1IlII1("\14\150\99\179\241\133\65\232\226\100\103\44\141\156\168\40\202\38\201\50",201),{MaxTextSize=15,Parent=llI1lI11II11});
-llllIlI1({Parent=lll1llll1,Text=lllIIlI111IIl.Tag,Font=Enum.Font.GothamBold,TextSize=8,Position=UDim2.new(0,0,0,24),Size=UDim2.new(1,0,0,12),Color=lI1I1IlII1("\137\220\108\86\102\26",227)});
-lIlI1IIlllIII(lIIIIl1I1l1I,lI111l1l1l,function() 
-lllIIlI111IIl:_clampToScreen() end);
+local lI11I1ll=lI1I11l1II1Il({Parent=lIII111II,Text=string.upper(lI1llll11.Name),Font=Enum.Font.GothamBlack,TextSize=15,Position=UDim2.new(0,0,0,2),Size=UDim2.new(1,0,0,20)});
+lI11I1ll.TextScaled=true;
+llIII1llIl1Il(l1II11I1lllII("\108\235\46\215\171\213\233\157\72\73\6\29\211\221\83\157\200\91\164\118",150),{MaxTextSize=15,Parent=lI11I1ll});
+lI1I11l1II1Il({Parent=lIII111II,Text=lI1llll11.Tag,Font=Enum.Font.GothamBold,TextSize=8,Position=UDim2.new(0,0,0,24),Size=UDim2.new(1,0,0,12),Color=l1II11I1lllII("\157\54\226\82\206\12",131)});
+l11IIlI1l1l1l(lIIII1l11,lllI1l1IlIll,function() 
+lI1llll11:_clampToScreen() end);
 
 
-local lI1III1l=(l1II111ll and 0) or 46;
-local l1IlI1I111Il=l11l1lIIll1I(lI1I1IlII1("\243\62\171\82\128\235\134\118\28\216\117\95\36\184",200),{Size=UDim2.new(1,- 1,1,- ((lIIIIl1I1l1I.Size.Y.Offset + lI1III1l) + 6)),Position=UDim2.new(0,0,0,lIIIIl1I1l1I.Size.Y.Offset),BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=0,AutomaticCanvasSize=Enum.AutomaticSize.Y,CanvasSize=UDim2.new(),Parent=lI1IlllllIlI1});
+local ll1Il1IlIllII=(l1I111l11l and 0) or 46;
+local lIlIll1IlI=llIII1llIl1Il(l1II11I1lllII("\112\91\8\195\194\171\157\85\75\227\227\70\221\45",59),{Size=UDim2.new(1,- 1,1,- ((lIIII1l11.Size.Y.Offset + ll1Il1IlIllII) + 6)),Position=UDim2.new(0,0,0,lIIII1l11.Size.Y.Offset),BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=0,AutomaticCanvasSize=Enum.AutomaticSize.Y,CanvasSize=UDim2.new(),Parent=l1I1I11llll});
 
 
 
@@ -1076,41 +1076,41 @@ local l1IlI1I111Il=l11l1lIIll1I(lI1I1IlII1("\243\62\171\82\128\235\134\118\28\21
 
 
 
-lII111111l1l(l1IlI1I111Il,5);
-l1II111l1l1I1(l1IlI1I111Il,10,10,4,8);
-lllIIlI111IIl._tabList=l1IlI1I111Il;
+l1I1lIl111l(lIlIll1IlI,5);
+lllI1lII11II(lIlIll1IlI,10,10,4,8);
+lI1llll11._tabList=lIlIll1IlI;
 
 
-if not l1II111ll then 
-local l1IIlIIl=l11l1lIIll1I(lI1I1IlII1("\83\179\65\46\78",26),{Size=UDim2.new(1,- 20,0,36),Position=UDim2.new(0,10,1,- 44),Parent=lI1IlllllIlI1});
+if not l1I111l11l then 
+local lll11I11I111=llIII1llIl1Il(l1II11I1lllII("\221\107\19\81\143",250),{Size=UDim2.new(1,- 20,0,36),Position=UDim2.new(0,10,1,- 44),Parent=l1I1I11llll});
 
 
 
 
-ll1I1I11II(l1IIlIIl,lI1I1IlII1("\210\12\106\134\123\5\80\189\37\202\116\1\117\194\227\165",248),lI1I1IlII1("\87\19\231\120\68",255));
-lI1I1I11(l1IIlIIl,10);
-lIllll1I1(l1IIlIIl);
-local llIlIl1lIIl1l=l11l1lIIll1I(lI1I1IlII1("\235\232\125\132\232",102),{Size=UDim2.new(0,8,0,8),Position=UDim2.new(0,12,0.5,- 4),BackgroundColor3=Color3.new(1,1,1),Parent=l1IIlIIl});
-lI1I1I11(llIlIl1lIIl1l,4);
-ll11llIlllI(llIlIl1lIIl1l);
-lllIIlI111IIl._statusText=llllIlI1({Parent=l1IIlIIl,Text=lI1I1IlII1("\250\186\14\55\17\224",131),Font=Enum.Font.GothamMedium,TextSize=11,Color=lI1I1IlII1("\56\122\133\82\28\121\182",249),Position=UDim2.new(0,28,0,0),Size=UDim2.new(1,- 36,1,0)});
-local l1III1Il11III=l11l1lIIll1I(lI1I1IlII1("\163\99\145\254\126",234),{Size=UDim2.new(0,7,0,7),Position=UDim2.new(1,- 6,0,- 2),BackgroundColor3=Color3.new(1,1,1),Parent=l1IIlIIl});
-lI1I1I11(l1III1Il11III,4);
-ll11llIlllI(l1III1Il11III) end;
+lI1IlI1I1III(lll11I11I111,l1II11I1lllII("\145\201\137\119\121\5\11\222\50\177\66\216\76\151\70\102",203),l1II11I1lllII("\33\238\15\104\31",87));
+ll1llIIIl1(lll11I11I111,10);
+ll1Illl11llI(lll11I11I111);
+local l11III111=llIII1llIl1Il(l1II11I1lllII("\243\113\237\9\189",165),{Size=UDim2.new(0,8,0,8),Position=UDim2.new(0,12,0.5,- 4),BackgroundColor3=Color3.new(1,1,1),Parent=lll11I11I111});
+ll1llIIIl1(l11III111,4);
+l1IIII1ll(l11III111);
+lI1llll11._statusText=lI1I11l1II1Il({Parent=lll11I11I111,Text=l1II11I1lllII("\140\109\99\255\225\105",237),Font=Enum.Font.GothamMedium,TextSize=11,Color=l1II11I1lllII("\93\205\208\159\173\79\76",61),Position=UDim2.new(0,28,0,0),Size=UDim2.new(1,- 36,1,0)});
+local lIIIllIl1I=llIII1llIl1Il(l1II11I1lllII("\157\171\211\145\79",186),{Size=UDim2.new(0,7,0,7),Position=UDim2.new(1,- 6,0,- 2),BackgroundColor3=Color3.new(1,1,1),Parent=lll11I11I111});
+ll1llIIIl1(lIIIllIl1I,4);
+l1IIII1ll(lIIIllIl1I) end;
 
 
 
-local l11111I1=l11l1lIIll1I(lI1I1IlII1("\45\48\68\228\208",98),{Size=UDim2.new(1,- lll1IllI,0,56),Position=UDim2.new(0,lll1IllI,0,0),BackgroundTransparency=1,Parent=lI111l1l1l});
-local l1l1I1I11lI1l=l11l1lIIll1I(lI1I1IlII1("\163\99\145\254\126",234),{Size=UDim2.new(1,- 110,0,38),Position=UDim2.new(0,14,0.5,- 17),Parent=l11111I1});
+local l1III11lI1l11=llIII1llIl1Il(l1II11I1lllII("\222\2\205\176\190",167),{Size=UDim2.new(1,- l1l1l1IlII,0,56),Position=UDim2.new(0,l1l1l1IlII,0,0),BackgroundTransparency=1,Parent=lllI1l1IlIll});
+local lllI1IIIIlI1=llIII1llIl1Il(l1II11I1lllII("\83\209\77\169\93",5),{Size=UDim2.new(1,- 110,0,38),Position=UDim2.new(0,14,0.5,- 17),Parent=l1III11lI1l11});
 
 
 
 
-ll1I1I11II(l1l1I1I11lI1l,lI1I1IlII1("\202\112\87\24\180\141\163\95\181\59\244\57\101\30\224\50",17),lI1I1IlII1("\205\145\244\37\167",140));
-lI1I1I11(l1l1I1I11lI1l,19);
-lIllll1I1(l1l1I1I11lI1l);
-llI1lll1I1(l1l1I1I11lI1l,lI1I1IlII1("\184\135\228\91\118\122",194),14,lI1I1IlII1("\155\202\109\103\109\22\235",227)).Position=UDim2.new(0,14,0.5,- 10);
-local lllII1l1Il1I=l11l1lIIll1I(lI1I1IlII1("\36\232\81\185\126\56\39",24),{Size=UDim2.new(1,- 50,1,0),Position=UDim2.new(0,40,0,0),BackgroundTransparency=1,Text=lI1I1IlII1("",224),PlaceholderText=lI1I1IlII1("\51\147\86\209\48\218",151),Font=Enum.Font.Gotham,TextSize=13,TextXAlignment=Enum.TextXAlignment.Left,ClearTextOnFocus=false,Parent=l1l1I1I11lI1l});
+lI1IlI1I1III(lllI1IIIIlI1,l1II11I1lllII("\116\1\197\243\150\140\78\87\53\255\126\201\18\209\189\158",76),l1II11I1lllII("\32\8\218\63\167",240));
+ll1llIIIl1(lllI1IIIIlI1,19);
+ll1Illl11llI(lllI1IIIIlI1);
+lllIl1I1IIIl1(lllI1IIIIlI1,l1II11I1lllII("\240\189\251\62\45\79",155),14,l1II11I1lllII("\168\204\176\200\47\60\41",154)).Position=UDim2.new(0,14,0.5,- 10);
+local ll1II11lI=llIII1llIl1Il(l1II11I1lllII("\93\99\177\142\49\204\109",144),{Size=UDim2.new(1,- 50,1,0),Position=UDim2.new(0,40,0,0),BackgroundTransparency=1,Text=l1II11I1lllII("",163),PlaceholderText=l1II11I1lllII("\70\115\238\53\146\50",66),Font=Enum.Font.Gotham,TextSize=13,TextXAlignment=Enum.TextXAlignment.Left,ClearTextOnFocus=false,Parent=lllI1IIIIlI1});
 
 
 
@@ -1122,13 +1122,13 @@ local lllII1l1Il1I=l11l1lIIll1I(lI1I1IlII1("\36\232\81\185\126\56\39",24),{Size=
 
 
 
-ll1I1I11II(lllII1l1Il1I,lI1I1IlII1("\197\80\97\90\203\26\141\122\134\92",196),lI1I1IlII1("\159\146\204\86",53));
-ll1I1I11II(lllII1l1Il1I,lI1I1IlII1("\11\179\86\181\236\153\125\237\252\100\86\0\140\131\179\40\152",201),lI1I1IlII1("\189\120\221\40\216",152));
-lllIIlI111IIl._search=lllII1l1Il1I;
-lllIIlI111IIl._searchBox=l1l1I1I11lI1l;
+lI1IlI1I1III(ll1II11lI,l1II11I1lllII("\109\199\2\198\144\206\214\155\64\31",150),l1II11I1lllII("\18\21\206\220",60));
+lI1IlI1I1III(ll1II11lI,l1II11I1lllII("\59\199\12\149\107\166\208\145\242\165\116\187\254\242\46\48\200",180),l1II11I1lllII("\164\7\254\39\103",70));
+lI1llll11._search=ll1II11lI;
+lI1llll11._searchBox=lllI1IIIIlI1;
 
-local function l11ll1111IlI1(l1111IIlI1,l1II1IlIII,ll1IllI1,llll1IIIlIllI) 
-local l1l1lIlI1=l11l1lIIll1I(lI1I1IlII1("\53\160\241\202\122\176\37\241\11\113",52),{Size=UDim2.new(0,40,0,40),Position=UDim2.new(1,l1II1IlIII,0.5,- 18),BackgroundTransparency=1,Text=l1111IIlI1,Font=Enum.Font.GothamBold,TextSize=18,AutoButtonColor=false,Parent=l11111I1});
+local function l1IIl11ll1l(l11l11I111ll,l1I1Il1l1I,lI1I1IIll,lI1l11I1l) 
+local ll1lllI11lI11=llIII1llIl1Il(l1II11I1lllII("\8\176\121\195\98\141\64\33\76\86",3),{Size=UDim2.new(0,40,0,40),Position=UDim2.new(1,l1I1Il1l1I,0.5,- 18),BackgroundTransparency=1,Text=l11l11I111ll,Font=Enum.Font.GothamBold,TextSize=18,AutoButtonColor=false,Parent=l1III11lI1l11});
 
 
 
@@ -1138,42 +1138,42 @@ local l1l1lIlI1=l11l1lIIll1I(lI1I1IlII1("\53\160\241\202\122\176\37\241\11\113",
 
 
 
-ll1I1I11II(l1l1lIlI1,lI1I1IlII1("\63\43\207\50\186\75\135\254\157\112\196\245\111\85\63\210",182),lI1I1IlII1("\109\232\6\155\177\52\146\147\143\0\210\81",223));
-ll1I1I11II(l1l1lIlI1,lI1I1IlII1("\181\236\2\173\115\214\240\132\73\52",141),lI1I1IlII1("\59\106\205\199\205\118\139",67));
-lI1I1I11(l1l1lIlI1,10);
-l1l1lIlI1.MouseEnter:Connect(function() 
-lIIII1II(l1l1lIlI1,lIlI1l11l1,{BackgroundTransparency=0}) end);
+lI1IlI1I1III(ll1lllI11lI11,l1II11I1lllII("\81\9\73\183\185\197\203\30\114\241\2\152\12\215\6\38",11),l1II11I1lllII("\51\148\237\146\199\3\63\123\79\153\133\107",121));
+lI1IlI1I1III(ll1lllI11lI11,l1II11I1lllII("\230\201\189\134\126\65\203\0\91\129",78),l1II11I1lllII("\152\220\160\216\95\76\57",170));
+ll1llIIIl1(ll1lllI11lI11,10);
+ll1lllI11lI11.MouseEnter:Connect(function() 
+l1I1II1I1I1(ll1lllI11lI11,ll11IIII11I1l,{BackgroundTransparency=0}) end);
 
-l1l1lIlI1.MouseLeave:Connect(function() 
-lIIII1II(l1l1lIlI1,lIlI1l11l1,{BackgroundTransparency=1}) end);
+ll1lllI11lI11.MouseLeave:Connect(function() 
+l1I1II1I1I1(ll1lllI11lI11,ll11IIII11I1l,{BackgroundTransparency=1}) end);
 
-l1l1lIlI1.MouseButton1Click:Connect(ll1IllI1);
-l1l1lIlI1.Name=llll1IIIlIllI;
-return l1l1lIlI1 end;
+ll1lllI11lI11.MouseButton1Click:Connect(lI1I1IIll);
+ll1lllI11lI11.Name=lI1l11I1l;
+return ll1lllI11lI11 end;
 
-l11ll1111IlI1(lI1I1IlII1("\185\242\166",82),- 88,function() 
-lllIIlI111IIl:SetVisible(false) end,lI1I1IlII1("\172\44\103\87\213\44\171\96",180));
+l1IIl11ll1l(l1II11I1lllII("\208\172\214",206),- 88,function() 
+lI1llll11:SetVisible(false) end,l1II11I1lllII("\102\32\76\5\247\253\151\143",74));
 
-l11ll1111IlI1(lI1I1IlII1("\119\56",188),- 46,function() 
-lllIIlI111IIl:Confirm(lI1I1IlII1("\108\212\231\231\65\112\85\170\15\151\114\214\46\68\187\94",177),lI1I1IlII1("\239\43\181\144\250\61\68\112\245\31\112\205\122\18\94\188\62\220\82\78\118\203\247\182\97\147\29\189\254\130\226\23\173\91\212\190\157\85\100\6\221\40\135\120\210",192),lI1I1IlII1("\252\170\44\23\42\177\86",147),function() 
-lI1llII1I1:Unload() end) end,lI1I1IlII1("\16\106\4\228\113\137\246",92));
+l1IIl11ll1l(l1II11I1lllII("\69\136",127),- 46,function() 
+lI1llll11:Confirm(l1II11I1lllII("\93\115\170\190\49\220\124\174\18\206\194\245\233\189\87\47",128),l1II11I1lllII("\33\3\157\73\226\90\247\60\94\11\107\124\236\225\124\110\176\180\26\151\110\236\4\250\202\167\198\204\104\113\0\5\35\51\188\39\197\114\151\10\54\60\92\9\132",34),l1II11I1lllII("\63\92\33\104\184\171\164",26),function() 
+lllIIIll11I1l:Unload() end) end,l1II11I1lllII("\2\58\47\247\246\82\128",191));
 
 
 
-lIlI1IIlllIII(l11111I1,lI111l1l1l,function() 
-lllIIlI111IIl:_clampToScreen() end);
+l11IIlI1l1l1l(l1III11lI1l11,lllI1l1IlIll,function() 
+lI1llll11:_clampToScreen() end);
 
 
 
-local lII1II111I1=l11l1lIIll1I(lI1I1IlII1("\53\230\102\119\230",110),{Size=UDim2.new(1,- lll1IllI,1,- 56),Position=UDim2.new(0,lll1IllI,0,56),BackgroundTransparency=1,Parent=lI111l1l1l});
+local ll1lll1I=llIII1llIl1Il(l1II11I1lllII("\191\16\219\31\118",86),{Size=UDim2.new(1,- l1l1l1IlII,1,- 56),Position=UDim2.new(0,l1l1l1IlII,0,56),BackgroundTransparency=1,Parent=lllI1l1IlIll});
 
 
 
 
 
-lllIIlI111IIl._content=lII1II111I1;
-lllIIlI111IIl._pageTitle=llllIlI1({Parent=lII1II111I1,Text=lI1I1IlII1("",239),Font=Enum.Font.GothamBlack,TextSize=17,Position=UDim2.new(0,16,0,8),Size=UDim2.new(0.6,- 16,0,24)});
-lllIIlI111IIl._pageHint=llllIlI1({Parent=lII1II111I1,Text=lI1I1IlII1("",7),TextSize=11,Font=Enum.Font.Gotham,Color=lI1I1IlII1("\155\202\109\103\109\22\235",227),Align=Enum.TextXAlignment.Right,Position=UDim2.new(0.4,0,0,12),Size=UDim2.new(0.6,- 16,0,20)});
+lI1llll11._content=ll1lll1I;
+lI1llll11._pageTitle=lI1I11l1II1Il({Parent=ll1lll1I,Text=l1II11I1lllII("",155),Font=Enum.Font.GothamBlack,TextSize=17,Position=UDim2.new(0,16,0,8),Size=UDim2.new(0.6,- 16,0,24)});
+lI1llll11._pageHint=lI1I11l1II1Il({Parent=ll1lll1I,Text=l1II11I1lllII("",198),TextSize=11,Font=Enum.Font.Gotham,Color=l1II11I1lllII("\184\94\143\34\235\54\75",52),Align=Enum.TextXAlignment.Right,Position=UDim2.new(0.4,0,0,12),Size=UDim2.new(0.6,- 16,0,20)});
 
 
 
@@ -1185,7 +1185,7 @@ lllIIlI111IIl._pageHint=llllIlI1({Parent=lII1II111I1,Text=lI1I1IlII1("",7),TextS
 
 
 
-local l111IIllIl1I=l11l1lIIll1I(lI1I1IlII1("\243\62\171\82\128\235\134\118\28\216\117\95\36\184",200),{Size=UDim2.new(1,0,1,- 40),Position=UDim2.new(0,0,0,40),BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=3,AutomaticCanvasSize=Enum.AutomaticSize.Y,CanvasSize=UDim2.new(),Visible=false,Parent=lII1II111I1});
+local llI1ll11Ill=llIII1llIl1Il(l1II11I1lllII("\26\177\88\141\15\125\3\74\133\154\199\195\0\123",230),{Size=UDim2.new(1,0,1,- 40),Position=UDim2.new(0,0,0,40),BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=3,AutomaticCanvasSize=Enum.AutomaticSize.Y,CanvasSize=UDim2.new(),Visible=false,Parent=ll1lll1I});
 
 
 
@@ -1196,17 +1196,17 @@ local l111IIllIl1I=l11l1lIIll1I(lI1I1IlII1("\243\62\171\82\128\235\134\118\28\21
 
 
 
-ll1I1I11II(l111IIllIl1I,lI1I1IlII1("\194\122\152\6\236\69\78\26\185\190\217\67\164\50\252\1\109\6\232\202",253),lI1I1IlII1("\74\151\118",10));
-lII111111l1l(l111IIllIl1I,6);
-l1II111l1l1I1(l111IIllIl1I,12,14,4,14);
-lllIIlI111IIl._results=l111IIllIl1I;
+lI1IlI1I1III(llI1ll11Ill,l1II11I1lllII("\245\5\149\250\130\196\28\49\91\111\132\251\116\166\54\177\90\153\229\214",120),l1II11I1lllII("\156\206\140",203));
+l1I1lIl111l(llI1ll11Ill,6);
+lllI1lII11II(llI1ll11Ill,12,14,4,14);
+lI1llll11._results=llI1ll11Ill;
 
-lllII1l1Il1I:GetPropertyChangedSignal(lI1I1IlII1("\175\183\45\141",242)):Connect(function() 
-lllIIlI111IIl:_runSearch(lllII1l1Il1I.Text) end);
+ll1II11lI:GetPropertyChangedSignal(l1II11I1lllII("\255\172\218\152",202)):Connect(function() 
+lI1llll11:_runSearch(ll1II11lI.Text) end);
 
 
 
-local lIl11ll1=l11l1lIIll1I(lI1I1IlII1("\207\215\141\45\39\55\160\37\170\95",146),{Size=UDim2.new(0,22,0,22),Position=UDim2.new(1,- 22,1,- 22),BackgroundTransparency=1,Text=lI1I1IlII1("\209\67\229",46),TextSize=11,Font=Enum.Font.GothamBold,ZIndex=5,Parent=lI111l1l1l});
+local l111lIIlII=llIII1llIl1Il(l1II11I1lllII("\65\198\84\176\122\60\67\56\97\214",5),{Size=UDim2.new(0,22,0,22),Position=UDim2.new(1,- 22,1,- 22),BackgroundTransparency=1,Text=l1II11I1lllII("\7\113\189",178),TextSize=11,Font=Enum.Font.GothamBold,ZIndex=5,Parent=lllI1l1IlIll});
 
 
 
@@ -1216,56 +1216,42 @@ local lIl11ll1=l11l1lIIll1I(lI1I1IlII1("\207\215\141\45\39\55\160\37\170\95",146
 
 
 
-ll1I1I11II(lIl11ll1,lI1I1IlII1("\196\99\159\7\32\237\145\234\12\238",103),lI1I1IlII1("\134\91\195\139\253",176));
+lI1IlI1I1III(l111lIIlII,l1II11I1lllII("\145\22\164\64\171\246\139\19\76\219",213),l1II11I1lllII("\164\147\93\191\55",112));
 do 
-local ll111III1lllI,llI1l1Il,lIl1lllIl11;
-lIl11ll1.InputBegan:Connect(function(l1l11111) 
-if l11l1I1lIl(l1l11111) then 
-ll111III1lllI,llI1l1Il,lIl1lllIl11=true,l1l11111.Position,lI111l1l1l.AbsoluteSize / lllIIlI111IIl._scale.Scale end end);
+local ll1II111l,lI111lIIllI1,l1lIl11I1l1II;
+l111lIIlII.InputBegan:Connect(function(l1l11l1l11I1I) 
+if lIIll1l11lI(l1l11l1l11I1I) then 
+ll1II111l,lI111lIIllI1,l1lIl11I1l1II=true,l1l11l1l11I1I.Position,lllI1l1IlIll.AbsoluteSize / lI1llll11._scale.Scale end end);
 
 
-llII1l1111IlI(lll1IIlIl1ll.InputEnded:Connect(function(l1111lII1) 
-if l11l1I1lIl(l1111lII1) and ll111III1lllI then 
-ll111III1lllI=false;
-lllIIlI111IIl:_clampToScreen() end end));
+l11l11I1Il1I(lI1lIlI1Illl.InputEnded:Connect(function(lIllIlllIIII1) 
+if lIIll1l11lI(lIllIlllIIII1) and ll1II111l then 
+ll1II111l=false;
+lI1llll11:_clampToScreen() end end));
 
 
-llII1l1111IlI(lll1IIlIl1ll.InputChanged:Connect(function(ll1I111l) 
-if ll111III1lllI and llIIl11I1l11(ll1I111l) then 
-local l1ll11lI1ll=lIIl1111Illl();
-local llI111I11=ll1I111l.Position - llI1l1Il;
-local ll1III1l=math.clamp(lIl1lllIl11.X + (llI111I11.X * 2),420,l1ll11lI1ll.X - 8);
-local ll11I1ll=math.clamp(lIl1lllIl11.Y + (llI111I11.Y * 2),280,l1ll11lI1ll.Y - 8);
-lI111l1l1l.Size=UDim2.new(0,ll1III1l,0,ll11I1ll) end end)) end;
+l11l11I1Il1I(lI1lIlI1Illl.InputChanged:Connect(function(l11llIII) 
+if ll1II111l and l11I1l11l1(l11llIII) then 
+local lIIIl1II1II=ll1lI1II1lIII();
+local lII11I111l=l11llIII.Position - lI111lIIllI1;
+local lI1llI11IlI1l=math.clamp(l1lIl11I1l1II.X + (lII11I111l.X * 2),420,lIIIl1II1II.X - 8);
+local lIIlllI1l1=math.clamp(l1lIl11I1l1II.Y + (lII11I111l.Y * 2),280,lIIIl1II1II.Y - 8);
+lllI1l1IlIll.Size=UDim2.new(0,lI1llI11IlI1l,0,lIIlllI1l1) end end)) end;
 
 
 
 
 
 do 
-local l11llII1=llIl1ll1l1l1I and lI1llII1I1:ReadJSON(lllIIlI111IIl.ConfigFolder .. lI1I1IlII1("\215\238\106\87\119\237\14\125\142\52\31\78\169\59",211));
-local l1lI111Il=((type(l11llII1) == lI1I1IlII1("\138\60\214\81\117",31)) and (type(l11llII1.flags) == lI1I1IlII1("\160\238\149\124\230",220))) and (l11llII1.flags.ui_phoneLayout == true);
-if (llIll1l1I1Ill.Phone ~= false) and l1lI111Il then 
-lllIIlI111IIl:_buildPhone({l11111I1,lI1IlllllIlI1,l1IlIlI1llI1I,ll1lIl11IlIll,lIl11ll1}) end end;
+local l1IIIl1lI=llIIlII1Il and lllIIIll11I1l:ReadJSON(lI1llll11.ConfigFolder .. l1II11I1lllII("\244\184\199\136\69\87\28\12\192\136\181\100\206\68",186));
+local lIl1lI1II1lll=((type(l1IIIl1lI) == l1II11I1lllII("\143\216\176\240\47",154)) and (type(l1IIIl1lI.flags) == l1II11I1lllII("\63\72\32\96\223",42))) and (l1IIIl1lI.flags.ui_phoneLayout == true);
+if (ll1I1Illl1l.Phone ~= false) and lIl1lI1II1lll then 
+lI1llll11:_buildPhone({l1III11lI1l11,l1I1I11llll,l111IlI1l111,l11IllII1lI,l111lIIlII}) end end;
 
 
 
 
-local l111l11IlI=l11l1lIIll1I(lI1I1IlII1("\207\215\141\45\39\55\160\37\170\95",146),{Name=lI1I1IlII1("\164\178\192\103\119\135\16\245\122\175",226),AnchorPoint=Vector2.new(0,0),Size=UDim2.new(0,52,0,52),Position=UDim2.new(0,16,0,16),Text=lI1I1IlII1("",199),AutoButtonColor=false,Visible=false,Parent=l1Il11III1llI});
-
-
-
-
-
-
-
-
-
-ll1I1I11II(l111l11IlI,lI1I1IlII1("\63\43\207\50\186\75\135\254\157\112\196\245\111\85\63\210",182),lI1I1IlII1("\89\254\20\253\174\195\61\180\54\165",137));
-lI1I1I11(l111l11IlI,16);
-local lI11ll11=l11l1lIIll1I(lI1I1IlII1("\102\157\20\174\49\21\102\196",46),{Thickness=2,ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=Color3.new(1,1,1),Parent=l111l11IlI});
-ll11llIlllI(lI11ll11,45);
-local lIl11II1=llllIlI1({Parent=l111l11IlI,Text=llIll1l1I1Ill.Logo or string.sub(lllIIlI111IIl.Name,1,1),Font=Enum.Font.GothamBlack,TextSize=20,Align=Enum.TextXAlignment.Center,Size=UDim2.new(1,0,1,0)});
+local llIl1lI1lIl=llIII1llIl1Il(l1II11I1lllII("\232\80\153\35\130\173\96\1\108\54",227),{Name=l1II11I1lllII("\214\114\255\60\113\52\110\32\253\226",54),AnchorPoint=Vector2.new(0,0),Size=UDim2.new(0,52,0,52),Position=UDim2.new(0,16,0,16),Text=l1II11I1lllII("",143),AutoButtonColor=false,Visible=false,Parent=lIIl11lI11Il});
 
 
 
@@ -1273,184 +1259,198 @@ local lIl11II1=llllIlI1({Parent=l111l11IlI,Text=llIll1l1I1Ill.Logo or string.sub
 
 
 
-lIl11II1.TextColor3=Color3.new(1,1,1);
-ll11llIlllI(lIl11II1,45);
-local l1llIl1l1lI1I=l11l1lIIll1I(lI1I1IlII1("\69\207\52\144\130\110\24",231),{Parent=l111l11IlI});
-lIlI1IIlllIII(l111l11IlI,l111l11IlI,function(llI11I1I1I1) 
-if not llI11I1I1I1 then 
-ll1lIl1I(l1llIl1l1lI1I);
-lllIIlI111IIl:SetVisible(true);
+
+
+lI1IlI1I1III(llIl1lI1lIl,l1II11I1lllII("\138\65\127\6\108\18\125\161\184\203\239\124\120\226\59\252",247),l1II11I1lllII("\212\142\143\184\179\63\230\122\246\20",111));
+ll1llIIIl1(llIl1lI1lIl,16);
+local llIll1lI1I=llIII1llIl1Il(l1II11I1lllII("\195\31\100\49\108\55\229\229",72),{Thickness=2,ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=Color3.new(1,1,1),Parent=llIl1lI1lIl});
+l1IIII1ll(llIll1lI1I,45);
+local llIIl11I1I=lI1I11l1II1Il({Parent=llIl1lI1lIl,Text=ll1I1Illl1l.Logo or string.sub(lI1llll11.Name,1,1),Font=Enum.Font.GothamBlack,TextSize=20,Align=Enum.TextXAlignment.Center,Size=UDim2.new(1,0,1,0)});
+
+
+
+
+
+
+
+llIIl11I1I.TextColor3=Color3.new(1,1,1);
+l1IIII1ll(llIIl11I1I,45);
+local ll11I1Il=llIII1llIl1Il(l1II11I1lllII("\217\76\162\36\177\68\129",211),{Parent=llIl1lI1lIl});
+l11IIlI1l1l1l(llIl1lI1lIl,llIl1lI1lIl,function(l11l1II1ll) 
+if not l11l1II1ll then 
+lI11I11II1(ll11I1Il);
+lI1llll11:SetVisible(true);
 return  end;
 
-lllIIlI111IIl:_snapFloat() end);
+lI1llll11:_snapFloat() end);
 
-lllIIlI111IIl._float=l111l11IlI;
-lllIIlI111IIl._floatText=lIl11II1;
-if lllIIlI111IIl._phone then 
+lI1llll11._float=llIl1lI1lIl;
+lI1llll11._floatText=llIIl11I1I;
+if lI1llll11._phone then 
 
-lllIIlI111IIl._edgeTab=true;
-l111l11IlI.Size=UDim2.new(0,40,0,56);
-l111l11IlI.BackgroundTransparency=1;
-lI11ll11.Enabled=false;
-local lIlI1I1l1I=l111l11IlI:FindFirstChildOfClass(lI1I1IlII1("\13\136\167\236\81\65\121\232",193));
-if lIlI1I1l1I then 
-lIlI1I1l1I.CornerRadius=UDim.new(0,12) end;
+lI1llll11._edgeTab=true;
+llIl1lI1lIl.Size=UDim2.new(0,40,0,56);
+llIl1lI1lIl.BackgroundTransparency=1;
+llIll1lI1I.Enabled=false;
+local lIl1l111=llIl1lI1lIl:FindFirstChildOfClass(l1II11I1lllII("\64\95\204\40\131\52\215\24",66));
+if lIl1l111 then 
+lIl1l111.CornerRadius=UDim.new(0,12) end;
 
-local lIIII1l1III11=l11l1lIIll1I(lI1I1IlII1("\118\212\38\190\102",199),{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.new(1,1,1),BorderSizePixel=0,ZIndex=0,Parent=l111l11IlI});
-l11l1lIIll1I(lI1I1IlII1("\158\115\22\50\212\91\169\39",43),{CornerRadius=UDim.new(0,12),Parent=lIIII1l1III11});
-l11l1lIIll1I(lI1I1IlII1("\205\166\120\113\89\218\38\142\101\142",179),{Color=ColorSequence.new(l11ll1lll(70,71,80),l11ll1lll(46,48,80)),Rotation=90,Parent=lIIII1l1III11});
-for lIl1I1lI,l1I1Il1I11lI in ipairs(lIl11II1:GetChildren()) do 
-if l1I1Il1I11lI:IsA(lI1I1IlII1("\29\152\179\193\114\91\101\15\245\107",209)) then 
-l1I1Il1I11lI.Enabled=false end end;
-
-
-lIl11II1.Text=lI1I1IlII1("\102\127\62",140);
-lIl11II1.Font=Enum.Font.GothamBold;
-lIl11II1.TextSize=28;
-lIl11II1.TextColor3=l11ll1lll(206,206,230);
-lIl11II1.Size=UDim2.new(0,26,1,0) end;
+local l1I1lI1llII1=llIII1llIl1Il(l1II11I1lllII("\29\233\92\203\27",132),{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.new(1,1,1),BorderSizePixel=0,ZIndex=0,Parent=llIl1lI1lIl});
+llIII1llIl1Il(l1II11I1lllII("\64\234\111\171\74\39\82\62",5),{CornerRadius=UDim.new(0,12),Parent=l1I1lI1llII1});
+llIII1llIl1Il(l1II11I1lllII("\44\63\254\216\66\119\204\75\168\114",224),{Color=ColorSequence.new(l11lll1l11II(70,71,80),l11lll1l11II(46,48,80)),Rotation=90,Parent=l1I1lI1llII1});
+for lII1l1II1III1,llIIIIll in ipairs(llIIl11I1I:GetChildren()) do 
+if llIIIIll:IsA(l1II11I1lllII("\62\226\42\132\111\170\214\152\248\180",180)) then 
+llIIIIll.Enabled=false end end;
 
 
-local l1Illlll1ll=l11l1lIIll1I(lI1I1IlII1("\93\237\22\251\172",137),{AnchorPoint=Vector2.new(1,0),Size=UDim2.new(0,20,0,20),Position=UDim2.new(1,6,0,- 6),BackgroundColor3=Color3.new(1,1,1),Visible=false,ZIndex=3,Parent=l111l11IlI});
+llIIl11I1I.Text=l1II11I1lllII("\128\220\140",158);
+llIIl11I1I.Font=Enum.Font.GothamBold;
+llIIl11I1I.TextSize=28;
+llIIl11I1I.TextColor3=l11lll1l11II(206,206,230);
+llIIl11I1I.Size=UDim2.new(0,26,1,0) end;
 
 
+local llI11llI1I1I1=llIII1llIl1Il(l1II11I1lllII("\93\235\147\209\15",122),{AnchorPoint=Vector2.new(1,0),Size=UDim2.new(0,20,0,20),Position=UDim2.new(1,6,0,- 6),BackgroundColor3=Color3.new(1,1,1),Visible=false,ZIndex=3,Parent=llIl1lI1lIl});
 
 
 
 
 
 
-lI1I1I11(l1Illlll1ll,10);
-ll11llIlllI(l1Illlll1ll,45);
-lllIIlI111IIl._floatBadge=l1Illlll1ll;
-lllIIlI111IIl._floatBadgeText=llllIlI1({Parent=l1Illlll1ll,Text=lI1I1IlII1("",79),Font=Enum.Font.GothamBold,TextSize=11,Align=Enum.TextXAlignment.Center,Size=UDim2.new(1,0,1,0),Color=lI1I1IlII1("\94\247\43\138\99\204\226\143",125),ZIndex=4});
 
 
-local lI1II1lI1l=l11l1lIIll1I(lI1I1IlII1("\118\212\38\190\102",199),{Size=UDim2.new(0,math.min(300,lII11Il1I1.X - 32),1,- 24),BackgroundTransparency=1,Parent=l1Il11III1llI});
+ll1llIIIl1(llI11llI1I1I1,10);
+l1IIII1ll(llI11llI1I1I1,45);
+lI1llll11._floatBadge=llI11llI1I1I1;
+lI1llll11._floatBadgeText=lI1I11l1II1Il({Parent=llI11llI1I1I1,Text=l1II11I1lllII("",161),Font=Enum.Font.GothamBold,TextSize=11,Align=Enum.TextXAlignment.Center,Size=UDim2.new(1,0,1,0),Color=l1II11I1lllII("\182\12\251\17\112\4\148\192",86),ZIndex=4});
+
+
+local llll1llI=llIII1llIl1Il(l1II11I1lllII("\170\23\176\10\149",179),{Size=UDim2.new(0,math.min(300,l1lll1IlII.X - 32),1,- 24),BackgroundTransparency=1,Parent=lIIl11lI11Il});
 
 
 
 
-lII111111l1l(lI1II1lI1l,8);
-lllIIlI111IIl._notifyHolder=lI1II1lI1l;
-lllIIlI111IIl:SetNotifyPosition(lllIIlI111IIl.Settings.notifyPos);
+l1I1lIl111l(llll1llI,8);
+lI1llll11._notifyHolder=llll1llI;
+lI1llll11:SetNotifyPosition(lI1llll11.Settings.notifyPos);
 
 
-llII1l1111IlI(lll1IIlIl1ll.InputBegan:Connect(function(l1IllII1I,lIlIll1Ill) 
-if lIlIll1Ill or lll1IIlIl1ll:GetFocusedTextBox() then 
+l11l11I1Il1I(lI1lIlI1Illl.InputBegan:Connect(function(lIIllIII1l,lIIIIll1) 
+if lIIIIll1 or lI1lIlI1Illl:GetFocusedTextBox() then 
 return  end;
 
-if l1IllII1I.KeyCode == lllIIlI111IIl.ToggleKey then 
-lllIIlI111IIl:SetVisible(not lllIIlI111IIl._visible) end end));
+if lIIllIII1l.KeyCode == lI1llll11.ToggleKey then 
+lI1llll11:SetVisible(not lI1llll11._visible) end end));
 
 
 
 
-if llIll1l1I1Ill.Splash ~= false then 
-lllIIlI111IIl:_splash(llIll1l1I1Ill.SplashText or lI1I1IlII1("\221\90\120\74\225\27\134\53\146\10\118\132\22\244\74\117",196)) else 
+if ll1I1Illl1l.Splash ~= false then 
+lI1llll11:_splash(ll1I1Illl1l.SplashText or l1II11I1lllII("\169\60\93\176\97\23\96\124\120\173\163\175\173\117\109\242",245)) else 
 
-lllIIlI111IIl:SetVisible(true) end;
-
-
-return lllIIlI111IIl end;
+lI1llll11:SetVisible(true) end;
 
 
-function llIII1l1l:_splash(l1I1I1l11111) 
-local l1l1llI11111I=Color3.new(1,1,1);
-local lIlIlII1=l11l1lIIll1I(lI1I1IlII1("\157\92\186\43\17\68\208\201\239\99\103",63),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.new(0,300,0,204),GroupTransparency=1,Parent=self.Gui});
+return lI1llll11 end;
 
 
+function l11lll111l:_splash(ll1l11ll1Ill) 
+local ll1IIllII1l=Color3.new(1,1,1);
+local l11I111l=llIII1llIl1Il(l1II11I1lllII("\64\57\116\186\175\212\147\105\99\240\1",27),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.new(0,300,0,204),GroupTransparency=1,Parent=self.Gui});
 
 
 
 
-ll1I1I11II(lIlIlII1,lI1I1IlII1("\163\36\106\85\223\55\190\112\138\251\164\143\31\249\109\5",180),lI1I1IlII1("\10\176\151\216\116\77\99\31\245\123",209));
-lI1I1I11(lIlIlII1,20);
-lIllll1I1(lIlIlII1);
-local lIlIl1lI11l=l11l1lIIll1I(lI1I1IlII1("\206\251\166\58\4\46\177",146),{Scale=0.9,Parent=lIlIlII1});
 
 
-local ll1I11IIl1l=l11l1lIIll1I(lI1I1IlII1("\70\143\24\240\233",104),{Size=UDim2.new(1,0,0,130),BackgroundColor3=l1l1llI11111I,BorderSizePixel=0,Parent=lIlIlII1});
-local l1llI1lI11I=ll11llIlllI(ll1I11IIl1l,90);
-l1llI1lI11I.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0.8),NumberSequenceKeypoint.new(1,1)});
+lI1IlI1I1III(l11I111l,l1II11I1lllII("\235\199\10\113\244\49\154\43\216\18\84\10\146\215\28\83",48),l1II11I1lllII("\233\10\78\221\41\252\144\200\184\228",116));
+ll1llIIIl1(l11I111l,20);
+ll1Illl11llI(l11I111l);
+local lIl11lI1lll=llIII1llIl1Il(l1II11I1lllII("\220\91\185\65\66\61\79",38),{Scale=0.9,Parent=l11I111l});
 
 
-local lll111II1l1=l11l1lIIll1I(lI1I1IlII1("\14\77\238\222\237",99),{AnchorPoint=Vector2.new(0.5,0),Size=UDim2.new(0,64,0,64),Position=UDim2.new(0.5,0,0,20),BackgroundTransparency=1,Parent=lIlIlII1});
-local l111lll1llI=l11l1lIIll1I(lI1I1IlII1("\71\215\200\243\125",84),{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Parent=lll111II1l1});
-lI1I1I11(l111lll1llI,20);
-local l11ll1I1Il1l=l11l1lIIll1I(lI1I1IlII1("\245\127\164\23\225\29\134\240",87),{Thickness=2.5,Color=l1l1llI11111I,Parent=l111lll1llI});
-local l1lIIIl1IIII1=l11l1lIIll1I(lI1I1IlII1("\62\70\160\116\24\101\171\52\198\69",249),{Color=ColorSequence.new(lI1llII1I1.Theme.Accent,lI1llII1I1.Theme.Accent2),Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.new(0.5,0.85),NumberSequenceKeypoint.new(1,0)}),Parent=l11ll1I1Il1l});
+local lllll1l1IIl1I=llIII1llIl1Il(l1II11I1lllII("\63\4\216\199\70",224),{Size=UDim2.new(1,0,0,130),BackgroundColor3=ll1IIllII1l,BorderSizePixel=0,Parent=l11I111l});
+local lIll1IIllI=l1IIII1ll(lllll1l1IIl1I,90);
+lIll1IIllI.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0.8),NumberSequenceKeypoint.new(1,1)});
+
+
+local l1I1111I11l=llIII1llIl1Il(l1II11I1lllII("\13\91\35\97\223",42),{AnchorPoint=Vector2.new(0.5,0),Size=UDim2.new(0,64,0,64),Position=UDim2.new(0.5,0,0,20),BackgroundTransparency=1,Parent=l11I111l});
+local lIl1II1llI=llIII1llIl1Il(l1II11I1lllII("\16\228\150\232\187",136),{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Parent=l1I1111I11l});
+ll1llIIIl1(lIl1II1llI,20);
+local lllllllII1I=llIII1llIl1Il(l1II11I1lllII("\163\198\223\7\6\130\66\138",15),{Thickness=2.5,Color=ll1IIllII1l,Parent=lIl1II1llI});
+local l1IlIl1ll=llIII1llIl1Il(l1II11I1lllII("\156\27\237\16\130\245\131\193\12\40",102),{Color=ColorSequence.new(lllIIIll11I1l.Theme.Accent,lllIIIll11I1l.Theme.Accent2),Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.new(0.5,0.85),NumberSequenceKeypoint.new(1,0)}),Parent=lllllllII1I});
 
 
 
 
-local lIll1Il11I=l11l1lIIll1I(lI1I1IlII1("\141\29\230\11\124",89),{AnchorPoint=Vector2.new(0.5,0.5),Size=UDim2.new(0,48,0,48),Position=UDim2.new(0.5,0,0.5,0),BackgroundColor3=l1l1llI11111I,Parent=lll111II1l1});
-lI1I1I11(lIll1Il11I,14);
-ll11llIlllI(lIll1Il11I,45);
-llllIlI1({Parent=lIll1Il11I,Text=string.sub(self.Name,1,1),Font=Enum.Font.GothamBlack,TextSize=24,Align=Enum.TextXAlignment.Center,Size=UDim2.new(1,0,1,0),Color=lI1I1IlII1("\235\177\230\67\208\51\177\130",172)});
+local l11lIlIIIlI=llIII1llIl1Il(l1II11I1lllII("\29\233\92\203\27",132),{AnchorPoint=Vector2.new(0.5,0.5),Size=UDim2.new(0,48,0,48),Position=UDim2.new(0.5,0,0.5,0),BackgroundColor3=ll1IIllII1l,Parent=l1I1111I11l});
+ll1llIIIl1(l11lIlIIIlI,14);
+l1IIII1ll(l11lIlIIIlI,45);
+lI1I11l1II1Il({Parent=l11lIlIIIlI,Text=string.sub(self.Name,1,1),Font=Enum.Font.GothamBlack,TextSize=24,Align=Enum.TextXAlignment.Center,Size=UDim2.new(1,0,1,0),Color=l1II11I1lllII("\180\85\220\101\253\59\65\57",36)});
 
-llllIlI1({Parent=lIlIlII1,Text=string.upper(self.Name),Font=Enum.Font.GothamBlack,TextSize=17,Align=Enum.TextXAlignment.Center,Position=UDim2.new(0,0,0,94),Size=UDim2.new(1,0,0,22)});
-llllIlI1({Parent=lIlIlII1,Text=l1I1I1l11111,Font=Enum.Font.Gotham,TextSize=11,Color=lI1I1IlII1("\114\240\43\42\157\125\229",116),Align=Enum.TextXAlignment.Center,Position=UDim2.new(0,20,0,117),Size=UDim2.new(1,- 40,0,16)});
+lI1I11l1II1Il({Parent=l11I111l,Text=string.upper(self.Name),Font=Enum.Font.GothamBlack,TextSize=17,Align=Enum.TextXAlignment.Center,Position=UDim2.new(0,0,0,94),Size=UDim2.new(1,0,0,22)});
+lI1I11l1II1Il({Parent=l11I111l,Text=ll1l11ll1Ill,Font=Enum.Font.Gotham,TextSize=11,Color=l1II11I1lllII("\118\230\30\192\45\65\51",53),Align=Enum.TextXAlignment.Center,Position=UDim2.new(0,20,0,117),Size=UDim2.new(1,- 40,0,16)});
 
 
-local lI11l1III=llllIlI1({Parent=lIlIlII1,Text=lI1I1IlII1("\192\0\134\72\215\243\131\38",142),Font=Enum.Font.GothamBold,TextSize=11,Color=lI1I1IlII1("\99\211\37\135\102\154\233",199),Position=UDim2.new(0,28,0,148),Size=UDim2.new(1,- 100,0,14)});
-local llII1lll=llllIlI1({Parent=lIlIlII1,Text=lI1I1IlII1("\123\139",48),Font=Enum.Font.GothamBold,TextSize=11,Color=lI1I1IlII1("\161\126\250\24\194\179",136),Align=Enum.TextXAlignment.Right,Position=UDim2.new(1,- 78,0,148),Size=UDim2.new(0,50,0,14)});
-local ll11II11ll=l11l1lIIll1I(lI1I1IlII1("\103\59\219\116\149",77),{AnchorPoint=Vector2.new(0.5,0),Size=UDim2.new(1,- 56,0,5),Position=UDim2.new(0.5,0,0,168),Parent=lIlIlII1});
-ll1I1I11II(ll11II11ll,lI1I1IlII1("\108\204\39\134\167\213\104\190\158\2\196\124\175\77\47\22",207),lI1I1IlII1("\90\167\70",26));
-lI1I1I11(ll11II11ll,3);
-local lI111lI1=l11l1lIIll1I(lI1I1IlII1("\133\118\246\7\150",222),{Size=UDim2.new(0,0,1,0),BackgroundColor3=l1l1llI11111I,Parent=ll11II11ll});
-lI1I1I11(lI111lI1,3);
-ll11llIlllI(lI111lI1);
-llllIlI1({Parent=lIlIlII1,Text=lI1I1IlII1("\253",25) .. lI1llII1I1.Version,Font=Enum.Font.GothamBold,TextSize=9,Color=lI1I1IlII1("\6\207\161\184\66",171),Align=Enum.TextXAlignment.Center,Position=UDim2.new(0,0,1,- 22),Size=UDim2.new(1,0,0,12)});
-self._splashStatus=lI11l1III;
+local llIlI1I1l1lI=lI1I11l1II1Il({Parent=l11I111l,Text=l1II11I1lllII("\59\244\29\127\31\105\220\19",87),Font=Enum.Font.GothamBold,TextSize=11,Color=l1II11I1lllII("\214\243\93\163\36\178\86",210),Position=UDim2.new(0,28,0,148),Size=UDim2.new(1,- 100,0,14)});
+local llI1111lI=lI1I11l1II1Il({Parent=l11I111l,Text=l1II11I1lllII("\85\67",50),Font=Enum.Font.GothamBold,TextSize=11,Color=l1II11I1lllII("\226\219\153\73\64\51",187),Align=Enum.TextXAlignment.Right,Position=UDim2.new(1,- 78,0,148),Size=UDim2.new(0,50,0,14)});
+local l11IIIll1=llIII1llIl1Il(l1II11I1lllII("\51\4\142\74\244",34),{AnchorPoint=Vector2.new(0.5,0),Size=UDim2.new(1,- 56,0,5),Position=UDim2.new(0.5,0,0,168),Parent=l11I111l});
+lI1IlI1I1III(l11IIIll1,l1II11I1lllII("\215\247\108\172\22\168\93\159\245\125\49\83\134\139\207\137",194),l1II11I1lllII("\185\198\0",140));
+ll1llIIIl1(l11IIIll1,3);
+local lIlII1I1lI=llIII1llIl1Il(l1II11I1lllII("\16\114\167\213\180",44),{Size=UDim2.new(0,0,1,0),BackgroundColor3=ll1IIllII1l,Parent=l11IIIll1});
+ll1llIIIl1(lIlII1I1lI,3);
+l1IIII1ll(lIlII1I1lI);
+lI1I11l1II1Il({Parent=l11I111l,Text=l1II11I1lllII("\207",32) .. lllIIIll11I1l.Version,Font=Enum.Font.GothamBold,TextSize=9,Color=l1II11I1lllII("\171\229\34\45\69",156),Align=Enum.TextXAlignment.Center,Position=UDim2.new(0,0,1,- 22),Size=UDim2.new(1,0,0,12)});
+self._splashStatus=llIlI1I1l1lI;
 
-lIIII1II(lIlIlII1,lI1IllIl11l11,{GroupTransparency=0});
-lIIII1II(lIlIl1lI11l,l1I1I111llI1,{Scale=1});
-local l1IIlll1II1=1.6;
-local ll1lI1Il11={lI1I1IlII1("\40\112\6\4\154\120\248\150\133\61\28\35\205",108),lI1I1IlII1("\67\28\243\149\116\240\210\172\123\19\37\176\32",109),lI1I1IlII1("\13\138\136\186\49\203\86\133\34\90\38\244\102\132\26\37",20),lI1I1IlII1("\57\106\148\114\22\115\171\63\207\17\109\124\198\237\140\121\158\11\227\31\135\246\1",249),lI1I1IlII1("\217\31\116\249\31",107)};
-local l1lIIl1Il1l=os.clock();
-local llIIl11l=llII1l1111IlI(lIlI1llllllIl.RenderStepped:Connect(function(llIIlll11llI) 
-l1lIIIl1IIII1.Rotation=(l1lIIIl1IIII1.Rotation + (llIIlll11llI * 220)) % 360;
-local l11lllI1II11=math.clamp((os.clock() - l1lIIl1Il1l) / l1IIlll1II1,0,1);
-local ll1l1llllIlII=1 - ((1 - l11lllI1II11) ^ 2);
-lI111lI1.Size=UDim2.new(ll1l1llllIlII,0,1,0);
-llII1lll.Text=math.floor(ll1l1llllIlII * 100) .. lI1I1IlII1("\116",4);
+l1I1II1I1I1(l11I111l,l1lII11llI,{GroupTransparency=0});
+l1I1II1I1I1(lIl11lI1lll,lIIl11lI,{Scale=1});
+local lIII1II1ll=1.6;
+local l1I1l1l11II11={l1II11I1lllII("\250\160\173\87\93\195\14\15\204\56\233\144\222",79),l1II11I1lllII("\129\237\179\96\106\14\250\60\108\177\80\229\99",219),l1II11I1lllII("\122\32\45\215\221\67\142\143\94\181\109\9\78\34\103\183",207),l1II11I1lllII("\20\58\47\247\235\79\144\49\175\0\101\2\126\18\50\167\179\219\216\122\122\234\58",191),l1II11I1lllII("\39\166\45\192\225",101)};
+local lIlI1lIIl11I1=os.clock();
+local lIl1III1Il1=l11l11I1Il1I(lIll1I1ll.RenderStepped:Connect(function(lII111llIll1) 
+l1IlIl1ll.Rotation=(l1IlIl1ll.Rotation + (lII111llIll1 * 220)) % 360;
+local lllII1I1I1=math.clamp((os.clock() - lIlI1lIIl11I1) / lIII1II1ll,0,1);
+local l111111II1=1 - ((1 - lllII1I1I1) ^ 2);
+lIlII1I1lI.Size=UDim2.new(l111111II1,0,1,0);
+llI1111lI.Text=math.floor(l111111II1 * 100) .. l1II11I1lllII("\101",209);
 if not self._statusSet then 
-lI11l1III.Text=ll1lI1Il11[math.min(# ll1lI1Il11,math.floor(l11lllI1II11 * ((# ll1lI1Il11) - 1)) + 1)] end end));
+llIlI1I1l1lI.Text=l1I1l1l11II11[math.min(# l1I1l1l11II11,math.floor(lllII1I1I1 * ((# l1I1l1l11II11) - 1)) + 1)] end end));
 
 
-task.delay(l1IIlll1II1 + 0.1,function() 
-llIIl11l:Disconnect();
-lI11l1III.Text,llII1lll.Text=lI1I1IlII1("\249\43\182\170\192",208),lI1I1IlII1("\74\98\229\92",114);
-lI111lI1.Size=UDim2.new(1,0,1,0);
+task.delay(lIII1II1ll + 0.1,function() 
+lIl1III1Il1:Disconnect();
+llIlI1I1l1lI.Text,llI1111lI.Text=l1II11I1lllII("\178\4\126\16\95",249),l1II11I1lllII("\232\230\41\47",64);
+lIlII1I1lI.Size=UDim2.new(1,0,1,0);
 task.wait(0.15);
-lIIII1II(lIlIlII1,lIlI1l11l1,{GroupTransparency=1});
-lIIII1II(lIlIl1lI11l,lIlI1l11l1,{Scale=1.05});
+l1I1II1I1I1(l11I111l,ll11IIII11I1l,{GroupTransparency=1});
+l1I1II1I1I1(lIl11lI1lll,ll11IIII11I1l,{Scale=1.05});
 task.wait(0.18);
-lIlIlII1:Destroy();
+l11I111l:Destroy();
 self._splashStatus=nil;
-if lI1llII1I1.Window == self then 
+if lllIIIll11I1l.Window == self then 
 self:SetVisible(true) end end) end;
 
 
 
 
-function llIII1l1l:SetStatus(l1I1lIl1II1) 
+function l11lll111l:SetStatus(l1IIl1IlII1) 
 if self._splashStatus then 
 self._statusSet=true;
-self._splashStatus.Text=l1I1lIl1II1 end;
+self._splashStatus.Text=l1IIl1IlII1 end;
 
 if self._statusText then 
-self._statusText.Text=l1I1lIl1II1 end end;
+self._statusText.Text=l1IIl1IlII1 end end;
 
 
 
-function llIII1l1l:SetVisible(lIlll1lll) 
-self._visible=lIlll1lll;
-if not lIlll1lll then 
+function l11lll111l:SetVisible(lIl1lIlI1l) 
+self._visible=lIl1lIlI1l;
+if not lIl1lIlI1l then 
 self:ClosePanel() end;
 
-if lIlll1lll then 
+if lIl1lIlI1l then 
 self.Main.Visible=true;
 self._float.Visible=false;
 if (self._phone and self.Settings.phoneSmartDock) and (not self._app.Visible) then 
@@ -1460,11 +1460,11 @@ task.defer(function()
 self:_clampToScreen() end);
 
 self._scale.Scale=self.Settings.scale * 0.94;
-lIIII1II(self.Main,lI1IllIl11l11,{GroupTransparency=0});
-lIIII1II(self._scale,l1I1I111llI1,{Scale=self.Settings.scale}) else 
+l1I1II1I1I1(self.Main,l1lII11llI,{GroupTransparency=0});
+l1I1II1I1I1(self._scale,lIIl11lI,{Scale=self.Settings.scale}) else 
 
-lIIII1II(self.Main,lIlI1l11l1,{GroupTransparency=1});
-lIIII1II(self._scale,lIlI1l11l1,{Scale=self.Settings.scale * 0.94});
+l1I1II1I1I1(self.Main,ll11IIII11I1l,{GroupTransparency=1});
+l1I1II1I1I1(self._scale,ll11IIII11I1l,{Scale=self.Settings.scale * 0.94});
 self._float.Visible=true;
 self:_snapFloat(true);
 task.delay(0.17,function() 
@@ -1476,191 +1476,191 @@ self.Main.Visible=false end end) end;
 self:_applyBlur() end;
 
 
-function llIII1l1l:_snapFloat(lIlIlIlllllI) 
-local llIlIlII11l=self._float;
-local lI11IlIlI=lIIl1111Illl();
+function l11lll111l:_snapFloat(l1llI11I) 
+local llIl1I11IlI=self._float;
+local lI1ll1II=ll1lI1II1lIII();
 
-local llll1lIll1l=(llIlIlII11l.Position.X.Scale * lI11IlIlI.X) + llIlIlII11l.Position.X.Offset;
-local llll1l1IlIl1=(llIlIlII11l.Position.Y.Scale * lI11IlIlI.Y) + llIlIlII11l.Position.Y.Offset;
-local l1lIIIlllIlIl,lI1lll1l=llIlIlII11l.Size.X.Offset,llIlIlII11l.Size.Y.Offset;
+local llI1111llIlI=(llIl1I11IlI.Position.X.Scale * lI1ll1II.X) + llIl1I11IlI.Position.X.Offset;
+local l1lIll11=(llIl1I11IlI.Position.Y.Scale * lI1ll1II.Y) + llIl1I11IlI.Position.Y.Offset;
+local l1IIIl1IlIl,llI1III11=llIl1I11IlI.Size.X.Offset,llIl1I11IlI.Size.Y.Offset;
 if self._edgeTab then 
 
-local lllIl11IlI,lIIllI11lll=llll1lIll1l + (l1lIIIlllIlIl / 2),llll1l1IlIl1 + (lI1lll1l / 2);
-local ll111I1l=self.Settings.buttonSide;
-local l1l1l1l1l=(((ll111I1l == lI1I1IlII1("\108\211\17\151",215)) or (ll111I1l == lI1I1IlII1("\25\134\96\142\237",217))) or (ll111I1l == lI1I1IlII1("\113\190\64",42))) or (ll111I1l == lI1I1IlII1("\89\72\112\230\252\106",229));
-if (not lIlIlIlllllI) or (not l1l1l1l1l) then 
-local l11l1l1lII,lI111111ll,l11l1llIll1lI,l1llIllll111=lllIl11IlI,lI11IlIlI.X - lllIl11IlI,lIIllI11lll,lI11IlIlI.Y - lIIllI11lll;
-local l1IIIIIlIl1=math.min(l11l1l1lII,lI111111ll,l11l1llIll1lI,l1llIllll111);
-ll111I1l=((l1IIIIIlIl1 == l11l1l1lII) and lI1I1IlII1("\152\234\145\100",220)) or (((l1IIIIIlIl1 == lI111111ll) and lI1I1IlII1("\218\120\83\27\167",17)) or (((l1IIIIIlIl1 == l11l1llIll1lI) and lI1I1IlII1("\105\101\28",246)) or lI1I1IlII1("\22\96\3\228\108\139",92)));
-self.Settings.buttonSide=ll111I1l end;
+local lIIllIIIIl1,l11III11Il=llI1111llIlI + (l1IIIl1IlIl / 2),l1lIll11 + (llI1III11 / 2);
+local ll1ll11l1l=self.Settings.buttonSide;
+local ll1I1I1l=(((ll1ll11l1l == l1II11I1lllII("\5\183\76\150",230)) or (ll1ll11l1l == l1II11I1lllII("\55\186\219\60\252",117))) or (ll1ll11l1l == l1II11I1lllII("\241\201\175",242))) or (ll1ll11l1l == l1II11I1lllII("\64\147\225\246\34\19",254));
+if (not l1llI11I) or (not ll1I1I1l) then 
+local lIll1l1lI11,ll11l1III1l,ll1lI1Ill11I,l1lIIllIlIII=lIIllIIIIl1,lI1ll1II.X - lIIllIIIIl1,l11III11Il,lI1ll1II.Y - l11III11Il;
+local l1l1l1111II1=math.min(lIll1l1lI11,ll11l1III1l,ll1lI1Ill11I,l1lIIllIlIII);
+ll1ll11l1l=((l1l1l1111II1 == lIll1l1lI11) and l1II11I1lllII("\23\254\91\210",132)) or (((l1l1l1111II1 == ll11l1III1l) and l1II11I1lllII("\91\111\174\146\7",144)) or (((l1l1l1111II1 == ll1lI1Ill11I) and l1II11I1lllII("\177\137\111",178)) or l1II11I1lllII("\107\221\62\246\172\220",134)));
+self.Settings.buttonSide=ll1ll11l1l end;
 
-local lI1IlllII=(ll111I1l == lI1I1IlII1("\215\194\226\102",101)) or (ll111I1l == lI1I1IlII1("\58\118\200\251\220",67));
-local lI1lI11lI,llII1ll1l1l=(lI1IlllII and 40) or 56,(lI1IlllII and 56) or 40;
-local l1II11llIllI1,lII1Il1II;
-if ll111I1l == lI1I1IlII1("\12\216\95\169",40) then 
-l1II11llIllI1,lII1Il1II=- (lI1lI11lI - 26),math.clamp(lIIllI11lll - (llII1ll1l1l / 2),12,(lI11IlIlI.Y - llII1ll1l1l) - 12) elseif ll111I1l == lI1I1IlII1("\252\68\163\5\52",79) then 
+local l1IIIlIl1=(ll1ll11l1l == l1II11I1lllII("\7\76\36\120",42)) or (ll1ll11l1l == l1II11I1lllII("\64\101\2\250\41",238));
+local lI11I1lllIII,llI1l1lIll1=(l1IIIlIl1 and 40) or 56,(l1IIIlIl1 and 56) or 40;
+local lIIl1l1IIlI1l,l1l1Il11;
+if ll1ll11l1l == l1II11I1lllII("\247\156\244\168",218) then 
+lIIl1l1IIlI1l,l1l1Il11=- (lI11I1lllIII - 26),math.clamp(l11III11Il - (llI1l1lIll1 / 2),12,(lI1ll1II.Y - llI1l1lIll1) - 12) elseif ll1ll11l1l == l1II11I1lllII("\46\156\70\255\116",35) then 
 
-l1II11llIllI1,lII1Il1II=lI11IlIlI.X - 26,math.clamp(lIIllI11lll - (llII1ll1l1l / 2),12,(lI11IlIlI.Y - llII1ll1l1l) - 12) elseif ll111I1l == lI1I1IlII1("\31\213\165",171) then 
+lIIl1l1IIlI1l,l1l1Il11=lI1ll1II.X - 26,math.clamp(l11III11Il - (llI1l1lIll1 / 2),12,(lI1ll1II.Y - llI1l1lIll1) - 12) elseif ll1ll11l1l == l1II11I1lllII("\242\191\102",220) then 
 
-l1II11llIllI1,lII1Il1II=math.clamp(lllIl11IlI - (lI1lI11lI / 2),12,(lI11IlIlI.X - lI1lI11lI) - 12),- (llII1ll1l1l - 26) else 
+lIIl1l1IIlI1l,l1l1Il11=math.clamp(lIIllIIIIl1 - (lI11I1lllIII / 2),12,(lI1ll1II.X - lI11I1lllIII) - 12),- (llI1l1lIll1 - 26) else 
 
-l1II11llIllI1,lII1Il1II=math.clamp(lllIl11IlI - (lI1lI11lI / 2),12,(lI11IlIlI.X - lI1lI11lI) - 12),lI11IlIlI.Y - 26 end;
+lIIl1l1IIlI1l,l1l1Il11=math.clamp(lIIllIIIIl1 - (lI11I1lllIII / 2),12,(lI1ll1II.X - lI11I1lllIII) - 12),lI1ll1II.Y - 26 end;
 
-local lIIll11lI1=self._floatText;
-if lI1IlllII then 
-lIIll11lI1.Text=((ll111I1l == lI1I1IlII1("\248\202\177\68",188)) and lI1I1IlII1("\73\2\95",162)) or lI1I1IlII1("\41\186\236",43);
-lIIll11lI1.Rotation=0;
-lIIll11lI1.Size=UDim2.new(0,26,1,0);
-lIIll11lI1.Position=((ll111I1l == lI1I1IlII1("\172\19\209\87",23)) and UDim2.new(0,lI1lI11lI - 26,0,0)) or UDim2.new(0,0,0,0) else 
+local l11I1III1ll=self._floatText;
+if l1IIIlIl1 then 
+l11I1III1ll.Text=((ll1ll11l1l == l1II11I1lllII("\158\169\195\166",46)) and l1II11I1lllII("\199\19\198",53)) or l1II11I1lllII("\78\165\168",243);
+l11I1III1ll.Rotation=0;
+l11I1III1ll.Size=UDim2.new(0,26,1,0);
+l11I1III1ll.Position=((ll1ll11l1l == l1II11I1lllII("\215\62\155\18",68)) and UDim2.new(0,lI11I1lllIII - 26,0,0)) or UDim2.new(0,0,0,0) else 
 
-lIIll11lI1.Text=lI1I1IlII1("\169\247\141",181);
-lIIll11lI1.Rotation=((ll111I1l == lI1I1IlII1("\233\229\156",118)) and (- 90)) or 90;
-lIIll11lI1.Size=UDim2.new(1,0,0,26);
-lIIll11lI1.Position=((ll111I1l == lI1I1IlII1("\159\65\199",176)) and UDim2.new(0,0,0,llII1ll1l1l - 26)) or UDim2.new(0,0,0,0) end;
+l11I1III1ll.Text=l1II11I1lllII("\169\169\251",42);
+l11I1III1ll.Rotation=((ll1ll11l1l == l1II11I1lllII("\210\41\119",88)) and (- 90)) or 90;
+l11I1III1ll.Size=UDim2.new(1,0,0,26);
+l11I1III1ll.Position=((ll1ll11l1l == l1II11I1lllII("\72\250\49",67)) and UDim2.new(0,0,0,llI1l1lIll1 - 26)) or UDim2.new(0,0,0,0) end;
 
-lIIII1II(llIlIlII11l,(lIlIlIlllllI and l111l111ll) or l1I1I111llI1,{Position=UDim2.new(0,l1II11llIllI1,0,lII1Il1II),Size=UDim2.new(0,lI1lI11lI,0,llII1ll1l1l)});
+l1I1II1I1I1(llIl1I11IlI,(l1llI11I and llI11111l1) or lIIl11lI,{Position=UDim2.new(0,lIIl1l1IIlI1l,0,l1l1Il11),Size=UDim2.new(0,lI11I1lllIII,0,llI1l1lIll1)});
 return  end;
 
-local lI1II1Il1l=math.clamp(llll1l1IlIl1,12,lI11IlIlI.Y - (lI1lll1l + 12));
-local ll1Il1lIlIllI=self.Settings.buttonSide;
-if not lIlIlIlllllI then 
-ll1Il1lIlIllI=(((llll1lIll1l + (l1lIIIlllIlIl / 2)) < (lI11IlIlI.X / 2)) and lI1I1IlII1("\252\67\161\39",71)) or lI1I1IlII1("\89\198\32\206\173",153);
-self.Settings.buttonSide=ll1Il1lIlIllI end;
+local ll1IlIIII1l=math.clamp(l1lIll11,12,lI1ll1II.Y - (llI1III11 + 12));
+local lIllllIIII11l=self.Settings.buttonSide;
+if not l1llI11I then 
+lIllllIIII11l=(((llI1111llIlI + (l1IIIl1IlIl / 2)) < (lI1ll1II.X / 2)) and l1II11I1lllII("\202\85\144\156",252)) or l1II11I1lllII("\105\16\117\52\254",90);
+self.Settings.buttonSide=lIllllIIII11l end;
 
-local l1llI1II=((ll1Il1lIlIllI == lI1I1IlII1("\175\129\17\254",254)) and 16) or (lI11IlIlI.X - (l1lIIIlllIlIl + 16));
-lIIII1II(llIlIlII11l,(lIlIlIlllllI and l111l111ll) or l1I1I111llI1,{Position=UDim2.new(0,l1llI1II,0,lI1II1Il1l)}) end;
+local llIlI1IIlII=((lIllllIIII11l == l1II11I1lllII("\210\45\36\47",173)) and 16) or (lI1ll1II.X - (l1IIIl1IlIl + 16));
+l1I1II1I1I1(llIl1I11IlI,(l1llI11I and llI11111l1) or lIIl11lI,{Position=UDim2.new(0,llIlI1IIlII,0,ll1IlIIII1l)}) end;
 
 
-function llIII1l1l:_applyBlur() 
-local l11IIIlll1=workspace.CurrentCamera;
-if not l11IIIlll1 then 
+function l11lll111l:_applyBlur() 
+local l11I11llIll1I=workspace.CurrentCamera;
+if not l11I11llIll1I then 
 return  end;
 
-local ll11Il1IIII=(self.Settings.blur and self._visible) and (lI1llII1I1.Window == self);
-if ll11Il1IIII then 
+local llll1l11Il1=(self.Settings.blur and self._visible) and (lllIIIll11I1l.Window == self);
+if llll1l11Il1 then 
 if not (self._blur and self._blur.Parent) then 
-self._blur=l11l1lIIll1I(lI1I1IlII1("\9\194\66\28\92\203\247\243\99\137",48),{Name=lI1I1IlII1("\245\253\246\77\112\80\218\20\167\125\133\225",178),Size=0,Parent=l11IIIlll1}) end;
+self._blur=llIII1llIl1Il(l1II11I1lllII("\30\185\116\197\101\158\82\48\64\76",3),{Name=l1II11I1lllII("\184\89\52\81\75\10\192\197\187\154\76\88",40),Size=0,Parent=l11I11llIll1I}) end;
 
-lIIII1II(self._blur,lI1IllIl11l11,{Size=14}) elseif self._blur then 
+l1I1II1I1I1(self._blur,l1lII11llI,{Size=14}) elseif self._blur then 
 
-local lIl11Illlll1=self._blur;
+local lIIIII1111ll=self._blur;
 self._blur=nil;
-lIIII1II(lIl11Illlll1,lIlI1l11l1,{Size=0});
+l1I1II1I1I1(lIIIII1111ll,ll11IIII11I1l,{Size=0});
 task.delay(0.2,function() 
-lIl11Illlll1:Destroy() end) end end;
+lIIIII1111ll:Destroy() end) end end;
 
 
 
 
-function llIII1l1l:SetOpacity(lII1l11111IlI) 
-self.Settings.opacity=lII1l11111IlI;
+function l11lll111l:SetOpacity(ll1ll11I1lI1I) 
+self.Settings.opacity=ll1ll11I1lI1I;
 self:_applyGlass() end;
 
 
 
-function llIII1l1l:_clampToScreen() 
-local l1IIllI11ll=self.Main;
-local l1l1lI1I=lIIl1111Illl();
-local lIIllIll11llI=l1IIllI11ll.AbsoluteSize;
-local lIIII1I1111I=lIIllIll11llI / 2;
+function l11lll111l:_clampToScreen() 
+local llllII1lI=self.Main;
+local l1lIIIlIIl=ll1lI1II1lIII();
+local l111Ill111l=llllII1lI.AbsoluteSize;
+local lI1Il1IlI1I=l111Ill111l / 2;
 
-local lIIII1I1Ill1=l1IIllI11ll.Position;
-local l1lIIlII111=(lIIII1I1Ill1.X.Scale * l1l1lI1I.X) + lIIII1I1Ill1.X.Offset;
-local lIIIlIIll=(lIIII1I1Ill1.Y.Scale * l1l1lI1I.Y) + lIIII1I1Ill1.Y.Offset;
-local l11lI1II1lII1=math.clamp(l1lIIlII111,math.min(lIIII1I1111I.X + 6,l1l1lI1I.X / 2),math.max((l1l1lI1I.X - lIIII1I1111I.X) - 6,l1l1lI1I.X / 2));
-local l1llIlIIll1I1=math.clamp(lIIIlIIll,math.min(lIIII1I1111I.Y + 6,l1l1lI1I.Y / 2),math.max((l1l1lI1I.Y - lIIII1I1111I.Y) - 6,l1l1lI1I.Y / 2));
-if (((math.abs(l11lI1II1lII1 - l1lIIlII111) > 0.5) or (math.abs(l1llIlIIll1I1 - lIIIlIIll) > 0.5)) or (lIIII1I1Ill1.X.Scale ~= 0)) or (lIIII1I1Ill1.Y.Scale ~= 0) then 
-lIIII1II(l1IIllI11ll,lI1IllIl11l11,{Position=UDim2.new(0,l11lI1II1lII1,0,l1llIlIIll1I1)}) end end;
-
-
+local l1llII111=llllII1lI.Position;
+local ll1lIl11I=(l1llII111.X.Scale * l1lIIIlIIl.X) + l1llII111.X.Offset;
+local lIlIll1l111ll=(l1llII111.Y.Scale * l1lIIIlIIl.Y) + l1llII111.Y.Offset;
+local lIl11lllll=math.clamp(ll1lIl11I,math.min(lI1Il1IlI1I.X + 6,l1lIIIlIIl.X / 2),math.max((l1lIIIlIIl.X - lI1Il1IlI1I.X) - 6,l1lIIIlIIl.X / 2));
+local lll1llll11l1=math.clamp(lIlIll1l111ll,math.min(lI1Il1IlI1I.Y + 6,l1lIIIlIIl.Y / 2),math.max((l1lIIIlIIl.Y - lI1Il1IlI1I.Y) - 6,l1lIIIlIIl.Y / 2));
+if (((math.abs(lIl11lllll - ll1lIl11I) > 0.5) or (math.abs(lll1llll11l1 - lIlIll1l111ll) > 0.5)) or (l1llII111.X.Scale ~= 0)) or (l1llII111.Y.Scale ~= 0) then 
+l1I1II1I1I1(llllII1lI,l1lII11llI,{Position=UDim2.new(0,lIl11lllll,0,lll1llll11l1)}) end end;
 
 
-function llIII1l1l:_applyGlass() 
-local lI1lllIIIl=lI1llII1I1.GlassOn;
-local lIlI1111=self.Settings.opacity or 0.97;
-local llIl1III1l=(lI1lllIIIl and (1 - (lIlI1111 * (1 - (0.5 * lI1llII1I1.GlassStrength))))) or (1 - lIlI1111);
-self.Main.BackgroundTransparency=llIl1III1l;
+
+
+function l11lll111l:_applyGlass() 
+local l1I1llI1lIl=lllIIIll11I1l.GlassOn;
+local lII11lIIlIIlI=self.Settings.opacity or 0.97;
+local lIIIlI111lII=(l1I1llI1lIl and (1 - (lII11lIIlIIlI * (1 - (0.5 * lllIIIll11I1l.GlassStrength))))) or (1 - lII11lIIlIIlI);
+self.Main.BackgroundTransparency=lIIIlI111lII;
 if self._sheen then 
-self._sheen.Visible=lI1lllIIIl end;
+self._sheen.Visible=l1I1llI1lIl end;
 
 if self._mainStroke then 
-if lI1lllIIIl then 
+if l1I1llI1lIl then 
 self._mainStroke.Color=Color3.new(1,1,1);
 self._mainStroke.Transparency=0.78 else 
 
-self._mainStroke.Color=lI1llII1I1.Theme.Stroke;
+self._mainStroke.Color=lllIIIll11I1l.Theme.Stroke;
 self._mainStroke.Transparency=0 end end;
 
 
-local lIll1I11l1l1l={};
-for l1ll1I1l,lI1llllIlI in ipairs(lI1llII1I1._glass) do 
-local lllll11IIl,lII1Il1Il=lI1llllIlI[1],lI1llllIlI[2];
-if lllll11IIl.Parent then 
-table.insert(lIll1I11l1l1l,lI1llllIlI);
-local lIIIIIlI1l=lllll11IIl:GetAttribute(lI1I1IlII1("\74\16\100\130\50\197\90",12)) or 0;
-if (lllll11IIl.BackgroundTransparency < 0.99) or (lIIIIIlI1l < 0.99) then 
-lllll11IIl.BackgroundTransparency=llIII11l(lIIIIIlI1l,lII1Il1Il) end end end;
+local lllIlIl1lI={};
+for ll1I1I1ll1I,l1l1ll1I in ipairs(lllIIIll11I1l._glass) do 
+local l1IIIlIIIll1,l1llI1Ill=l1l1ll1I[1],l1l1ll1I[2];
+if l1IIIlIIIll1.Parent then 
+table.insert(lllIlIl1lI,l1l1ll1I);
+local lllI1111lIIIl=l1IIIlIIIll1:GetAttribute(l1II11I1lllII("\200\41\100\55\111\59\27",88)) or 0;
+if (l1IIIlIIIll1.BackgroundTransparency < 0.99) or (lllI1111lIIIl < 0.99) then 
+l1IIIlIIIll1.BackgroundTransparency=lI11l1ll11(lllI1111lIIIl,l1llI1Ill) end end end;
 
 
 
-lI1llII1I1._glass=lIll1I11l1l1l;
+lllIIIll11I1l._glass=lllIlIl1lI;
 if self.ActiveTab then 
 self:_styleTab(self.ActiveTab,true,true) end end;
 
 
 
-function llIII1l1l:SetGlass(lIll1l1II1l,l1IllIll) 
-lI1llII1I1.GlassOn=lIll1l1II1l == true;
-if l1IllIll then 
-lI1llII1I1.GlassStrength=math.clamp(l1IllIll,0,1) end;
+function l11lll111l:SetGlass(l1l1Ill1l1l1,ll1IIIl11111) 
+lllIIIll11I1l.GlassOn=l1l1Ill1l1l1 == true;
+if ll1IIIl11111 then 
+lllIIIll11I1l.GlassStrength=math.clamp(ll1IIIl11111,0,1) end;
 
 self:_applyGlass() end;
 
 
-function llIII1l1l:SetScale(l11Il1ll) 
-self.Settings.scale=l11Il1ll;
+function l11lll111l:SetScale(l1I11l1IlI1) 
+self.Settings.scale=l1I11l1IlI1;
 if self._visible then 
-lIIII1II(self._scale,lI1IllIl11l11,{Scale=l11Il1ll}) end end;
+l1I1II1I1I1(self._scale,l1lII11llI,{Scale=l1I11l1IlI1}) end end;
 
 
 
-function llIII1l1l:SetBlur(l1IllIllI) 
-self.Settings.blur=l1IllIllI;
+function l11lll111l:SetBlur(l1lI1Illl11I) 
+self.Settings.blur=l1lI1Illl11I;
 self:_applyBlur() end;
 
 
-function llIII1l1l:SetButtonSide(lllI111l) 
-self.Settings.buttonSide=lllI111l;
+function l11lll111l:SetButtonSide(lI1l11lIlI1) 
+self.Settings.buttonSide=lI1l11lIlI1;
 self:_snapFloat(true) end;
 
 
-function llIII1l1l:SetNotifyPosition(lII1IIl11I1lI) 
-lII1IIl11I1lI=(((lII1IIl11I1lI == lI1I1IlII1("\65\157\0\210\87",14)) or (lII1IIl11I1lI == lI1I1IlII1("\153\48\195\34\102\28",73))) and lII1IIl11I1lI) or lI1I1IlII1("\63\45\85",98);
-self.Settings.notifyPos=lII1IIl11I1lI;
-local ll11Il1ll=self._notifyHolder;
-if not ll11Il1ll then 
+function l11lll111l:SetNotifyPosition(l11Il1111l) 
+l11Il1111l=(((l11Il1111l == l1II11I1lllII("\217\34\170\62\218",84)) or (l11Il1111l == l1II11I1lllII("\76\215\198\191\167\90",61))) and l11Il1111l) or l1II11I1lllII("\1\140\28",69);
+self.Settings.notifyPos=l11Il1111l;
+local lII111IllI=self._notifyHolder;
+if not lII111IllI then 
 return  end;
 
-local l11lll1llI1=ll11Il1ll:FindFirstChildOfClass(lI1I1IlII1("\245\20\149\84\159\243\163\121\2\241\114\74",200));
-if lII1IIl11I1lI == lI1I1IlII1("\89\94\147\10\247",245) then 
-ll11Il1ll.AnchorPoint,ll11Il1ll.Position=Vector2.new(1,0),UDim2.new(1,- 16,0,12) elseif lII1IIl11I1lI == lI1I1IlII1("\175\181\40\221\34\196",38) then 
+local lIII1I11l1=lII111IllI:FindFirstChildOfClass(l1II11I1lllII("\62\64\46\69\169\160\225\203\108\121\250\51",10));
+if l11Il1111l == l1II11I1lllII("\233\144\245\180\126",218) then 
+lII111IllI.AnchorPoint,lII111IllI.Position=Vector2.new(1,0),UDim2.new(1,- 16,0,12) elseif l11Il1111l == l1II11I1lllII("\50\208\196\93\130\198",225) then 
 
-ll11Il1ll.AnchorPoint,ll11Il1ll.Position=Vector2.new(0.5,1),UDim2.new(0.5,0,1,- 12) else 
+lII111IllI.AnchorPoint,lII111IllI.Position=Vector2.new(0.5,1),UDim2.new(0.5,0,1,- 12) else 
 
-ll11Il1ll.AnchorPoint,ll11Il1ll.Position=Vector2.new(0.5,0),UDim2.new(0.5,0,0,8) end;
+lII111IllI.AnchorPoint,lII111IllI.Position=Vector2.new(0.5,0),UDim2.new(0.5,0,0,8) end;
 
-if l11lll1llI1 then 
-l11lll1llI1.VerticalAlignment=((lII1IIl11I1lI == lI1I1IlII1("\66\249\227\119\156\127",247)) and Enum.VerticalAlignment.Bottom) or Enum.VerticalAlignment.Top end end;
+if lIII1I11l1 then 
+lIII1I11l1.VerticalAlignment=((l11Il1111l == l1II11I1lllII("\11\41\253\206\92\142",208)) and Enum.VerticalAlignment.Bottom) or Enum.VerticalAlignment.Top end end;
 
 
 
-function llIII1l1l:_refreshChrome() 
+function l11lll111l:_refreshChrome() 
 if self._phone and self._phoneTheme then 
 self:_phoneTheme() end;
 
-if lI1llII1I1.GlassOn and self._mainStroke then 
+if lllIIIll11I1l.GlassOn and self._mainStroke then 
 task.delay(0.3,function() 
-if lI1llII1I1.Window == self then 
+if lllIIIll11I1l.Window == self then 
 self:_applyGlass() end end) end;
 
 
@@ -1668,20 +1668,20 @@ self:_applyGlass() end end) end;
 if self.ActiveTab then 
 self:_styleTab(self.ActiveTab,true,true) end;
 
-local l111I1II=self._settingsButton;
-if l111I1II then 
-local llI11lllII=self.ActiveTab == self._settingsTab;
-l111I1II.TextColor3=(llI11lllII and lI1llII1I1.Theme.Accent) or lI1llII1I1.Theme.SubText;
-l111I1II.BackgroundTransparency=(llI11lllII and 0) or 1 end end;
+local l11lI1Il=self._settingsButton;
+if l11lI1Il then 
+local lllI1lIIlIl=self.ActiveTab == self._settingsTab;
+l11lI1Il.TextColor3=(lllI1lIIlIl and lllIIIll11I1l.Theme.Accent) or lllIIIll11I1l.Theme.SubText;
+l11lI1Il.BackgroundTransparency=(lllI1lIIlIl and 0) or 1 end end;
 
 
 
 
-function llIII1l1l:Confirm(lIl1ll1lII,l1IIll11l11,lI1I1111ll,lI1111lIl) 
+function l11lll111l:Confirm(l1I1Il1I1Il1I,l1IllI1I1l,ll111IlII,lIllllIIllI11) 
 if self._confirm then 
 self._confirm:Destroy() end;
 
-local llIl11lII11l1=l11l1lIIll1I(lI1I1IlII1("\96\74\47\196\97\179\27\50\78\235",60),{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.new(0,0,0),BackgroundTransparency=1,Text=lI1I1IlII1("",82),AutoButtonColor=false,ZIndex=40,Parent=self.Main});
+local ll11lI1IlI1=llIII1llIl1Il(l1II11I1lllII("\95\12\122\56\56\1\121\126\154\152",106),{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.new(0,0,0),BackgroundTransparency=1,Text=l1II11I1lllII("",29),AutoButtonColor=false,ZIndex=40,Parent=self.Main});
 
 
 
@@ -1690,28 +1690,28 @@ local llIl11lII11l1=l11l1lIIll1I(lI1I1IlII1("\96\74\47\196\97\179\27\50\78\235",
 
 
 
-self._confirm=llIl11lII11l1;
-lIIII1II(llIl11lII11l1,lIlI1l11l1,{BackgroundTransparency=0.4});
-local l1II1I1I1=l11l1lIIll1I(lI1I1IlII1("\221\248\132\224\19",123),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.new(0,290,0,150),ZIndex=41,Parent=llIl11lII11l1});
+self._confirm=ll11lI1IlI1;
+l1I1II1I1I1(ll11lI1IlI1,ll11IIII11I1l,{BackgroundTransparency=0.4});
+local lIlI11I1=llIII1llIl1Il(l1II11I1lllII("\182\227\142\233\83",233),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.new(0,290,0,150),ZIndex=41,Parent=ll11lI1IlI1});
 
 
 
 
 
 
-ll1I1I11II(l1II1I1I1,lI1I1IlII1("\194\28\154\118\107\21\96\141\53\218\100\113\5\210\243\149",232),lI1I1IlII1("\195\136\121\18\247\107\83\62\181\131",237));
-lI1I1I11(l1II1I1I1,14);
-lIllll1I1(l1II1I1I1);
-local lIlIII1lI11=l11l1lIIll1I(lI1I1IlII1("\116\204\26\29\153\105\244",116),{Scale=0.9,Parent=l1II1I1I1});
-lIIII1II(lIlIII1lI11,l1I1I111llI1,{Scale=1});
-llllIlI1({Parent=l1II1I1I1,Text=lIl1ll1lII,Font=Enum.Font.GothamBold,TextSize=15,Position=UDim2.new(0,16,0,16),Size=UDim2.new(1,- 32,0,20),ZIndex=42});
-llllIlI1({Parent=l1II1I1I1,Text=l1IIll11l11 or lI1I1IlII1("",237),Font=Enum.Font.Gotham,TextSize=12,Color=lI1I1IlII1("\232\74\181\98\76\41\198",41),Wrap=true,AlignY=Enum.TextYAlignment.Top,Position=UDim2.new(0,16,0,42),Size=UDim2.new(1,- 32,0,40),ZIndex=42});
+lI1IlI1I1III(lIlI11I1,l1II11I1lllII("\39\7\252\60\134\24\237\15\101\13\65\35\22\27\127\57",50),l1II11I1lllII("\178\240\140\239\81\130\133\246\222\27",233));
+ll1llIIIl1(lIlI11I1,14);
+ll1Illl11llI(lIlI11I1);
+local l1111IIll1I1l=llIII1llIl1Il(l1II11I1lllII("\140\159\74\105\226\31\160",64),{Scale=0.9,Parent=lIlI11I1});
+l1I1II1I1I1(l1111IIll1I1l,lIIl11lI,{Scale=1});
+lI1I11l1II1Il({Parent=lIlI11I1,Text=l1I1Il1I1Il1I,Font=Enum.Font.GothamBold,TextSize=15,Position=UDim2.new(0,16,0,16),Size=UDim2.new(1,- 32,0,20),ZIndex=42});
+lI1I11l1II1Il({Parent=lIlI11I1,Text=l1IllI1I1l or l1II11I1lllII("",226),Font=Enum.Font.Gotham,TextSize=12,Color=l1II11I1lllII("\67\170\178\29\232\115\224",129),Wrap=true,AlignY=Enum.TextYAlignment.Top,Position=UDim2.new(0,16,0,42),Size=UDim2.new(1,- 32,0,40),ZIndex=42});
 
-local function lll11ll1I11ll() 
-llIl11lII11l1:Destroy();
+local function llI111IllIIIl() 
+ll11lI1IlI1:Destroy();
 self._confirm=nil end;
 
-local l1IIl11I=l11l1lIIll1I(lI1I1IlII1("\181\32\113\74\250\48\165\113\139\241",180),{Size=UDim2.new(0.5,- 22,0,44),Position=UDim2.new(0,16,1,- 58),Text=lI1I1IlII1("\51\236\71\174\89\59",24),Font=Enum.Font.GothamBold,TextSize=13,AutoButtonColor=false,ZIndex=42,Parent=l1II1I1I1});
+local lIIl111ll=llIII1llIl1Il(l1II11I1lllII("\52\132\231\128\228\21\46\71\79\129",121),{Size=UDim2.new(0.5,- 22,0,44),Position=UDim2.new(0,16,1,- 58),Text=l1II11I1lllII("\86\119\225\36\148\54",66),Font=Enum.Font.GothamBold,TextSize=13,AutoButtonColor=false,ZIndex=42,Parent=lIlI11I1});
 
 
 
@@ -1721,47 +1721,11 @@ local l1IIl11I=l11l1lIIll1I(lI1I1IlII1("\181\32\113\74\250\48\165\113\139\241",1
 
 
 
-ll1I1I11II(l1IIl11I,lI1I1IlII1("\255\235\143\114\250\11\199\190\221\48\132\53\175\149\255\18",118),lI1I1IlII1("\94\79\206\47\140\106\157",198));
-ll1I1I11II(l1IIl11I,lI1I1IlII1("\228\40\145\121\191\248\115\135\25\189",216),lI1I1IlII1("\228\67\191\39",71));
-lI1I1I11(l1IIl11I,10);
-l1IIl11I.MouseButton1Click:Connect(lll11ll1I11ll);
-local lII1IIlII1ll=l11l1lIIll1I(lI1I1IlII1("\183\129\15\254\81\127\9\165\146\164",254),{Size=UDim2.new(0.5,- 22,0,44),Position=UDim2.new(0.5,6,1,- 58),Text=lI1I1111ll or lI1I1IlII1("\173\10\100",252),Font=Enum.Font.GothamBold,TextSize=13,AutoButtonColor=false,BackgroundColor3=l11ll1lll(255,92,110),TextColor3=Color3.new(1,1,1),ZIndex=42,Parent=l1II1I1I1});
-
-
-
-
-
-
-
-
-
-
-
-lI1I1I11(lII1IIlII1ll,10);
-lII1IIlII1ll.MouseButton1Click:Connect(function() 
-lll11ll1I11ll();
-lI1II1111I(lI1111lIl) end);
-
-llIl11lII11l1.MouseButton1Click:Connect(lll11ll1I11ll) end;
-
-
-
-
-
-
-function llIII1l1l:Tab(ll1l11I1) 
-if type(ll1l11I1) == lI1I1IlII1("\88\174\199\148\104\242",203) then 
-ll1l11I1={Name=ll1l11I1} end;
-
-local lII1l111IIl1=setmetatable({},l1llIllI1l);
-lII1l111IIl1.Window=self;
-lII1l111IIl1.Name=ll1l11I1.Name or lI1I1IlII1("\79\83\23",18);
-lII1l111IIl1.Hint=ll1l11I1.Hint or lI1I1IlII1("",246);
-lII1l111IIl1.IconName=ll1l11I1.Icon or string.lower(lII1l111IIl1.Name);
-lII1l111IIl1.Owner=ll1l11I1.Owner;
-lII1l111IIl1._sections={};
-
-local l1I1I1lIII11=l11l1lIIll1I(lI1I1IlII1("\34\182\139\161\68\185\40\219\51\73\5\241\110\131",36),{Name=lII1l111IIl1.Name,Size=UDim2.new(1,0,1,- 40),Position=UDim2.new(0,0,0,40),BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=3,AutomaticCanvasSize=Enum.AutomaticSize.Y,CanvasSize=UDim2.new(),Visible=false,Parent=self._content});
+lI1IlI1I1III(lIIl111ll,l1II11I1lllII("\180\87\52\78\89\10\193\213\151\146\122\69\207\252\87\157",40),l1II11I1lllII("\5\117\180\222\176\189\100",44));
+lI1IlI1I1III(lIIl111ll,l1II11I1lllII("\234\13\26\79\123\136\132\14\167\80",141),l1II11I1lllII("\205\103\226\38",54));
+ll1llIIIl1(lIIl111ll,10);
+lIIl111ll.MouseButton1Click:Connect(llI111IllIIIl);
+local lIllIlIl1=llIII1llIl1Il(l1II11I1lllII("\156\69\100\25\73\21\102\160\185\193",247),{Size=UDim2.new(0.5,- 22,0,44),Position=UDim2.new(0.5,6,1,- 58),Text=ll111IlII or l1II11I1lllII("\98\158\46",228),Font=Enum.Font.GothamBold,TextSize=13,AutoButtonColor=false,BackgroundColor3=l11lll1l11II(255,92,110),TextColor3=Color3.new(1,1,1),ZIndex=42,Parent=lIlI11I1});
 
 
 
@@ -1773,61 +1737,68 @@ local l1I1I1lIII11=l11l1lIIll1I(lI1I1IlII1("\34\182\139\161\68\185\40\219\51\73\
 
 
 
-ll1I1I11II(l1I1I1lIII11,lI1I1IlII1("\120\97\23\166\153\222\102\160\39\200\13\98\12\249\188\125\247\221\135\106",34),lI1I1IlII1("\7\89\233",99));
-lII111111l1l(l1I1I1lIII11,6);
-l1II111l1l1I1(l1I1I1lIII11,12,14,2,16);
-lII1l111IIl1._page=l1I1I1lIII11;
-if (self._only and (not ll1l11I1.Settings)) and (not self._only[lII1l111IIl1.Name]) then 
+ll1llIIIl1(lIllIlIl1,10);
+lIllIlIl1.MouseButton1Click:Connect(function() 
+llI111IllIIIl();
+lII1l1llll1l(lIllllIIllI11) end);
 
-lII1l111IIl1._hidden=true;
-return lII1l111IIl1 end;
+ll11lI1IlI1.MouseButton1Click:Connect(llI111IllIIIl) end;
+
+
+
+
+
+
+function l11lll111l:Tab(llllI1l1) 
+if type(llllI1l1) == l1II11I1lllII("\207\65\147\62\174\191",227) then 
+llllI1l1={Name=llllI1l1} end;
+
+local l11IlIIII1=setmetatable({},llIIIIl1IIl1);
+l11IlIIII1.Window=self;
+l11IlIIII1.Name=llllI1l1.Name or l1II11I1lllII("\138\105\96",237);
+l11IlIIII1.Hint=llllI1l1.Hint or l1II11I1lllII("",103);
+l11IlIIII1.IconName=llllI1l1.Icon or string.lower(l11IlIIII1.Name);
+l11IlIIII1.Owner=llllI1l1.Owner;
+l11IlIIII1._sections={};
+
+local l1l1Il1I=llIII1llIl1Il(l1II11I1lllII("\86\101\205\24\173\38\203\244\140\207\144\205\55\49",82),{Name=l11IlIIII1.Name,Size=UDim2.new(1,0,1,- 40),Position=UDim2.new(0,0,0,40),BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=3,AutomaticCanvasSize=Enum.AutomaticSize.Y,CanvasSize=UDim2.new(),Visible=false,Parent=self._content});
+
+
+
+
+
+
+
+
+
+
+
+lI1IlI1I1III(l1l1Il1I,l1II11I1lllII("\243\12\18\246\49\151\38\221\2\88\2\101\209\21\41\108\92\144\130\90",49),l1II11I1lllII("\234\117\154",181));
+l1I1lIl111l(l1l1Il1I,6);
+lllI1lII11II(l1l1Il1I,12,14,2,16);
+l11IlIIII1._page=l1l1Il1I;
+if (self._only and (not llllI1l1.Settings)) and (not self._only[l11IlIIII1.Name]) then 
+
+l11IlIIII1._hidden=true;
+return l11IlIIII1 end;
 
 
 if self._phone then 
-self:_addTile(lII1l111IIl1,ll1l11I1);
-if ll1l11I1.Settings then 
-self._settingsTab=lII1l111IIl1 else 
+self:_addTile(l11IlIIII1,llllI1l1);
+if llllI1l1.Settings then 
+self._settingsTab=l11IlIIII1 else 
 
-table.insert(self.Tabs,lII1l111IIl1) end;
+table.insert(self.Tabs,l11IlIIII1) end;
 
-return lII1l111IIl1 end;
-
-
-if ll1l11I1.Settings then 
-self._settingsTab=lII1l111IIl1;
-ll1l11I1.Icon=ll1l11I1.Icon or lI1I1IlII1("\232\27\147\170\192\147\166\149",224) end;
+return l11IlIIII1 end;
 
 
-local l11l1l1ll1=l11l1lIIll1I(lI1I1IlII1("\5\60\210\93\130\28\56\79\228\217",61),{Size=UDim2.new(1,0,0,40),Text=lI1I1IlII1("",220),AutoButtonColor=false,BackgroundTransparency=1,LayoutOrder=(ll1l11I1.Settings and 1000) or ((# self.Tabs) + 1),Parent=self._tabList});
+if llllI1l1.Settings then 
+self._settingsTab=l11IlIIII1;
+llllI1l1.Icon=llllI1l1.Icon or l1II11I1lllII("\19\202\212\173\116\213\67\143",241) end;
 
 
-
-
-
-
-
-ll1I1I11II(l11l1l1ll1,lI1I1IlII1("\51\88\169\34\199\59\3\110\197\243\215\109\143\24\237\189",29),lI1I1IlII1("\64\10\249\156\126\237",109));
-lI1I1I11(l11l1l1ll1,10);
-local l111I1IIl=l11l1lIIll1I(lI1I1IlII1("\152\179\47\253\95\166\83\62",6),{Thickness=1,ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Transparency=1,Color=Color3.new(1,1,1),Parent=l11l1l1ll1});
-ll1I1I11II(l111I1IIl,lI1I1IlII1("\135\208\171\111\225",204),lI1I1IlII1("\106\185\214\152\104\225",203));
-
-local l11I111II=l11l1lIIll1I(lI1I1IlII1("\198\15\152\112\105",232),{AnchorPoint=Vector2.new(0,0.5),Size=UDim2.new(0,30,0,30),Position=(self._railOnly and UDim2.new(0.5,- 15,0.5,0)) or UDim2.new(0,8,0.5,0),Parent=l11l1l1ll1});
-
-
-
-
-
-ll1I1I11II(l11I111II,lI1I1IlII1("\188\60\215\86\119\101\216\238\206\82\180\12\255\29\159\166",31),lI1I1IlII1("\56\187\138\171\92",36));
-lI1I1I11(l11I111II,9);
-local lII1lII11lII=l11l1lIIll1I(lI1I1IlII1("\254\189\62\14\61",147),{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,Parent=l11I111II});
-lI1I1I11(lII1lII11lII,9);
-ll11llIlllI(lII1lII11lII,45);
-local llI1lllI1I1Il,lIlII1I1=llI1lll1I1(l11I111II,ll1l11I1.Icon or string.lower(lII1l111IIl1.Name),14,lI1I1IlII1("\247\170\197\116\214\46\171",172));
-llI1lllI1I1Il.AnchorPoint=Vector2.new(0.5,0.5);
-llI1lllI1I1Il.Position=UDim2.new(0.5,0,0.5,0);
-llI1lllI1I1Il.ZIndex=2;
-lII1l111IIl1._tileFill=lII1lII11lII;
-local l1lI1III111Il=llllIlI1({Parent=l11l1l1ll1,Text=lII1l111IIl1.Name,Font=Enum.Font.GothamBold,TextSize=13,Position=UDim2.new(0,46,0,0),Size=UDim2.new(1,- 72,1,0),Color=lI1I1IlII1("\102\212\34\119\46\196\107",58)});
+local llllIl1IIl=llIII1llIl1Il(l1II11I1lllII("\214\25\109\118\143\139\3\203\118\236",126),{Size=UDim2.new(1,0,0,40),Text=l1II11I1lllII("",159),AutoButtonColor=false,BackgroundTransparency=1,LayoutOrder=(llllI1l1.Settings and 1000) or ((# self.Tabs) + 1),Parent=self._tabList});
 
 
 
@@ -1835,31 +1806,60 @@ local l1lI1III111Il=llllIlI1({Parent=l11l1l1ll1,Text=lII1l111IIl1.Name,Font=Enum
 
 
 
+lI1IlI1I1III(llllIl1IIl,l1II11I1lllII("\247\215\76\140\54\72\189\127\21\93\17\115\166\171\175\233",226),l1II11I1lllII("\52\160\47\193\246\157",101));
+ll1llIIIl1(llllIl1IIl,10);
+local lIl1I1l1=llIII1llIl1Il(l1II11I1lllII("\243\153\69\124\19\1\58\55",220),{Thickness=1,ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Transparency=1,Color=Color3.new(1,1,1),Parent=llllIl1IIl});
+lI1IlI1I1III(lIl1I1l1,l1II11I1lllII("\102\252\16\251\58",53),l1II11I1lllII("\47\251\241\142\134\163",93));
 
-l1lI1III111Il.Visible=not self._railOnly;
-
-local l1111I11=l11l1lIIll1I(lI1I1IlII1("\119\231\216\227\141",100),{AnchorPoint=Vector2.new(0,0.5),Size=UDim2.new(0,3,0,0),Position=UDim2.new(0,3,0.5,0),BackgroundColor3=Color3.new(1,1,1),BorderSizePixel=0,Parent=l11l1l1ll1});
-
-
-
-
-
-
-
-lI1I1I11(l1111I11,2);
-ll11llIlllI(l1111I11,90);
-
-local ll1Ill11lI=l11l1lIIll1I(lI1I1IlII1("\66\13\102\173\54",12),{AnchorPoint=Vector2.new(1,0.5),Size=UDim2.new(0,18,0,18),Position=UDim2.new(1,- 8,0.5,0),BackgroundColor3=Color3.new(1,1,1),Visible=false,Parent=l11l1l1ll1});
+local l1I11I1l1l11l=llIII1llIl1Il(l1II11I1lllII("\248\26\3\86\93",141),{AnchorPoint=Vector2.new(0,0.5),Size=UDim2.new(0,30,0,30),Position=(self._railOnly and UDim2.new(0.5,- 15,0.5,0)) or UDim2.new(0,8,0.5,0),Parent=llllIl1IIl});
 
 
 
 
 
+lI1IlI1I1III(l1I11I1l1l11l,l1II11I1lllII("\60\201\193\144\159\85\71\212\251\71\239\43\212\166\197\255",77),l1II11I1lllII("\32\156\121\167\247",198));
+ll1llIIIl1(l1I11I1l1l11l,9);
+local lII1Il1llI111=llIII1llIl1Il(l1II11I1lllII("\197\170\251\33\43",155),{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,Parent=l1I11I1l1l11l});
+ll1llIIIl1(lII1Il1llI111,9);
+l1IIII1ll(lII1Il1llI111,45);
+local lll1Ill1Il,lll1IllI11ll=lllIl1I1IIIl1(l1I11I1l1l11l,llllI1l1.Icon or string.lower(l11IlIIII1.Name),14,l1II11I1lllII("\245\19\133\193\139\208\42",120));
+lll1Ill1Il.AnchorPoint=Vector2.new(0.5,0.5);
+lll1Ill1Il.Position=UDim2.new(0.5,0,0.5,0);
+lll1Ill1Il.ZIndex=2;
+l11IlIIII1._tileFill=lII1Il1llI111;
+local l1Illl1111I11=lI1I11l1II1Il({Parent=llllIl1IIl,Text=l11IlIIII1.Name,Font=Enum.Font.GothamBold,TextSize=13,Position=UDim2.new(0,46,0,0),Size=UDim2.new(1,- 72,1,0),Color=l1II11I1lllII("\97\89\39\38\216\214\83",206)});
 
 
-lI1I1I11(ll1Ill11lI,9);
-ll11llIlllI(ll1Ill11lI);
-local ll11l1ll=llllIlI1({Parent=ll1Ill11lI,Text=lI1I1IlII1("",108),Font=Enum.Font.GothamBold,TextSize=10,Align=Enum.TextXAlignment.Center,Size=UDim2.new(1,0,1,0),Color=lI1I1IlII1("\151\193\190\160\155\27\225\95",243)});
+
+
+
+
+
+
+l1Illl1111I11.Visible=not self._railOnly;
+
+local lllII1lI11=llIII1llIl1Il(l1II11I1lllII("\144\100\22\104\59",8),{AnchorPoint=Vector2.new(0,0.5),Size=UDim2.new(0,3,0,0),Position=UDim2.new(0,3,0.5,0),BackgroundColor3=Color3.new(1,1,1),BorderSizePixel=0,Parent=llllIl1IIl});
+
+
+
+
+
+
+
+ll1llIIIl1(lllII1lI11,2);
+l1IIII1ll(lllII1lI11,90);
+
+local lIIII1IIlll1=llIII1llIl1Il(l1II11I1lllII("\127\68\152\135\6",160),{AnchorPoint=Vector2.new(1,0.5),Size=UDim2.new(0,18,0,18),Position=UDim2.new(1,- 8,0.5,0),BackgroundColor3=Color3.new(1,1,1),Visible=false,Parent=llllIl1IIl});
+
+
+
+
+
+
+
+ll1llIIIl1(lIIII1IIlll1,9);
+l1IIII1ll(lIIII1IIlll1);
+local l11lII1IlI=lI1I11l1II1Il({Parent=lIIII1IIlll1,Text=l1II11I1lllII("",165),Font=Enum.Font.GothamBold,TextSize=10,Align=Enum.TextXAlignment.Center,Size=UDim2.new(1,0,1,0),Color=l1II11I1lllII("\231\46\253\174\200\165\156\64",151)});
 
 
 
@@ -1869,93 +1869,93 @@ local ll11l1ll=llllIlI1({Parent=ll1Ill11lI,Text=lI1I1IlII1("",108),Font=Enum.Fon
 
 
 if self._railOnly then 
-ll1Ill11lI.AnchorPoint=Vector2.new(1,0);
-ll1Ill11lI.Position=UDim2.new(1,- 2,0,3) end;
+lIIII1IIlll1.AnchorPoint=Vector2.new(1,0);
+lIIII1IIlll1.Position=UDim2.new(1,- 2,0,3) end;
 
 
-lII1l111IIl1._button,lII1l111IIl1._glyph,lII1l111IIl1._glyphProp,lII1l111IIl1._name=l11l1l1ll1,llI1lllI1I1Il,lIlII1I1,l1lI1III111Il;
-lII1l111IIl1._bar,lII1l111IIl1._badge,lII1l111IIl1._badgeText=l1111I11,ll1Ill11lI,ll11l1ll;
-lII1l111IIl1._ring=l111I1IIl;
-l11l1l1ll1.MouseButton1Click:Connect(function() 
-self:SelectTab(lII1l111IIl1) end);
+l11IlIIII1._button,l11IlIIII1._glyph,l11IlIIII1._glyphProp,l11IlIIII1._name=llllIl1IIl,lll1Ill1Il,lll1IllI11ll,l1Illl1111I11;
+l11IlIIII1._bar,l11IlIIII1._badge,l11IlIIII1._badgeText=lllII1lI11,lIIII1IIlll1,l11lII1IlI;
+l11IlIIII1._ring=lIl1I1l1;
+llllIl1IIl.MouseButton1Click:Connect(function() 
+self:SelectTab(l11IlIIII1) end);
 
-l11l1l1ll1.MouseEnter:Connect(function() 
-if self.ActiveTab ~= lII1l111IIl1 then 
-lIIII1II(l11l1l1ll1,lIlI1l11l1,{BackgroundTransparency=0.93}) end end);
-
-
-l11l1l1ll1.MouseLeave:Connect(function() 
-if self.ActiveTab ~= lII1l111IIl1 then 
-lIIII1II(l11l1l1ll1,lIlI1l11l1,{BackgroundTransparency=1}) end end);
+llllIl1IIl.MouseEnter:Connect(function() 
+if self.ActiveTab ~= l11IlIIII1 then 
+l1I1II1I1I1(llllIl1IIl,ll11IIII11I1l,{BackgroundTransparency=0.93}) end end);
 
 
+llllIl1IIl.MouseLeave:Connect(function() 
+if self.ActiveTab ~= l11IlIIII1 then 
+l1I1II1I1I1(llllIl1IIl,ll11IIII11I1l,{BackgroundTransparency=1}) end end);
 
-if ll1l11I1.Settings then 
-return lII1l111IIl1 end;
 
-table.insert(self.Tabs,lII1l111IIl1);
+
+if llllI1l1.Settings then 
+return l11IlIIII1 end;
+
+table.insert(self.Tabs,l11IlIIII1);
 if not self.ActiveTab then 
-self:SelectTab(lII1l111IIl1) end;
+self:SelectTab(l11IlIIII1) end;
 
-return lII1l111IIl1 end;
+return l11IlIIII1 end;
 
 
-function llIII1l1l:_styleTab(l1lllI1I1l1,lll1IlII,lII1lIll) 
-if not l1lllI1I1l1._button then 
+function l11lll111l:_styleTab(lIlI11l1l,llI11I11l1I1I,lIlIIlII) 
+if not lIlI11l1l._button then 
 return  end;
 
-local llIIIIIl1lI1=(lII1lIll and l111l111ll) or lIlI1l11l1;
-lIIII1II(l1lllI1I1l1._button,llIIIIIl1lI1,{BackgroundTransparency=(lll1IlII and 0.86) or 1});
-lIIII1II(l1lllI1I1l1._bar,(lII1lIll and l111l111ll) or l1I1I111llI1,{Size=UDim2.new(0,3,0,(lll1IlII and 20) or 0)});
-if l1lllI1I1l1._ring then 
-lIIII1II(l1lllI1I1l1._ring,llIIIIIl1lI1,{Transparency=(lll1IlII and 0.25) or 1}) end;
+local l111II1I=(lIlIIlII and llI11111l1) or ll11IIII11I1l;
+l1I1II1I1I1(lIlI11l1l._button,l111II1I,{BackgroundTransparency=(llI11I11l1I1I and 0.86) or 1});
+l1I1II1I1I1(lIlI11l1l._bar,(lIlIIlII and llI11111l1) or lIIl11lI,{Size=UDim2.new(0,3,0,(llI11I11l1I1I and 20) or 0)});
+if lIlI11l1l._ring then 
+l1I1II1I1I1(lIlI11l1l._ring,l111II1I,{Transparency=(llI11I11l1I1I and 0.25) or 1}) end;
 
-l1lllI1I1l1._name.TextColor3=(lll1IlII and lI1llII1I1.Theme.Text) or lI1llII1I1.Theme.SubText;
-l1lllI1I1l1._glyph[l1lllI1I1l1._glyphProp]=(lll1IlII and lI1llII1I1.Theme.OnAccent) or lI1llII1I1.Theme.SubText;
-if l1lllI1I1l1._tileFill then 
-lIIII1II(l1lllI1I1l1._tileFill,llIIIIIl1lI1,{BackgroundTransparency=(lll1IlII and 0) or 1}) end end;
+lIlI11l1l._name.TextColor3=(llI11I11l1I1I and lllIIIll11I1l.Theme.Text) or lllIIIll11I1l.Theme.SubText;
+lIlI11l1l._glyph[lIlI11l1l._glyphProp]=(llI11I11l1I1I and lllIIIll11I1l.Theme.OnAccent) or lllIIIll11I1l.Theme.SubText;
+if lIlI11l1l._tileFill then 
+l1I1II1I1I1(lIlI11l1l._tileFill,l111II1I,{BackgroundTransparency=(llI11I11l1I1I and 0) or 1}) end end;
 
 
 
-function llIII1l1l:SelectTab(lll1l1lI1Il) 
+function l11lll111l:SelectTab(llI11I1l1l) 
 self:ClosePanel();
 if self._phone then 
-self:_phoneOpen(lll1l1lI1Il);
+self:_phoneOpen(llI11I1l1l);
 return  end;
 
-if self._search.Text ~= lI1I1IlII1("",53) then 
-self._search.Text=lI1I1IlII1("",91) end;
+if self._search.Text ~= l1II11I1lllII("",63) then 
+self._search.Text=l1II11I1lllII("",201) end;
 
-local lIlIIlllI1=self.ActiveTab;
-if lIlIIlllI1 and (lIlIIlllI1 ~= lll1l1lI1Il) then 
-lIlIIlllI1._page.Visible=false;
-self:_styleTab(lIlIIlllI1,false) end;
+local llllI1ll=self.ActiveTab;
+if llllI1ll and (llllI1ll ~= llI11I1l1l) then 
+llllI1ll._page.Visible=false;
+self:_styleTab(llllI1ll,false) end;
 
-self.ActiveTab=lll1l1lI1Il;
+self.ActiveTab=llI11I1l1l;
 self._results.Visible=false;
-lll1l1lI1Il._page.Visible=true;
-if lIlIIlllI1 ~= lll1l1lI1Il then 
-lll1l1lI1Il._page.Position=UDim2.new(0,14,0,40);
-lIIII1II(lll1l1lI1Il._page,lI1IllIl11l11,{Position=UDim2.new(0,0,0,40)}) end;
+llI11I1l1l._page.Visible=true;
+if llllI1ll ~= llI11I1l1l then 
+llI11I1l1l._page.Position=UDim2.new(0,14,0,40);
+l1I1II1I1I1(llI11I1l1l._page,l1lII11llI,{Position=UDim2.new(0,0,0,40)}) end;
 
-self:_styleTab(lll1l1lI1Il,true);
-self._pageTitle.Text=lll1l1lI1Il.Name;
-self._pageHint.Text=self:_hintFor(lll1l1lI1Il);
+self:_styleTab(llI11I1l1l,true);
+self._pageTitle.Text=llI11I1l1l.Name;
+self._pageHint.Text=self:_hintFor(llI11I1l1l);
 self:_refreshChrome() end;
 
 
 
-function llIII1l1l:_hintFor(llIIll11l) 
-local l1lll1l11=((self._tabCounts and llIIll11l) and self._tabCounts[llIIll11l]) or 0;
-if l1lll1l11 > 0 then 
-return l1lll1l11 .. lI1I1IlII1("\27\177\41",64) end;
+function l11lll111l:_hintFor(llIIllIIl1) 
+local lIIIlII1I1=((self._tabCounts and llIIllIIl1) and self._tabCounts[llIIllIIl1]) or 0;
+if lIIIlII1I1 > 0 then 
+return lIIIlII1I1 .. l1II11I1lllII("\85\172\34",101) end;
 
-return (llIIll11l and llIIll11l.Hint) or lI1I1IlII1("",60) end;
+return (llIIllIIl1 and llIIllIIl1.Hint) or l1II11I1lllII("",215) end;
 
 
 
 
-local lI111Ill={width=284,colors={home={l11ll1lll(255,122,122),l11ll1lll(196,38,59)},player={l11ll1lll(255,95,162),l11ll1lll(194,29,107)},vehicle={l11ll1lll(255,154,77),l11ll1lll(224,69,31)},game={l11ll1lll(110,168,255),l11ll1lll(59,70,214)},teleport={l11ll1lll(59,227,195),l11ll1lll(15,143,154)},visual={l11ll1lll(181,123,255),l11ll1lll(106,47,214)},camera={l11ll1lll(74,69,82),l11ll1lll(27,24,32)},misc={l11ll1lll(255,210,77),l11ll1lll(217,139,11)},music={l11ll1lll(143,226,87),l11ll1lll(33,150,83)},server={l11ll1lll(79,209,255),l11ll1lll(27,111,214)},settings={l11ll1lll(154,160,170),l11ll1lll(74,79,90)}},dock={player=1,vehicle=2,misc=3,settings=4},fallback={l11ll1lll(155,123,255),l11ll1lll(79,120,255)},folderPal={l11ll1lll(96,98,118),l11ll1lll(54,56,72)},searchPal={l11ll1lll(154,160,170),l11ll1lll(74,79,90)},dockH=62,pos=UDim2.new(0,7,0,7),size=UDim2.new(1,- 14,1,- 14),walls={{lI1I1IlII1("\246\33\216\182\169\73\220",170),l11ll1lll(28,25,40),l11ll1lll(8,7,14)},{lI1I1IlII1("\49\101\143\52",13),l11ll1lll(74,13,46),l11ll1lll(20,3,12)},{lI1I1IlII1("\252\144\110\231\9\110\68\47",221),l11ll1lll(18,58,138),l11ll1lll(5,10,28)},{lI1I1IlII1("\89\146\6\61\66",96),l11ll1lll(0,0,0),l11ll1lll(0,0,0)},{lI1I1IlII1("\223\136\102\242\194\150",127),l11ll1lll(40,18,84),l11ll1lll(6,28,48)},{lI1I1IlII1("\100\185\208\156\104",203),l11ll1lll(10,52,88),l11ll1lll(2,8,20)},{lI1I1IlII1("\24\207\187\174\67\193",171),l11ll1lll(104,34,70),l11ll1lll(18,8,30)},{lI1I1IlII1("\99\45\70\208\91\191\43\19",44),l11ll1lll(52,54,62),l11ll1lll(12,13,16)},{lI1I1IlII1("\132\56\2\86\179\251\237\152\112",81),l11ll1lll(12,13,21),l11ll1lll(2,3,7)},{lI1I1IlII1("\134\218\96\93\40\45\246\105\152\95\44\89",227),l11ll1lll(20,9,11),l11ll1lll(2,1,2)}}};
+local l1Il1l1l1l111={width=284,colors={home={l11lll1l11II(255,122,122),l11lll1l11II(196,38,59)},player={l11lll1l11II(255,95,162),l11lll1l11II(194,29,107)},vehicle={l11lll1l11II(255,154,77),l11lll1l11II(224,69,31)},game={l11lll1l11II(110,168,255),l11lll1l11II(59,70,214)},teleport={l11lll1l11II(59,227,195),l11lll1l11II(15,143,154)},visual={l11lll1l11II(181,123,255),l11lll1l11II(106,47,214)},camera={l11lll1l11II(74,69,82),l11lll1l11II(27,24,32)},misc={l11lll1l11II(255,210,77),l11lll1l11II(217,139,11)},music={l11lll1l11II(143,226,87),l11lll1l11II(33,150,83)},server={l11lll1l11II(79,209,255),l11lll1l11II(27,111,214)},settings={l11lll1l11II(154,160,170),l11lll1l11II(74,79,90)}},dock={player=1,vehicle=2,misc=3,settings=4},fallback={l11lll1l11II(155,123,255),l11lll1l11II(79,120,255)},folderPal={l11lll1l11II(96,98,118),l11lll1l11II(54,56,72)},searchPal={l11lll1l11II(154,160,170),l11lll1l11II(74,79,90)},dockH=62,pos=UDim2.new(0,7,0,7),size=UDim2.new(1,- 14,1,- 14),walls={{l1II11I1lllII("\232\137\250\185\120\97\238",218),l11lll1l11II(28,25,40),l11lll1l11II(8,7,14)},{l1II11I1lllII("\229\218\90\138",226),l11lll1l11II(74,13,46),l11lll1l11II(20,3,12)},{l1II11I1lllII("\132\59\206\12\138\246\130\208",102),l11lll1l11II(18,58,138),l11lll1l11II(5,10,28)},{l1II11I1lllII("\68\170\230\150\229",216),l11lll1l11II(0,0,0),l11lll1l11II(0,0,0)},{l1II11I1lllII("\253\64\147\56\178\185",227),l11lll1l11II(40,18,84),l11lll1l11II(6,28,48)},{l1II11I1lllII("\185\85\50\68\80",40),l11lll1l11II(10,52,88),l11lll1l11II(2,8,20)},{l1II11I1lllII("\195\132\225\151\243\36",137),l11lll1l11II(104,34,70),l11lll1l11II(18,8,30)},{l1II11I1lllII("\87\173\177\57\229\98\224\9",129),l11lll1l11II(52,54,62),l11lll1l11II(12,13,16)},{l1II11I1lllII("\250\31\97\0\222\252\15\18\82",104),l11lll1l11II(12,13,21),l11lll1l11II(2,3,7)},{l1II11I1lllII("\75\99\208\25\225\9\203\232\136\252\139\216",82),l11lll1l11II(20,9,11),l11lll1l11II(2,1,2)}}};
 
 
 
@@ -1990,38 +1990,38 @@ local lI111Ill={width=284,colors={home={l11ll1lll(255,122,122),l11ll1lll(196,38,
 
 
 
-lI1llII1I1.PhoneWallColors={};
-for lll11lll,lIll11lI1l in ipairs(lI111Ill.walls) do 
-lI1llII1I1.PhoneWallColors[lIll11lI1l[1]]={lIll11lI1l[2],lIll11lI1l[3]} end;
+lllIIIll11I1l.PhoneWallColors={};
+for lllI1IIllllIl,lll1lI11 in ipairs(l1Il1l1l1l111.walls) do 
+lllIIIll11I1l.PhoneWallColors[lll1lI11[1]]={lll1lI11[2],lll1lI11[3]} end;
 
-lI1llII1I1.PhoneWalls={lI1I1IlII1("\114\57\210\124\130\28\47",77),lI1I1IlII1("\152\230\129\117\163\34\110\84\42",220),lI1I1IlII1("\159\16\54\0\232\118\200\39\215\218\190\68",132),lI1I1IlII1("\27\14\112\196",66),lI1I1IlII1("\92\220\253\192\97\146\9\225",68),lI1I1IlII1("\89\75\101\241\248",229),lI1I1IlII1("\228\36\194\188\169\77",170),lI1I1IlII1("\228\225\128\40\27",162),lI1I1IlII1("\67\152\231\30\249\131",120),lI1I1IlII1("\127\61\190\147\176\55\219\46",19)};
-local ll1Il1lII=Color3.new(1,1,1);
-local l1lIIlIl1Il1l=TweenInfo.new(0.5,Enum.EasingStyle.Quint,Enum.EasingDirection.Out);
+lllIIIll11I1l.PhoneWalls={l1II11I1lllII("\246\99\148\113\186\220\180",181),l1II11I1lllII("\142\213\163\167\45\122\214\13\178",62),l1II11I1lllII("\11\35\144\89\161\73\139\40\72\60\75\24",18),l1II11I1lllII("\233\78\143\95",22),l1II11I1lllII("\3\17\22\101\97\144\144\5",125),l1II11I1lllII("\204\84\83\40\35",189),l1II11I1lllII("\39\74\78\140\150\124",159),l1II11I1lllII("\36\200\8\151\96",180),l1II11I1lllII("\197\154\130\160\177\57",111),l1II11I1lllII("\105\170\179\219\192\126\108\244",29)};
+local l1I1I11l1lllI=Color3.new(1,1,1);
+local lllIIllIl=TweenInfo.new(0.5,Enum.EasingStyle.Quint,Enum.EasingDirection.Out);
 
 
-local function lllII1II1I1ll(lllIlIlI,ll1I1IlI,l11111I1l) 
-local l11Il1IIIIIl=l11l1lIIll1I(lI1I1IlII1("\163\99\145\254\126",234),{BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=ll1I1IlI,ZIndex=l11111I1l,Parent=lllIlIlI});
-l11l1lIIll1I(lI1I1IlII1("\94\126\181\17\243\114\156\90\19\72\174\80\191\26\19\101\232\211\246\115\122\233\27",245),{AspectRatio=1,Parent=l11Il1IIIIIl});
-local function lIII1I11ll(lllIlllII,l1llll11ll1,lIl1IIllIlII1,lllIl1Ill,l1lI1l1ll1Il) 
-local lIIlIll1lIl1I=l11l1lIIll1I(lI1I1IlII1("\215\71\120\67\237",196),{BackgroundColor3=ll1Il1lII,BorderSizePixel=0,Position=UDim2.new(lllIlllII,0,l1llll11ll1,0),Size=UDim2.new(lIl1IIllIlII1,0,lllIl1Ill,0),ZIndex=l11111I1l,Parent=l11Il1IIIIIl});
-if l1lI1l1ll1Il then 
-l11l1lIIll1I(lI1I1IlII1("\29\152\183\220\97\81\105\24",209),{CornerRadius=UDim.new(0.5,0),Parent=lIIlIll1lIl1I}) end end;
+local function l1IIlI1IlIlI(llIIIIIlIl11I,l1I1I1l1,lllI11IIl) 
+local llIl1lIl=llIII1llIl1Il(l1II11I1lllII("\160\205\221\14\1",31),{BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=l1I1I1l1,ZIndex=lllI11IIl,Parent=llIIIIIlIl11I});
+llIII1llIl1Il(l1II11I1lllII("\21\198\193\74\141\62\167\168\66\16\123\13\121\147\165\205\163\107\98\232\36\165\32",209),{AspectRatio=1,Parent=llIl1lIl});
+local function lIllIllllll(lI1II1lI,llllllII1ll1I,lIIlI111lI,l1llIII1,lIll11lIll) 
+local lII1llII11l1I=llIII1llIl1Il(l1II11I1lllII("\208\178\103\149\244",236),{BackgroundColor3=l1I1I11l1lllI,BorderSizePixel=0,Position=UDim2.new(lI1II1lI,0,llllllII1ll1I,0),Size=UDim2.new(lIIlI111lI,0,l1llIII1,0),ZIndex=lllI11IIl,Parent=llIl1lIl});
+if lIll11lIll then 
+llIII1llIl1Il(l1II11I1lllII("\35\70\79\156\134\3\204\29",143),{CornerRadius=UDim.new(0.5,0),Parent=lII1llII11l1I}) end end;
 
 
-lIII1I11ll(0.10,0.60,0.30,0.30,true);
-lIII1I11ll(0.52,0.50,0.30,0.30,true);
-lIII1I11ll(0.36,0.14,0.07,0.62,false);
-lIII1I11ll(0.78,0.04,0.07,0.62,false);
-lIII1I11ll(0.36,0.04,0.49,0.16,false);
-return l11Il1IIIIIl end;
+lIllIllllll(0.10,0.60,0.30,0.30,true);
+lIllIllllll(0.52,0.50,0.30,0.30,true);
+lIllIllllll(0.36,0.14,0.07,0.62,false);
+lIllIllllll(0.78,0.04,0.07,0.62,false);
+lIllIllllll(0.36,0.04,0.49,0.16,false);
+return llIl1lIl end;
 
 
-local function ll1l1II1l(llIl1lIllIlIl,lIIIIllII11II,l11lIl111l,l1I11III) 
-if lIIIIllII11II == lI1I1IlII1("\17\19\225\148\177\17\170\65\210\241",122) then 
-return lllII1II1I1ll(llIl1lIllIlIl,l11lIl111l,l1I11III) end;
+local function l1I1l111II11I(lI1lIl11l1lll,lI1lllI1l,lllII1ll1,ll11ll11Il) 
+if lI1lllI1l == l1II11I1lllII("\58\250\227\108\34\170\189\50\220\96",109) then 
+return l1IIlI1IlIlI(lI1lIl11l1lll,lllII1ll1,ll11ll11Il) end;
 
-if (type(lIIIIllII11II) == lI1I1IlII1("\184\131\198\75\173\48",53)) and string.find(lIIIIllII11II,lI1I1IlII1("\54\93\63\225\96\133\26\34",76)) then 
-return l11l1lIIll1I(lI1I1IlII1("\146\83\198\249\140\113\96\68\213\33",160),{BackgroundTransparency=1,Image=lIIIIllII11II,ImageColor3=ll1Il1lII,ScaleType=Enum.ScaleType.Fit,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=l11lIl111l,ZIndex=l1I11III,Parent=llIl1lIllIlIl}) end;
+if (type(lI1lllI1l) == l1II11I1lllII("\26\18\219\51\189\100",240)) and string.find(lI1lllI1l,l1II11I1lllII("\28\250\234\138\155\164\189\37",93)) then 
+return llIII1llIl1Il(l1II11I1lllII("\139\209\180\165\104\114\214\29\188\46",62),{BackgroundTransparency=1,Image=lI1lllI1l,ImageColor3=l1I1I11l1lllI,ScaleType=Enum.ScaleType.Fit,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=lllII1ll1,ZIndex=ll11ll11Il,Parent=lI1lIl11l1lll}) end;
 
 
 
@@ -2033,7 +2033,7 @@ return l11l1lIIll1I(lI1I1IlII1("\146\83\198\249\140\113\96\68\213\33",160),{Back
 
 
 
-local l111I1l1lII=l11l1lIIll1I(lI1I1IlII1("\239\226\220\70\191\6\237\27\125",69),{BackgroundTransparency=1,Text=lIIIIllII11II or lI1I1IlII1("\111\58\158",70),Font=Enum.Font.GothamBlack,TextScaled=true,TextColor3=ll1Il1lII,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=l11lIl111l,ZIndex=l1I11III,Parent=llIl1lIllIlIl});
+local l11lIII111=llIII1llIl1Il(l1II11I1lllII("\34\106\116\135\184\12\203\10\148",143),{BackgroundTransparency=1,Text=lI1lllI1l or l1II11I1lllII("\52\150\213",8),Font=Enum.Font.GothamBlack,TextScaled=true,TextColor3=l1I1I11l1lllI,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=lllII1ll1,ZIndex=ll11ll11Il,Parent=lI1lIl11l1lll});
 
 
 
@@ -2045,42 +2045,42 @@ local l111I1l1lII=l11l1lIIll1I(lI1I1IlII1("\239\226\220\70\191\6\237\27\125",69)
 
 
 
-return l111I1l1lII end;
+return l11lIII111 end;
 
 
-function llIII1l1l:_buildPhone(ll1I11IIIII1l) 
-local lI1I11lIl,lIl11Ill1l=self.Main,self.Settings;
+function l11lll111l:_buildPhone(lllll1l11I1Il) 
+local l1llI11IllII,lI1IlIl11lIl1=self.Main,self.Settings;
 self._phone=true;
-lIl11Ill1l.phoneWall=lIl11Ill1l.phoneWall or lI1I1IlII1("\7\127\31\245\113\131\252",92);
-lIl11Ill1l.phoneTiles=lIl11Ill1l.phoneTiles or lI1I1IlII1("\251\160\51\12\42\187\75",147);
-for lIIl11I11I,l1llllI1 in ipairs(ll1I11IIIII1l) do 
-l1llllI1.Visible=false end;
+lI1IlIl11lIl1.phoneWall=lI1IlIl11lIl1.phoneWall or l1II11I1lllII("\99\143\152\12\223\14\135",161);
+lI1IlIl11lIl1.phoneTiles=lI1IlIl11lIl1.phoneTiles or l1II11I1lllII("\157\103\110\244\234\34\44",237);
+for l1llI1Il1l,llll1l1l in ipairs(lllll1l11I1Il) do 
+llll1l1l.Visible=false end;
 
-self._topbar=ll1I11IIIII1l[1];
-local l1lIl111=lIIl1111Illl();
-local llllIIIl=l1lIl111.Y - 20;
-local l1ll1IlII=math.min(lI111Ill.width,l1lIl111.X - 24,math.floor(llllIIIl * 0.86));
-local lII1l1I1l=math.min(llllIIIl,math.floor(l1ll1IlII * 1.9));
-local lIIlI11III1=lII1l1I1l < 520;
+self._topbar=lllll1l11I1Il[1];
+local lll1l1I1lIl1l=ll1lI1II1lIII();
+local l11lll1Il11=lll1l1I1lIl1l.Y - 20;
+local l1llI1I11l=math.min(l1Il1l1l1l111.width,lll1l1I1lIl1l.X - 24,math.floor(l11lll1Il11 * 0.86));
+local l1I1l1IIl1I=math.min(l11lll1Il11,math.floor(l1llI1I11l * 1.9));
+local l1l1ll11Il=l1I1l1IIl1I < 520;
 
-local l1I1II111=62;
-local ll1I1lIlII=40;
-local llll111I1=(((((lII1l1I1l - 46) - ll1I1lIlII) - 24) - 14) - l1I1II111) - 6;
-local lI11l1lllI1I,llIllIlllIIl=4,0;
-for lI11IIl1lll=4,6 do 
-lI11l1lllI1I=lI11IIl1lll;
-llIllIlllIIl=math.floor(((l1ll1IlII - 28) - ((lI11IIl1lll - 1) * 8)) / lI11IIl1lll);
-if (math.ceil(6 / lI11IIl1lll) * (llIllIlllIIl + 32)) <= llll111I1 then 
+local llI1lI1l111=62;
+local l11Il111I=40;
+local llIIlI1lIIII=(((((l1I1l1IIl1I - 46) - l11Il111I) - 24) - 14) - llI1lI1l111) - 6;
+local llIlI11I,lllllll11=4,0;
+for lIl111IIl111=4,6 do 
+llIlI11I=lIl111IIl111;
+lllllll11=math.floor(((l1llI1I11l - 28) - ((lIl111IIl111 - 1) * 8)) / lIl111IIl111);
+if (math.ceil(6 / lIl111IIl111) * (lllllll11 + 32)) <= llIIlI1lIIII then 
 break end end;
 
 
-if lIIlI11III1 then 
-lII1l1I1l=math.min(lII1l1I1l,math.max(260,(((((46 + ll1I1lIlII) + (math.ceil(6 / lI11l1lllI1I) * (llIllIlllIIl + 32))) + 14) + l1I1II111) + 6) + 24)) end;
+if l1l1ll11Il then 
+l1I1l1IIl1I=math.min(l1I1l1IIl1I,math.max(260,(((((46 + l11Il111I) + (math.ceil(6 / llIlI11I) * (lllllll11 + 32))) + 14) + llI1lI1l111) + 6) + 24)) end;
 
-lI1I11lIl.Size=UDim2.new(0,l1ll1IlII,0,lII1l1I1l);
-local l1lllI1I1=lI1I11lIl:FindFirstChildOfClass(lI1I1IlII1("\30\43\70\198\231\252\97\147",66));
-if l1lllI1I1 then 
-l1lllI1I1.CornerRadius=UDim.new(0,38) end;
+l1llI11IllII.Size=UDim2.new(0,l1llI1I11l,0,l1I1l1IIl1I);
+local llIllI1I1l=l1llI11IllII:FindFirstChildOfClass(l1II11I1lllII("\220\91\169\77\81\63\79\22",38));
+if llIllI1I1l then 
+llIllI1I1l.CornerRadius=UDim.new(0,38) end;
 
 if self._mainStroke then 
 self._mainStroke.Thickness=3 end;
@@ -2088,413 +2088,413 @@ self._mainStroke.Thickness=3 end;
 self._railOnly=true;
 
 
-local lI11lIIlIlI=l11l1lIIll1I(lI1I1IlII1("\51\236\71\187\93\36\24\218\68\187\39",24),{Name=lI1I1IlII1("\122\123\240\5\125\136\104\30\113",230),Position=UDim2.new(0,7,0,7),Size=UDim2.new(1,- 14,1,- 14),BackgroundTransparency=1,BorderSizePixel=0,ClipsDescendants=true,ZIndex=- 3,Parent=lI1I11lIl});
-l11l1lIIll1I(lI1I1IlII1("\24\51\191\102\223\39\221\169",134),{CornerRadius=UDim.new(0,32),Parent=lI11lIIlIlI});
+local lI1l111l1=llIII1llIl1Il(l1II11I1lllII("\96\89\20\218\207\180\179\73\67\208\225",59),{Name=l1II11I1lllII("\113\135\11\121\30\73\174\181\219",248),Position=UDim2.new(0,7,0,7),Size=UDim2.new(1,- 14,1,- 14),BackgroundTransparency=1,BorderSizePixel=0,ClipsDescendants=true,ZIndex=- 3,Parent=l1llI11IllII});
+llIII1llIl1Il(l1II11I1lllII("\53\230\227\182\111\213\65\142",241),{CornerRadius=UDim.new(0,32),Parent=lI1l111l1});
 
-local lI111lI11l=l11l1lIIll1I(lI1I1IlII1("\157\128\212\116\64",210),{Size=UDim2.new(1,0,1,0),BackgroundColor3=ll1Il1lII,BorderSizePixel=0,ZIndex=- 3,Parent=lI11lIIlIlI});
-self._wallGrad=l11l1lIIll1I(lI1I1IlII1("\118\237\112\184\50\46\84\244\211\254",62),{Rotation=90,Parent=lI111lI11l});
-local l1l1llI1lI=l11l1lIIll1I(lI1I1IlII1("\115\211\33\78\46",58),{Name=lI1I1IlII1("\18\149\129\187\42\192\66",20),Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,ZIndex=- 2,Parent=lI11lIIlIlI});
-self._spheres=l1l1llI1lI;
-local function lIl1ll1I11I(lI1ll1IIll1I,lIII1I1lIIll,lIllIl1l111I,lllIllll,lIlIII1Il1l,lIl1IlIll1l1,llIlII11) 
-local llIl1Il1I=l11l1lIIll1I(lI1I1IlII1("\23\135\184\131\45",4),{Size=UDim2.new(0,lIllIl1l111I,0,lIllIl1l111I),Position=UDim2.new(0,lI1ll1IIll1I,0,lIII1I1lIIll),BackgroundColor3=ll1Il1lII,BorderSizePixel=0,ZIndex=- 2,Parent=l1l1llI1lI});
-l11l1lIIll1I(lI1I1IlII1("\77\200\231\172\17\1\57\168",129),{CornerRadius=UDim.new(1,0),Parent=llIl1Il1I});
-l11l1lIIll1I(lI1I1IlII1("\97\102\16\194\66\162\6\35\79\241",60),{Color=ColorSequence.new(lllIllll,lIlIII1Il1l),Rotation=60,Parent=llIl1Il1I});
-l11l1lIIll1I(lI1I1IlII1("\100\220\234\250\154\122\234\16",100),{Color=lIl1IlIll1l1,Thickness=1.6,Transparency=llIlII11,Parent=llIl1Il1I}) end;
+local lIl1I1Ill11=llIII1llIl1Il(l1II11I1lllII("\19\36\174\106\212",2),{Size=UDim2.new(1,0,1,0),BackgroundColor3=l1I1I11l1lllI,BorderSizePixel=0,ZIndex=- 3,Parent=lI1l111l1});
+self._wallGrad=llIII1llIl1Il(l1II11I1lllII("\187\81\85\25\9\51\49\180\107\199",221),{Rotation=90,Parent=lIl1I1Ill11});
+local l1lIllll1I=llIII1llIl1Il(l1II11I1lllII("\111\192\43\239\166",134),{Name=l1II11I1lllII("\214\67\244\17\218\188\212",149),Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,ZIndex=- 2,Parent=lI1l111l1});
+self._spheres=l1lIllll1I;
+local function l111IllllII(lIIIl1l1Il,lllI1111ll,lllIllIlI,l11II1lll1,ll1I1lIIlIl1l,llIlIlll1IlI,lllI1I1lII1l) 
+local lIIIl1IIl11II=llIII1llIl1Il(l1II11I1lllII("\157\171\211\145\79",186),{Size=UDim2.new(0,lllIllIlI,0,lllIllIlI),Position=UDim2.new(0,lIIIl1l1Il,0,lllI1111ll),BackgroundColor3=l1I1I11l1lllI,BorderSizePixel=0,ZIndex=- 2,Parent=l1lIllll1I});
+llIII1llIl1Il(l1II11I1lllII("\99\6\15\220\198\67\140\221",207),{CornerRadius=UDim.new(1,0),Parent=lIIIl1IIl11II});
+llIII1llIl1Il(l1II11I1lllII("\240\90\187\102\169\221\174\249\176\124",181),{Color=ColorSequence.new(l11II1lll1,ll1I1lIIlIl1l),Rotation=60,Parent=lIIIl1IIl11II});
+llIII1llIl1Il(l1II11I1lllII("\156\27\249\22\145\254\129\193",102),{Color=llIlIlll1IlI,Thickness=1.6,Transparency=lllI1I1lII1l,Parent=lIIIl1IIl11II}) end;
 
-lIl1ll1I11I(l1ll1IlII - 170,- 150,300,l11ll1lll(98,90,136),l11ll1lll(15,13,24),l11ll1lll(216,208,255),0.65);
-lIl1ll1I11I(- 230,lII1l1I1l - 250,420,l11ll1lll(14,13,22),l11ll1lll(10,9,18),l11ll1lll(111,140,255),0.4);
-lIl1ll1I11I(l1ll1IlII - 120,lII1l1I1l - 90,330,l11ll1lll(42,111,192),l11ll1lll(5,7,15),l11ll1lll(154,208,255),0.35);
+l111IllllII(l1llI1I11l - 170,- 150,300,l11lll1l11II(98,90,136),l11lll1l11II(15,13,24),l11lll1l11II(216,208,255),0.65);
+l111IllllII(- 230,l1I1l1IIl1I - 250,420,l11lll1l11II(14,13,22),l11lll1l11II(10,9,18),l11lll1l11II(111,140,255),0.4);
+l111IllllII(l1llI1I11l - 120,l1I1l1IIl1I - 90,330,l11lll1l11II(42,111,192),l11lll1l11II(5,7,15),l11lll1l11II(154,208,255),0.35);
 
-local function l11lIl11(llI1l11lIlI,ll111l11l,lllI1lIIlll1,l1l11l11,lI1l1Illl1Il,l1IIIlIl1l1,lI1l1l1lI11I,lI11IIlI,lIllIlIIIIl,l1llIl11) 
-local llll1I1IlIII=l11l1lIIll1I(lI1I1IlII1("\189\88\36\64\179",27),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0,l1ll1IlII * llI1l11lIlI,0,lII1l1I1l * ll111l11l),Size=UDim2.new(0,lllI1lIIlll1,0,l1l11l11),Rotation=lI1l1Illl1Il,BackgroundColor3=ll1Il1lII,BorderSizePixel=0,ZIndex=- 2,Parent=l1l1llI1lI});
-l11l1lIIll1I(lI1I1IlII1("\77\38\252\236\202\80\170\25",51),{CornerRadius=UDim.new(0.5,0),Parent=llll1I1IlIII});
-l11l1lIIll1I(lI1I1IlII1("\142\174\131\32\178\35\198\59\95\13",37),{Color=ColorSequence.new(l1IIIlIl1l1,lI1l1l1lI11I),Rotation=60,Parent=llll1I1IlIII});
-l11l1lIIll1I(lI1I1IlII1("\110\246\4\194\219\190\89\196",169),{Color=lI11IIlI,Thickness=l1llIl11,Transparency=lIllIlIIIIl,Parent=llll1I1IlIII}) end;
+local function lIIl11lI11Ill(lll1l11II,l1lI1l1I1,llIIlll1lI1,lIIIl11l,l1I111lll,lII11l1lII,lI1lII1lIlI,lIlI1l1lI1,lIII1IIlI1l1I,lI11ll1lI) 
+local lI1llII11ll1I=llIII1llIl1Il(l1II11I1lllII("\106\215\240\74\213",115),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0,l1llI1I11l * lll1l11II,0,l1I1l1IIl1I * l1lI1l1I1),Size=UDim2.new(0,llIIlll1lI1,0,lIIIl11l),Rotation=l1I111lll,BackgroundColor3=l1I1I11l1lllI,BorderSizePixel=0,ZIndex=- 2,Parent=l1lIllll1I});
+llIII1llIl1Il(l1II11I1lllII("\254\34\110\217\60\224\154\207",116),{CornerRadius=UDim.new(0.5,0),Parent=lI1llII11ll1I});
+llIII1llIl1Il(l1II11I1lllII("\102\1\77\206\223\179\173\110\82\193",43),{Color=ColorSequence.new(lII11l1lII,lI1lII1lIlI),Rotation=60,Parent=lI1llII11ll1I});
+llIII1llIl1Il(l1II11I1lllII("\238\50\142\50\44\241\132\232",100),{Color=lIlI1l1lI1,Thickness=lI11ll1lI,Transparency=lIII1IIlI1l1I,Parent=lI1llII11ll1I}) end;
 
-l11lIl11(0.62,0.26,l1ll1IlII * 0.3,l1ll1IlII * 0.8,- 38,l11ll1lll(40,36,56),l11ll1lll(110,100,150),l11ll1lll(200,192,240),0.5,1.4);
-l11lIl11(0.58,0.74,l1ll1IlII * 0.36,l1ll1IlII * 0.95,35,l11ll1lll(30,28,90),l11ll1lll(62,58,160),l11ll1lll(130,150,255),0.15,2);
-l11lIl11(0.6,0.74,l1ll1IlII * 0.32,l1ll1IlII * 0.88,35,l11ll1lll(30,28,90),l11ll1lll(40,38,120),l11ll1lll(190,205,255),0.55,1);
-
-
-
-local l111III1ll1=l11l1lIIll1I(lI1I1IlII1("\174\237\78\126\77",195),{Name=lI1I1IlII1("\140\84\207\56\136\198\189\83",168),Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,ZIndex=- 2,Visible=false,Parent=lI11lIIlIlI});
-local l1Il1ll1,lIll1Il1IIl={},{};
-local function l1I1llIl(l111l1I1lIl1I,llI11II1,lIlIl11I,lll111llIl,llI1Il1I,ll1I1I1l1I1,lI1IIIllll,llllIlll1lI,lIIl1l1IIl) 
-local l1lI11l1lIllI=l11l1lIIll1I(lI1I1IlII1("\45\125\134\107\28",249),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(l111l1I1lIl1I,0,llI11II1,0),Size=UDim2.new(0,lIlIl11I,0,lIlIl11I),BackgroundTransparency=1,ZIndex=- 2,Parent=l111III1ll1});
-for l1lIIl1I=1,6 do 
-local lI11llllI1=1 - ((l1lIIl1I - 1) * 0.15);
-local lIIIIlI1Ill1=l11l1lIIll1I(lI1I1IlII1("\221\192\148\52\0",146),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.new(lI11llllI1,0,lI11llllI1,0),BackgroundColor3=lll111llIl,BackgroundTransparency=0.965,BorderSizePixel=0,ZIndex=- 2,Parent=l1lI11l1lIllI});
-l11l1lIIll1I(lI1I1IlII1("\158\115\22\50\212\91\169\39",43),{CornerRadius=UDim.new(0.5,0),Parent=lIIIIlI1Ill1}) end;
-
-table.insert(l1Il1ll1,{f=l1lI11l1lIllI,fx=l111l1I1lIl1I,fy=llI11II1,ax=llI1Il1I,ay=ll1I1I1l1I1,sx=lI1IIIllll,sy=llllIlll1lI,ph=lIIl1l1IIl}) end;
-
-l1I1llIl(0.25,0.22,l1ll1IlII * 0.95,l11ll1lll(70,82,190),0.07,0.04,0.21,0.17,0);
-l1I1llIl(0.82,0.62,l1ll1IlII * 1.05,l11ll1lll(30,130,160),0.06,0.05,0.16,0.2,2);
-l1I1llIl(0.35,0.92,l1ll1IlII * 0.9,l11ll1lll(110,70,170),0.08,0.03,0.14,0.19,4);
-local lIl11Il1lI1=l11l1lIIll1I(lI1I1IlII1("\199\87\72\115\253",212),{Size=UDim2.new(1,0,0.42,0),BackgroundColor3=ll1Il1lII,BorderSizePixel=0,ZIndex=- 2,Parent=l111III1ll1});
-l11l1lIIll1I(lI1I1IlII1("\14\59\114\235\196\230\125\116\235\5",82),{Rotation=90,Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0.9),NumberSequenceKeypoint.new(1,1)}),Parent=lIl11Il1lI1});
-local l11Il1II=l11l1lIIll1I(lI1I1IlII1("\8\191\69\160\133",175),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(- 0.4,0,0.5,0),Size=UDim2.new(0,l1ll1IlII * 0.26,0,lII1l1I1l * 1.8),Rotation=24,BackgroundColor3=ll1Il1lII,BorderSizePixel=0,ZIndex=- 2,Parent=l111III1ll1});
-l11l1lIIll1I(lI1I1IlII1("\230\29\128\40\162\158\228\68\67\110",174),{Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(0.5,0.94),NumberSequenceKeypoint.new(1,1)}),Parent=l11Il1II});
-local llIllIIIl1I1=Random.new(7);
-for lI11IIl1I=1,18 do 
-local l1I1IlIIlllI=llIllIIIl1I1:NextInteger(2,3);
-local l11Il1III1IIl=l11l1lIIll1I(lI1I1IlII1("\72\255\5\96\69",239),{Position=UDim2.new(llIllIIIl1I1:NextNumber(0.04,0.96),0,llIllIIIl1I1:NextNumber(0.04,0.96),0),Size=UDim2.new(0,l1I1IlIIlllI,0,l1I1IlIIlllI),BackgroundColor3=ll1Il1lII,BackgroundTransparency=0.8,BorderSizePixel=0,ZIndex=- 2,Parent=l111III1ll1});
-l11l1lIIll1I(lI1I1IlII1("\160\168\67\12\121\146\58\192",250),{CornerRadius=UDim.new(0.5,0),Parent=l11Il1III1IIl});
-table.insert(lIll1Il1IIl,{f=l11Il1III1IIl,sp=llIllIIIl1I1:NextNumber(0.5,1.6),ph=llIllIIIl1I1:NextNumber(0,6.28)}) end;
-
-self._live=l111III1ll1;
-self._liveStep=function(lIlllIl1l11lI) 
-for lll1I11l1l1l,l11II1IIIl11 in ipairs(l1Il1ll1) do 
-l11II1IIIl11.f.Position=UDim2.new(l11II1IIIl11.fx + (l11II1IIIl11.ax * math.sin((lIlllIl1l11lI * l11II1IIIl11.sx) + l11II1IIIl11.ph)),0,l11II1IIIl11.fy + (l11II1IIIl11.ay * math.cos((lIlllIl1l11lI * l11II1IIIl11.sy) + l11II1IIIl11.ph)),0) end;
-
-for l11IIllI1,l11I1lI1I1II in ipairs(lIll1Il1IIl) do 
-l11I1lI1I1II.f.BackgroundTransparency=0.3 + (0.65 * (0.5 + (0.5 * math.sin((lIlllIl1l11lI * l11I1lI1I1II.sp) + l11I1lI1I1II.ph)))) end;
-
-local l111ll1l1=(lIlllIl1l11lI % 11) / 11;
-l11Il1II.Position=UDim2.new(((l111ll1l1 < 0.55) and ((- 0.3) + (1.6 * (l111ll1l1 / 0.55)))) or (- 0.5),0,0.5,0) end;
+lIIl11lI11Ill(0.62,0.26,l1llI1I11l * 0.3,l1llI1I11l * 0.8,- 38,l11lll1l11II(40,36,56),l11lll1l11II(110,100,150),l11lll1l11II(200,192,240),0.5,1.4);
+lIIl11lI11Ill(0.58,0.74,l1llI1I11l * 0.36,l1llI1I11l * 0.95,35,l11lll1l11II(30,28,90),l11lll1l11II(62,58,160),l11lll1l11II(130,150,255),0.15,2);
+lIIl11lI11Ill(0.6,0.74,l1llI1I11l * 0.32,l1llI1I11l * 0.88,35,l11lll1l11II(30,28,90),l11lll1l11II(40,38,120),l11lll1l11II(190,205,255),0.55,1);
 
 
 
+local lI1ll1I1l1II1=llIII1llIl1Il(l1II11I1lllII("\182\77\81\196\8",97),{Name=l1II11I1lllII("\249\223\89\130\21\91\160\97",226),Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,ZIndex=- 2,Visible=false,Parent=lI1l111l1});
+local l1I1llllI1,l11lI1lll={},{};
+local function l11IlllI1(l1l1IIIl1I1,ll1lIl11,ll1IllIlIlII,l1IIllllI1I,l1I11lllIl,lII1111lll,lllI1IlIl1ll1,l11IlI11lll11,ll1I1ll1) 
+local l1I1l11IlIllI=llIII1llIl1Il(l1II11I1lllII("\101\74\27\193\203",59),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(l1l1IIIl1I1,0,ll1lIl11,0),Size=UDim2.new(0,ll1IllIlIlII,0,ll1IllIlIlII),BackgroundTransparency=1,ZIndex=- 2,Parent=lI1ll1I1l1II1});
+for lIIl1Il11I=1,6 do 
+local l1l1I111IIlI=1 - ((lIIl1Il11I - 1) * 0.15);
+local lllI11l1l=llIII1llIl1Il(l1II11I1lllII("\211\81\205\41\221",133),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.new(l1l1I111IIlI,0,l1l1I111IIlI,0),BackgroundColor3=l1IIllllI1I,BackgroundTransparency=0.965,BorderSizePixel=0,ZIndex=- 2,Parent=l1I1l11IlIllI});
+llIII1llIl1Il(l1II11I1lllII("\108\235\57\221\161\207\223\134",150),{CornerRadius=UDim.new(0.5,0),Parent=lllI11l1l}) end;
 
-local lIlIIlI1ll=l11l1lIIll1I(lI1I1IlII1("\99\163\81\62\62",42),{Name=lI1I1IlII1("\21\219\72\112\42\212\243\197\69\164\29",32),Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,ZIndex=- 2,Visible=false,Parent=lI11lIIlIlI});
-local lll11IIl1l,lIIIl1ll=l11ll1lll(255,48,32),l11ll1lll(255,150,120);
-local lI1I1I11111,llIlI11II1={},{};
-local function llI111l1II1(l1ll11IlIll,lIl1II1I1l,lII11IIIl1I,lIll1IlII1II) 
-local l1lI11111I,lIIIIll1Il=(lII11IIIl1I - l1ll11IlIll) * l1ll1IlII,(lIll1IlII1II - lIl1II1I1l) * lII1l1I1l;
-local lIlIl1lll1Il=math.sqrt((l1lI11111I * l1lI11111I) + (lIIIIll1Il * lIIIIll1Il));
-local lIll1I1lllI=math.deg(math.atan2(lIIIIll1Il,l1lI11111I));
-for llI1l111I1ll,llIIII1I in ipairs({{13,0.94,lll11IIl1l},{5,0.8,lll11IIl1l},{1.8,0.05,lIIIl1ll}}) do 
-local lI1Illl11II=l11l1lIIll1I(lI1I1IlII1("\210\189\214\61\166",156),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0,((l1ll11IlIll + lII11IIIl1I) / 2) * l1ll1IlII,0,((lIl1II1I1l + lIll1IlII1II) / 2) * lII1l1I1l),Size=UDim2.new(0,lIlIl1lll1Il + (llIIII1I[1] * 0.4),0,llIIII1I[1]),Rotation=lIll1I1lllI,BackgroundColor3=llIIII1I[3],BackgroundTransparency=llIIII1I[2],BorderSizePixel=0,ZIndex=- 2,Parent=lIlIIlI1ll});
-l11l1lIIll1I(lI1I1IlII1("\165\68\234\34\206\185\186\90",152),{CornerRadius=UDim.new(0.5,0),Parent=lI1Illl11II}) end;
+table.insert(l1I1llllI1,{f=l1I1l11IlIllI,fx=l1l1IIIl1I1,fy=ll1lIl11,ax=l1I11lllIl,ay=lII1111lll,sx=lllI1IlIl1ll1,sy=l11IlI11lll11,ph=ll1I1ll1}) end;
 
-return lIlIl1lll1Il,lIll1I1lllI end;
+l11IlllI1(0.25,0.22,l1llI1I11l * 0.95,l11lll1l11II(70,82,190),0.07,0.04,0.21,0.17,0);
+l11IlllI1(0.82,0.62,l1llI1I11l * 1.05,l11lll1l11II(30,130,160),0.06,0.05,0.16,0.2,2);
+l11IlllI1(0.35,0.92,l1llI1I11l * 0.9,l11lll1l11II(110,70,170),0.08,0.03,0.14,0.19,4);
+local ll1III1II=llIII1llIl1Il(l1II11I1lllII("\104\170\179\198\205",29),{Size=UDim2.new(1,0,0.42,0),BackgroundColor3=l1I1I11l1lllI,BorderSizePixel=0,ZIndex=- 2,Parent=lI1ll1I1l1II1});
+llIII1llIl1Il(l1II11I1lllII("\179\246\251\17\5\249\48\154\6\244",31),{Rotation=90,Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0.9),NumberSequenceKeypoint.new(1,1)}),Parent=ll1III1II});
+local ll1111I1=llIII1llIl1Il(l1II11I1lllII("\144\242\39\85\52",172),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(- 0.4,0,0.5,0),Size=UDim2.new(0,l1llI1I11l * 0.26,0,l1I1l1IIl1I * 1.8),Rotation=24,BackgroundColor3=l1I1I11l1lllI,BorderSizePixel=0,ZIndex=- 2,Parent=lI1ll1I1l1II1});
+llIII1llIl1Il(l1II11I1lllII("\192\106\235\54\217\173\222\169\224\76",133),{Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(0.5,0.94),NumberSequenceKeypoint.new(1,1)}),Parent=ll1111I1});
+local lll1llIlIll1=Random.new(7);
+for llII1l1111lIl=1,18 do 
+local ll1lI1l1l=lll1llIlIll1:NextInteger(2,3);
+local llIIIIlI1=llIII1llIl1Il(l1II11I1lllII("\77\185\44\187\75",212),{Position=UDim2.new(lll1llIlIll1:NextNumber(0.04,0.96),0,lll1llIlIll1:NextNumber(0.04,0.96),0),Size=UDim2.new(0,ll1lI1l1l,0,ll1lI1l1l),BackgroundColor3=l1I1I11l1lllI,BackgroundTransparency=0.8,BorderSizePixel=0,ZIndex=- 2,Parent=lI1ll1I1l1II1});
+llIII1llIl1Il(l1II11I1lllII("\158\224\129\227\72\90\40\56",170),{CornerRadius=UDim.new(0.5,0),Parent=llIIIIlI1});
+table.insert(l11lI1lll,{f=llIIIIlI1,sp=lll1llIlIll1:NextNumber(0.5,1.6),ph=lll1llIlIll1:NextNumber(0,6.28)}) end;
 
-local function lIllIlIII(llI1IlII1lll,ll1lI111Il,lll1Ill11Il,l1lII1I1) 
-for l1l1lll1l1l11=1,(ll1lI111Il and 2) or 1 do 
-local lI11IlllI1I1,l11ll1IIIIlI,lI111Il1Ill={},{},0;
-for l1I11lIIlI,ll1ll11l1I1l in ipairs(llI1IlII1lll) do 
-table.insert(lI11IlllI1I1,{((l1l1lll1l1l11 == 2) and (1 - ll1ll11l1I1l[1])) or ll1ll11l1I1l[1],ll1ll11l1I1l[2]}) end;
+self._live=lI1ll1I1l1II1;
+self._liveStep=function(l11I11ll) 
+for l1ll1lIlIl1Il,l1IIII11IIl1 in ipairs(l1I1llllI1) do 
+l1IIII11IIl1.f.Position=UDim2.new(l1IIII11IIl1.fx + (l1IIII11IIl1.ax * math.sin((l11I11ll * l1IIII11IIl1.sx) + l1IIII11IIl1.ph)),0,l1IIII11IIl1.fy + (l1IIII11IIl1.ay * math.cos((l11I11ll * l1IIII11IIl1.sy) + l1IIII11IIl1.ph)),0) end;
 
-for l1IlIIIII1lI=1,(# lI11IlllI1I1) - 1 do 
-local llI1111I,lllII1I1I=llI111l1II1(lI11IlllI1I1[l1IlIIIII1lI][1],lI11IlllI1I1[l1IlIIIII1lI][2],lI11IlllI1I1[l1IlIIIII1lI + 1][1],lI11IlllI1I1[l1IlIIIII1lI + 1][2]);
-table.insert(l11ll1IIIIlI,{a=lI11IlllI1I1[l1IlIIIII1lI],b=lI11IlllI1I1[l1IlIIIII1lI + 1],len=llI1111I,ang=lllII1I1I,from=lI111Il1Ill});
-lI111Il1Ill=lI111Il1Ill + llI1111I end;
+for lIllllI1I1,lI1llllII1I1I in ipairs(l11lI1lll) do 
+lI1llllII1I1I.f.BackgroundTransparency=0.3 + (0.65 * (0.5 + (0.5 * math.sin((l11I11ll * lI1llllII1I1I.sp) + lI1llllII1I1I.ph)))) end;
 
-local l1l11l1l=l11l1lIIll1I(lI1I1IlII1("\24\207\53\176\149",191),{AnchorPoint=Vector2.new(0.5,0.5),Size=UDim2.new(0,26,0,3),BackgroundColor3=Color3.new(1,0.86,0.8),BorderSizePixel=0,ZIndex=- 1,Parent=lIlIIlI1ll});
-l11l1lIIll1I(lI1I1IlII1("\62\11\102\230\199\28\129\115",98),{CornerRadius=UDim.new(0.5,0),Parent=l1l11l1l});
-local l1llIIlII=l11l1lIIll1I(lI1I1IlII1("\21\198\70\151\6",78),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.new(2.4,0,4.5,0),BackgroundColor3=lll11IIl1l,BackgroundTransparency=0.78,BorderSizePixel=0,ZIndex=- 1,Parent=l1l11l1l});
-l11l1lIIll1I(lI1I1IlII1("\193\134\244\63\177\72\170\148",156),{CornerRadius=UDim.new(0.5,0),Parent=l1llIIlII});
-table.insert(lI1I1I11111,{f=l1l11l1l,segs=l11ll1IIIIlI,total=lI111Il1Ill,speed=lll1Ill11Il,phase=l1lII1I1 + ((l1l1lll1l1l11 - 1) * 0.5)}) end end;
+local llllllll1I1I=(l11I11ll % 11) / 11;
+ll1111I1.Position=UDim2.new(((llllllll1I1I < 0.55) and ((- 0.3) + (1.6 * (llllllll1I1I / 0.55)))) or (- 0.5),0,0.5,0) end;
 
 
-lIllIlIII({{0,0.1},{0.07,0.1},{0.15,0.17},{0.15,0.46},{0.07,0.55},{0.07,0.78}},true,55,0);
-lIllIlIII({{0.31,0},{0.31,0.38},{0.37,0.45}},true,70,0.3);
-lIllIlIII({{0,0.58},{0.3,0.74},{0.3,0.92}},true,60,0.6);
-lIllIlIII({{0,0.82},{0.12,0.88},{0.12,0.97}},true,45,0.15);
-lIllIlIII({{0.3,0.52},{0.5,0.465},{0.7,0.52}},false,50,0.45);
-lIllIlIII({{0.5,0.56},{0.5,0.8}},false,40,0.8);
-local function l1lllIllI1(l11lIlIl1III,ll1lI1Il1I11I,l1I1lI11l1I,ll11l11l1Il) 
-local lII1IlII1Ill1=l11l1lIIll1I(lI1I1IlII1("\45\37\53\175\70",149),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0,l11lIlIl1III * l1ll1IlII,0,ll1lI1Il1I11I * lII1l1I1l),Size=UDim2.new(0,l1I1lI11l1I,0,l1I1lI11l1I),BackgroundColor3=l11ll1lll(26,12,14),BorderSizePixel=0,ZIndex=- 2,Parent=lIlIIlI1ll});
-l11l1lIIll1I(lI1I1IlII1("\36\112\137\38\210\39\9\105",29),{CornerRadius=UDim.new(0.5,0),Parent=lII1IlII1Ill1});
-l11l1lIIll1I(lI1I1IlII1("\14\131\246\185\68\202\23\128",187),{Color=l11ll1lll(190,50,40),Thickness=2,Transparency=0.2,Parent=lII1IlII1Ill1});
-local l1l1Il1lI11=l11l1lIIll1I(lI1I1IlII1("\71\215\200\243\125",84),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.new(0.5,0,0.5,0),BackgroundColor3=(ll11l11l1Il and l11ll1lll(255,60,30)) or l11ll1lll(120,34,30),BorderSizePixel=0,ZIndex=- 2,Parent=lII1IlII1Ill1});
-l11l1lIIll1I(lI1I1IlII1("\222\102\132\73\43\79\199\67",25),{CornerRadius=UDim.new(0.5,0),Parent=l1l1Il1lI11});
-local l11lIllI=l11l1lIIll1I(lI1I1IlII1("\61\32\180\20\32",114),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.new((ll11l11l1Il and 2.6) or 1.6,0,(ll11l11l1Il and 2.6) or 1.6,0),BackgroundColor3=lll11IIl1l,BackgroundTransparency=0.88,BorderSizePixel=0,ZIndex=- 3,Parent=lII1IlII1Ill1});
-l11l1lIIll1I(lI1I1IlII1("\8\35\143\86\207\55\173\217",150),{CornerRadius=UDim.new(0.5,0),Parent=l11lIllI});
-table.insert(llIlI11II1,{d=lII1IlII1Ill1,halo=l11lIllI,inner=l1l1Il1lI11,glow=ll11l11l1Il,size=l1I1lI11l1I}) end;
 
-l1lllIllI1(0.5,0.03,l1ll1IlII * 0.1,false);
-l1lllIllI1(0.5,0.27,l1ll1IlII * 0.16,false);
-l1lllIllI1(0.5,0.88,l1ll1IlII * 0.22,false);
-l1lllIllI1(0.5,0.52,l1ll1IlII * 0.14,true);
-local l1I1Il1lllIlI=l11l1lIIll1I(lI1I1IlII1("\253\44\166\147\236",192),{Size=UDim2.new(1,0,1,0),BackgroundColor3=ll1Il1lII,BorderSizePixel=0,ZIndex=- 3,Parent=lIlIIlI1ll});
-l11l1lIIll1I(lI1I1IlII1("\145\246\128\114\242\18\150\179\63\129",204),{Rotation=90,Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0.93),NumberSequenceKeypoint.new(0.5,0.985),NumberSequenceKeypoint.new(1,0.95)}),Parent=l1I1Il1lllIlI});
-self._neon=lIlIIlI1ll;
-self._neonStep=function(lI1II1I1Ill11) 
-for l1IIIIIl,llIII1II1l in ipairs(lI1I1I11111) do 
-local llIlIIl11lI=((lI1II1I1Ill11 * llIII1II1l.speed) + (llIII1II1l.phase * llIII1II1l.total)) % (llIII1II1l.total * 1.6);
-if llIlIIl11lI > llIII1II1l.total then 
-llIII1II1l.f.Visible=false else 
 
-llIII1II1l.f.Visible=true;
-for l1111I11I1I,lI11l1II111I in ipairs(llIII1II1l.segs) do 
-if llIlIIl11lI <= (lI11l1II111I.from + lI11l1II111I.len) then 
-local lII1I1l1=(llIlIIl11lI - lI11l1II111I.from) / lI11l1II111I.len;
-llIII1II1l.f.Position=UDim2.new(0,(lI11l1II111I.a[1] + ((lI11l1II111I.b[1] - lI11l1II111I.a[1]) * lII1I1l1)) * l1ll1IlII,0,(lI11l1II111I.a[2] + ((lI11l1II111I.b[2] - lI11l1II111I.a[2]) * lII1I1l1)) * lII1l1I1l);
-llIII1II1l.f.Rotation=lI11l1II111I.ang;
+local lll11llII=llIII1llIl1Il(l1II11I1lllII("\237\25\76\219\43",116),{Name=l1II11I1lllII("\114\208\14\185\3\49\230\150\246\177\238",99),Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,ZIndex=- 2,Visible=false,Parent=lI1l111l1});
+local lIlII11IlI,ll1I1111I1IIl=l11lll1l11II(255,48,32),l11lll1l11II(255,150,120);
+local ll11ll1lllIl1,l1l11lI1II1I={},{};
+local function l1IlIl111(ll1IIIll1Il,l11I11lIII1,l1llI111Il1ll,l1lII11ll1) 
+local llIlI1III1,llI11I1I1ll=(l1llI111Il1ll - ll1IIIll1Il) * l1llI1I11l,(l1lII11ll1 - l11I11lIII1) * l1I1l1IIl1I;
+local llIlII1l1=math.sqrt((llIlI1III1 * llIlI1III1) + (llI11I1I1ll * llI11I1I1ll));
+local ll1llI1Ill=math.deg(math.atan2(llI11I1I1ll,llIlI1III1));
+for l1I1III1lI,ll1I1lI1 in ipairs({{13,0.94,lIlII11IlI},{5,0.8,lIlII11IlI},{1.8,0.05,ll1I1111I1IIl}}) do 
+local ll11lI1l1l=llIII1llIl1Il(l1II11I1lllII("\54\205\209\68\136",225),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0,((ll1IIIll1Il + l1llI111Il1ll) / 2) * l1llI1I11l,0,((l11I11lIII1 + l1lII11ll1) / 2) * l1I1l1IIl1I),Size=UDim2.new(0,llIlII1l1 + (ll1I1lI1[1] * 0.4),0,ll1I1lI1[1]),Rotation=ll1llI1Ill,BackgroundColor3=ll1I1lI1[3],BackgroundTransparency=ll1I1lI1[2],BorderSizePixel=0,ZIndex=- 2,Parent=lll11llII});
+llIII1llIl1Il(l1II11I1lllII("\206\80\49\83\152\138\216\200",250),{CornerRadius=UDim.new(0.5,0),Parent=ll11lI1l1l}) end;
+
+return llIlII1l1,ll1llI1Ill end;
+
+local function lI111ll1l(lI1I111lI1II,lIlIIIII,ll1lIl1l11,lllIlII1llI1) 
+for lI1IlllI11II=1,(lIlIIIII and 2) or 1 do 
+local l1IllIl1l1l1l,ll11IlI1l11,l1Il111II={},{},0;
+for l1l1llll1I,lI11ll11 in ipairs(lI1I111lI1II) do 
+table.insert(l1IllIl1l1l1l,{((lI1IlllI11II == 2) and (1 - lI11ll11[1])) or lI11ll11[1],lI11ll11[2]}) end;
+
+for lII111lIl1lI=1,(# l1IllIl1l1l1l) - 1 do 
+local lII1lIll,lIIlIIIl1I1I=l1IlIl111(l1IllIl1l1l1l[lII111lIl1lI][1],l1IllIl1l1l1l[lII111lIl1lI][2],l1IllIl1l1l1l[lII111lIl1lI + 1][1],l1IllIl1l1l1l[lII111lIl1lI + 1][2]);
+table.insert(ll11IlI1l11,{a=l1IllIl1l1l1l[lII111lIl1lI],b=l1IllIl1l1l1l[lII111lIl1lI + 1],len=lII1lIll,ang=lIIlIIIl1I1I,from=l1Il111II});
+l1Il111II=l1Il111II + lII1lIll end;
+
+local llll1Ill=llIII1llIl1Il(l1II11I1lllII("\125\11\115\49\239",90),{AnchorPoint=Vector2.new(0.5,0.5),Size=UDim2.new(0,26,0,3),BackgroundColor3=Color3.new(1,0.86,0.8),BorderSizePixel=0,ZIndex=- 1,Parent=lll11llII});
+llIII1llIl1Il(l1II11I1lllII("\220\207\10\21\129\77\240\12",16),{CornerRadius=UDim.new(0.5,0),Parent=llll1Ill});
+local lI111lI1l=llIII1llIl1Il(l1II11I1lllII("\195\65\253\25\205",149),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.new(2.4,0,4.5,0),BackgroundColor3=lIlII11IlI,BackgroundTransparency=0.78,BorderSizePixel=0,ZIndex=- 1,Parent=llll1Ill});
+llIII1llIl1Il(l1II11I1lllII("\61\201\63\98\25\110\215\6",87),{CornerRadius=UDim.new(0.5,0),Parent=lI111lI1l});
+table.insert(ll11ll1lllIl1,{f=llll1Ill,segs=ll11IlI1l11,total=l1Il111II,speed=ll1lIl1l11,phase=lllIlII1llI1 + ((lI1IlllI11II - 1) * 0.5)}) end end;
+
+
+lI111ll1l({{0,0.1},{0.07,0.1},{0.15,0.17},{0.15,0.46},{0.07,0.55},{0.07,0.78}},true,55,0);
+lI111ll1l({{0.31,0},{0.31,0.38},{0.37,0.45}},true,70,0.3);
+lI111ll1l({{0,0.58},{0.3,0.74},{0.3,0.92}},true,60,0.6);
+lI111ll1l({{0,0.82},{0.12,0.88},{0.12,0.97}},true,45,0.15);
+lI111ll1l({{0.3,0.52},{0.5,0.465},{0.7,0.52}},false,50,0.45);
+lI111ll1l({{0.5,0.56},{0.5,0.8}},false,40,0.8);
+local function l1I1I111I(lIl1III1lIl,llIIll111II1I,l1I1IIII,lllIlIlI1111l) 
+local l11llI1llII=llIII1llIl1Il(l1II11I1lllII("\54\205\209\68\136",225),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0,lIl1III1lIl * l1llI1I11l,0,llIIll111II1I * l1I1l1IIl1I),Size=UDim2.new(0,l1I1IIII,0,l1I1IIII),BackgroundColor3=l11lll1l11II(26,12,14),BorderSizePixel=0,ZIndex=- 2,Parent=lll11llII});
+llIII1llIl1Il(l1II11I1lllII("\176\175\92\184\19\132\103\136",178),{CornerRadius=UDim.new(0.5,0),Parent=l11llI1llII});
+llIII1llIl1Il(l1II11I1lllII("\147\150\143\119\118\210\18\186",63),{Color=l11lll1l11II(190,50,40),Thickness=2,Transparency=0.2,Parent=l11llI1llII});
+local l1I1Il11lI=llIII1llIl1Il(l1II11I1lllII("\35\20\254\58\132",50),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.new(0.5,0,0.5,0),BackgroundColor3=(lllIlIlI1111l and l11lll1l11II(255,60,30)) or l11lll1l11II(120,34,30),BorderSizePixel=0,ZIndex=- 2,Parent=l11llI1llII});
+llIII1llIl1Il(l1II11I1lllII("\173\89\143\210\137\254\167\118",199),{CornerRadius=UDim.new(0.5,0),Parent=l1I1Il11lI});
+local llI1lll11II=llIII1llIl1Il(l1II11I1lllII("\72\202\211\166\173",61),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.new((lllIlIlI1111l and 2.6) or 1.6,0,(lllIlIlI1111l and 2.6) or 1.6,0),BackgroundColor3=lIlII11IlI,BackgroundTransparency=0.88,BorderSizePixel=0,ZIndex=- 3,Parent=l11llI1llII});
+llIII1llIl1Il(l1II11I1lllII("\28\15\202\213\65\141\48\76",208),{CornerRadius=UDim.new(0.5,0),Parent=llI1lll11II});
+table.insert(l1l11lI1II1I,{d=l11llI1llII,halo=llI1lll11II,inner=l1I1Il11lI,glow=lllIlIlI1111l,size=l1I1IIII}) end;
+
+l1I1I111I(0.5,0.03,l1llI1I11l * 0.1,false);
+l1I1I111I(0.5,0.27,l1llI1I11l * 0.16,false);
+l1I1I111I(0.5,0.88,l1llI1I11l * 0.22,false);
+l1I1I111I(0.5,0.52,l1llI1I11l * 0.14,true);
+local l1Ill1I1III=llIII1llIl1Il(l1II11I1lllII("\20\62\68\63\248",174),{Size=UDim2.new(1,0,1,0),BackgroundColor3=l1I1I11l1lllI,BorderSizePixel=0,ZIndex=- 3,Parent=lll11llII});
+llIII1llIl1Il(l1II11I1lllII("\25\140\118\245\113\140\77\64\61\92",19),{Rotation=90,Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0.93),NumberSequenceKeypoint.new(0.5,0.985),NumberSequenceKeypoint.new(1,0.95)}),Parent=l1Ill1I1III});
+self._neon=lll11llII;
+self._neonStep=function(ll1l11Il1lIlI) 
+for lI11Il11ll1l1,lIII1lIl11II1 in ipairs(ll11ll1lllIl1) do 
+local lI11111lIIII=((ll1l11Il1lIlI * lIII1lIl11II1.speed) + (lIII1lIl11II1.phase * lIII1lIl11II1.total)) % (lIII1lIl11II1.total * 1.6);
+if lI11111lIIII > lIII1lIl11II1.total then 
+lIII1lIl11II1.f.Visible=false else 
+
+lIII1lIl11II1.f.Visible=true;
+for lll1l111Il1,l1IllI1Il11 in ipairs(lIII1lIl11II1.segs) do 
+if lI11111lIIII <= (l1IllI1Il11.from + l1IllI1Il11.len) then 
+local lI11llI11I=(lI11111lIIII - l1IllI1Il11.from) / l1IllI1Il11.len;
+lIII1lIl11II1.f.Position=UDim2.new(0,(l1IllI1Il11.a[1] + ((l1IllI1Il11.b[1] - l1IllI1Il11.a[1]) * lI11llI11I)) * l1llI1I11l,0,(l1IllI1Il11.a[2] + ((l1IllI1Il11.b[2] - l1IllI1Il11.a[2]) * lI11llI11I)) * l1I1l1IIl1I);
+lIII1lIl11II1.f.Rotation=l1IllI1Il11.ang;
 break end end end end;
 
 
 
 
-for lIl1ll1II1Il1,l1111llII in ipairs(llIlI11II1) do 
-local l1ll11l1ll=0.5 + (0.5 * math.sin((lI1II1I1Ill11 * ((l1111llII.glow and 2.2) or 1.1)) + lIl1ll1II1Il1));
-l1111llII.halo.BackgroundTransparency=(l1111llII.glow and (0.93 - (0.2 * l1ll11l1ll))) or (0.95 - (0.05 * l1ll11l1ll));
-if l1111llII.glow then 
-l1111llII.inner.BackgroundColor3=l11ll1lll(255,40 + math.floor(40 * l1ll11l1ll),20);
-l1111llII.d.Size=UDim2.new(0,l1111llII.size * (1 + (0.05 * l1ll11l1ll)),0,l1111llII.size * (1 + (0.05 * l1ll11l1ll))) end end end;
+for l1IIIl1IIll,ll1IlI11I11 in ipairs(l1l11lI1II1I) do 
+local lIlI11llII=0.5 + (0.5 * math.sin((ll1l11Il1lIlI * ((ll1IlI11I11.glow and 2.2) or 1.1)) + l1IIIl1IIll));
+ll1IlI11I11.halo.BackgroundTransparency=(ll1IlI11I11.glow and (0.93 - (0.2 * lIlI11llII))) or (0.95 - (0.05 * lIlI11llII));
+if ll1IlI11I11.glow then 
+ll1IlI11I11.inner.BackgroundColor3=l11lll1l11II(255,40 + math.floor(40 * lIlI11llII),20);
+ll1IlI11I11.d.Size=UDim2.new(0,ll1IlI11I11.size * (1 + (0.05 * lIlI11llII)),0,ll1IlI11I11.size * (1 + (0.05 * lIlI11llII))) end end end;
 
 
 
 
 
-local lI1I1llIlI111=l11l1lIIll1I(lI1I1IlII1("\237\61\198\43\92",57),{Name=lI1I1IlII1("\19\201\88\169\57\84",40),Size=UDim2.new(1,0,0,44),BackgroundTransparency=1,ZIndex=20,Parent=lI1I11lIl});
-lIlI1IIlllIII(lI1I1llIlI111,lI1I11lIl,function() 
+local llIII1II111I1=llIII1llIl1Il(l1II11I1lllII("\77\27\99\33\31",106),{Name=l1II11I1lllII("\51\149\254\128\211\19",121),Size=UDim2.new(1,0,0,44),BackgroundTransparency=1,ZIndex=20,Parent=l1llI11IllII});
+l11IIlI1l1l1l(llIII1II111I1,l1llI11IllII,function() 
 self:_clampToScreen() end);
 
-local l1ll1IllllI1l=llllIlI1({Parent=lI1I1llIlI111,Text=lI1I1IlII1("",70),Font=Enum.Font.GothamBold,TextSize=13,Position=UDim2.new(0,26,0,14),Size=UDim2.new(0,70,0,18),ZIndex=21});
-local l11llIIIIlllI=l11l1lIIll1I(lI1I1IlII1("\45\252\118\99\28",16),{AnchorPoint=Vector2.new(0.5,0),Position=UDim2.new(0.5,0,0,14),Size=UDim2.new(0,78,0,20),BackgroundColor3=Color3.new(0,0,0),BorderSizePixel=0,ZIndex=21,Parent=lI1I1llIlI111});
-lI1I1I11(l11llIIIIlllI,12);
-local l1llllI1II1I1=l11l1lIIll1I(lI1I1IlII1("\93\64\20\180\128",18),{Position=UDim2.new(0,9,0.5,- 3),Size=UDim2.new(0,6,0,6),BackgroundColor3=l11ll1lll(61,220,151),BorderSizePixel=0,Visible=false,ZIndex=22,Parent=l11llIIIIlllI});
-lI1I1I11(l1llllI1II1I1,3);
-local ll11l11I11=l11l1lIIll1I(lI1I1IlII1("\31\203\79\26\85\204\243\243\108",48),{BackgroundTransparency=1,Text=lI1I1IlII1("",126),Font=Enum.Font.GothamBold,TextSize=10,TextColor3=ll1Il1lII,TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,Position=UDim2.new(0,22,0,0),Size=UDim2.new(1,- 28,1,0),Visible=false,ZIndex=22,Parent=l11llIIIIlllI});
-self._island,self._islandDot,self._islandText,self._phoneW=l11llIIIIlllI,l1llllI1II1I1,ll11l11I11,l1ll1IlII;
-local lI11lIlIIlll=l11l1lIIll1I(lI1I1IlII1("\215\33\175\94\241\159\233\69\114\68",158),{Text=lI1I1IlII1("",79),BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,0),Position=UDim2.new(0.5,0,0,10),Size=UDim2.new(0,90,0,28),ZIndex=23,Parent=lI1I1llIlI111});
-for lIl1l11lI1=1,4 do 
-l11l1lIIll1I(lI1I1IlII1("\230\47\184\80\137",200),{AnchorPoint=Vector2.new(0,1),Position=UDim2.new(1,(- 78) + ((lIl1l11lI1 - 1) * 5),0,29),Size=UDim2.new(0,3,0,3 + (lIl1l11lI1 * 2)),BackgroundColor3=ll1Il1lII,BorderSizePixel=0,ZIndex=21,Parent=lI1I1llIlI111}) end;
+local lI111lIll11=lI1I11l1II1Il({Parent=llIII1II111I1,Text=l1II11I1lllII("",131),Font=Enum.Font.GothamBold,TextSize=13,Position=UDim2.new(0,26,0,14),Size=UDim2.new(0,70,0,18),ZIndex=21});
+local lllIlI11=llIII1llIl1Il(l1II11I1lllII("\13\91\35\97\223",42),{AnchorPoint=Vector2.new(0.5,0),Position=UDim2.new(0.5,0,0,14),Size=UDim2.new(0,78,0,20),BackgroundColor3=Color3.new(0,0,0),BorderSizePixel=0,ZIndex=21,Parent=llIII1II111I1});
+ll1llIIIl1(lllIlI11,12);
+local lIlII11l1Il11=llIII1llIl1Il(l1II11I1lllII("\208\36\86\40\123",72),{Position=UDim2.new(0,9,0.5,- 3),Size=UDim2.new(0,6,0,6),BackgroundColor3=l11lll1l11II(61,220,151),BorderSizePixel=0,Visible=false,ZIndex=22,Parent=lllIlI11});
+ll1llIIIl1(lIlII11l1Il11,3);
+local lI1l11111IIll=llIII1llIl1Il(l1II11I1lllII("\210\35\127\1\66\41\28\21\101",88),{BackgroundTransparency=1,Text=l1II11I1lllII("",163),Font=Enum.Font.GothamBold,TextSize=10,TextColor3=l1I1I11l1lllI,TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,Position=UDim2.new(0,22,0,0),Size=UDim2.new(1,- 28,1,0),Visible=false,ZIndex=22,Parent=lllIlI11});
+self._island,self._islandDot,self._islandText,self._phoneW=lllIlI11,lIlII11l1Il11,lI1l11111IIll,l1llI1I11l;
+local lll11IllI1l=llIII1llIl1Il(l1II11I1lllII("\70\105\29\230\31\59\179\123\230\124",238),{Text=l1II11I1lllII("",138),BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,0),Position=UDim2.new(0.5,0,0,10),Size=UDim2.new(0,90,0,28),ZIndex=23,Parent=llIII1II111I1});
+for lI11111I=1,4 do 
+llIII1llIl1Il(l1II11I1lllII("\128\173\189\110\97",63),{AnchorPoint=Vector2.new(0,1),Position=UDim2.new(1,(- 78) + ((lI11111I - 1) * 5),0,29),Size=UDim2.new(0,3,0,3 + (lI11111I * 2)),BackgroundColor3=l1I1I11l1lllI,BorderSizePixel=0,ZIndex=21,Parent=llIII1II111I1}) end;
 
-local l1IlIl11=l11l1lIIll1I(lI1I1IlII1("\253\44\166\147\236",192),{AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,- 26,0,18),Size=UDim2.new(0,22,0,11),BackgroundTransparency=1,ZIndex=21,Parent=lI1I1llIlI111});
-lI1I1I11(l1IlIl11,3);
-l11l1lIIll1I(lI1I1IlII1("\164\28\42\58\218\58\170\80",164),{Color=ll1Il1lII,Transparency=0.5,Thickness=1,Parent=l1IlIl11});
-local lll111ll1lIII=l11l1lIIll1I(lI1I1IlII1("\104\223\37\128\165",207),{Position=UDim2.new(0,2,0,2),Size=UDim2.new(0,16,1,- 4),BackgroundColor3=ll1Il1lII,BorderSizePixel=0,ZIndex=22,Parent=l1IlIl11});
-lI1I1I11(lll111ll1lIII,2);
-self._statLabel=llllIlI1({Parent=lI1I1llIlI111,Text=lI1I1IlII1("",206),Font=Enum.Font.GothamBold,TextSize=11,Align=Enum.TextXAlignment.Right,Position=UDim2.new(1,- 226,0,15),Size=UDim2.new(0,138,0,16),ZIndex=21});
+local l1I111I1l1I=llIII1llIl1Il(l1II11I1lllII("\52\30\100\95\152",142),{AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,- 26,0,18),Size=UDim2.new(0,22,0,11),BackgroundTransparency=1,ZIndex=21,Parent=llIII1II111I1});
+ll1llIIIl1(l1I111I1l1I,3);
+llIII1llIl1Il(l1II11I1lllII("\80\250\79\128\90\54\76\89",21),{Color=l1I1I11l1lllI,Transparency=0.5,Thickness=1,Parent=l1I111I1l1I});
+local l1l11l1I=llIII1llIl1Il(l1II11I1lllII("\230\29\1\244\56",49),{Position=UDim2.new(0,2,0,2),Size=UDim2.new(0,16,1,- 4),BackgroundColor3=l1I1I11l1lllI,BorderSizePixel=0,ZIndex=22,Parent=l1I111I1l1I});
+ll1llIIIl1(l1l11l1I,2);
+self._statLabel=lI1I11l1II1Il({Parent=llIII1II111I1,Text=l1II11I1lllII("",117),Font=Enum.Font.GothamBold,TextSize=11,Align=Enum.TextXAlignment.Right,Position=UDim2.new(1,- 226,0,15),Size=UDim2.new(0,138,0,16),ZIndex=21});
 self._statLabel.Visible=false;
 
 
-local l1II1lI1I=l11l1lIIll1I(lI1I1IlII1("\40\239\121\120\24\190\182\196\79\168\41",16),{Name=lI1I1IlII1("\152\66\164\72",184),Size=UDim2.new(1,0,1,- 70),Position=UDim2.new(0,0,0,46),BackgroundTransparency=1,Parent=lI1I11lIl});
-self._home=l1II1lI1I;
-self._homeScale=l11l1lIIll1I(lI1I1IlII1("\43\148\103\222\241\251\82",159),{Parent=l1II1lI1I});
-local l1lII1IlIIlI=l11l1lIIll1I(lI1I1IlII1("\38\2\242\140\231\16\182\92\220\212\231\88\104\71",122),{Name=lI1I1IlII1("\108\206\224\130\58",161),Size=UDim2.new(1,0,1,0),Position=UDim2.new(- 1,0,0,0),BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=0,AutomaticCanvasSize=Enum.AutomaticSize.Y,CanvasSize=UDim2.new(),Parent=l1II1lI1I});
-lII111111l1l(l1lII1IlIIlI,10);
-l1II111l1l1I1(l1lII1IlIIlI,14,14,4,20);
-local l1I11IIlllI=l11l1lIIll1I(lI1I1IlII1("\109\112\4\164\144",34),{Name=lI1I1IlII1("\145\54\215\64\243\35\90\32",39),Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Parent=l1II1lI1I});
-local l11IllI1IlI1=l11l1lIIll1I(lI1I1IlII1("\110\45\142\190\141",3),{Name=lI1I1IlII1("\199\70\165\84\56\83\219\97\169\54\17",25),Size=UDim2.new(1,0,1,0),Position=UDim2.new(1,0,0,0),BackgroundTransparency=1,Parent=l1II1lI1I});
-self._pages,self._pageIdx={l1lII1IlIIlI,l1I11IIlllI,l11IllI1IlI1},2;
+local lI1I1III1l=llIII1llIl1Il(l1II11I1lllII("\219\17\194\171\186\195\165\86\73\10\12",167),{Name=l1II11I1lllII("\94\0\1\54",239),Size=UDim2.new(1,0,1,- 70),Position=UDim2.new(0,0,0,46),BackgroundTransparency=1,Parent=l1llI11IllII});
+self._home=lI1I1III1l;
+self._homeScale=llIII1llIl1Il(l1II11I1lllII("\48\47\204\52\128\6\231",50),{Parent=lI1I1III1l});
+local l1IIIl11lI1l=llIII1llIl1Il(l1II11I1lllII("\38\21\157\72\253\22\251\36\92\63\96\61\231\225",34),{Name=l1II11I1lllII("\68\176\180\40\244",129),Size=UDim2.new(1,0,1,0),Position=UDim2.new(- 1,0,0,0),BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=0,AutomaticCanvasSize=Enum.AutomaticSize.Y,CanvasSize=UDim2.new(),Parent=lI1I1III1l});
+l1I1lIl111l(l1IIIl11lI1l,10);
+lllI1lII11II(l1IIIl11lI1l,14,14,4,20);
+local lIlIIl1I=llIII1llIl1Il(l1II11I1lllII("\96\34\247\229\132",92),{Name=l1II11I1lllII("\212\83\220\55\232\168\208\169",133),Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Parent=lI1I1III1l});
+local lIIII1l111Ill=llIII1llIl1Il(l1II11I1lllII("\223\112\251\63\86",54),{Name=l1II11I1lllII("\197\239\43\8\146\81\236\46\247\49\82",16),Size=UDim2.new(1,0,1,0),Position=UDim2.new(1,0,0,0),BackgroundTransparency=1,Parent=lI1I1III1l});
+self._pages,self._pageIdx={l1IIIl11lI1l,lIlIIl1I,lIIII1l111Ill},2;
 
-local function l1lllll11(lI11l1IIl1I1,lI1I1III1) 
-local l1l1llIl11I11=l11l1lIIll1I(lI1I1IlII1("\38\239\120\144\73",8),{Size=UDim2.new(1,0,0,lI11l1IIl1I1),BackgroundTransparency=0.2,BorderSizePixel=0,LayoutOrder=lI1I1III1,Parent=l1lII1IlIIlI});
-ll1I1I11II(l1l1llIl11I11,lI1I1IlII1("\215\32\195\168\204\46\208\39\181\150\246\118\73\109\230\162",154),lI1I1IlII1("\67\152\251\11\253\148\218",120));
-lI1I1I11(l1l1llIl11I11,20);
-l11l1lIIll1I(lI1I1IlII1("\30\43\86\221\231\253\111\132",66),{Color=ll1Il1lII,Transparency=0.82,Thickness=1,Parent=l1l1llIl11I11});
-return l1l1llIl11I11 end;
+local function llI1IlIl1l(l1IIII11,llI1llI1IIll1) 
+local l1llII1II1I=llIII1llIl1Il(l1II11I1lllII("\180\158\228\223\24",14),{Size=UDim2.new(1,0,0,l1IIII11),BackgroundTransparency=0.2,BorderSizePixel=0,LayoutOrder=llI1llI1IIll1,Parent=l1IIIl11lI1l});
+lI1IlI1I1III(l1llII1II1I,l1II11I1lllII("\196\81\149\131\230\252\30\7\133\79\174\25\226\33\77\78",252),l1II11I1lllII("\208\173\232\42\47\68\49",155));
+ll1llIIIl1(l1llII1II1I,20);
+llIII1llIl1Il(l1II11I1lllII("\171\97\113\15\10\200\195\68",205),{Color=l1I1I11l1lllI,Transparency=0.82,Thickness=1,Parent=l1llII1II1I});
+return l1llII1II1I end;
 
-local l1lII1II1Il1l=l11l1lIIll1I(lI1I1IlII1("\199\87\72\115\253",212),{Size=UDim2.new(1,0,0,40),BackgroundTransparency=1,LayoutOrder=0,Parent=l1lII1IlIIlI});
-llllIlI1({Parent=l1lII1II1Il1l,Text=lI1I1IlII1("\64\32\83\177\58",28),Font=Enum.Font.GothamBlack,TextSize=22,Size=UDim2.new(1,0,0,26)});
-llllIlI1({Parent=l1lII1II1Il1l,Text=string.upper(os.date(lI1I1IlII1("\125\110\83\99\93\154\47\142\9",115))),Font=Enum.Font.GothamBold,TextSize=10,Color=lI1I1IlII1("\87\10\101\148\54\206\75",12),Position=UDim2.new(0,0,0,26),Size=UDim2.new(1,0,0,14)});
-local ll1IIIIl=l1lllll11(82,1);
-llllIlI1({Parent=ll1IIIIl,Text=lI1I1IlII1("\102\254\215\199\102\77\98\207",177),Font=Enum.Font.GothamBlack,TextSize=11,Position=UDim2.new(0,14,0,8),Size=UDim2.new(0.6,0,0,14)});
-local l1111l1II1l1l=llllIlI1({Parent=ll1IIIIl,Text=lI1I1IlII1("\164\56\2\150",113),Font=Enum.Font.GothamBold,TextSize=10,Align=Enum.TextXAlignment.Right,Position=UDim2.new(0.4,- 14,0,8),Size=UDim2.new(0.6,0,0,14),Color=lI1I1IlII1("\44\57\191\76\163\93",166)});
-local function lIl1I1lIl11(lIlI1IIII,lIIl1I1I1I1) 
-local lI1l1ll1l1I=l11l1lIIll1I(lI1I1IlII1("\215\107\139\4\229",253),{Position=UDim2.new(lIlI1IIII,((lIlI1IIII == 0) and 10) or 4,0,28),Size=UDim2.new(0.5,- 14,0,44),BackgroundTransparency=0.3,BorderSizePixel=0,Parent=ll1IIIIl});
-ll1I1I11II(lI1l1ll1l1I,lI1I1IlII1("\81\149\4\209\68\104\2\180\227\222\127\166\1\230\10\40",14),lI1I1IlII1("\119\243\7\152\164",223));
-lI1I1I11(lI1l1ll1l1I,12);
-llllIlI1({Parent=lI1l1ll1l1I,Text=lIIl1I1I1I1,Font=Enum.Font.GothamBold,TextSize=9,Position=UDim2.new(0,10,0,5),Size=UDim2.new(1,- 10,0,12),Color=lI1I1IlII1("\221\120\134\217\197\191\19",111)});
-return llllIlI1({Parent=lI1l1ll1l1I,Text=lI1I1IlII1("\61\192",120),Font=Enum.Font.GothamBlack,TextSize=18,Position=UDim2.new(0,10,0,19),Size=UDim2.new(1,- 10,0,22)}) end;
+local l11IIllIl1=llIII1llIl1Il(l1II11I1lllII("\197\170\251\33\43",155),{Size=UDim2.new(1,0,0,40),BackgroundTransparency=1,LayoutOrder=0,Parent=l1IIIl11lI1l});
+lI1I11l1II1Il({Parent=l11IIllIl1,Text=l1II11I1lllII("\4\240\244\104\180",193),Font=Enum.Font.GothamBlack,TextSize=22,Size=UDim2.new(1,0,0,26)});
+lI1I11l1II1Il({Parent=l11IIllIl1,Text=string.upper(os.date(l1II11I1lllII("\246\233\198\60\59\19\68\142\30",203))),Font=Enum.Font.GothamBold,TextSize=10,Color=l1II11I1lllII("\170\131\91\126\198\235\81",96),Position=UDim2.new(0,0,0,26),Size=UDim2.new(1,0,0,14)});
+local ll1llI11111I=llI1IlIl1l(82,1);
+lI1I11l1II1Il({Parent=ll1llI11111I,Text=l1II11I1lllII("\187\185\44\243\68\168\92\143",162),Font=Enum.Font.GothamBlack,TextSize=11,Position=UDim2.new(0,14,0,8),Size=UDim2.new(0.6,0,0,14)});
+local l1l1IlIl=lI1I11l1II1Il({Parent=ll1llI11111I,Text=l1II11I1lllII("\47\177\236\41",123),Font=Enum.Font.GothamBold,TextSize=10,Align=Enum.TextXAlignment.Right,Position=UDim2.new(0.4,- 14,0,8),Size=UDim2.new(0.6,0,0,14),Color=l1II11I1lllII("\116\85\204\2\191\206",98)});
+local function l1l1l1lllllll(llIlIII111,llIIIllllIlI1) 
+local lI11l1IIIIlI1=llIII1llIl1Il(l1II11I1lllII("\232\42\51\70\77",157),{Position=UDim2.new(llIlIII111,((llIlIII111 == 0) and 10) or 4,0,28),Size=UDim2.new(0.5,- 14,0,44),BackgroundTransparency=0.3,BorderSizePixel=0,Parent=ll1llI11111I});
+lI1IlI1I1III(lI11l1IIIIlI1,l1II11I1lllII("\183\151\12\204\118\136\125\191\213\157\209\179\102\107\239\169",162),l1II11I1lllII("\247\6\17\94\76",141));
+ll1llIIIl1(lI11l1IIIIlI1,12);
+lI1I11l1II1Il({Parent=lI11l1IIIIlI1,Text=llIIIllllIlI1,Font=Enum.Font.GothamBold,TextSize=9,Position=UDim2.new(0,10,0,5),Size=UDim2.new(1,- 10,0,12),Color=l1II11I1lllII("\38\3\141\115\244\2\230",34)});
+return lI1I11l1II1Il({Parent=lI11l1IIIIlI1,Text=l1II11I1lllII("\212\219",96),Font=Enum.Font.GothamBlack,TextSize=18,Position=UDim2.new(0,10,0,19),Size=UDim2.new(1,- 10,0,22)}) end;
 
-self._fpsLabel,self._pingLabel=lIl1I1lIl11(0,lI1I1IlII1("\141\167\231",53)),lIl1I1lIl11(0.5,lI1I1IlII1("\208\95\89\196",119));
-local ll1IIlI1II=l11l1lIIll1I(lI1I1IlII1("\39\183\232\211\93",52),{Size=UDim2.new(1,0,0,16),BackgroundTransparency=1,LayoutOrder=2,Parent=l1lII1IlIIlI});
-llllIlI1({Parent=ll1IIlI1II,Text=lI1I1IlII1("\61\19\131\54\23\43\160\116\246",114),Font=Enum.Font.GothamMedium,TextSize=11,Color=lI1I1IlII1("\96\161\37\142\38\2\121",46),Position=UDim2.new(0,4,0,0),Size=UDim2.new(1,- 4,0,16)});
-local l1ll1lIll11Il=l11l1lIIll1I(lI1I1IlII1("\13\200\180\176\67",171),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=3,Parent=l1lII1IlIIlI});
-l11l1lIIll1I(lI1I1IlII1("\208\56\215\129\210\40\131\67\178\141\240\93",138),{CellSize=UDim2.new(1 / 3,- 6,0,56),CellPadding=UDim2.new(0,8,0,8),SortOrder=Enum.SortOrder.LayoutOrder,Parent=l1ll1lIll11Il});
-self._favGrid,self._favTiles,self._favList=l1ll1lIll11Il,{},{};
-local l11Illlll=l11l1lIIll1I(lI1I1IlII1("\205\208\164\4\48",130),{Size=UDim2.new(1,0,0,16),BackgroundTransparency=1,LayoutOrder=4,Parent=l1lII1IlIIlI});
-llllIlI1({Parent=l11Illlll,Text=lI1I1IlII1("\204\184\87\216\254\163",127),Font=Enum.Font.GothamMedium,TextSize=11,Color=lI1I1IlII1("\35\147\101\199\38\218\169",135),Position=UDim2.new(0,4,0,0),Size=UDim2.new(0.5,0,0,16)});
-self._onCount=llllIlI1({Parent=l11Illlll,Text=lI1I1IlII1("",15),Font=Enum.Font.GothamBold,TextSize=11,Color=lI1I1IlII1("\194\39\180\79\221\158",158),Align=Enum.TextXAlignment.Right,Size=UDim2.new(1,0,0,16)});
-local l1111111l11=l1lllll11(106,5);
+self._fpsLabel,self._pingLabel=l1l1l1lllllll(0,l1II11I1lllII("\61\235\78",164)),l1l1l1lllllll(0.5,l1II11I1lllII("\40\217\2\122",71));
+local l1l11I1IlII11=llIII1llIl1Il(l1II11I1lllII("\126\162\109\16\94",7),{Size=UDim2.new(1,0,0,16),BackgroundTransparency=1,LayoutOrder=2,Parent=l1IIIl11lI1l});
+lI1I11l1II1Il({Parent=l1l11I1IlII11,Text=l1II11I1lllII("\52\45\83\125\175\167\51\234\58",142),Font=Enum.Font.GothamMedium,TextSize=11,Color=l1II11I1lllII("\175\0\195\67\229\96\160",163),Position=UDim2.new(0,4,0,0),Size=UDim2.new(1,- 4,0,16)});
+local l1l1llIIIIl1I=llIII1llIl1Il(l1II11I1lllII("\84\126\4\255\56",238),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=3,Parent=l1IIIl11lI1l});
+llIII1llIl1Il(l1II11I1lllII("\208\207\120\133\40\174\110\123\18\102\23\88",210),{CellSize=UDim2.new(1 / 3,- 6,0,56),CellPadding=UDim2.new(0,8,0,8),SortOrder=Enum.SortOrder.LayoutOrder,Parent=l1l1llIIIIl1I});
+self._favGrid,self._favTiles,self._favList=l1l1llIIIIl1I,{},{};
+local l1llIlII=llIII1llIl1Il(l1II11I1lllII("\208\36\86\40\123",72),{Size=UDim2.new(1,0,0,16),BackgroundTransparency=1,LayoutOrder=4,Parent=l1IIIl11lI1l});
+lI1I11l1II1Il({Parent=l1llIlII,Text=l1II11I1lllII("\25\108\1\73\244\224",42),Font=Enum.Font.GothamMedium,TextSize=11,Color=l1II11I1lllII("\239\64\131\3\165\160\96",227),Position=UDim2.new(0,4,0,0),Size=UDim2.new(0.5,0,0,16)});
+self._onCount=lI1I11l1II1Il({Parent=l1llIlII,Text=l1II11I1lllII("",21),Font=Enum.Font.GothamBold,TextSize=11,Color=l1II11I1lllII("\87\35\229\29\127\106",108),Align=Enum.TextXAlignment.Right,Size=UDim2.new(1,0,0,16)});
+local l1IIIIlIlIIl=llI1IlIl1l(106,5);
 self._recentRows={};
-for l1IlII1Il=1,3 do 
-local l1IIllllII11=l11l1lIIll1I(lI1I1IlII1("\148\88\193\41\142\210\187\76\244\16",168),{Text=lI1I1IlII1("",18),AutoButtonColor=false,BackgroundTransparency=1,Position=UDim2.new(0,0,0,6 + ((l1IlII1Il - 1) * 32)),Size=UDim2.new(1,0,0,32),Visible=false,Parent=l1111111l11});
-local lI1Il1II=llllIlI1({Parent=l1IIllllII11,Text=lI1I1IlII1("",55),Font=Enum.Font.GothamMedium,TextSize=12,Position=UDim2.new(0,14,0,0),Size=UDim2.new(1,- 80,1,0)});
-local l1lI11I1lIIIl=llllIlI1({Parent=l1IIllllII11,Text=lI1I1IlII1("",190),Font=Enum.Font.GothamBold,TextSize=11,Align=Enum.TextXAlignment.Right,Position=UDim2.new(0.4,- 14,0,0),Size=UDim2.new(0.6,0,1,0)});
-self._recentRows[l1IlII1Il]={row=l1IIllllII11,name=lI1Il1II,state=l1lI11I1lIIIl};
-l1IIllllII11.MouseButton1Click:Connect(function() 
-local lIlII1l1IlI=self._recent and self._recent[l1IlII1Il];
-local l11lIl1lI=lIlII1l1IlI and lI1llII1I1.Options[lIlII1l1IlI.flag];
-if l11lIl1lI then 
-l11lIl1lI:Set(not l11lIl1lI.Value) end end) end;
+for l111l1I1I11II=1,3 do 
+local l1llI1IIIIII=llIII1llIl1Il(l1II11I1lllII("\255\14\85\194\12\251\139\201\185\238",116),{Text=l1II11I1lllII("",68),AutoButtonColor=false,BackgroundTransparency=1,Position=UDim2.new(0,0,0,6 + ((l111l1I1I11II - 1) * 32)),Size=UDim2.new(1,0,0,32),Visible=false,Parent=l1IIIIlIlIIl});
+local llII1lIlI1l=lI1I11l1II1Il({Parent=l1llI1IIIIII,Text=l1II11I1lllII("",126),Font=Enum.Font.GothamMedium,TextSize=12,Position=UDim2.new(0,14,0,0),Size=UDim2.new(1,- 80,1,0)});
+local l1II1IlIIll1=lI1I11l1II1Il({Parent=l1llI1IIIIII,Text=l1II11I1lllII("",223),Font=Enum.Font.GothamBold,TextSize=11,Align=Enum.TextXAlignment.Right,Position=UDim2.new(0.4,- 14,0,0),Size=UDim2.new(0.6,0,1,0)});
+self._recentRows[l111l1I1I11II]={row=l1llI1IIIIII,name=llII1lIlI1l,state=l1II1IlIIll1};
+l1llI1IIIIII.MouseButton1Click:Connect(function() 
+local llI111I1l1I1l=self._recent and self._recent[l111l1I1I11II];
+local lIIll1ll1II=llI111I1l1I1l and lllIIIll11I1l.Options[llI111I1l1I1l.flag];
+if lIIll1ll1II then 
+lIIll1ll1II:Set(not lIIll1ll1II.Value) end end) end;
 
 
 
-self._recentEmpty=llllIlI1({Parent=l1111111l11,Text=lI1I1IlII1("\199\140\123\13\229\107\89\56\251\158\171\39\243\51\218\44\95\89\229\103\192\250\196\180\28\119\33\178\3\223\58\188\196",237),Font=Enum.Font.Gotham,TextSize=11,Color=lI1I1IlII1("\158\143\30\221\72\177\76",6),Align=Enum.TextXAlignment.Center,Size=UDim2.new(1,0,1,0)});
-local lI11I11I=l1lllll11(64,6);
-llllIlI1({Parent=lI11I11I,Text=lI1I1IlII1("\106\91\209\44",230),Font=Enum.Font.GothamBold,TextSize=9,Color=lI1I1IlII1("\227\56\139\89\153\239\107",216),Position=UDim2.new(0,14,0,8),Size=UDim2.new(1,- 28,0,12)});
-self._gameTitle=llllIlI1({Parent=lI11I11I,Text=lI1I1IlII1("",56),Font=Enum.Font.GothamBlack,TextSize=14,Position=UDim2.new(0,14,0,22),Size=UDim2.new(1,- 28,0,18)});
-self._gameSub=llllIlI1({Parent=lI11I11I,Text=lI1I1IlII1("",106),Font=Enum.Font.Gotham,TextSize=11,Color=lI1I1IlII1("\251\170\13\7\13\182\75",131),Position=UDim2.new(0,14,0,41),Size=UDim2.new(1,- 28,0,14)});
-local lI1l1IIIIl1ll=l1lllll11(64,7);
-llllIlI1({Parent=lI1l1IIIIl1ll,Text=lI1I1IlII1("\13\64\34",92),Font=Enum.Font.GothamBold,TextSize=9,Color=lI1I1IlII1("\40\138\117\162\12\105\134",233),Position=UDim2.new(0,14,0,8),Size=UDim2.new(1,- 28,0,12)});
-self._youTitle=llllIlI1({Parent=lI1l1IIIIl1ll,Text=llllll1lI1.DisplayName,Font=Enum.Font.GothamBlack,TextSize=14,Position=UDim2.new(0,14,0,22),Size=UDim2.new(1,- 28,0,18)});
-self._youSub=llllIlI1({Parent=lI1l1IIIIl1ll,Text=lI1I1IlII1("",146),Font=Enum.Font.Gotham,TextSize=11,Color=lI1I1IlII1("\75\26\221\215\221\70\187",51),Position=UDim2.new(0,14,0,41),Size=UDim2.new(1,- 28,0,14)});
+self._recentEmpty=lI1I11l1II1Il({Parent=l1IIIIlIlIIl,Text=l1II11I1lllII("\227\195\190\99\212\88\167\73\107\80\45\121\154\192\184\184\91\22\192\9\241\201\58\229\140\153\167\236\106\44\56\40\224",242),Font=Enum.Font.Gotham,TextSize=11,Color=l1II11I1lllII("\58\19\203\14\182\123\193",240),Align=Enum.TextXAlignment.Center,Size=UDim2.new(1,0,1,0)});
+local l1I1lII1lIIl=llI1IlIl1l(64,6);
+lI1I11l1II1Il({Parent=l1I1lII1lIIl,Text=l1II11I1lllII("\236\42\96\243",116),Font=Enum.Font.GothamBold,TextSize=9,Color=l1II11I1lllII("\216\156\224\152\159\140\249",234),Position=UDim2.new(0,14,0,8),Size=UDim2.new(1,- 28,0,12)});
+self._gameTitle=lI1I11l1II1Il({Parent=l1I1lII1lIIl,Text=l1II11I1lllII("",177),Font=Enum.Font.GothamBlack,TextSize=14,Position=UDim2.new(0,14,0,22),Size=UDim2.new(1,- 28,0,18)});
+self._gameSub=lI1I11l1II1Il({Parent=l1I1lII1lIIl,Text=l1II11I1lllII("",73),Font=Enum.Font.Gotham,TextSize=11,Color=l1II11I1lllII("\40\206\127\210\123\166\219",164),Position=UDim2.new(0,14,0,41),Size=UDim2.new(1,- 28,0,14)});
+local ll1Il1I111=llI1IlIl1l(64,7);
+lI1I11l1II1Il({Parent=ll1Il1I111,Text=l1II11I1lllII("\2\22\103",58),Font=Enum.Font.GothamBold,TextSize=9,Color=l1II11I1lllII("\229\186\174\103\81\213\29",79),Position=UDim2.new(0,14,0,8),Size=UDim2.new(1,- 28,0,12)});
+self._youTitle=lI1I11l1II1Il({Parent=ll1Il1I111,Text=lI1l1I1llI1.DisplayName,Font=Enum.Font.GothamBlack,TextSize=14,Position=UDim2.new(0,14,0,22),Size=UDim2.new(1,- 28,0,18)});
+self._youSub=lI1I11l1II1Il({Parent=ll1Il1I111,Text=l1II11I1lllII("",11),Font=Enum.Font.Gotham,TextSize=11,Color=l1II11I1lllII("\193\249\135\70\184\182\51",110),Position=UDim2.new(0,14,0,41),Size=UDim2.new(1,- 28,0,14)});
 
-local l11IllIIll1=l11l1lIIll1I(lI1I1IlII1("\120\116\102\237\15\155\118\96\6\79\136\56\221\92",213),{Name=lI1I1IlII1("\105\193\228\224",177),Position=UDim2.new(0,0,0,ll1I1lIlII),Size=UDim2.new(1,0,1,- ((ll1I1lIlII + l1I1II111) + 20)),BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=0,AutomaticCanvasSize=Enum.AutomaticSize.Y,CanvasSize=UDim2.new(),Parent=l1I11IIlllI});
-self._gridLayout=l11l1lIIll1I(lI1I1IlII1("\244\76\142\140\17\225\93\164\93\48\82\212",244),{CellSize=UDim2.new(0,llIllIlllIIl,0,llIllIlllIIl + 20),CellPadding=UDim2.new(0,8,0,12),SortOrder=Enum.SortOrder.LayoutOrder,HorizontalAlignment=Enum.HorizontalAlignment.Center,Parent=l11IllIIll1});
-self._cw=llIllIlllIIl;
-l1II111l1l1I1(l11IllIIll1,0,0,0,8);
-self._grid=l11IllIIll1;
-local lIllI11ll=l11l1lIIll1I(lI1I1IlII1("\109\168\212\144\99",203),{Name=lI1I1IlII1("\175\184\183\41",21),AnchorPoint=Vector2.new(0.5,1),Position=UDim2.new(0.5,0,1,- 4),Size=UDim2.new(1,- 20,0,l1I1II111),BackgroundTransparency=0.3,BorderSizePixel=0,Parent=l1I11IIlllI});
-ll1I1I11II(lIllI11ll,lI1I1IlII1("\153\95\196\245\142\79\110\83\222\41\170\98\144\248\109\219",160),lI1I1IlII1("\195\115\149\21\2\225\152",103));
-lI1I1I11(lIllI11ll,24);
-l11l1lIIll1I(lI1I1IlII1("\229\111\148\39\241\13\118\0",71),{Color=ll1Il1lII,Transparency=0.8,Thickness=1,Parent=lIllI11ll});
-l11l1lIIll1I(lI1I1IlII1("\155\4\232\36\19\115\235\202\233\105\146\7",47),{FillDirection=Enum.FillDirection.Horizontal,HorizontalAlignment=Enum.HorizontalAlignment.Center,VerticalAlignment=Enum.VerticalAlignment.Center,Padding=UDim.new(0,14),SortOrder=Enum.SortOrder.LayoutOrder,Parent=lIllI11ll});
-self._dock=lIllI11ll;
-local l11llI11=l11l1lIIll1I(lI1I1IlII1("\132\35\223\71\225\55\73\49\209\115",39),{Name=lI1I1IlII1("\211\24\152\111\111\15\95\145\55\210",232),Text=lI1I1IlII1("",122),AutoButtonColor=false,Position=UDim2.new(0,14,0,4),Size=UDim2.new(1,- 28,0,30),BackgroundTransparency=0.25,BorderSizePixel=0,Parent=l1I11IIlllI});
-ll1I1I11II(l11llI11,lI1I1IlII1("\225\69\212\33\180\184\210\100\83\110\47\246\113\150\90\120",190),lI1I1IlII1("\88\87\55\143\180\177\33",2));
-lI1I1I11(l11llI11,15);
-l11l1lIIll1I(lI1I1IlII1("\85\180\42\233\254\136\228\29",104),{Color=ll1Il1lII,Transparency=0.85,Thickness=1,Parent=l11llI11});
-local llll1llII=l11l1lIIll1I(lI1I1IlII1("\56\84\171\46\197\5\13\121\206\251",29),{BackgroundTransparency=1,Image=lI1llII1I1.IconIds.search,ScaleType=Enum.ScaleType.Fit,Position=UDim2.new(0,11,0.5,- 8),Size=UDim2.new(0,16,0,16),Parent=l11llI11});
-ll1I1I11II(llll1llII,lI1I1IlII1("\137\59\182\36\214\17\98\25\225\127\215",55),lI1I1IlII1("\88\143\247\73\131\13\248",235));
-llllIlI1({Parent=l11llI11,Text=lI1I1IlII1("\128\81\198\8\128\178",206),Font=Enum.Font.Gotham,TextSize=13,Color=lI1I1IlII1("\56\251\117\90\28\181\133",16),Position=UDim2.new(0,34,0,0),Size=UDim2.new(1,- 44,1,0)});
-l11llI11.MouseButton1Click:Connect(function() 
+local lIIIlIIllII=llIII1llIl1Il(l1II11I1lllII("\197\140\158\188\184\33\224\97\255\54\222\188\182\213",111),{Name=l1II11I1lllII("\104\86\153\233",176),Position=UDim2.new(0,0,0,l11Il111I),Size=UDim2.new(1,0,1,- ((l11Il111I + llI1lI1l111) + 20)),BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=0,AutomaticCanvasSize=Enum.AutomaticSize.Y,CanvasSize=UDim2.new(),Parent=lIlIIl1I});
+self._gridLayout=llIII1llIl1Il(l1II11I1lllII("\126\0\101\30\243\240\161\139\172\185\58\243",74),{CellSize=UDim2.new(0,lllllll11,0,lllllll11 + 20),CellPadding=UDim2.new(0,8,0,12),SortOrder=Enum.SortOrder.LayoutOrder,HorizontalAlignment=Enum.HorizontalAlignment.Center,Parent=lIIIlIIllII});
+self._cw=lllllll11;
+lllI1lII11II(lIIIlIIllII,0,0,0,8);
+self._grid=lIIIlIIllII;
+local lIll1l11l1I=llIII1llIl1Il(l1II11I1lllII("\244\222\164\159\88",78),{Name=l1II11I1lllII("\209\76\207\47",133),AnchorPoint=Vector2.new(0.5,1),Position=UDim2.new(0.5,0,1,- 4),Size=UDim2.new(1,- 20,0,llI1lI1l111),BackgroundTransparency=0.3,BorderSizePixel=0,Parent=lIlIIl1I});
+lI1IlI1I1III(lIll1l11l1I,l1II11I1lllII("\98\64\60\95\1\210\245\134\142\75\99\54\241\84\214\79",57),l1II11I1lllII("\88\190\63\176\79\141\250",212));
+ll1llIIIl1(lIll1l11l1I,24);
+llIII1llIl1Il(l1II11I1lllII("\217\76\162\51\162\71\143\0",211),{Color=l1I1I11l1lllI,Transparency=0.8,Thickness=1,Parent=lIll1l11l1I});
+llIII1llIl1Il(l1II11I1lllII("\119\85\57\11\222\42\155\126\192\77\143\70",222),{FillDirection=Enum.FillDirection.Horizontal,HorizontalAlignment=Enum.HorizontalAlignment.Center,VerticalAlignment=Enum.VerticalAlignment.Center,Padding=UDim.new(0,14),SortOrder=Enum.SortOrder.LayoutOrder,Parent=lIll1l11l1I});
+self._dock=lIll1l11l1I;
+local ll1lllIlIIll1=llIII1llIl1Il(l1II11I1lllII("\188\101\132\249\169\245\70\128\153\225",215),{Name=l1II11I1lllII("\31\160\80\245\115\128\116\76\63\68",19),Text=l1II11I1lllII("",123),AutoButtonColor=false,Position=UDim2.new(0,14,0,4),Size=UDim2.new(1,- 28,0,30),BackgroundTransparency=0.25,BorderSizePixel=0,Parent=lIlIIl1I});
+lI1IlI1I1III(ll1lllIlIIll1,l1II11I1lllII("\27\55\250\225\100\129\42\187\72\130\36\122\2\71\172\227",192),l1II11I1lllII("\133\245\52\94\48\61\228",172));
+ll1llIIIl1(ll1lllIlIIll1,15);
+llIII1llIl1Il(l1II11I1lllII("\128\159\28\243\67\245\25\207",130),{Color=l1I1I11l1lllI,Transparency=0.85,Thickness=1,Parent=ll1lllIlIIll1});
+local l1I1lIIII=llIII1llIl1Il(l1II11I1lllII("\203\17\116\101\168\178\22\221\124\238",126),{BackgroundTransparency=1,Image=lllIIIll11I1l.IconIds.search,ScaleType=Enum.ScaleType.Fit,Position=UDim2.new(0,11,0.5,- 8),Size=UDim2.new(0,16,0,16),Parent=ll1lllIlIIll1});
+lI1IlI1I1III(l1I1lIIII,l1II11I1lllII("\165\8\176\0\149\75\171\233\156\250\249",179),l1II11I1lllII("\192\157\200\8\59\79\80",139));
+lI1I11l1II1Il({Parent=ll1lllIlIIll1,Text=l1II11I1lllII("\136\188\211\142\73\76",186),Font=Enum.Font.Gotham,TextSize=13,Color=l1II11I1lllII("\136\172\208\168\79\92\9",186),Position=UDim2.new(0,34,0,0),Size=UDim2.new(1,- 44,1,0)});
+ll1lllIlIIll1.MouseButton1Click:Connect(function() 
 self:_phoneOpenSearch() end);
 
-local llIIll1Il=l11l1lIIll1I(lI1I1IlII1("\55\1\143\126\209\255\137\37\18\36",126),{Name=lI1I1IlII1("\122\242\26\152\128\62\155\183",223),Text=lI1I1IlII1("\212\105\137\22",103),Font=Enum.Font.GothamBold,TextSize=13,AutoButtonColor=false,BackgroundColor3=ll1Il1lII,Position=UDim2.new(0,14,0,4),Size=UDim2.new(1,- 28,0,30),Visible=false,BorderSizePixel=0,Parent=l1I11IIlllI});
-lI1I1I11(llIIll1Il,15);
-ll11llIlllI(llIIll1Il);
-ll1I1I11II(llIIll1Il,lI1I1IlII1("\204\138\71\119\123\209\35\132\121\201",179),lI1I1IlII1("\190\215\11\170\67\172\130\239",157));
-llIIll1Il.MouseButton1Click:Connect(function() 
+local lI111I1IIl=llIII1llIl1Il(l1II11I1lllII("\232\80\153\35\130\173\96\1\108\54",227),{Name=l1II11I1lllII("\246\195\171\151\109\71\203\3",78),Text=l1II11I1lllII("\1\41\145\82",18),Font=Enum.Font.GothamBold,TextSize=13,AutoButtonColor=false,BackgroundColor3=l1I1I11l1lllI,Position=UDim2.new(0,14,0,4),Size=UDim2.new(1,- 28,0,30),Visible=false,BorderSizePixel=0,Parent=lIlIIl1I});
+ll1llIIIl1(lI111I1IIl,15);
+l1IIII1ll(lI111I1IIl);
+lI1IlI1I1III(lI111I1IIl,l1II11I1lllII("\45\135\66\134\208\142\22\91\128\223",214),l1II11I1lllII("\140\246\155\111\109\2\250\47",219));
+lI111I1IIl.MouseButton1Click:Connect(function() 
 self:SetPhoneEditing(false) end);
 
-self._searchPill,self._donePill=l11llI11,llIIll1Il;
+self._searchPill,self._donePill=ll1lllIlIIll1,lI111I1IIl;
 
-llIIll1Il.Size=UDim2.new(0.5,- 18,0,30);
-local llIIIIIll1lI1=l11l1lIIll1I(lI1I1IlII1("\63\106\159\114\59\116\182\37\199\95",249),{Name=lI1I1IlII1("\72\226\8\105\69\53\183\130\188\42",239),Text=lI1I1IlII1("\199\74\69\122\253\23",212),Font=Enum.Font.GothamBold,TextSize=13,AutoButtonColor=false,BackgroundTransparency=0.2,Position=UDim2.new(0.5,4,0,4),Size=UDim2.new(0.5,- 18,0,30),Visible=false,BorderSizePixel=0,Parent=l1I11IIlllI});
-ll1I1I11II(llIIIIIll1lI1,lI1I1IlII1("\99\40\217\114\151\11\51\94\21\35\39\157\95\200\61\141",77),lI1I1IlII1("\104\171\53\24\104\254\196",64));
-ll1I1I11II(llIIIIIll1lI1,lI1I1IlII1("\116\184\33\201\47\104\3\247\137\45",72),lI1I1IlII1("\20\216\65\169",40));
-lI1I1I11(llIIIIIll1lI1,15);
-llIIIIIll1lI1.MouseButton1Click:Connect(function() 
+lI111I1IIl.Size=UDim2.new(0.5,- 18,0,30);
+local l11lll1IIl11=llIII1llIl1Il(l1II11I1lllII("\178\218\196\23\38\232\45\139\7\238",31),{Name=l1II11I1lllII("\26\186\109\211\69\138\100\60\79\84",3),Text=l1II11I1lllII("\228\243\153\134\72\172",94),Font=Enum.Font.GothamBold,TextSize=13,AutoButtonColor=false,BackgroundTransparency=0.2,Position=UDim2.new(0.5,4,0,4),Size=UDim2.new(0.5,- 18,0,30),Visible=false,BorderSizePixel=0,Parent=lIlIIl1I});
+lI1IlI1I1III(l11lll1IIl11,l1II11I1lllII("\41\202\14\157\105\188\208\136\248\164\69\151\253\241\51\113",180),l1II11I1lllII("\120\158\223\80\175\109\26",244));
+lI1IlI1I1III(l11lll1IIl11,l1II11I1lllII("\132\212\183\208\149\127\102\12\226\108",201),l1II11I1lllII("\84\170\184\13",145));
+ll1llIIIl1(l11lll1IIl11,15);
+l11lll1IIl11.MouseButton1Click:Connect(function() 
 self._folderMode=not self._folderMode;
 self._editSel=nil;
-llIIIIIll1lI1.Text=(self._folderMode and lI1I1IlII1("\181\120\147\248\59\152\24\237\11\107\6\166\155\193",234)) or lI1I1IlII1("\205\216\24\134\102\229",117) end);
+l11lll1IIl11.Text=(self._folderMode and l1II11I1lllII("\211\177\249\39\110\83\35\244\172\108\146\40\190\91",155)) or l1II11I1lllII("\160\208\208\7\1\239",31) end);
 
-self._folderPill=llIIIIIll1lI1;
-
-
-local l111l1lII1l=l11l1lIIll1I(lI1I1IlII1("\208\154\255\52\145\67\203\226\254\91",140),{Name=lI1I1IlII1("\55\150\117\165\12\112\128\2\208",233),Text=lI1I1IlII1("",77),AutoButtonColor=false,Position=UDim2.new(0,14,0,4),Size=UDim2.new(1,- 28,0,30),BackgroundTransparency=0.25,BorderSizePixel=0,Parent=l11IllI1IlI1});
-ll1I1I11II(l111l1lII1l,lI1I1IlII1("\58\110\252\200\255\108\128\254\5\254\182\210\42\186\94\134",83),lI1I1IlII1("\56\55\87\239\212\17\129",98));
-lI1I1I11(l111l1lII1l,15);
-l11l1lIIll1I(lI1I1IlII1("\157\246\92\71\122\1\244\126",227),{Color=ll1Il1lII,Transparency=0.85,Thickness=1,Parent=l111l1lII1l});
-local l11IllI1Ill=l11l1lIIll1I(lI1I1IlII1("\137\80\216\58\169\235\174\90\254\18",168),{BackgroundTransparency=1,Image=lI1llII1I1.IconIds.search,ScaleType=Enum.ScaleType.Fit,Position=UDim2.new(0,11,0.5,- 8),Size=UDim2.new(0,16,0,16),Parent=l111l1lII1l});
-ll1I1I11II(l11IllI1Ill,lI1I1IlII1("\50\42\5\149\86\228\32\210\190\171\25",133),lI1I1IlII1("\238\255\142\77\248\1\220",118));
-llllIlI1({Parent=l111l1lII1l,Text=lI1I1IlII1("\105\193\228\179\127\118\78\248\26\141\110",177),Font=Enum.Font.Gotham,TextSize=13,Color=lI1I1IlII1("\75\244\198\151\6\23\40",129),Position=UDim2.new(0,34,0,0),Size=UDim2.new(1,- 44,1,0)});
-l111l1lII1l.MouseButton1Click:Connect(function() 
-self:_phoneOpenSearch(l111l1lII1l) end);
-
-local l1lI1IIl1I11=l11l1lIIll1I(lI1I1IlII1("\200\29\149\177\197\145\168\136\23\203\91\172\81\50",224),{Name=lI1I1IlII1("\219\197\96\157\24\235\251",86),Position=UDim2.new(0,0,0,40),Size=UDim2.new(1,0,1,- (40 + 24)),BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=0,AutomaticCanvasSize=Enum.AutomaticSize.Y,CanvasSize=UDim2.new(),Parent=l11IllI1IlI1});
-local lllI1111Il1l1=math.floor(((l1ll1IlII - 28) - 10) / 2);
-l11l1lIIll1I(lI1I1IlII1("\206\195\162\255\31\129\112\196\225\128\74\119",123),{CellSize=UDim2.new(0,lllI1111Il1l1,0,lllI1111Il1l1 + 20),CellPadding=UDim2.new(0,10,0,6),SortOrder=Enum.SortOrder.LayoutOrder,HorizontalAlignment=Enum.HorizontalAlignment.Center,Parent=l1lI1IIl1I11});
-l1II111l1l1I1(l1lI1IIl1I11,0,0,4,10);
-self._libGrid,self._libBoxW=l1lI1IIl1I11,lllI1111Il1l1;
+self._folderPill=l11lll1IIl11;
 
 
-local ll11Il1lIl1I1=l11l1lIIll1I(lI1I1IlII1("\167\113\255\238\65\79\57\149\130\180",238),{Name=lI1I1IlII1("\2\157\188\139\60",4),Text=lI1I1IlII1("",254),AutoButtonColor=false,BackgroundColor3=Color3.new(0,0,0),BackgroundTransparency=0.45,Size=UDim2.new(1,0,1,0),Visible=false,ZIndex=21,Parent=lI1I11lIl});
-local lII1111II=l11l1lIIll1I(lI1I1IlII1("\54\255\72\160\89",24),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.new(1,- 40,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=0.05,BorderSizePixel=0,ZIndex=22,Parent=ll11Il1lIl1I1});
-ll1I1I11II(lII1111II,lI1I1IlII1("\207\219\95\162\10\251\23\110\13\0\180\101\255\229\143\98",70),lI1I1IlII1("\26\160\135\232\68\93\115\239\5\107",193));
-lI1I1I11(lII1111II,26);
-l11l1lIIll1I(lI1I1IlII1("\173\198\76\87\106\241\4\110",211),{Color=ll1Il1lII,Transparency=0.8,Thickness=1,Parent=lII1111II});
-l1II111l1l1I1(lII1111II,14,14,12,14);
-lII111111l1l(lII1111II,8);
-self._sheetTitle=llllIlI1({Parent=lII1111II,Text=lI1I1IlII1("",56),Font=Enum.Font.GothamBold,TextSize=14,Size=UDim2.new(1,0,0,20),ZIndex=23,Order=1});
-local l11l1l1Il=l11l1lIIll1I(lI1I1IlII1("\38\239\120\144\73",8),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=2,ZIndex=23,Parent=lII1111II});
-l11l1lIIll1I(lI1I1IlII1("\149\116\254\47\165\195\131\89\226\17\146\170",168),{CellSize=UDim2.new(0,56,0,74),CellPadding=UDim2.new(0,14,0,8),SortOrder=Enum.SortOrder.LayoutOrder,HorizontalAlignment=Enum.HorizontalAlignment.Center,Parent=l11l1l1Il});
-self._sheet,self._sheetPanel,self._sheetGrid=ll11Il1lIl1I1,lII1111II,l11l1l1Il;
-local lllIlllI=l11l1lIIll1I(lI1I1IlII1("\44\106\231\215\218\107\155\255\4\244",83),{Name=lI1I1IlII1("\242\114\160\138\27\237\116\183",244),Text=lI1I1IlII1("",188),AutoButtonColor=false,BackgroundColor3=Color3.new(0,0,0),BackgroundTransparency=0.35,Size=UDim2.new(1,0,1,0),Visible=false,ZIndex=21,Parent=lI1I11lIl});
-local l1l1l111lI=l11l1lIIll1I(lI1I1IlII1("\11\76\13\44\20\146\102\197\44\252\167\188\75\208",115),{Position=UDim2.new(0,0,0.5,- 84),Size=UDim2.new(1,0,0,168),BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=0,AutomaticCanvasSize=Enum.AutomaticSize.X,CanvasSize=UDim2.new(),ScrollingDirection=Enum.ScrollingDirection.X,ZIndex=22,Parent=lllIlllI});
-l11l1lIIll1I(lI1I1IlII1("\230\29\139\51\176\142\193\64\84\117\233\29",174),{FillDirection=Enum.FillDirection.Horizontal,Padding=UDim.new(0,12),VerticalAlignment=Enum.VerticalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,Parent=l1l1l111lI});
-l1II111l1l1I1(l1l1l111lI,24,24,0,0);
-self._switcher,self._switcherList=lllIlllI,l1l1l111lI;
-lllIlllI.MouseButton1Click:Connect(function() 
-lllIlllI.Visible=false end);
+local lI1lI1ll=llIII1llIl1Il(l1II11I1lllII("\199\141\210\40\28\66\80\159\243\123",139),{Name=l1II11I1lllII("\92\182\178\26\232\106\230\15\200",129),Text=l1II11I1lllII("",144),AutoButtonColor=false,Position=UDim2.new(0,14,0,4),Size=UDim2.new(1,- 28,0,30),BackgroundTransparency=0.25,BorderSizePixel=0,Parent=lIIII1l111Ill});
+lI1IlI1I1III(lI1lI1ll,l1II11I1lllII("\137\200\161\231\93\70\34\63\219\210\108\136\61\85\160\57",170),l1II11I1lllII("\88\28\112\42\27\23\104",106));
+ll1llIIIl1(lI1lI1ll,15);
+llIII1llIl1Il(l1II11I1lllII("\211\121\165\156\243\225\26\23",252),{Color=l1I1I11l1lllI,Transparency=0.85,Thickness=1,Parent=lI1lI1ll});
+local l1III111I=llIII1llIl1Il(l1II11I1lllII("\113\189\109\26\94\28\99\166\163\179",7),{BackgroundTransparency=1,Image=lllIIIll11I1l.IconIds.search,ScaleType=Enum.ScaleType.Fit,Position=UDim2.new(0,11,0.5,- 8),Size=UDim2.new(0,16,0,16),Parent=lI1lI1ll});
+lI1IlI1I1III(l1III111I,l1II11I1lllII("\255\162\173\84\81\238\6\67\215\34\191",79),l1II11I1lllII("\227\164\205\144\147\72\94",169));
+lI1I11l1II1Il({Parent=lI1lI1ll,Text=l1II11I1lllII("\51\28\117\18\177\135\5\221\8\128\115",142),Font=Enum.Font.Gotham,TextSize=13,Color=l1II11I1lllII("\253\45\48\127\77\239\236",157),Position=UDim2.new(0,34,0,0),Size=UDim2.new(1,- 44,1,0)});
+lI1lI1ll.MouseButton1Click:Connect(function() 
+self:_phoneOpenSearch(lI1lI1ll) end);
 
-ll11Il1lIl1I1.MouseButton1Click:Connect(function() 
+local llIllllIl1I=llIII1llIl1Il(l1II11I1lllII("\120\136\223\89\162\98\22\83\49\70\180\217\188\187",244),{Name=l1II11I1lllII("\208\57\91\33\123\42\253",72),Position=UDim2.new(0,0,0,40),Size=UDim2.new(1,0,1,- (40 + 24)),BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=0,AutomaticCanvasSize=Enum.AutomaticSize.Y,CanvasSize=UDim2.new(),Parent=lIIII1l111Ill});
+local lIlI1Il1l1=math.floor(((l1llI1I11l - 28) - 10) / 2);
+llIII1llIl1Il(l1II11I1lllII("\101\182\183\27\196\15\184\109\185\238\138\224",161),{CellSize=UDim2.new(0,lIlI1Il1l1,0,lIlI1Il1l1 + 20),CellPadding=UDim2.new(0,10,0,6),SortOrder=Enum.SortOrder.LayoutOrder,HorizontalAlignment=Enum.HorizontalAlignment.Center,Parent=llIllllIl1I});
+lllI1lII11II(llIllllIl1I,0,0,4,10);
+self._libGrid,self._libBoxW=llIllllIl1I,lIlI1Il1l1;
+
+
+local l1llllllIII1=llIII1llIl1Il(l1II11I1lllII("\29\35\241\206\113\150\33\74\185\120",208),{Name=l1II11I1lllII("\27\200\249\136\255",119),Text=l1II11I1lllII("",12),AutoButtonColor=false,BackgroundColor3=Color3.new(0,0,0),BackgroundTransparency=0.45,Size=UDim2.new(1,0,1,0),Visible=false,ZIndex=21,Parent=l1llI11IllII});
+local lIII11l1l=llIII1llIl1Il(l1II11I1lllII("\141\219\163\225\95",170),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.new(1,- 40,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=0.05,BorderSizePixel=0,ZIndex=22,Parent=l1llllllIII1});
+lI1IlI1I1III(lIII11l1l,l1II11I1lllII("\116\1\197\243\150\140\78\87\53\255\126\201\18\209\189\158",76),l1II11I1lllII("\238\68\114\204\87\186\107\48\93\44",243));
+ll1llIIIl1(lIII11l1l,26);
+llIII1llIl1Il(l1II11I1lllII("\105\252\50\163\50\55\255\144",99),{Color=l1I1I11l1lllI,Transparency=0.8,Thickness=1,Parent=lIII11l1l});
+lllI1lII11II(lIII11l1l,14,14,12,14);
+l1I1lIl111l(lIII11l1l,8);
+self._sheetTitle=lI1I11l1II1Il({Parent=lIII11l1l,Text=l1II11I1lllII("",65),Font=Enum.Font.GothamBold,TextSize=14,Size=UDim2.new(1,0,0,20),ZIndex=23,Order=1});
+local l111Il1lIll1=llIII1llIl1Il(l1II11I1lllII("\52\30\100\95\152",142),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=2,ZIndex=23,Parent=lIII11l1l});
+llIII1llIl1Il(l1II11I1lllII("\208\122\219\6\193\189\235\221\135\71\87\15",149),{CellSize=UDim2.new(0,56,0,74),CellPadding=UDim2.new(0,14,0,8),SortOrder=Enum.SortOrder.LayoutOrder,HorizontalAlignment=Enum.HorizontalAlignment.Center,Parent=l111Il1lIll1});
+self._sheet,self._sheetPanel,self._sheetGrid=l1llllllIII1,lIII11l1l,l111Il1lIll1;
+local llIll1Ill11ll=llIII1llIl1Il(l1II11I1lllII("\120\192\233\83\242\61\240\177\220\166",115),{Name=l1II11I1lllII("\29\15\27\127\107\159\157\3",125),Text=l1II11I1lllII("",244),AutoButtonColor=false,BackgroundColor3=Color3.new(0,0,0),BackgroundTransparency=0.35,Size=UDim2.new(1,0,1,0),Visible=false,ZIndex=21,Parent=l1llI11IllII});
+local l1I1lIIlI=llIII1llIl1Il(l1II11I1lllII("\197\163\116\151\253\242\40\44\156\125\239\103\243\59",236),{Position=UDim2.new(0,0,0.5,- 84),Size=UDim2.new(1,0,0,168),BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=0,AutomaticCanvasSize=Enum.AutomaticSize.X,CanvasSize=UDim2.new(),ScrollingDirection=Enum.ScrollingDirection.X,ZIndex=22,Parent=llIll1Ill11ll});
+llIII1llIl1Il(l1II11I1lllII("\117\166\172\112\174\15\168\93\137\254\154\240",177),{FillDirection=Enum.FillDirection.Horizontal,Padding=UDim.new(0,12),VerticalAlignment=Enum.VerticalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,Parent=l1I1lIIlI});
+lllI1lII11II(l1I1lIIlI,24,24,0,0);
+self._switcher,self._switcherList=llIll1Ill11ll,l1I1lIIlI;
+llIll1Ill11ll.MouseButton1Click:Connect(function() 
+llIll1Ill11ll.Visible=false end);
+
+l1llllllIII1.MouseButton1Click:Connect(function() 
 self:_phoneSheetClose() end);
 
 self._dots={};
-for lIlI1Il1=1,3 do 
-local lI1IlI11lIl11=l11l1lIIll1I(lI1I1IlII1("\72\255\5\96\69",239),{AnchorPoint=Vector2.new(0.5,1),Position=UDim2.new(0.5,(lIlI1Il1 - 2) * 14,1,- (l1I1II111 + 10)),Size=UDim2.new(0,6,0,6),BackgroundColor3=ll1Il1lII,BackgroundTransparency=((lIlI1Il1 == 2) and 0) or 0.6,BorderSizePixel=0,Parent=l1II1lI1I});
-lI1I1I11(lI1IlI11lIl11,3);
-self._dots[lIlI1Il1]=lI1IlI11lIl11 end;
+for llI1III1ll=1,3 do 
+local lI1l1lIlI11II=llIII1llIl1Il(l1II11I1lllII("\175\148\72\183\54",112),{AnchorPoint=Vector2.new(0.5,1),Position=UDim2.new(0.5,(llI1III1ll - 2) * 14,1,- (llI1lI1l111 + 10)),Size=UDim2.new(0,6,0,6),BackgroundColor3=l1I1I11l1lllI,BackgroundTransparency=((llI1III1ll == 2) and 0) or 0.6,BorderSizePixel=0,Parent=lI1I1III1l});
+ll1llIIIl1(lI1l1lIlI11II,3);
+self._dots[llI1III1ll]=lI1l1lIlI11II end;
 
 
 
-local l1III1llllI1;
-llII1l1111IlI(lll1IIlIl1ll.InputBegan:Connect(function(l1l1l1lI11l) 
-if ((not l11l1I1lIl(l1l1l1lI11l)) or (not self._visible)) or self._app.Visible then 
+local lI11llI1111I;
+l11l11I1Il1I(lI1lIlI1Illl.InputBegan:Connect(function(lllI1lII) 
+if ((not lIIll1l11lI(lllI1lII)) or (not self._visible)) or self._app.Visible then 
 return  end;
 
-local lll1lIlll111,lI1lIl1III1,l1lIlI11=l1II1lI1I.AbsolutePosition,l1II1lI1I.AbsoluteSize,l1l1l1lI11l.Position;
-if (((l1lIlI11.X >= lll1lIlll111.X) and (l1lIlI11.X <= (lll1lIlll111.X + lI1lIl1III1.X))) and (l1lIlI11.Y >= lll1lIlll111.Y)) and (l1lIlI11.Y <= (lll1lIlll111.Y + lI1lIl1III1.Y)) then 
-l1III1llllI1={x=l1lIlI11.X,done=false} end end));
+local lI1Ill1l11llI,l1lII111Ill,lI1l1l1lII=lI1I1III1l.AbsolutePosition,lI1I1III1l.AbsoluteSize,lllI1lII.Position;
+if (((lI1l1l1lII.X >= lI1Ill1l11llI.X) and (lI1l1l1lII.X <= (lI1Ill1l11llI.X + l1lII111Ill.X))) and (lI1l1l1lII.Y >= lI1Ill1l11llI.Y)) and (lI1l1l1lII.Y <= (lI1Ill1l11llI.Y + l1lII111Ill.Y)) then 
+lI11llI1111I={x=lI1l1l1lII.X,done=false} end end));
 
 
-llII1l1111IlI(lll1IIlIl1ll.InputChanged:Connect(function(lll1II11llI1I) 
-if (l1III1llllI1 and (not l1III1llllI1.done)) and llIIl11I1l11(lll1II11llI1I) then 
-local l1I1IIII1I1=lll1II11llI1I.Position.X - l1III1llllI1.x;
-if math.abs(l1I1IIII1I1) > 45 then 
-l1III1llllI1.done=true;
+l11l11I1Il1I(lI1lIlI1Illl.InputChanged:Connect(function(l1ll1IIlIlll) 
+if (lI11llI1111I and (not lI11llI1111I.done)) and l11I1l11l1(l1ll1IIlIlll) then 
+local lIII1l11=l1ll1IIlIlll.Position.X - lI11llI1111I.x;
+if math.abs(lIII1l11) > 45 then 
+lI11llI1111I.done=true;
 self._swipeAt=os.clock();
-self:_goPage(self._pageIdx + (((l1I1IIII1I1 < 0) and 1) or (- 1))) end end end));
+self:_goPage(self._pageIdx + (((lIII1l11 < 0) and 1) or (- 1))) end end end));
 
 
 
-llII1l1111IlI(lll1IIlIl1ll.InputEnded:Connect(function(l11lI11l) 
-if l11l1I1lIl(l11lI11l) then 
-l1III1llllI1=nil end end));
+l11l11I1Il1I(lI1lIlI1Illl.InputEnded:Connect(function(l1I111IlI) 
+if lIIll1l11lI(l1I111IlI) then 
+lI11llI1111I=nil end end));
 
 
 
 
-local lllll1II1l=l11l1lIIll1I(lI1I1IlII1("\83\231\9\133\130\113\58\119\145\40\196",231),{Name=lI1I1IlII1("\194\52\167",158),Position=lI111Ill.pos,Size=lI111Ill.size,BackgroundTransparency=1,BorderSizePixel=0,ClipsDescendants=true,Visible=false,ZIndex=10,Parent=lI1I11lIl});
-local lIlIIlIl=l11l1lIIll1I(lI1I1IlII1("\173\176\196\100\80",226),{Size=UDim2.new(1,0,1,0),BackgroundColor3=ll1Il1lII,BorderSizePixel=0,ZIndex=9,Parent=lllll1II1l});
-self._appGrad=l11l1lIIll1I(lI1I1IlII1("\22\205\80\152\18\206\180\20\51\30",94),{Color=ColorSequence.new(l11ll1lll(27,23,39),l11ll1lll(11,10,18)),Rotation=90,Parent=lIlIIlIl});
-self._appCorner=l11l1lIIll1I(lI1I1IlII1("\64\136\99\44\89\178\90\160",26),{CornerRadius=UDim.new(0,32),Parent=lllll1II1l});
-local l11lllIl11I=l11l1lIIll1I(lI1I1IlII1("\198\16\254\133\218\63\136\80\164\151\245",138),{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,ZIndex=10,Parent=lllll1II1l});
-local ll1III111Ill=l11l1lIIll1I(lI1I1IlII1("\135\81\223\14\161\175\217\117\162\148",206),{Text=lI1I1IlII1("\9\15\222",121),Font=Enum.Font.GothamBold,TextSize=30,AutoButtonColor=false,BackgroundTransparency=1,Position=UDim2.new(0,10,0,40),Size=UDim2.new(0,36,0,44),ZIndex=11,Parent=l11lllIl11I});
-ll1I1I11II(ll1III111Ill,lI1I1IlII1("\113\180\72\39\24\195\67\173\25\113",42),lI1I1IlII1("\124\212\236\231",177));
-self._phoneTitle=llllIlI1({Parent=l11lllIl11I,Text=lI1I1IlII1("",116),Font=Enum.Font.GothamBlack,TextSize=18,Position=UDim2.new(0,48,0,44),Size=UDim2.new(1,- 64,0,22),ZIndex=11});
-self._phoneHint=llllIlI1({Parent=l11lllIl11I,Text=lI1I1IlII1("",6),Font=Enum.Font.Gotham,TextSize=11,Color=lI1I1IlII1("\242\188\88\205\21\129\168",205),Position=UDim2.new(0,48,0,66),Size=UDim2.new(1,- 64,0,14),ZIndex=11});
-self._searchHolder=l11l1lIIll1I(lI1I1IlII1("\195\3\241\158\222",138),{Name=lI1I1IlII1("\219\116\85\1\176\151\132\69\183\59\210\36",17),Position=UDim2.new(0,46,0,44),Size=UDim2.new(1,- 60,0,34),BackgroundTransparency=1,Visible=false,ZIndex=11,Parent=l11lllIl11I});
-local ll1l1I1l1Il1=self._content;
-ll1l1I1l1Il1.Parent=l11lllIl11I;
-ll1l1I1l1Il1.Position=UDim2.new(0,0,0,50);
-ll1l1I1l1Il1.Size=UDim2.new(1,0,1,- 78);
-ll1l1I1l1Il1.ZIndex=11;
+local lllI1I1lI=llIII1llIl1Il(l1II11I1lllII("\111\196\255\81\209\59\195\183\220\189\250",115),{Name=l1II11I1lllII("\77\245\1",83),Position=l1Il1l1l1l111.pos,Size=l1Il1l1l1l111.size,BackgroundTransparency=1,BorderSizePixel=0,ClipsDescendants=true,Visible=false,ZIndex=10,Parent=l1llI11IllII});
+local llIIIllll1I1l=llIII1llIl1Il(l1II11I1lllII("\80\29\13\62\49",239),{Size=UDim2.new(1,0,1,0),BackgroundColor3=l1I1I11l1lllI,BorderSizePixel=0,ZIndex=9,Parent=lllI1I1lI});
+self._appGrad=llIII1llIl1Il(l1II11I1lllII("\86\17\93\190\175\195\189\126\98\241",27),{Color=ColorSequence.new(l11lll1l11II(27,23,39),l11lll1l11II(11,10,18)),Rotation=90,Parent=llIIIllll1I1l});
+self._appCorner=llIII1llIl1Il(l1II11I1lllII("\179\111\100\58\92\6\251\226",56),{CornerRadius=UDim.new(0,32),Parent=lllI1I1lI});
+local l111I1I1I1ll=llIII1llIl1Il(l1II11I1lllII("\192\185\244\58\47\84\19\233\227\112\129",155),{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,ZIndex=10,Parent=lllI1I1lI});
+local lIIII1llII=llIII1llIl1Il(l1II11I1lllII("\250\61\42\95\106\226\236\101\170\29",157),{Text=l1II11I1lllII("\169\169\251",42),Font=Enum.Font.GothamBold,TextSize=30,AutoButtonColor=false,BackgroundTransparency=1,Position=UDim2.new(0,10,0,40),Size=UDim2.new(0,36,0,44),ZIndex=11,Parent=l111I1I1I1ll});
+lI1IlI1I1III(lIIII1llII,l1II11I1lllII("\226\170\180\71\119\194\5\64\202\99",79),l1II11I1lllII("\29\183\82\150",230));
+self._phoneTitle=lI1I11l1II1Il({Parent=l111I1I1I1ll,Text=l1II11I1lllII("",191),Font=Enum.Font.GothamBlack,TextSize=18,Position=UDim2.new(0,48,0,44),Size=UDim2.new(1,- 64,0,22),ZIndex=11});
+self._phoneHint=lI1I11l1II1Il({Parent=l111I1I1I1ll,Text=l1II11I1lllII("",240),Font=Enum.Font.Gotham,TextSize=11,Color=l1II11I1lllII("\24\92\32\88\223\204\185",42),Position=UDim2.new(0,48,0,66),Size=UDim2.new(1,- 64,0,14),ZIndex=11});
+self._searchHolder=llIII1llIl1Il(l1II11I1lllII("\90\231\32\154\5",67),{Name=l1II11I1lllII("\48\157\219\30\13\111\124\148\128\1\180\21",123),Position=UDim2.new(0,46,0,44),Size=UDim2.new(1,- 60,0,34),BackgroundTransparency=1,Visible=false,ZIndex=11,Parent=l111I1I1I1ll});
+local lIlllIl1Il=self._content;
+lIlllIl1Il.Parent=l111I1I1I1ll;
+lIlllIl1Il.Position=UDim2.new(0,0,0,50);
+lIlllIl1Il.Size=UDim2.new(1,0,1,- 78);
+lIlllIl1Il.ZIndex=11;
 self._pageTitle.Visible,self._pageHint.Visible=false,false;
-local lIlII1I11II=l11l1lIIll1I(lI1I1IlII1("\189\108\230\211\172",128),{Size=UDim2.new(1,0,1,0),BackgroundColor3=ll1Il1lII,BorderSizePixel=0,Visible=false,ZIndex=14,Parent=lllll1II1l});
-self._splashGrad=l11l1lIIll1I(lI1I1IlII1("\38\221\64\104\226\222\164\4\3\46",110),{Rotation=55,Parent=lIlII1I11II});
-self._splashIcon=ll1l1II1l(lIlII1I11II,lI1I1IlII1("\153\30\165",0),UDim2.new(0.5,0,0.5,0),15);
-self._app,self._body,self._appSplash=lllll1II1l,l11lllIl11I,lIlII1I11II;
-ll1III111Ill.MouseButton1Click:Connect(function() 
-local lI1111l1l1lI1=self._appTab;
-if (lI1111l1l1lI1 and lI1111l1l1lI1._group) and (not self._searchMode) then 
-self:_phoneGroupReset(lI1111l1l1lI1,true) else 
+local lII11I1ll11=llIII1llIl1Il(l1II11I1lllII("\115\68\206\10\180",98),{Size=UDim2.new(1,0,1,0),BackgroundColor3=l1I1I11l1lllI,BorderSizePixel=0,Visible=false,ZIndex=14,Parent=lllI1I1lI});
+self._splashGrad=llIII1llIl1Il(l1II11I1lllII("\243\47\160\231\143\204\55\53\71\82",120),{Rotation=55,Parent=lII11I1ll11});
+self._splashIcon=l1I1l111II11I(lII11I1ll11,l1II11I1lllII("\164\6\101",152),UDim2.new(0.5,0,0.5,0),15);
+self._app,self._body,self._appSplash=lllI1I1lI,l111I1I1I1ll,lII11I1ll11;
+lIIII1llII.MouseButton1Click:Connect(function() 
+local l1I1lI11I=self._appTab;
+if (l1I1lI11I and l1I1lI11I._group) and (not self._searchMode) then 
+self:_phoneGroupReset(l1I1lI11I,true) else 
 
 self:_phoneClose() end end);
 
 
 
 
-local l11llll1IIl=l11l1lIIll1I(lI1I1IlII1("\175\123\255\202\139\40\21\50\191\67",128),{Text=lI1I1IlII1("",185),AutoButtonColor=false,BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,1),Position=UDim2.new(0.5,0,1,- 2),Size=UDim2.new(0,140,0,28),ZIndex=30,Parent=lI1I11lIl});
-local lII1I1lIlI=l11l1lIIll1I(lI1I1IlII1("\167\55\104\83\221",180),{AnchorPoint=Vector2.new(0.5,1),Position=UDim2.new(0.5,0,1,- 8),Size=UDim2.new(0,120,0,5),BackgroundColor3=ll1Il1lII,BackgroundTransparency=0.1,BorderSizePixel=0,ZIndex=31,Parent=l11llll1IIl});
-lI1I1I11(lII1I1lIlI,3);
-local lll1Ill11Il1I;
-l11llll1IIl.InputBegan:Connect(function(lll111I1) 
-if l11l1I1lIl(lll111I1) then 
-lll1Ill11Il1I=lll111I1.Position.Y end end);
+local llllIlI1Ill=llIII1llIl1Il(l1II11I1lllII("\130\229\62\76\19\43\245\246\84\149",172),{Text=l1II11I1lllII("",196),AutoButtonColor=false,BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,1),Position=UDim2.new(0.5,0,1,- 2),Size=UDim2.new(0,140,0,28),ZIndex=30,Parent=l1llI11IllII});
+local lIlllIIl=llIII1llIl1Il(l1II11I1lllII("\205\155\227\161\159",234),{AnchorPoint=Vector2.new(0.5,1),Position=UDim2.new(0.5,0,1,- 8),Size=UDim2.new(0,120,0,5),BackgroundColor3=l1I1I11l1lllI,BackgroundTransparency=0.1,BorderSizePixel=0,ZIndex=31,Parent=llllIlI1Ill});
+ll1llIIIl1(lIlllIIl,3);
+local llIIII1lIl11I;
+llllIlI1Ill.InputBegan:Connect(function(l1Ill1111II) 
+if lIIll1l11lI(l1Ill1111II) then 
+llIIII1lIl11I=l1Ill1111II.Position.Y end end);
 
 
-llII1l1111IlI(lll1IIlIl1ll.InputChanged:Connect(function(llI11I11II1) 
-if (lll1Ill11Il1I and llIIl11I1l11(llI11I11II1)) and ((llI11I11II1.Position.Y - lll1Ill11Il1I) < (- 30)) then 
-lll1Ill11Il1I=nil;
+l11l11I1Il1I(lI1lIlI1Illl.InputChanged:Connect(function(lll1111I) 
+if (llIIII1lIl11I and l11I1l11l1(lll1111I)) and ((lll1111I.Position.Y - llIIII1lIl11I) < (- 30)) then 
+llIIII1lIl11I=nil;
 self._swipeAt=os.clock();
 self:_phoneSwitcher() end end));
 
 
-llII1l1111IlI(lll1IIlIl1ll.InputEnded:Connect(function(l1IlllIl1IllI) 
-if l11l1I1lIl(l1IlllIl1IllI) then 
-lll1Ill11Il1I=nil end end));
+l11l11I1Il1I(lI1lIlI1Illl.InputEnded:Connect(function(ll111I11l) 
+if lIIll1l11lI(ll111I11l) then 
+llIIII1lIl11I=nil end end));
 
 
-l11llll1IIl.MouseButton1Click:Connect(function() 
+llllIlI1Ill.MouseButton1Click:Connect(function() 
 if self._swipeAt and ((os.clock() - self._swipeAt) < 0.4) then 
 return  end;
 
@@ -2514,269 +2514,269 @@ self:_phoneTheme();
 self:_layoutHome();
 
 
-local lI111III1ll=l11l1lIIll1I(lI1I1IlII1("\104\223\37\128\165",207),{AnchorPoint=Vector2.new(0.5,0),Position=UDim2.new(0.5,0,0,- 50),Size=UDim2.new(0,l1ll1IlII - 40,0,38),BackgroundColor3=Color3.new(0,0,0),BackgroundTransparency=0.05,BorderSizePixel=0,Visible=false,ZIndex=28,Parent=lI1I11lIl});
-lI1I1I11(lI111III1ll,19);
-l11l1lIIll1I(lI1I1IlII1("\222\235\150\29\39\61\175\68",130),{Color=ll1Il1lII,Transparency=0.8,Thickness=1,Parent=lI111III1ll});
-self._bannerDot=l11l1lIIll1I(lI1I1IlII1("\109\168\212\144\99",203),{Position=UDim2.new(0,13,0.5,- 4),Size=UDim2.new(0,8,0,8),BackgroundColor3=l11ll1lll(61,220,151),BorderSizePixel=0,ZIndex=29,Parent=lI111III1ll});
-lI1I1I11(self._bannerDot,4);
-local function l11I11lI11II(l11lIIIlll,l1lI1I1l1lllI,lIl111l1ll,lII1ll1l1ll) 
-return l11l1lIIll1I(lI1I1IlII1("\7\209\95\142\47\59\79\228\33",78),{BackgroundTransparency=1,Text=lI1I1IlII1("",21),Font=lIl111l1ll,TextSize=l1lI1I1l1lllI,TextColor3=ll1Il1lII,TextTransparency=lII1ll1l1ll,TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,Position=UDim2.new(0,30,0,l11lIIIlll),Size=UDim2.new(1,- 42,0,14),ZIndex=29,Parent=lI111III1ll}) end;
+local ll1l1IIlI=llIII1llIl1Il(l1II11I1lllII("\136\138\147\230\237",253),{AnchorPoint=Vector2.new(0.5,0),Position=UDim2.new(0.5,0,0,- 50),Size=UDim2.new(0,l1llI1I11l - 40,0,38),BackgroundColor3=Color3.new(0,0,0),BackgroundTransparency=0.05,BorderSizePixel=0,Visible=false,ZIndex=28,Parent=l1llI11IllII});
+ll1llIIIl1(ll1l1IIlI,19);
+llIII1llIl1Il(l1II11I1lllII("\76\203\73\166\193\174\241\177",182),{Color=l1I1I11l1lllI,Transparency=0.8,Thickness=1,Parent=ll1l1IIlI});
+self._bannerDot=llIII1llIl1Il(l1II11I1lllII("\77\185\44\187\75",212),{Position=UDim2.new(0,13,0.5,- 4),Size=UDim2.new(0,8,0,8),BackgroundColor3=l11lll1l11II(61,220,151),BorderSizePixel=0,ZIndex=29,Parent=ll1l1IIlI});
+ll1llIIIl1(self._bannerDot,4);
+local function lII1l111IIl(lIIIlI111Il,ll11lllII1l1I,lI1lI1I1,lI1lIIIllll) 
+return llIII1llIl1Il(l1II11I1lllII("\189\23\242\54\79\16\104\33\238",70),{BackgroundTransparency=1,Text=l1II11I1lllII("",111),Font=lI1lI1I1,TextSize=ll11lllII1l1I,TextColor3=l1I1I11l1lllI,TextTransparency=lI1lIIIllll,TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,Position=UDim2.new(0,30,0,lIIIlI111Il),Size=UDim2.new(1,- 42,0,14),ZIndex=29,Parent=ll1l1IIlI}) end;
 
-self._bannerTitle,self._bannerBody=l11I11lI11II(5,11,Enum.Font.GothamBold,0),l11I11lI11II(19,10,Enum.Font.Gotham,0.3);
-self._banner=lI111III1ll;
-
-
-local l1II111lI=l11l1lIIll1I(lI1I1IlII1("\79\155\31\42\107\8\53\18\159\99",96),{Text=lI1I1IlII1("",218),AutoButtonColor=false,BackgroundTransparency=1,Size=UDim2.new(1,0,1,0),Visible=false,ZIndex=24,Parent=lI1I11lIl});
-local l1lI1lIII11I=l11l1lIIll1I(lI1I1IlII1("\184\121\7\82\170\57\197\91\15\89\221\242\197\107",11),{Name=lI1I1IlII1("\155\192\145\183\138\17\227\104\174\84\33\56\212",243),AnchorPoint=Vector2.new(0.5,0),Position=UDim2.new(0.5,0,0,- (lII1l1I1l + 40)),Size=UDim2.new(1,- 24,0,lII1l1I1l - 62),BackgroundColor3=ll1Il1lII,BackgroundTransparency=0.04,BorderSizePixel=0,ScrollBarThickness=0,AutomaticCanvasSize=Enum.AutomaticSize.Y,CanvasSize=UDim2.new(),ZIndex=25,Parent=lI1I11lIl});
-ll1I1I11II(l1lI1lIII11I,lI1I1IlII1("\41\35\70\226\210\0\139\116\251\37\227\172\199\51\205\97",98),lI1I1IlII1("\18\204\42\198\59\69\16\253\101\138",56));
-lI1I1I11(l1lI1lIII11I,26);
-l11l1lIIll1I(lI1I1IlII1("\205\72\119\55\145\128\183\63",1),{Color=ll1Il1lII,Transparency=0.8,Thickness=1,Parent=l1lI1lIII11I});
-l1II111l1l1I1(l1lI1lIII11I,12,12,12,14);
-lII111111l1l(l1lI1lIII11I,8);
-self._cc,self._ccScrim,self._phoneH=l1lI1lIII11I,l1II111lI,lII1l1I1l;
-local function lIIlIl11lIIl(lll11llI11,l1I1IIlI1Il1) 
-return llllIlI1({Parent=l1lI1lIII11I,Text=lll11llI11,Font=Enum.Font.GothamMedium,TextSize=11,Color=lI1I1IlII1("\72\139\5\10\76\5\53",96),Size=UDim2.new(1,0,0,16),ZIndex=26,Order=l1I1IIlI1Il1}) end;
-
-lIIlIl11lIIl(lI1I1IlII1("\147\9\233\103\241\13\113\101\253\88\186\41\21\133",39),1);
-local lIl1Il1I=l11l1lIIll1I(lI1I1IlII1("\206\141\46\30\45",163),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=2,ZIndex=26,Parent=l1lI1lIII11I});
-l11l1lIIll1I(lI1I1IlII1("\238\35\66\31\255\97\80\228\193\160\42\23",91),{CellSize=UDim2.new(1 / 3,- 6,0,52),CellPadding=UDim2.new(0,8,0,8),SortOrder=Enum.SortOrder.LayoutOrder,Parent=lIl1Il1I});
-self._ccGrid=lIl1Il1I;
+self._bannerTitle,self._bannerBody=lII1l111IIl(5,11,Enum.Font.GothamBold,0),lII1l111IIl(19,10,Enum.Font.Gotham,0.3);
+self._banner=ll1l1IIlI;
 
 
-local ll1I1l1l1ll=l11l1lIIll1I(lI1I1IlII1("\245\38\166\55\166",174),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=3,ZIndex=26,Parent=l1lI1lIII11I});
-l11l1lIIll1I(lI1I1IlII1("\4\188\158\156\33\209\109\180\77\64\34\196",4),{CellSize=UDim2.new(1 / 3,- 6,0,52),CellPadding=UDim2.new(0,8,0,8),SortOrder=Enum.SortOrder.LayoutOrder,Parent=ll1I1l1l1ll});
+local l1lIIllIIl=llIII1llIl1Il(l1II11I1lllII("\65\115\247\51\179\47\198\30\116\247",66),{Text=l1II11I1lllII("",243),AutoButtonColor=false,BackgroundTransparency=1,Size=UDim2.new(1,0,1,0),Visible=false,ZIndex=24,Parent=l1llI11IllII});
+local lIlI1l11l1I11=llIII1llIl1Il(l1II11I1lllII("\47\150\83\248\108\244\61\91\36\94\40\237\227\130",35),{Name=l1II11I1lllII("\170\29\228\54\113\30\102\7\231\18\97\103\191",70),AnchorPoint=Vector2.new(0.5,0),Position=UDim2.new(0.5,0,0,- (l1I1l1IIl1I + 40)),Size=UDim2.new(1,- 24,0,l1I1l1IIl1I - 62),BackgroundColor3=l1I1I11l1lllI,BackgroundTransparency=0.04,BorderSizePixel=0,ScrollBarThickness=0,AutomaticCanvasSize=Enum.AutomaticSize.Y,CanvasSize=UDim2.new(),ZIndex=25,Parent=l1llI11IllII});
+lI1IlI1I1III(lIlI1l11l1I11,l1II11I1lllII("\234\33\223\166\204\178\157\65\88\43\15\220\216\66\155\156",151),l1II11I1lllII("\4\62\63\232\227\79\150\42\166\68",191));
+ll1llIIIl1(lIlI1l11l1I11,26);
+llIII1llIl1Il(l1II11I1lllII("\92\219\57\214\209\190\193\129",166),{Color=l1I1I11l1lllI,Transparency=0.8,Thickness=1,Parent=lIlI1l11l1I11});
+lllI1lII11II(lIlI1l11l1I11,12,12,12,14);
+l1I1lIl111l(lIlI1l11l1I11,8);
+self._cc,self._ccScrim,self._phoneH=lIlI1l11l1I11,l1lIIllIIl,l1I1l1IIl1I;
+local function l1l1II1II1(llIlIl11I11I1,lIl11l1I11) 
+return lI1I11l1II1Il({Parent=lIlI1l11l1I11,Text=llIlIl11I11I1,Font=Enum.Font.GothamMedium,TextSize=11,Color=l1II11I1lllII("\111\192\3\131\37\32\224",99),Size=UDim2.new(1,0,0,16),ZIndex=26,Order=lIl11l1I11}) end;
+
+l1l1II1II1(l1II11I1lllII("\198\124\210\32\250\150\235\156\189\109\108\47\61\245",149),1);
+local l11lIIIl1=llIII1llIl1Il(l1II11I1lllII("\72\202\211\166\173",61),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=2,ZIndex=26,Parent=lIlI1l11l1I11});
+llIII1llIl1Il(l1II11I1lllII("\87\181\210\240\36\26\187\94\224\109\239\38",254),{CellSize=UDim2.new(1 / 3,- 6,0,52),CellPadding=UDim2.new(0,8,0,8),SortOrder=Enum.SortOrder.LayoutOrder,Parent=l11lIIIl1});
+self._ccGrid=l11lIIIl1;
+
+
+local lIl1II1lIl=llIII1llIl1Il(l1II11I1lllII("\10\183\80\234\117",19),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=3,ZIndex=26,Parent=lIlI1l11l1I11});
+llIII1llIl1Il(l1II11I1lllII("\101\182\183\27\196\15\184\109\185\238\138\224",161),{CellSize=UDim2.new(1 / 3,- 6,0,52),CellPadding=UDim2.new(0,8,0,8),SortOrder=Enum.SortOrder.LayoutOrder,Parent=lIl1II1lIl});
 self._ccQuick={};
-local function lIIl11lllIl1(lI1III111I,ll1I1lIll1Il,llI11Il1l,l1l1IIlIllI1I,llIlIl11I1l1I) 
-local lIlI1I1IllIll=l11l1lIIll1I(lI1I1IlII1("\48\122\31\20\177\99\235\194\158\59",108),{Text=lI1I1IlII1("",1),AutoButtonColor=false,BackgroundTransparency=0.2,LayoutOrder=llI11Il1l,ZIndex=27,Parent=ll1I1l1l1ll});
-ll1I1I11II(lIlI1I1IllIll,lI1I1IlII1("\102\62\68\203\84\164\48\3\95\241\250\225\132\122\243\70",44),lI1I1IlII1("\30\15\142\111\204\42\221",134));
-lI1I1I11(lIlI1I1IllIll,14);
-local lIIIIl1lI=l11l1lIIll1I(lI1I1IlII1("\146\253\150\125\230",220),{Size=UDim2.new(1,0,1,0),BackgroundColor3=ll1Il1lII,BackgroundTransparency=1,BorderSizePixel=0,ZIndex=27,Parent=lIlI1I1IllIll});
-lI1I1I11(lIIIIl1lI,14);
-ll11llIlllI(lIIIIl1lI,45);
-local ll11llIIlll1=l11l1lIIll1I(lI1I1IlII1("\121\203\38\180\102\174\252\135\123\17",199),{BackgroundTransparency=1,Image=lI1llII1I1.IconIds[ll1I1lIll1Il] or lI1I1IlII1("",0),ScaleType=Enum.ScaleType.Fit,Position=UDim2.new(0,10,0,8),Size=UDim2.new(0,18,0,18),ZIndex=28,Parent=lIlI1I1IllIll});
-local lIllIII1l=llllIlI1({Parent=lIlI1I1IllIll,Text=lI1III111I,Font=Enum.Font.GothamBold,TextSize=11,Position=UDim2.new(0,10,1,- 22),Size=UDim2.new(1,- 16,0,16),ZIndex=28});
-lIlI1I1IllIll.MouseButton1Click:Connect(function() 
-llIlIl11I1l1I();
+local function l1111Illl1I(llIlI11l1I,l1lIl11II,lIlI11ll1l1l1,ll1II11lIl,llIl1II1I1Ill) 
+local llIIIIlIll=llIII1llIl1Il(l1II11I1lllII("\241\118\132\96\138\204\179\232\177\102",181),{Text=l1II11I1lllII("",145),AutoButtonColor=false,BackgroundTransparency=0.2,LayoutOrder=lIlI11ll1l1l1,ZIndex=27,Parent=lIl1II1lIl});
+lI1IlI1I1III(llIIIIlIll,l1II11I1lllII("\11\179\73\137\4\99\5\81\140\184\246\205\1\113\229\108",230),l1II11I1lllII("\26\167\88\132\2\114\15",230));
+ll1llIIIl1(llIIIIlIll,14);
+local lIIIl111l11l=llIII1llIl1Il(l1II11I1lllII("\186\7\192\122\229",163),{Size=UDim2.new(1,0,1,0),BackgroundColor3=l1I1I11l1lllI,BackgroundTransparency=1,BorderSizePixel=0,ZIndex=27,Parent=llIIIIlIll});
+ll1llIIIl1(lIIIl111l11l,14);
+l1IIII1ll(lIIIl111l11l,45);
+local l11lI1IIlI=llIII1llIl1Il(l1II11I1lllII("\210\116\19\91\143\168\220\216\0\10",250),{BackgroundTransparency=1,Image=lllIIIll11I1l.IconIds[l1lIl11II] or l1II11I1lllII("",134),ScaleType=Enum.ScaleType.Fit,Position=UDim2.new(0,10,0,8),Size=UDim2.new(0,18,0,18),ZIndex=28,Parent=llIIIIlIll});
+local ll1I11l1lI1=lI1I11l1II1Il({Parent=llIIIIlIll,Text=llIlI11l1I,Font=Enum.Font.GothamBold,TextSize=11,Position=UDim2.new(0,10,1,- 22),Size=UDim2.new(1,- 16,0,16),ZIndex=28});
+llIIIIlIll.MouseButton1Click:Connect(function() 
+llIl1II1I1Ill();
 self:_refreshCC() end);
 
-table.insert(self._ccQuick,{fill=lIIIIl1lI,img=ll11llIIlll1,name=lIllIII1l,isOn=l1l1IIlIllI1I}) end;
+table.insert(self._ccQuick,{fill=lIIIl111l11l,img=l11lI1IIlI,name=ll1I11l1lI1,isOn=ll1II11lIl}) end;
 
-lIIl11lllIl1(lI1I1IlII1("\24\96\0\176\115\137\248\195\179",92),lI1I1IlII1("\61\219\70\106\1\216\243",32),1,function() 
-return lIl11Ill1l.phoneLowFx == true end,function() 
+l1111Illl1I(l1II11I1lllII("\68\143\43\13\59\79\37\241\228",55),l1II11I1lllII("\240\165\103\140\249\251\51",236),1,function() 
+return lI1IlIl11lIl1.phoneLowFx == true end,function() 
 
-local llIlll1l=lI1llII1I1.Options.ui_phoneLowFx;
-if llIlll1l then 
-llIlll1l:Set(not llIlll1l.Value) else 
+local l11I1l1II1I=lllIIIll11I1l.Options.ui_phoneLowFx;
+if l11I1l1II1I then 
+l11I1l1II1I:Set(not l11I1l1II1I.Value) else 
 
-lIl11Ill1l.phoneLowFx=not lIl11Ill1l.phoneLowFx end end);
+lI1IlIl11lIl1.phoneLowFx=not lI1IlIl11lIl1.phoneLowFx end end);
 
 
-lIIl11lllIl1(lI1I1IlII1("\109\182\212\142\110\249\5\146\64\43",203),lI1I1IlII1("\199\105\168\141\16\233\120\162\76\43",244),2,function() 
+l1111Illl1I(l1II11I1lllII("\157\119\220\85\150\82\38\74\46\4",4),l1II11I1lllII("\48\250\150\246\182\244\39\39\49\34",136),2,function() 
 return self._flash == true end,function() 
 
 self:SetPhoneFlashlight(not self._flash) end);
 
-lIIl11lllIl1(lI1I1IlII1("\131\47\203\86\205\54",39),lI1I1IlII1("\110\177\36\195\80",30),3,function() 
-return lIl11Ill1l.notifications == false end,function() 
+l1111Illl1I(l1II11I1lllII("\138\43\54\247\157\245",118),l1II11I1lllII("\20\151\73\155\240",214),3,function() 
+return lI1IlIl11lIl1.notifications == false end,function() 
 
-local lIlIlII1lI1=lI1llII1I1.Options.ui_notify;
-if lIlIlII1lI1 then 
-lIlIlII1lI1:Set(not lIlIlII1lI1.Value) else 
+local l1IIIl1Il1I=lllIIIll11I1l.Options.ui_notify;
+if l1IIIl1Il1I then 
+l1IIIl1Il1I:Set(not l1IIIl1Il1I.Value) else 
 
-lIl11Ill1l.notifications=not lIl11Ill1l.notifications end end);
+lI1IlIl11lIl1.notifications=not lI1IlIl11lIl1.notifications end end);
 
 
 
-lIIlIl11lIIl(lI1I1IlII1("\116\226\20\106\29\249\63\188\52\5\245\89\135\213\212\17\241\16\224\243\143\99\143\22\190\144\235\41\122\180\34",58),4);
-local lll1lll11Ill=l11l1lIIll1I(lI1I1IlII1("\30\93\30\46\29",115),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=5,ZIndex=26,Parent=l1lI1lIII11I});
-l11l1lIIll1I(lI1I1IlII1("\104\67\32\240\110\141\100\42\74\187\50\174",246),{FillDirection=Enum.FillDirection.Horizontal,Wraps=true,Padding=UDim.new(0,6),SortOrder=Enum.SortOrder.LayoutOrder,Parent=lll1lll11Ill});
-self._activeHolder=lll1lll11Ill;
+l1l1II1II1(l1II11I1lllII("\20\160\56\205\46\76\87\66\1\47\82\43\202\64\216\81\241\82\172\52\156\246\231\200\139\90\76\187\215\1\14",69),4);
+local llIlIIlIl=llIII1llIl1Il(l1II11I1lllII("\64\237\253\46\33",255),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=5,ZIndex=26,Parent=lIlI1l11l1I11});
+llIII1llIl1Il(l1II11I1lllII("\236\255\53\3\144\39\169\15\255\41\114\1",32),{FillDirection=Enum.FillDirection.Horizontal,Wraps=true,Padding=UDim.new(0,6),SortOrder=Enum.SortOrder.LayoutOrder,Parent=llIlIIlIl});
+self._activeHolder=llIlIIlIl;
 
 
 self._ccSliders={};
-local function llIl1Il1I1l(ll11IlI11,ll1IlIlII1,lII1I1III1l,ll11IIIl1,l1llIll1IlII,lI1lIl1llI) 
-local lII1IIlI=l11l1lIIll1I(lI1I1IlII1("\221\12\134\179\204",224),{Size=UDim2.new(1,0,0,46),LayoutOrder=ll1IlIlII1,ZIndex=26,Parent=l1lI1lIII11I});
-ll1I1I11II(lII1IIlI,lI1I1IlII1("\54\142\244\27\132\116\192\243\143\33\74\81\212\42\163\54",124),lI1I1IlII1("\102\212\50\69\42\223\122",58));
-lI1I1I11(lII1IIlI,14);
-llllIlI1({Parent=lII1IIlI,Text=ll11IlI11,Font=Enum.Font.GothamMedium,TextSize=12,Position=UDim2.new(0,12,0,6),Size=UDim2.new(0.6,0,0,16),ZIndex=27});
-local llI1l1l11I=llllIlI1({Parent=lII1IIlI,Text=lI1I1IlII1("\83\240",159),Font=Enum.Font.GothamBold,TextSize=12,Align=Enum.TextXAlignment.Right,Position=UDim2.new(0.4,- 12,0,6),Size=UDim2.new(0.6,0,0,16),ZIndex=27,Color=lI1I1IlII1("\184\183\199\93\80\138\16",226)});
-local lI1lIllIIl11=l11l1lIIll1I(lI1I1IlII1("\237\40\84\16\227",75),{Position=UDim2.new(0,12,0,29),Size=UDim2.new(1,- 24,0,6),BorderSizePixel=0,ZIndex=27,Parent=lII1IIlI});
-ll1I1I11II(lI1lIllIIl11,lI1I1IlII1("\135\80\179\216\156\126\224\23\101\70\6\134\185\189\54\146",202),lI1I1IlII1("\126\243\223",100));
-lI1I1I11(lI1lIllIIl11,3);
-local lII11I1l1lI=l11l1lIIll1I(lI1I1IlII1("\77\136\244\112\131",235),{Size=UDim2.new(0,0,1,0),BackgroundColor3=ll1Il1lII,BorderSizePixel=0,ZIndex=28,Parent=lI1lIllIIl11});
-lI1I1I11(lII11I1l1lI,3);
-ll11llIlllI(lII11I1l1lI);
-local lI11llIl1I11=l11l1lIIll1I(lI1I1IlII1("\175\183\45\141\135\151\0\197\74\191",242),{Text=lI1I1IlII1("",34),BackgroundTransparency=1,Position=UDim2.new(0,0,0,18),Size=UDim2.new(1,0,0,28),ZIndex=29,Parent=lII1IIlI});
-local function lIlIll1llI1II() 
-local l1111l11IIl,llI11llI1I=lII1I1III1l();
-local lI1I1lII1l=ll11IIIl1();
-lII1IIlI.Visible=l1111l11IIl ~= nil;
-if l1111l11IIl and lI1I1lII1l then 
-llI1l1l11I.Text=lI1lIl1llI(lI1I1lII1l);
-lII11I1l1lI.Size=UDim2.new(math.clamp((lI1I1lII1l - l1111l11IIl) / math.max(llI11llI1I - l1111l11IIl,1),0,1),0,1,0) end end;
+local function l1lIlIlI(l111lIIllII1l,l11Il1I1I,lI11IIIl1l,l11l11lI11lI1,lIl1IllIII1,llI1I1I1I1I) 
+local l11IIl11I=llIII1llIl1Il(l1II11I1lllII("\230\211\190\217\131",185),{Size=UDim2.new(1,0,0,46),LayoutOrder=l11Il1I1I,ZIndex=26,Parent=lIlI1l11l1I11});
+lI1IlI1I1III(l11IIl11I,l1II11I1lllII("\167\135\124\188\6\152\109\143\229\141\193\163\150\155\255\185",178),l1II11I1lllII("\15\160\115\209\65\155\81",3));
+ll1llIIIl1(l11IIl11I,14);
+lI1I11l1II1Il({Parent=l11IIl11I,Text=l111lIIllII1l,Font=Enum.Font.GothamMedium,TextSize=12,Position=UDim2.new(0,12,0,6),Size=UDim2.new(0.6,0,0,16),ZIndex=27});
+local lll1IllI1=lI1I11l1II1Il({Parent=l11IIl11I,Text=l1II11I1lllII("\205\76",249),Font=Enum.Font.GothamBold,TextSize=12,Align=Enum.TextXAlignment.Right,Position=UDim2.new(0.4,- 12,0,6),Size=UDim2.new(0.6,0,0,16),ZIndex=27,Color=l1II11I1lllII("\80\45\120\152\171\223\160",27)});
+local l1IlI1IIIl111=llIII1llIl1Il(l1II11I1lllII("\26\167\96\218\69",3),{Position=UDim2.new(0,12,0,29),Size=UDim2.new(1,- 24,0,6),BorderSizePixel=0,ZIndex=27,Parent=l11IIl11I});
+lI1IlI1I1III(l1IlI1IIIl111,l1II11I1lllII("\238\68\114\204\87\186\107\48\93\44\73\211\210\184\182\56",243),l1II11I1lllII("\231\38\218",151));
+ll1llIIIl1(l1IlI1IIIl111,3);
+local lIl1IIlI=llIII1llIl1Il(l1II11I1lllII("\5\106\59\225\235",91),{Size=UDim2.new(0,0,1,0),BackgroundColor3=l1I1I11l1lllI,BorderSizePixel=0,ZIndex=28,Parent=l1IlI1IIIl111});
+ll1llIIIl1(lIl1IIlI,3);
+l1IIII1ll(lIl1IIlI);
+local lIl11lIl1Il1=llIII1llIl1Il(l1II11I1lllII("\2\101\190\204\147\171\117\118\212\21",44),{Text=l1II11I1lllII("",153),BackgroundTransparency=1,Position=UDim2.new(0,0,0,18),Size=UDim2.new(1,0,0,28),ZIndex=29,Parent=l11IIl11I});
+local function l1l111l1lIll() 
+local ll1lII1l1IlI,llll1llIIl=lI11IIIl1l();
+local l11l1III=l11l11lI11lI1();
+l11IIl11I.Visible=ll1lII1l1IlI ~= nil;
+if ll1lII1l1IlI and l11l1III then 
+lll1IllI1.Text=llI1I1I1I1I(l11l1III);
+lIl1IIlI.Size=UDim2.new(math.clamp((l11l1III - ll1lII1l1IlI) / math.max(llll1llIIl - ll1lII1l1IlI,1),0,1),0,1,0) end end;
 
 
-local l11IlIIIlI11=false;
-local function lII1l1l1I1lI(lI1ll1111l) 
-local l1I1llI11l,lIIl1lI11I=lII1I1III1l();
-if not l1I1llI11l then 
+local l1l11II1=false;
+local function lIlII1l1llIl(lIl1lIIIlI1) 
+local l11l11lIl,lI1111l1=lI11IIIl1l();
+if not l11l11lIl then 
 return  end;
 
-local l11I1IlI11I=math.clamp((lI1ll1111l - lI1lIllIIl11.AbsolutePosition.X) / math.max(lI1lIllIIl11.AbsoluteSize.X,1),0,1);
-l1llIll1IlII(math.floor((l1I1llI11l + ((lIIl1lI11I - l1I1llI11l) * l11I1IlI11I)) + 0.5));
-lIlIll1llI1II() end;
+local lIllI1l1ll=math.clamp((lIl1lIIIlI1 - l1IlI1IIIl111.AbsolutePosition.X) / math.max(l1IlI1IIIl111.AbsoluteSize.X,1),0,1);
+lIl1IllIII1(math.floor((l11l11lIl + ((lI1111l1 - l11l11lIl) * lIllI1l1ll)) + 0.5));
+l1l111l1lIll() end;
 
-lI11llIl1I11.InputBegan:Connect(function(l1lIl1IlII1l) 
-if l11l1I1lIl(l1lIl1IlII1l) then 
-l11IlIIIlI11=true;
-lII1l1l1I1lI(l1lIl1IlII1l.Position.X) end end);
-
-
-llII1l1111IlI(lll1IIlIl1ll.InputChanged:Connect(function(l1lIl1111I) 
-if l11IlIIIlI11 and llIIl11I1l11(l1lIl1111I) then 
-lII1l1l1I1lI(l1lIl1111I.Position.X) end end));
+lIl11lIl1Il1.InputBegan:Connect(function(llIl1I1lI) 
+if lIIll1l11lI(llIl1I1lI) then 
+l1l11II1=true;
+lIlII1l1llIl(llIl1I1lI.Position.X) end end);
 
 
-llII1l1111IlI(lll1IIlIl1ll.InputEnded:Connect(function(lIII1I11II11) 
-if l11l1I1lIl(lIII1I11II11) then 
-l11IlIIIlI11=false end end));
+l11l11I1Il1I(lI1lIlI1Illl.InputChanged:Connect(function(l11l1IIIIlI) 
+if l1l11II1 and l11I1l11l1(l11l1IIIIlI) then 
+lIlII1l1llIl(l11l1IIIIlI.Position.X) end end));
 
 
-table.insert(self._ccSliders,lIlIll1llI1II) end;
-
-local function l1II1IIIII1l1() 
-local l1lIIllI,lII1lIl1llllI=pcall(function() 
-return UserSettings():GetService(lI1I1IlII1("\116\58\223\107\183\24\49\78\40\34\16\134\90\201\40\205",77)).MasterVolume end);
-
-return (l1lIIllI and lII1lIl1llllI) or nil end;
-
-llIl1Il1I1l(lI1I1IlII1("\103\172\5\230\92\100\239\13\142\106",88),6,function() 
-local l1l11IlI1I=lI1llII1I1.Options.speed;
-if l1l11IlI1I then 
-return l1l11IlI1I.Min or 16,l1l11IlI1I.Max or 300 end end,function() 
+l11l11I1Il1I(lI1lIlI1Illl.InputEnded:Connect(function(l1lI11IlIl1) 
+if lIIll1l11lI(l1lI11IlIl1) then 
+l1l11II1=false end end));
 
 
-return lI1llII1I1.Flags.speed end,function(l1IlI11I) 
+table.insert(self._ccSliders,l1l111l1lIll) end;
 
-local l1Il1III1II1=lI1llII1I1.Options.speed;
-if l1Il1III1II1 then 
-l1Il1III1II1:Set(l1IlI11I) end end,tostring);
+local function lI1I111lll() 
+local l1lI1lI11Il,llI11lllI11lI=pcall(function() 
+return UserSettings():GetService(l1II11I1lllII("\176\32\89\166\79\24\106\57\77\173\182\175\177\105\111\242",245)).MasterVolume end);
+
+return (l1lI1lI11Il and llI11lllI11lI) or nil end;
+
+l1lIlIlI(l1II11I1lllII("\129\206\192\120\52\254\57\170\61\212",47),6,function() 
+local l111l1lI1l1II=lllIIIll11I1l.Options.speed;
+if l111l1lI1l1II then 
+return l111l1lI1l1II.Min or 16,l111l1lI1l1II.Max or 300 end end,function() 
 
 
-llIl1Il1I1l(lI1I1IlII1("\58\147\173\196\107\187\146\31\248\92",225),7,function() 
+return lllIIIll11I1l.Flags.speed end,function(ll11I1Ill1) 
+
+local l1I1ll1Illl1=lllIIIll11I1l.Options.speed;
+if l1I1ll1Illl1 then 
+l1I1ll1Illl1:Set(ll11I1Ill1) end end,tostring);
+
+
+l1lIlIlI(l1II11I1lllII("\160\174\220\197\5\106\249\58\138\17",30),7,function() 
 return 30,100 end,function() 
 
-return math.floor(((1 - (self._dim or 0)) * 100) + 0.5) end,function(l1IllIlI11lll) 
+return math.floor(((1 - (self._dim or 0)) * 100) + 0.5) end,function(l1IlI1lIlI1) 
 
-self:SetPhoneDim(1 - (l1IllIlI11lll / 100)) end,function(llI111Illl) 
+self:SetPhoneDim(1 - (l1IlI1lIlI1 / 100)) end,function(l1Ill1lIII1I1) 
 
-return llI111Illl .. lI1I1IlII1("\190",146) end);
+return l1Ill1lIII1I1 .. l1II11I1lllII("\160",149) end);
 
-llIl1Il1I1l(lI1I1IlII1("\221\1\155\91\52\136",240),8,function() 
-if l1II1IIIII1l1() then 
+l1lIlIlI(l1II11I1lllII("\173\214\190\233\39\33",154),8,function() 
+if lI1I111lll() then 
 return 0,100 end end,function() 
 
 
-local l11ll11lIl=l1II1IIIII1l1();
-return (l11ll11lIl and math.floor((l11ll11lIl * 100) + 0.5)) or nil end,function(lIll1lII1III) 
+local l1lIl1IlI11=lI1I111lll();
+return (l1lIl1IlI11 and math.floor((l1lIl1IlI11 * 100) + 0.5)) or nil end,function(lII1I1IlI11) 
 
 pcall(function() 
-UserSettings():GetService(lI1I1IlII1("\229\62\140\127\187\246\114\141\56\235\99\122\16\163\150\197",216)).MasterVolume=lIll1lII1III / 100 end) end,function(l11I1I1I1I1l) 
+UserSettings():GetService(l1II11I1lllII("\204\229\60\56\132\82\232\107\181\67\83\33\71\6\249\227",0)).MasterVolume=lII1I1IlI11 / 100 end) end,function(l1IIl1lII1) 
 
 
-return l11I1I1I1I1l .. lI1I1IlII1("\14",34) end);
+return l1IIl1lII1 .. l1II11I1lllII("\156",32) end);
 
 
-lIIlIl11lIIl(lI1I1IlII1("\75\96\48\138\160\150\7",18),9);
-local ll1lll1111=l11l1lIIll1I(lI1I1IlII1("\51\19\225\142\238",122),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=10,ZIndex=26,Parent=l1lI1lIII11I});
-l11l1lIIll1I(lI1I1IlII1("\254\7\155\167\202\121\125\151\25\242\108\137",208),{FillDirection=Enum.FillDirection.Horizontal,Wraps=true,Padding=UDim.new(0,6),SortOrder=Enum.SortOrder.LayoutOrder,Parent=ll1lll1111});
-self._presetHolder=ll1lll1111;
-local l1ll11lI1ll1=l11l1lIIll1I(lI1I1IlII1("\81\148\104\7\121\185\59\214\36\12",10),{Text=lI1I1IlII1("\79\139\21\48\9\28\45\10\208\107\204\44\200\162\173\77\216\110\184\168\223",96),Font=Enum.Font.GothamBold,TextSize=12,AutoButtonColor=false,BackgroundColor3=l11ll1lll(255,92,110),BackgroundTransparency=0.82,TextColor3=l11ll1lll(255,128,140),Size=UDim2.new(1,0,0,36),LayoutOrder=11,ZIndex=26,Parent=l1lI1lIII11I});
-lI1I1I11(l1ll11lI1ll1,12);
-l1ll11lI1ll1.MouseButton1Click:Connect(function() 
+l1l1II1II1(l1II11I1lllII("\134\68\50\86\27\76\157",8),9);
+local ll11IlII1=llIII1llIl1Il(l1II11I1lllII("\45\217\12\155\107",180),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=10,ZIndex=26,Parent=lIlI1l11l1I11});
+llIII1llIl1Il(l1II11I1lllII("\67\38\32\58\39\185\69\238\97\159\89\41",239),{FillDirection=Enum.FillDirection.Horizontal,Wraps=true,Padding=UDim.new(0,6),SortOrder=Enum.SortOrder.LayoutOrder,Parent=ll11IlII1});
+self._presetHolder=ll11IlII1;
+local l11I1l1I1l=llIII1llIl1Il(l1II11I1lllII("\170\77\90\15\58\210\220\85\122\205",205),{Text=l1II11I1lllII("\45\151\72\156\179\128\22\88\210\138\224\211\9\27\149\74\154\82\229\36\101",214),Font=Enum.Font.GothamBold,TextSize=12,AutoButtonColor=false,BackgroundColor3=l11lll1l11II(255,92,110),BackgroundTransparency=0.82,TextColor3=l11lll1l11II(255,128,140),Size=UDim2.new(1,0,0,36),LayoutOrder=11,ZIndex=26,Parent=lIlI1l11l1I11});
+ll1llIIIl1(l11I1l1I1l,12);
+l11I1l1I1l.MouseButton1Click:Connect(function() 
 if self.OnPanic then 
-lI1II1111I(self.OnPanic) end;
+lII1l1llll1l(self.OnPanic) end;
 
 self._activeInfo={};
 self:_phoneIsland();
 self:_refreshFavs();
 self:_refreshCC() end);
 
-local function l111IIlIII() 
+local function ll1IlIll1lII() 
 if self._ccOpen then 
-self:_phoneCC(false) elseif lIl11Ill1l.phoneCC ~= false then 
+self:_phoneCC(false) elseif lI1IlIl11lIl1.phoneCC ~= false then 
 
 self:_phoneCC(true) end end;
 
 
-lI11lIlIIlll.MouseButton1Click:Connect(l111IIlIII);
-self._islandBtn=lI11lIlIIlll;
-l1II111lI.MouseButton1Click:Connect(function() 
+lll11IllI1l.MouseButton1Click:Connect(ll1IlIll1lII);
+self._islandBtn=lll11IllI1l;
+l1lIIllIIl.MouseButton1Click:Connect(function() 
 self:_phoneCC(false) end);
 
 
 
-local ll1IIIIl111I,lIl1lIlII=0,os.clock();
-local lI1ll11l=lIl1lIlII;
-llII1l1111IlI(lIlI1llllllIl.RenderStepped:Connect(function() 
-ll1IIIIl111I=ll1IIIIl111I + 1 end));
+local lIl111l1l,l1l111lI=0,os.clock();
+local l1IIIlIllI=l1l111lI;
+l11l11I1Il1I(lIll1I1ll.RenderStepped:Connect(function() 
+lIl111l1l=lIl111l1l + 1 end));
 
 task.spawn(function() 
-local l1lIllIl=0;
-while (lI1llII1I1.Window == self) and self.Main.Parent do 
+local lIIlIll1ll11I=0;
+while (lllIIIll11I1l.Window == self) and self.Main.Parent do 
 task.wait(1);
-l1lIllIl=l1lIllIl + 1;
+lIIlIll1ll11I=lIIlIll1ll11I + 1;
 if not self._visible then 
 self:_phoneIsland() end;
 
 if self._visible then 
-if (l1lIllIl % 15) == 1 then 
-l1ll1IllllI1l.Text=os.date(lI1I1IlII1("\78\198\45\43\52",16)) end;
+if (lIIlIll1ll11I % 15) == 1 then 
+lI111lIll11.Text=os.date(l1II11I1lllII("\179\30\13\96\83",72)) end;
 
 if (self._pageIdx == 1) or self._ccOpen then 
 self:_refreshFavs();
 self:_refreshCC() end;
 
 self:_phoneIsland();
-local l1lll1lI1=os.clock();
-local ll1lIlIllI11l=math.floor((ll1IIIIl111I / math.max(l1lll1lI1 - lIl1lIlII,0.1)) + 0.5);
-ll1IIIIl111I,lIl1lIlII=0,l1lll1lI1;
-if not lIl11Ill1l.phoneLowFx then 
-local lIIllIIIIlI=0;
+local lIIIlIll1I=os.clock();
+local lII11IIlllIl=math.floor((lIl111l1l / math.max(lIIIlIll1I - l1l111lI,0.1)) + 0.5);
+lIl111l1l,l1l111lI=0,lIIIlIll1I;
+if not lI1IlIl11lIl1.phoneLowFx then 
+local l1I1lIIllll=0;
 pcall(function() 
-lIIllIIIIlI=math.floor(game:GetService(lI1I1IlII1("\13\201\53\169\131",191)).Network.ServerStatsItem[lI1I1IlII1("\73\91\200\40\205\89\145\245\132",198)]:GetValue() + 0.5) end);
+l1I1lIIllll=math.floor(game:GetService(l1II11I1lllII("\3\235\241\125\190",193)).Network.ServerStatsItem[l1II11I1lllII("\120\212\21\182\96\8\253\155\228",99)]:GetValue() + 0.5) end);
 
-self._gameTitle.Text=self.GameName or lI1I1IlII1("\220\121\93\0\243\152\173\71\190",17);
-self._gameSub.Text=(# lI1IlIIIIII:GetPlayers()) .. (lI1I1IlII1("\69\225\28\114\226\9\157\113\139\162\197\139\194\18\132\97",106) .. (math.floor((os.clock() - lI1ll11l) / 60) .. lI1I1IlII1("\64\240\112\147\12\47\74\170\94",8)));
-local l1lIll11=llllll1lI1.Character and llllll1lI1.Character:FindFirstChildOfClass(lI1I1IlII1("\147\135\216\120\75\109\253\245",210));
-self._youSub.Text=(l1lIll11 and (lI1I1IlII1("\3\7\100\197\225\250\36",66) .. (math.floor(l1lIll11.Health) .. (lI1I1IlII1("\48\166\71\49\84\34\93\37\169\60\216\86\48\100\199\254\197\82\215",231) .. math.floor(l1lIll11.WalkSpeed))))) or lI1I1IlII1("\182\224\63\64\112\255\29\106\136\110\16\79",211);
-self._fpsLabel.Text=tostring(ll1lIlIllI11l);
-self._pingLabel.Text=lIIllIIIIlI .. lI1I1IlII1("\65\168\250",52);
+self._gameTitle.Text=self.GameName or l1II11I1lllII("\39\96\35\15\94\112\101\166\153",107);
+self._gameSub.Text=(# lI11ll1I1I:GetPlayers()) .. (l1II11I1lllII("\197\150\115\182\24\143\112\137\171\201\162\14\77\212\173\170",178) .. (math.floor((os.clock() - l1IIIlIllI) / 60) .. l1II11I1lllII("\9\75\128\244\51\171\16\172\83",176)));
+local lI1llIl11lI1l=lI1l1I1llI1.Character and lI1l1I1llI1.Character:FindFirstChildOfClass(l1II11I1lllII("\141\179\18\214\111\229\11\190",146));
+self._youSub.Text=(lI1llIl11lI1l and (l1II11I1lllII("\155\205\139\112\106\31\68",203) .. (math.floor(lI1llIl11lI1l.Health) .. (l1II11I1lllII("\176\127\112\11\186\171\52\204\119\64\51\95\70\211\234\150\133\75\0",1) .. math.floor(lI1llIl11lI1l.WalkSpeed))))) or l1II11I1lllII("\187\44\236\71\112\8\101\13\77\172\183\217",229);
+self._fpsLabel.Text=tostring(lII11IIlllIl);
+self._pingLabel.Text=l1I1lIIllll .. l1II11I1lllII("\75\198\30",180);
 if self._statLabel.Visible then 
-self._statLabel.Text=ll1lIlIllI11l .. (lI1I1IlII1("\251\148\197\106\5\34\180",210) .. (lIIllIIIIlI .. lI1I1IlII1("\171\66\180",25))) end end end end end);
+self._statLabel.Text=lII11IIlllIl .. (l1II11I1lllII("\121\164\170\97\83\33\122",246) .. (l1I1lIIllll .. l1II11I1lllII("\139\6\94",116))) end end end end end);
 
 
 
 
 
-l1ll1IllllI1l.Text=os.date(lI1I1IlII1("\109\119\181\150\197",99));
+lI111lIll11.Text=os.date(l1II11I1lllII("\48\94\181\98\188",66));
 self:_refreshPresets();
-return l1111l1II1l1l end;
+return l1l1IlIl end;
 
 
-function llIII1l1l:_addTile(l1I1Il1Illl,lIlI11111l) 
-local l1lIl1l1l=string.lower(l1I1Il1Illl.Name);
-l1I1Il1Illl._pal=lI111Ill.colors[l1lIl1l1l] or lI111Ill.fallback;
-l1I1Il1Illl._glyphValue=((lI1llII1I1.Icons[lIlI11111l.Icon or l1lIl1l1l] or lIlI11111l.Icon) or (lIlI11111l.Settings and lI1llII1I1.Icons.settings)) or lI1llII1I1.IconIds.grid;
-l1I1Il1Illl._isSettings=lIlI11111l.Settings == true;
+function l11lll111l:_addTile(l1llI1I1II,lIllI1III1III) 
+local ll1lIll1lI1lI=string.lower(l1llI1I1II.Name);
+l1llI1I1II._pal=l1Il1l1l1l111.colors[ll1lIll1lI1lI] or l1Il1l1l1l111.fallback;
+l1llI1I1II._glyphValue=((lllIIIll11I1l.Icons[lIllI1III1III.Icon or ll1lIll1lI1lI] or lIllI1III1III.Icon) or (lIllI1III1III.Settings and lllIIIll11I1l.Icons.settings)) or lllIIIll11I1l.IconIds.grid;
+l1llI1I1II._isSettings=lIllI1III1III.Settings == true;
 self._tileSeq=(self._tileSeq or 0) + 1;
-l1I1Il1Illl._seq=self._tileSeq;
+l1llI1I1II._seq=self._tileSeq;
 self._allTabs=self._allTabs or {};
-table.insert(self._allTabs,l1I1Il1Illl);
+table.insert(self._allTabs,l1llI1I1II);
 self:_queueTiles() end;
 
 
-function llIII1l1l:_queueTiles() 
+function l11lll111l:_queueTiles() 
 if self._tilesQueued then 
 return  end;
 
@@ -2788,138 +2788,138 @@ self:_phoneRebuildTiles() end) end;
 
 
 
-function llIII1l1l:_phoneOrder() 
-local lllI11Ill1=self._allTabs or {};
+function l11lll111l:_phoneOrder() 
+local ll1lIIllI111=self._allTabs or {};
 if self.Settings.phoneSmartDock then 
 
-local lI1IIl1Ill1Il=((type(self.Settings.phoneUsage) == lI1I1IlII1("\31\239\117\98\28",16)) and self.Settings.phoneUsage[tostring(game.PlaceId)]) or {};
-local llll1111IIl,llllIIl11l1I1={},{};
-for lllllll11,lllII1llllI in ipairs(lllI11Ill1) do 
-if (lI1IIl1Ill1Il[lllII1llllI.Name] or 0) > 0 then 
-table.insert(llll1111IIl,lllII1llllI) else 
+local lllII1l1lI=((type(self.Settings.phoneUsage) == l1II11I1lllII("\34\78\78\255\241",175)) and self.Settings.phoneUsage[tostring(game.PlaceId)]) or {};
+local l1IIlllIII11l,ll111llI={},{};
+for l1l1II11I,lII11I11IIIl in ipairs(ll1lIIllI111) do 
+if (lllII1l1lI[lII11I11IIIl.Name] or 0) > 0 then 
+table.insert(l1IIlllIII11l,lII11I11IIIl) else 
 
-table.insert(llllIIl11l1I1,lllII1llllI) end end;
-
-
-table.sort(llll1111IIl,function(l111l11III,llIlIllI) 
-local llIIll1llIl1,lIl1III1III=lI1IIl1Ill1Il[l111l11III.Name] or 0,lI1IIl1Ill1Il[llIlIllI.Name] or 0;
-if llIIll1llIl1 ~= lIl1III1III then 
-return llIIll1llIl1 > lIl1III1III end;
-
-return l111l11III._seq < llIlIllI._seq end);
-
-table.sort(llllIIl11l1I1,function(l1l1II111Il1,lII11Il1) 
-if l1l1II111Il1._isSettings ~= lII11Il1._isSettings then 
-return not l1l1II111Il1._isSettings end;
-
-return l1l1II111Il1._seq < lII11Il1._seq end);
-
-if (# llll1111IIl) >= 2 then 
-local l1lll11Il1={};
-for lIlIII1Il,l111I1III in ipairs(llll1111IIl) do 
-table.insert(l1lll11Il1,l111I1III) end;
-
-for l1Illl1l,lIll1ll1l11 in ipairs(llllIIl11l1I1) do 
-table.insert(l1lll11Il1,lIll1ll1l11) end;
-
-return l1lll11Il1,math.min(4,# llll1111IIl) end end;
+table.insert(ll111llI,lII11I11IIIl) end end;
 
 
-local lIIIIIII11I1,llIlll1lIl11I,lIIl111I1={},{},{};
-for lllI1llllIIll,lIIIlIlIl1I in ipairs(lllI11Ill1) do 
-lIIIIIII11I1[lIIIlIlIl1I.Name]=lIIIlIlIl1I end;
+table.sort(l1IIlllIII11l,function(lIl11l11l,l1llll11) 
+local llllII11,lIIII1I1IIl=lllII1l1lI[lIl11l11l.Name] or 0,lllII1l1lI[l1llll11.Name] or 0;
+if llllII11 ~= lIIII1I1IIl then 
+return llllII11 > lIIII1I1IIl end;
+
+return lIl11l11l._seq < l1llll11._seq end);
+
+table.sort(ll111llI,function(ll1I1I1l1,lll1II1II) 
+if ll1I1I1l1._isSettings ~= lll1II1II._isSettings then 
+return not ll1I1I1l1._isSettings end;
+
+return ll1I1I1l1._seq < lll1II1II._seq end);
+
+if (# l1IIlllIII11l) >= 2 then 
+local l1III1ll1lI={};
+for l11ll1IIl,lllIlI1I in ipairs(l1IIlllIII11l) do 
+table.insert(l1III1ll1lI,lllIlI1I) end;
+
+for lIII1111lI1I1,lIllIIlI in ipairs(ll111llI) do 
+table.insert(l1III1ll1lI,lIllIIlI) end;
+
+return l1III1ll1lI,math.min(4,# l1IIlllIII11l) end end;
 
 
-local ll11II11I,lIIllI1I={},{};
+local lIIIIlI1lI1,llll11l1IIIIl,lI1I1lll1={},{},{};
+for llIlIllI,ll1l1l11Il in ipairs(ll1lIIllI111) do 
+lIIIIlI1lI1[ll1l1l11Il.Name]=ll1l1l11Il end;
+
+
+local ll1II11Illll,lI111I1l={},{};
 self._folderItems=self._folderItems or {};
-for llIlII11l,ll1III11llI in ipairs(self.Settings.phoneFolders or {}) do 
-for l111lllllI,l1l1lII1 in ipairs(ll1III11llI.apps or {}) do 
-if lIIIIIII11I1[l1l1lII1] then 
-ll11II11I[l1l1lII1]=ll1III11llI end end;
+for l1IlllIl1111,ll11I1lIl1I in ipairs(self.Settings.phoneFolders or {}) do 
+for ll1III1l,ll1I1l1l1l1I in ipairs(ll11I1lIl1I.apps or {}) do 
+if lIIIIlI1lI1[ll1I1l1l1l1I] then 
+ll1II11Illll[ll1I1l1l1l1I]=ll11I1lIl1I end end;
 
 
-local l111Ill11=self._folderItems[ll1III11llI.name] or {Name=lI1I1IlII1("\117\155\11\222\70\104\87",14) .. ll1III11llI.name,_isFolder=true,_pal=lI111Ill.folderPal,_glyphValue=lI1I1IlII1("\243\53\59",68),_seq=1000 + llIlII11l};
-l111Ill11._folder,l111Ill11._seq,l111Ill11.DisplayName=ll1III11llI,1000 + llIlII11l,ll1III11llI.name;
-self._folderItems[ll1III11llI.name]=l111Ill11;
-lIIIIIII11I1[lI1I1IlII1("\150\98\197\41\217\165\229",152) .. ll1III11llI.name]=l111Ill11;
-table.insert(lIIllI1I,l111Ill11) end;
+local llll111Ill1I=self._folderItems[ll11I1lIl1I.name] or {Name=l1II11I1lllII("\21\103\38\24\27\101\62",107) .. ll11I1lIl1I.name,_isFolder=true,_pal=l1Il1l1l1l111.folderPal,_glyphValue=l1II11I1lllII("\25\187\63",36),_seq=1000 + l1IlllIl1111};
+llll111Ill1I._folder,llll111Ill1I._seq,llll111Ill1I.DisplayName=ll11I1lIl1I,1000 + l1IlllIl1111,ll11I1lIl1I.name;
+self._folderItems[ll11I1lIl1I.name]=llll111Ill1I;
+lIIIIlI1lI1[l1II11I1lllII("\128\73\75\49\75\26\164",56) .. ll11I1lIl1I.name]=llll111Ill1I;
+table.insert(lI111I1l,llll111Ill1I) end;
 
-local l1IllIIlI1={};
-for l1IlllllII,lI1Il111 in ipairs(lllI11Ill1) do 
-if not ll11II11I[lI1Il111.Name] then 
-table.insert(l1IllIIlI1,lI1Il111) end end;
-
-
-lllI11Ill1=l1IllIIlI1;
-for lI1lI1IIl1I,lI1Illl1I in ipairs(lIIllI1I) do 
-table.insert(lllI11Ill1,lI1Illl1I) end;
-
-local ll11lIlI=self.Settings.phoneOrder;
-local llIl111I11II=tonumber(self.Settings.phoneDockN);
-if type(ll11lIlI) == lI1I1IlII1("\239\198\230\126\118",101) then 
-for l1llll1I,ll1lll11II1l in ipairs(ll11lIlI) do 
-local lI1Illl1IIlI=lIIIIIII11I1[ll1lll11II1l];
-if lI1Illl1IIlI and (not llIlll1lIl11I[lI1Illl1IIlI]) then 
-table.insert(lIIl111I1,lI1Illl1IIlI);
-llIlll1lIl11I[lI1Illl1IIlI]=true end end end;
+local l11lllll1={};
+for l1IIllII1ll,l11IIlI1l11l in ipairs(ll1lIIllI111) do 
+if not ll1II11Illll[l11IIlI1l11l.Name] then 
+table.insert(l11lllll1,l11IIlI1l11l) end end;
 
 
+ll1lIIllI111=l11lllll1;
+for ll1l1IlIlIlII,llIl1Il1IlI in ipairs(lI111I1l) do 
+table.insert(ll1lIIllI111,llIl1Il1IlI) end;
 
-local l11IIl1l111,llI11II1I={},{};
-for l11IIllIIllI,l1l1lIll1I in ipairs(lllI11Ill1) do 
-if not llIlll1lIl11I[l1l1lIll1I] then 
-if (not l1l1lIll1I._isFolder) and lI111Ill.dock[string.lower(l1l1lIll1I.Name)] then 
-table.insert(l11IIl1l111,l1l1lIll1I) else 
-
-table.insert(llI11II1I,l1l1lIll1I) end end end;
+local l11lI1Ill11l1=self.Settings.phoneOrder;
+local ll1llIIll1=tonumber(self.Settings.phoneDockN);
+if type(l11lI1Ill11l1) == l1II11I1lllII("\97\119\237\43\148",66) then 
+for lI1ll1I1ll1I1,lll1ll111I in ipairs(l11lI1Ill11l1) do 
+local llIllI11Il=lIIIIlI1lI1[lll1ll111I];
+if llIllI11Il and (not llll11l1IIIIl[llIllI11Il]) then 
+table.insert(lI1I1lll1,llIllI11Il);
+llll11l1IIIIl[llIllI11Il]=true end end end;
 
 
 
-table.sort(l11IIl1l111,function(l1lI1II1lIlI1,l111IIlI11) 
-return lI111Ill.dock[string.lower(l1lI1II1lIlI1.Name)] < lI111Ill.dock[string.lower(l111IIlI11.Name)] end);
+local lll11lllll,l11IlI11I1={},{};
+for llIIIl11,l1lllI1l1 in ipairs(ll1lIIllI111) do 
+if not llll11l1IIIIl[l1lllI1l1] then 
+if (not l1lllI1l1._isFolder) and l1Il1l1l1l111.dock[string.lower(l1lllI1l1.Name)] then 
+table.insert(lll11lllll,l1lllI1l1) else 
 
-table.sort(llI11II1I,function(l1l1IIll,lllIIl1lI) 
-if (l1l1IIll._isSettings == true) ~= (lllIIl1lI._isSettings == true) then 
-return not l1l1IIll._isSettings end;
-
-return l1l1IIll._seq < lllIIl1lI._seq end);
-
-if (# lIIl111I1) == 0 then 
-llIl111I11II=# l11IIl1l111 end;
-
-for ll1lIlIIl,ll1lI1l1I1 in ipairs(l11IIl1l111) do 
-table.insert(lIIl111I1,ll1lI1l1I1) end;
-
-for l1Il1IllI,ll1l1llI1llI1 in ipairs(llI11II1I) do 
-table.insert(lIIl111I1,ll1l1llI1llI1) end;
-
-return lIIl111I1,math.min(llIl111I11II or 4,4,# lIIl111I1) end;
+table.insert(l11IlI11I1,l1lllI1l1) end end end;
 
 
-function llIII1l1l:_phoneRebuildTiles() 
+
+table.sort(lll11lllll,function(llI1IIIIllI11,ll111llIl) 
+return l1Il1l1l1l111.dock[string.lower(llI1IIIIllI11.Name)] < l1Il1l1l1l111.dock[string.lower(ll111llIl.Name)] end);
+
+table.sort(l11IlI11I1,function(l1I1l1111l,ll11Il1lI11) 
+if (l1I1l1111l._isSettings == true) ~= (ll11Il1lI11._isSettings == true) then 
+return not l1I1l1111l._isSettings end;
+
+return l1I1l1111l._seq < ll11Il1lI11._seq end);
+
+if (# lI1I1lll1) == 0 then 
+ll1llIIll1=# lll11lllll end;
+
+for lIllll1l1lll,l1Il1I1lllIll in ipairs(lll11lllll) do 
+table.insert(lI1I1lll1,l1Il1I1lllIll) end;
+
+for l1I11l1II,lll11Il1 in ipairs(l11IlI11I1) do 
+table.insert(lI1I1lll1,lll11Il1) end;
+
+return lI1I1lll1,math.min(ll1llIIll1 or 4,4,# lI1I1lll1) end;
+
+
+function l11lll111l:_phoneRebuildTiles() 
 if not self._grid then 
 return  end;
 
-local l11IlI1lIIllI,l1IIIIll1Il=self:_phoneOrder();
-self._order,self._dockN=l11IlI1lIIllI,l1IIIIll1Il;
-for lIIlIl1IIlll1,lll1111lII111 in ipairs(l11IlI1lIIllI) do 
-self:_makeCell(lll1111lII111,lIIlIl1IIlll1 <= l1IIIIll1Il,lIIlIl1IIlll1) end;
+local l1l11I1llIIIl,l11Ill1ll=self:_phoneOrder();
+self._order,self._dockN=l1l11I1llIIIl,l11Ill1ll;
+for lII1IIIllI1l1,lI11lIl1I1 in ipairs(l1l11I1llIIIl) do 
+self:_makeCell(lI11lIl1I1,lII1IIIllI1l1 <= l11Ill1ll,lII1IIIllI1l1) end;
 
-local lI1IlllII1={};
-for lIlIIlI1IIIIl,lI1I11IlllIII in ipairs(l11IlI1lIIllI) do 
-lI1IlllII1[lI1I11IlllIII]=true end;
+local llll1lII={};
+for ll1l1llI,ll1lIlI1IlI in ipairs(l1l11I1llIIIl) do 
+llll1lII[ll1lIlI1IlI]=true end;
 
-for l1IIl11IIIllI,lII1l1lIlIIl in ipairs(self._allTabs or {}) do 
-if (not lI1IlllII1[lII1l1lIlIIl]) and lII1l1lIlIIl._cell then 
-lII1l1lIlIIl._cell:Destroy();
-lII1l1lIlIIl._cell,lII1l1lIlIIl._face=nil,nil end end;
+for l111II11l1ll,llllllII1l in ipairs(self._allTabs or {}) do 
+if (not llll1lII[llllllII1l]) and llllllII1l._cell then 
+llllllII1l._cell:Destroy();
+llllllII1l._cell,llllllII1l._face=nil,nil end end;
 
 
-for l1llIlIl1l,llllIIlIlI in pairs(self._folderItems or {}) do 
-if (not lI1IlllII1[llllIIlIlI]) and llllIIlIlI._cell then 
-llllIIlIlI._cell:Destroy();
-llllIIlIlI._cell,llllIIlIlI._face=nil,nil;
-self._folderItems[l1llIlIl1l]=nil end end;
+for llI1IIlII11l,lI11IlIl1ll in pairs(self._folderItems or {}) do 
+if (not llll1lII[lI11IlIl1ll]) and lI11IlIl1ll._cell then 
+lI11IlIl1ll._cell:Destroy();
+lI11IlIl1ll._cell,lI11IlIl1ll._face=nil,nil;
+self._folderItems[llI1IIlII11l]=nil end end;
 
 
 self:SetPhoneTiles(self.Settings.phoneTiles);
@@ -2929,66 +2929,66 @@ self:SetPhoneTileSize(self.Settings.phoneTileSize) end;
 self:_refreshLibrary() end;
 
 
-function llIII1l1l:_makeCell(lI1llI11I1Il,llIlIlll1,l1lI1IlIll1l) 
-if lI1llI11I1Il._cell then 
-lI1llI11I1Il._cell:Destroy() end;
+function l11lll111l:_makeCell(llllIII1ll,lIlI11Il1,l1l1lllIIllll) 
+if llllIII1ll._cell then 
+llllIII1ll._cell:Destroy() end;
 
-local l1l11IIIII1=lI1llI11I1Il._pal;
-local lI1l1l1II11ll=l11l1lIIll1I(lI1I1IlII1("\85\12\226\141\82\236\200\191\52\9",109),{Name=lI1llI11I1Il.Name,Text=lI1I1IlII1("",199),AutoButtonColor=false,BackgroundTransparency=1,LayoutOrder=l1lI1IlIll1l,Size=(llIlIlll1 and UDim2.new(0,46,0,46)) or UDim2.new(0,60,0,60),Parent=(llIlIlll1 and self._dock) or self._grid});
-local lIIlI111l1l=l11l1lIIll1I(lI1I1IlII1("\39\183\232\211\93",52),{Size=(llIlIlll1 and UDim2.new(1,0,1,0)) or UDim2.new(1,0,1,- 20),BackgroundColor3=ll1Il1lII,BorderSizePixel=0,Parent=lI1l1l1II11ll});
-lI1llI11I1Il._corner=l11l1lIIll1I(lI1I1IlII1("\69\164\202\2\238\153\218\58",120),{CornerRadius=UDim.new(((self.Settings.phoneShape == lI1I1IlII1("\248\3\119\14\250\96",91)) and 0.5) or 0.22,0),Parent=lIIlI111l1l});
-lI1llI11I1Il._grad=l11l1lIIll1I(lI1I1IlII1("\173\40\3\81\226\43\21\159\101\219",97),{Color=ColorSequence.new(l1l11IIIII1[1],l1l11IIIII1[2]),Rotation=55,Parent=lIIlI111l1l});
-lI1llI11I1Il._accGrad=ll11llIlllI(lIIlI111l1l,55);
-lI1llI11I1Il._accGrad.Enabled=false;
-lI1llI11I1Il._rim=l11l1lIIll1I(lI1I1IlII1("\85\180\42\233\254\136\228\29",104),{Color=ll1Il1lII,Transparency=1,Thickness=1,Parent=lIIlI111l1l});
-local l1IllIlll=l11l1lIIll1I(lI1I1IlII1("\49\86\52\3\146\122\250",108),{Parent=lIIlI111l1l});
-if lI1llI11I1Il._isFolder then 
+local lIIl1II1lI=llllIII1ll._pal;
+local l11l1lI1=llIII1llIl1Il(l1II11I1lllII("\252\37\196\185\233\181\134\64\89\33",151),{Name=llllIII1ll.Name,Text=l1II11I1lllII("",95),AutoButtonColor=false,BackgroundTransparency=1,LayoutOrder=l1l1lllIIllll,Size=(lIlI11Il1 and UDim2.new(0,46,0,46)) or UDim2.new(0,60,0,60),Parent=(lIlI11Il1 and self._dock) or self._grid});
+local l1IIl1Ill=llIII1llIl1Il(l1II11I1lllII("\143\32\203\15\134",102),{Size=(lIlI11Il1 and UDim2.new(1,0,1,0)) or UDim2.new(1,0,1,- 20),BackgroundColor3=l1I1I11l1lllI,BorderSizePixel=0,Parent=l11l1lI1});
+llllIII1ll._corner=llIII1llIl1Il(l1II11I1lllII("\67\38\47\60\38\163\108\253",239),{CornerRadius=UDim.new(((self.Settings.phoneShape == l1II11I1lllII("\197\47\117\22\98\45",88)) and 0.5) or 0.22,0),Parent=l1IIl1Ill});
+llllIII1ll._grad=llIII1llIl1Il(l1II11I1lllII("\60\187\77\176\226\149\227\161\108\136",198),{Color=ColorSequence.new(lIIl1II1lI[1],lIIl1II1lI[2]),Rotation=55,Parent=l1IIl1Ill});
+llllIII1ll._accGrad=l1IIII1ll(l1IIl1Ill,55);
+llllIII1ll._accGrad.Enabled=false;
+llllIII1ll._rim=llIII1llIl1Il(l1II11I1lllII("\243\47\180\225\156\199\53\53",120),{Color=l1I1I11l1lllI,Transparency=1,Thickness=1,Parent=l1IIl1Ill});
+local l1Il1lIllllI=llIII1llIl1Il(l1II11I1lllII("\78\208\161\223\11\8\88",122),{Parent=l1IIl1Ill});
+if llllIII1ll._isFolder then 
 
-lIIlI111l1l.BackgroundTransparency=0.25;
-local l1lIIIl1Illll=lI1llI11I1Il._folder.apps or {};
-for l11I1llI=1,math.min(4,# l1lIIIl1Illll) do 
-local llll11l1=self:_tabByName(l1lIIIl1Illll[l11I1llI]);
-if llll11l1 then 
-local l11lIIlll=l11l1lIIll1I(lI1I1IlII1("\62\125\254\206\253",83),{Position=UDim2.new((((l11I1llI % 2) == 1) and 0.1) or 0.53,0,((l11I1llI <= 2) and 0.1) or 0.53,0),Size=UDim2.new(0.37,0,0.37,0),BackgroundColor3=ll1Il1lII,BorderSizePixel=0,ZIndex=2,Parent=lIIlI111l1l});
-l11l1lIIll1I(lI1I1IlII1("\36\156\186\161\90\187\36\199",36),{CornerRadius=UDim.new(0.22,0),Parent=l11lIIlll});
-l11l1lIIll1I(lI1I1IlII1("\181\84\222\15\205\163\198\61\213\42",136),{Color=ColorSequence.new(llll11l1._pal[1],llll11l1._pal[2]),Rotation=55,Parent=l11lIIlll});
-ll1l1II1l(l11lIIlll,llll11l1._glyphValue,UDim2.new(0.6,0,0.6,0),3) end end else 
+l1IIl1Ill.BackgroundTransparency=0.25;
+local l1lIlIl1I11I=llllIII1ll._folder.apps or {};
+for lllIl1l1l11I=1,math.min(4,# l1lIlIl1I11I) do 
+local lIlIl11Il111=self:_tabByName(l1lIlIl1I11I[lllIl1l1l11I]);
+if lIlIl11Il111 then 
+local l1lI11l1l11II=llIII1llIl1Il(l1II11I1lllII("\29\233\92\203\27",132),{Position=UDim2.new((((lllIl1l1l11I % 2) == 1) and 0.1) or 0.53,0,((lllIl1l1l11I <= 2) and 0.1) or 0.53,0),Size=UDim2.new(0.37,0,0.37,0),BackgroundColor3=l1I1I11l1lllI,BorderSizePixel=0,ZIndex=2,Parent=l1IIl1Ill});
+llIII1llIl1Il(l1II11I1lllII("\80\250\95\155\90\55\66\78",21),{CornerRadius=UDim.new(0.22,0),Parent=l1lI11l1l11II});
+llIII1llIl1Il(l1II11I1lllII("\62\226\42\132\111\170\214\152\248\180",180),{Color=ColorSequence.new(lIlIl11Il111._pal[1],lIlIl11Il111._pal[2]),Rotation=55,Parent=l1lI11l1l11II});
+l1I1l111II11I(l1lI11l1l11II,lIlIl11Il111._glyphValue,UDim2.new(0.6,0,0.6,0),3) end end else 
 
 
 
-ll1l1II1l(lIIlI111l1l,lI1llI11I1Il._glyphValue,UDim2.new(0.56,0,0.56,0),2) end;
+l1I1l111II11I(l1IIl1Ill,llllIII1ll._glyphValue,UDim2.new(0.56,0,0.56,0),2) end;
 
-lI1llI11I1Il._nameLabel=nil;
-if not llIlIlll1 then 
-lI1llI11I1Il._nameLabel=llllIlI1({Parent=lI1l1l1II11ll,Text=string.upper(lI1llI11I1Il.DisplayName or lI1llI11I1Il.Name),Font=Enum.Font.GothamBold,TextSize=9,Align=Enum.TextXAlignment.Center,Position=UDim2.new(0,- 4,1,- 16),Size=UDim2.new(1,8,0,14)});
-lI1llI11I1Il._nameLabel.Visible=self.Settings.phoneNames ~= false end;
+llllIII1ll._nameLabel=nil;
+if not lIlI11Il1 then 
+llllIII1ll._nameLabel=lI1I11l1II1Il({Parent=l11l1lI1,Text=string.upper(llllIII1ll.DisplayName or llllIII1ll.Name),Font=Enum.Font.GothamBold,TextSize=9,Align=Enum.TextXAlignment.Center,Position=UDim2.new(0,- 4,1,- 16),Size=UDim2.new(1,8,0,14)});
+llllIII1ll._nameLabel.Visible=self.Settings.phoneNames ~= false end;
 
-lI1llI11I1Il._cell,lI1llI11I1Il._face,lI1llI11I1Il._inDock=lI1l1l1II11ll,lIIlI111l1l,llIlIlll1;
-lI1llI11I1Il._badge=l11l1lIIll1I(lI1I1IlII1("\72\255\5\96\69",239),{AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,- 2,0,2),Size=UDim2.new(0,10,0,10),BackgroundColor3=l11ll1lll(255,69,58),BorderSizePixel=0,ZIndex=5,Visible=(lI1llI11I1Il._active ~= nil) and (next(lI1llI11I1Il._active) ~= nil),Parent=lIIlI111l1l});
-lI1I1I11(lI1llI11I1Il._badge,5);
-l11l1lIIll1I(lI1I1IlII1("\49\86\52\20\129\121\244\211",108),{Color=l11ll1lll(20,18,28),Thickness=1.5,Parent=lI1llI11I1Il._badge});
-local lIlll1Il;
-lI1l1l1II11ll.MouseButton1Down:Connect(function() 
+llllIII1ll._cell,llllIII1ll._face,llllIII1ll._inDock=l11l1lI1,l1IIl1Ill,lIlI11Il1;
+llllIII1ll._badge=llIII1llIl1Il(l1II11I1lllII("\45\123\3\65\191",10),{AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,- 2,0,2),Size=UDim2.new(0,10,0,10),BackgroundColor3=l11lll1l11II(255,69,58),BorderSizePixel=0,ZIndex=5,Visible=(llllIII1ll._active ~= nil) and (next(llllIII1ll._active) ~= nil),Parent=l1IIl1Ill});
+ll1llIIIl1(llllIII1ll._badge,5);
+llIII1llIl1Il(l1II11I1lllII("\224\255\124\147\35\85\185\111",226),{Color=l11lll1l11II(20,18,28),Thickness=1.5,Parent=llllIII1ll._badge});
+local ll1l11l1IlI1I;
+l11l1lI1.MouseButton1Down:Connect(function() 
 if self.Settings.phoneHaptic ~= false then 
-lIIII1II(l1IllIlll,TweenInfo.new(0.08),{Scale=0.88}) end;
+l1I1II1I1I1(l1Il1lIllllI,TweenInfo.new(0.08),{Scale=0.88}) end;
 
 self._holdSuppress=false;
-lIlll1Il=os.clock();
-local ll1IlIl1Illl=lIlll1Il;
+ll1l11l1IlI1I=os.clock();
+local lIl1lll1lIl=ll1l11l1IlI1I;
 task.delay(0.55,function() 
-if ((lIlll1Il == ll1IlIl1Illl) and (not self._editing)) and (not self._app.Visible) then 
+if ((ll1l11l1IlI1I == lIl1lll1lIl) and (not self._editing)) and (not self._app.Visible) then 
 self._holdSuppress=true;
 self:SetPhoneEditing(true) end end) end);
 
 
 
-local function l1I11111I() 
-lIlll1Il=nil;
-lIIII1II(l1IllIlll,l1I1I111llI1,{Scale=1}) end;
+local function lll1lI111() 
+ll1l11l1IlI1I=nil;
+l1I1II1I1I1(l1Il1lIllllI,lIIl11lI,{Scale=1}) end;
 
-lI1l1l1II11ll.MouseLeave:Connect(l1I11111I);
-lI1l1l1II11ll.MouseButton1Click:Connect(function() 
-l1I11111I();
+l11l1lI1.MouseLeave:Connect(lll1lI111);
+l11l1lI1.MouseButton1Click:Connect(function() 
+lll1lI111();
 if self._holdSuppress then 
 self._holdSuppress=false;
 return  end;
@@ -2997,279 +2997,279 @@ if self._swipeAt and ((os.clock() - self._swipeAt) < 0.4) then
 return  end;
 
 if self._editing then 
-self:_phoneEditTap(lI1llI11I1Il);
+self:_phoneEditTap(llllIII1ll);
 return  end;
 
-if lI1llI11I1Il._isFolder then 
-self:_phoneFolderOpen(lI1llI11I1Il);
+if llllIII1ll._isFolder then 
+self:_phoneFolderOpen(llllIII1ll);
 return  end;
 
-self:_phoneOpen(lI1llI11I1Il) end) end;
+self:_phoneOpen(llllIII1ll) end) end;
 
 
 
-function llIII1l1l:_tabByName(llIIl1lIlI1Il) 
-for lIIll1I1lIll1,llI1llIlI in ipairs(self._allTabs or {}) do 
-if llI1llIlI.Name == llIIl1lIlI1Il then 
-return llI1llIlI end end end;
+function l11lll111l:_tabByName(llI1I11111I) 
+for llI1l1l1I1111,l1lIl1l1l1I in ipairs(self._allTabs or {}) do 
+if l1lIl1l1l1I.Name == llI1I11111I then 
+return l1lIl1l1l1I end end end;
 
 
 
 
-function llIII1l1l:_phoneFolderOpen(lII1lIII1III) 
-local l1l1llIl={};
-for ll11lI1111l,llII1Ill111Il in ipairs(lII1lIII1III._folder.apps or {}) do 
-local ll1l1I1Il11I=self:_tabByName(llII1Ill111Il);
-if ll1l1I1Il11I then 
-table.insert(l1l1llIl,ll1l1I1Il11I) end end;
+function l11lll111l:_phoneFolderOpen(llllI1lIIIlIl) 
+local lll1IIIlIII={};
+for lIIlIlI1III1l,ll1II1IlI1 in ipairs(llllI1lIIIlIl._folder.apps or {}) do 
+local l1IllIllI=self:_tabByName(ll1II1IlI1);
+if l1IllIllI then 
+table.insert(lll1IIIlIII,l1IllIllI) end end;
 
 
-self:_phoneSheet(lII1lIII1III._folder.name,l1l1llIl,lII1lIII1III._folder) end;
+self:_phoneSheet(llllI1lIIIlIl._folder.name,lll1IIIlIII,llllI1lIIIlIl._folder) end;
 
 
-function llIII1l1l:_phoneSheet(l1l1lIll11I1,l11lI111IlI1,lI11III11) 
-for ll1lIlIl11,llIl111IIlll in ipairs(self._sheetGrid:GetChildren()) do 
-if llIl111IIlll:IsA(lI1I1IlII1("\127\212\237\172\33\101\89\217\63",161)) then 
-llIl111IIlll:Destroy() end end;
+function l11lll111l:_phoneSheet(l1llIl1lIlI,l1111II1,lll111I1l111I) 
+for l1I1Ill1ll,llI1I11111 in ipairs(self._sheetGrid:GetChildren()) do 
+if llI1I11111:IsA(l1II11I1lllII("\2\134\53\251\10\115\2\159\202",85)) then 
+llI1I11111:Destroy() end end;
 
 
-self._sheetTitle.Text=l1l1lIll11I1 .. (((lI11III11 and self._editing) and lI1I1IlII1("\0\253\155\10\76\39\27\249\139\62\230\208\233\60\17\54\240\89\166\13\168\214\148\109\171\7\131\14\54\152\165",72)) or lI1I1IlII1("",34));
-for l111Il1lI1I1I,l1Il11I1lI in ipairs(l11lI111IlI1) do 
-local l111IIl1=l11l1lIIll1I(lI1I1IlII1("\181\32\113\74\250\48\165\113\139\241",180),{Text=lI1I1IlII1("",24),AutoButtonColor=false,BackgroundTransparency=1,LayoutOrder=l111Il1lI1I1I,ZIndex=23,Parent=self._sheetGrid});
-local l1l1l11II11=l11l1lIIll1I(lI1I1IlII1("\183\39\24\35\205",164),{Size=UDim2.new(1,0,0,56),BackgroundColor3=ll1Il1lII,BorderSizePixel=0,ZIndex=23,Parent=l111IIl1});
-l11l1lIIll1I(lI1I1IlII1("\128\72\163\236\153\114\26\224",218),{CornerRadius=UDim.new(0.22,0),Parent=l1l1l11II11});
-l11l1lIIll1I(lI1I1IlII1("\165\68\238\63\221\179\182\77\197\58",152),{Color=ColorSequence.new(l1Il11I1lI._pal[1],l1Il11I1lI._pal[2]),Rotation=55,Parent=l1l1l11II11});
-ll1l1II1l(l1l1l11II11,l1Il11I1lI._glyphValue,UDim2.new(0.56,0,0.56,0),24);
-llllIlI1({Parent=l111IIl1,Text=string.upper(l1Il11I1lI.Name),Font=Enum.Font.GothamBold,TextSize=9,Align=Enum.TextXAlignment.Center,Position=UDim2.new(0,- 4,0,58),Size=UDim2.new(1,8,0,14),ZIndex=23});
-l111IIl1.MouseButton1Click:Connect(function() 
-if lI11III11 and self._editing then 
-self:_phoneFolderRemove(lI11III11,l1Il11I1lI.Name);
+self._sheetTitle.Text=l1llIl1lIlI .. (((lll111I1l111I and self._editing) and l1II11I1lllII("\246\160\132\143\113\126\245\227\75\219\60\168\254\127\31\125\70\100\185\232\213\207\122\119\171\34\185\118\193\27\107",172)) or l1II11I1lllII("",24));
+for l1llIII1I1I1,lIl1llI11I1 in ipairs(l1111II1) do 
+local l11lIlII1IlI=llIII1llIl1Il(l1II11I1lllII("\159\110\245\98\172\91\43\41\89\14",20),{Text=l1II11I1lllII("",161),AutoButtonColor=false,BackgroundTransparency=1,LayoutOrder=l1llIII1I1I1,ZIndex=23,Parent=self._sheetGrid});
+local lI111I1lIll1=llIII1llIl1Il(l1II11I1lllII("\125\11\115\49\239",90),{Size=UDim2.new(1,0,0,56),BackgroundColor3=l1I1I11l1lllI,BorderSizePixel=0,ZIndex=23,Parent=l11lIlII1IlI});
+llIII1llIl1Il(l1II11I1lllII("\62\64\33\67\168\186\200\216",10),{CornerRadius=UDim.new(0.22,0),Parent=lI111I1lIll1});
+llIII1llIl1Il(l1II11I1lllII("\16\15\184\69\224\110\139\63\69\61",18),{Color=ColorSequence.new(lIl1llI11I1._pal[1],lIl1llI11I1._pal[2]),Rotation=55,Parent=lI111I1lIll1});
+l1I1l111II11I(lI111I1lIll1,lIl1llI11I1._glyphValue,UDim2.new(0.56,0,0.56,0),24);
+lI1I11l1II1Il({Parent=l11lIlII1IlI,Text=string.upper(lIl1llI11I1.Name),Font=Enum.Font.GothamBold,TextSize=9,Align=Enum.TextXAlignment.Center,Position=UDim2.new(0,- 4,0,58),Size=UDim2.new(1,8,0,14),ZIndex=23});
+l11lIlII1IlI.MouseButton1Click:Connect(function() 
+if lll111I1l111I and self._editing then 
+self:_phoneFolderRemove(lll111I1l111I,lIl1llI11I1.Name);
 self:_phoneSheetClose();
 return  end;
 
 self:_phoneSheetClose();
-self:_phoneOpen(l1Il11I1lI) end) end;
+self:_phoneOpen(lIl1llI11I1) end) end;
 
 
 self._sheet.Visible=true;
 self._sheetPanel.Size=UDim2.new(0.8,- 30,0,0);
-lIIII1II(self._sheetPanel,l1I1I111llI1,{Size=UDim2.new(1,- 40,0,0)}) end;
+l1I1II1I1I1(self._sheetPanel,lIIl11lI,{Size=UDim2.new(1,- 40,0,0)}) end;
 
 
-function llIII1l1l:_phoneSwitcher() 
+function l11lll111l:_phoneSwitcher() 
 if self._app.Visible then 
 self:_phoneClose();
 return  end;
 
-local ll1Il1I1l=self._switcher;
-if ll1Il1I1l.Visible then 
-ll1Il1I1l.Visible=false;
+local lII11IlIl=self._switcher;
+if lII11IlIl.Visible then 
+lII11IlIl.Visible=false;
 return  end;
 
-for lIllIlIlI,l11lII11I11 in ipairs(self._switcherList:GetChildren()) do 
-if l11lII11I11:IsA(lI1I1IlII1("\188\178\141\61\209\77\170\93\37",5)) then 
-l11lII11I11:Destroy() end end;
+for l1II11Il,lI111Il1I11lI in ipairs(self._switcherList:GetChildren()) do 
+if lI111Il1I11lI:IsA(l1II11I1lllII("\238\71\163\77\33\91\47\103\182",6)) then 
+lI111Il1I11lI:Destroy() end end;
 
 
-local l1I1lIl1IIIl=0;
-for l1II1l1I1,lIIlIIII1llIl in ipairs(self._recentApps or {}) do 
-local l1ll1l11I=self:_tabByName(lIIlIIII1llIl);
-if l1ll1l11I then 
-l1I1lIl1IIIl=l1I1lIl1IIIl + 1;
-local lIlIIl1IIll=l11l1lIIll1I(lI1I1IlII1("\192\170\207\36\129\83\187\146\238\75",156),{Text=lI1I1IlII1("",205),AutoButtonColor=false,Size=UDim2.new(0,96,0,140),LayoutOrder=l1I1lIl1IIIl,BackgroundTransparency=0.05,BorderSizePixel=0,ZIndex=23,Parent=self._switcherList});
-ll1I1I11II(lIlIIl1IIll,lI1I1IlII1("\19\148\186\133\47\199\78\160\90\75\20\223\79\169\29\117",4),lI1I1IlII1("\34\160\139\168\73\182\36",36));
-lI1I1I11(lIlIIl1IIll,18);
-l11l1lIIll1I(lI1I1IlII1("\152\179\47\253\95\166\83\62",6),{Color=ll1Il1lII,Transparency=0.85,Thickness=1,Parent=lIlIIl1IIll});
-local l1111l1l=l11l1lIIll1I(lI1I1IlII1("\29\184\196\160\83",187),{AnchorPoint=Vector2.new(0.5,0),Position=UDim2.new(0.5,0,0,24),Size=UDim2.new(0,52,0,52),BackgroundColor3=ll1Il1lII,BorderSizePixel=0,ZIndex=24,Parent=lIlIIl1IIll});
-l11l1lIIll1I(lI1I1IlII1("\197\36\74\130\110\25\90\186",248),{CornerRadius=UDim.new(0.22,0),Parent=l1111l1l});
-l11l1lIIll1I(lI1I1IlII1("\164\28\62\60\201\49\168\80\186\251",164),{Color=ColorSequence.new(l1ll1l11I._pal[1],l1ll1l11I._pal[2]),Rotation=55,Parent=l1111l1l});
-ll1l1II1l(l1111l1l,l1ll1l11I._glyphValue,UDim2.new(0.56,0,0.56,0),25);
-llllIlI1({Parent=lIlIIl1IIll,Text=l1ll1l11I.Name,Font=Enum.Font.GothamBold,TextSize=12,Align=Enum.TextXAlignment.Center,Position=UDim2.new(0,4,0,90),Size=UDim2.new(1,- 8,0,18),ZIndex=24});
-local lll1ll1IllI=l11l1lIIll1I(lI1I1IlII1("\188\250\87\103\106\251\11\143\116\100",195),{Text=lI1I1IlII1("\187\118",225),Font=Enum.Font.GothamBold,TextSize=16,AutoButtonColor=false,BackgroundTransparency=1,Position=UDim2.new(1,- 26,0,2),Size=UDim2.new(0,24,0,24),ZIndex=26,Parent=lIlIIl1IIll});
-ll1I1I11II(lll1ll1IllI,lI1I1IlII1("\192\170\207\36\128\73\163\137\243\22",156),lI1I1IlII1("\199\186\213\4\166\94\187",156));
-lll1ll1IllI.MouseButton1Click:Connect(function() 
-for lllll1IIIl111,lll1lI11IlI11 in ipairs(self._recentApps) do 
-if lll1lI11IlI11 == lIIlIIII1llIl then 
-table.remove(self._recentApps,lllll1IIIl111);
+local ll11Illl=0;
+for lll1IlIll11,l1l1I1I1l in ipairs(self._recentApps or {}) do 
+local l11II1lIl1=self:_tabByName(l1l1I1I1l);
+if l11II1lIl1 then 
+ll11Illl=ll11Illl + 1;
+local lIIIII11I1ll1=llIII1llIl1Il(l1II11I1lllII("\93\247\18\214\225\164\222\144\77\114",166),{Text=l1II11I1lllII("",132),AutoButtonColor=false,Size=UDim2.new(0,96,0,140),LayoutOrder=ll11Illl,BackgroundTransparency=0.05,BorderSizePixel=0,ZIndex=23,Parent=self._switcherList});
+lI1IlI1I1III(lIIIII11I1ll1,l1II11I1lllII("\43\7\202\49\180\113\218\107\152\82\20\74\82\23\220\147",240),l1II11I1lllII("\77\189\176\189\185\100\109",45));
+ll1llIIIl1(lIIIII11I1ll1,18);
+llIII1llIl1Il(l1II11I1lllII("\76\95\138\190\49\220\110\235",128),{Color=l1I1I11l1lllI,Transparency=0.85,Thickness=1,Parent=lIIIII11I1ll1});
+local llI11lIll=llIII1llIl1Il(l1II11I1lllII("\227\97\157\121\173",181),{AnchorPoint=Vector2.new(0.5,0),Position=UDim2.new(0.5,0,0,24),Size=UDim2.new(0,52,0,52),BackgroundColor3=l1I1I11l1lllI,BorderSizePixel=0,ZIndex=24,Parent=lIIIII11I1ll1});
+llIII1llIl1Il(l1II11I1lllII("\158\66\206\121\156\64\58\47",20),{CornerRadius=UDim.new(0.22,0),Parent=llI11lIll});
+llIII1llIl1Il(l1II11I1lllII("\119\85\50\16\204\58\190\122\215\86",222),{Color=ColorSequence.new(l11II1lIl1._pal[1],l11II1lIl1._pal[2]),Rotation=55,Parent=llI11lIll});
+l1I1l111II11I(llI11lIll,l11II1lIl1._glyphValue,UDim2.new(0.56,0,0.56,0),25);
+lI1I11l1II1Il({Parent=lIIIII11I1ll1,Text=l11II1lIl1.Name,Font=Enum.Font.GothamBold,TextSize=12,Align=Enum.TextXAlignment.Center,Position=UDim2.new(0,4,0,90),Size=UDim2.new(1,- 8,0,18),ZIndex=24});
+local llIII1lll=llIII1llIl1Il(l1II11I1lllII("\226\19\111\17\188\205\26\20\86\88",104),{Text=l1II11I1lllII("\47\242",179),Font=Enum.Font.GothamBold,TextSize=16,AutoButtonColor=false,BackgroundTransparency=1,Position=UDim2.new(1,- 26,0,2),Size=UDim2.new(0,24,0,24),ZIndex=26,Parent=lIIIII11I1ll1});
+lI1IlI1I1III(llIII1lll,l1II11I1lllII("\34\69\158\172\242\209\13\13\233\104",12),l1II11I1lllII("\106\215\24\230\182\217\206",150));
+llIII1lll.MouseButton1Click:Connect(function() 
+for lIll1II1,lIIII11lIlI in ipairs(self._recentApps) do 
+if lIIII11lIlI == l1l1I1I1l then 
+table.remove(self._recentApps,lIll1II1);
 break end end;
 
 
-lIlIIl1IIll:Destroy() end);
+lIIIII11I1ll1:Destroy() end);
 
-lIlIIl1IIll.MouseButton1Click:Connect(function() 
-ll1Il1I1l.Visible=false;
-self:_phoneOpen(l1ll1l11I) end) end end;
-
-
-
-if l1I1lIl1IIIl == 0 then 
-llllIlI1({Parent=self._switcherList,Text=lI1I1IlII1("\250\192\247\66\198\37\138\168\213\37\168\142\8\246",188),Font=Enum.Font.GothamMedium,TextSize=13,Color=lI1I1IlII1("\152\151\231\125\112\106\240",194),Align=Enum.TextXAlignment.Center,Size=UDim2.new(1,- 48,0,30),ZIndex=23}) end;
-
-ll1Il1I1l.Visible=true end;
+lIIIII11I1ll1.MouseButton1Click:Connect(function() 
+lII11IlIl.Visible=false;
+self:_phoneOpen(l11II1lIl1) end) end end;
 
 
-function llIII1l1l:_phoneSheetClose() 
+
+if ll11Illl == 0 then 
+lI1I11l1II1Il({Parent=self._switcherList,Text=l1II11I1lllII("\78\46\31\38\99\163\223\189\180\47\97\201\13\168",25),Font=Enum.Font.GothamMedium,TextSize=13,Color=l1II11I1lllII("\250\71\168\86\38\73\62",6),Align=Enum.TextXAlignment.Center,Size=UDim2.new(1,- 48,0,30),ZIndex=23}) end;
+
+lII11IlIl.Visible=true end;
+
+
+function l11lll111l:_phoneSheetClose() 
 if self._sheet then 
 self._sheet.Visible=false end end;
 
 
 
-function llIII1l1l:_phoneFolderRemove(llIllI1l,llll1l111I) 
-local lI1lll1111lIl=self.Settings.phoneFolders or {};
-for l1IlIl1III,lI1I1II1lIIll in ipairs(llIllI1l.apps) do 
-if lI1I1II1lIIll == llll1l111I then 
-table.remove(llIllI1l.apps,l1IlIl1III);
+function l11lll111l:_phoneFolderRemove(lII1IIII,llIII1I1lIl) 
+local lIl1lII11=self.Settings.phoneFolders or {};
+for ll1lIIllllllI,l1I1lllI1 in ipairs(lII1IIII.apps) do 
+if l1I1lllI1 == llIII1I1lIl then 
+table.remove(lII1IIII.apps,ll1lIIllllllI);
 break end end;
 
 
-if (# llIllI1l.apps) < 2 then 
-for lI1IlI1I,llI11lI1 in ipairs(lI1lll1111lIl) do 
-if llI11lI1 == llIllI1l then 
-table.remove(lI1lll1111lIl,lI1IlI1I);
+if (# lII1IIII.apps) < 2 then 
+for l111IIIIIII,lIIl1l11Il in ipairs(lIl1lII11) do 
+if lIIl1l11Il == lII1IIII then 
+table.remove(lIl1lII11,l111IIIIIII);
 break end end;
 
 
-self._folderItems[llIllI1l.name]=nil end;
+self._folderItems[lII1IIII.name]=nil end;
 
 self:_phoneRebuildTiles();
 self:_refreshLibrary();
 self:_queueSave() end;
 
 
-function llIII1l1l:_phoneFolderMerge(llI1ll1IIlI,l1I1Il1III1I) 
-local llIIIlll1l1l1=self.Settings.phoneFolders;
-if type(llIIIlll1l1l1) ~= lI1I1IlII1("\255\27\119\241\3",107) then 
-llIIIlll1l1l1={};
-self.Settings.phoneFolders=llIIIlll1l1l1 end;
+function l11lll111l:_phoneFolderMerge(l1I1l1l11ll,ll1II1l1l1I1I) 
+local l1Il1I1l1111I=self.Settings.phoneFolders;
+if type(l1Il1I1l1111I) ~= l1II11I1lllII("\151\25\88\128\139",251) then 
+l1Il1I1l1111I={};
+self.Settings.phoneFolders=l1Il1I1l1111I end;
 
-if l1I1Il1III1I._isFolder then 
-table.insert(l1I1Il1III1I._folder.apps,llI1ll1IIlI.Name) else 
+if ll1II1l1l1I1I._isFolder then 
+table.insert(ll1II1l1l1I1I._folder.apps,l1I1l1l11ll.Name) else 
 
-local llI11IIIlI,l1I1ll11lI1I1=lI1I1IlII1("\215\90\117\74\237\7",196),1;
-local function l1IIIllI11ll(l111llIIIll) 
-for l1l1IlIl1l1,llIIlll111llI in ipairs(llIIIlll1l1l1) do 
-if llIIlll111llI.name == l111llIIIll then 
+local l1l111III,l11ll11lllII1=l1II11I1lllII("\13\70\46\104\223\198",42),1;
+local function ll11IIlIIIl(lII11I1Il) 
+for l1ll1l11l,llI11II1II1l in ipairs(l1Il1I1l1111I) do 
+if llI11II1II1l.name == lII11I1Il then 
 return true end end;
 
 
 return false end;
 
-while l1IIIllI11ll(llI11IIIlI) do 
-l1I1ll11lI1I1=l1I1ll11lI1I1 + 1;
-llI11IIIlI=lI1I1IlII1("\221\221\153\61\0\48\244",146) .. l1I1ll11lI1I1 end;
+while ll11IIlIIIl(l1l111III) do 
+l11ll11lllII1=l11ll11lllII1 + 1;
+l1l111III=l1II11I1lllII("\80\185\219\161\251\170\46",200) .. l11ll11lllII1 end;
 
-table.insert(llIIIlll1l1l1,{name=llI11IIIlI,apps={l1I1Il1III1I.Name,llI1ll1IIlI.Name}}) end;
+table.insert(l1Il1I1l1111I,{name=l1l111III,apps={ll1II1l1l1I1I.Name,l1I1l1l11ll.Name}}) end;
 
 self._folderMode=false;
-self._folderPill.Text=lI1I1IlII1("\119\22\230\109\133\251",93);
+self._folderPill.Text=l1II11I1lllII("\90\250\45\147\5\202",67);
 self:_phoneRebuildTiles();
 self:_queueSave() end;
 
 
 
-local lIIIIlIlIl={{lI1I1IlII1("\214\17\145\187\196\152\175\146",224),{lI1I1IlII1("\53\221\49\74\30\254",74),lI1I1IlII1("\131\132\104\10\104\144\58",250),lI1I1IlII1("\170\88\184\56\0\88\229\207",63)}},{lI1I1IlII1("\137\94\191\216",202),{lI1I1IlII1("\29\62\39\183\66\219",149),lI1I1IlII1("\147\7\234\118\177\67",7)}},{lI1I1IlII1("\54\88\167\44",29),{lI1I1IlII1("\239\158\34\22",163),lI1I1IlII1("\168\82\212\56",168)}},{lI1I1IlII1("\95\77\42\133\166",2),{lI1I1IlII1("\221\36\154\110",216),lI1I1IlII1("\60\128\170\135\43",4),lI1I1IlII1("\91\212\230\229\86\109",177),lI1I1IlII1("\152\178\160\54\202\89\184\61",21)}}};
+local lllIl1IlllI1I={{l1II11I1lllII("\165\111\138\232\134\229\92\128",215),{l1II11I1lllII("\208\205\190\205\131\82",185),l1II11I1lllII("\232\45\42\50\59\235\237",173),l1II11I1lllII("\239\62\145\3\206\17\125\25",68)}},{l1II11I1lllII("\169\60\83\191",245),{l1II11I1lllII("\101\1\89\169\191\219",11),l1II11I1lllII("\171\65\113\8\121\1",247)}},{l1II11I1lllII("\219\116\172\18",195),{l1II11I1lllII("\119\16\98\1",9),l1II11I1lllII("\147\214\191\249",154)}},{l1II11I1lllII("\215\183\245\32\61",155),{l1II11I1lllII("\33\172\66\228",19),l1II11I1lllII("\248\86\223\45\219",133),l1II11I1lllII("\232\124\0\74\143\150",250),l1II11I1lllII("\53\227\179\193\167\230\89\67",152)}}};
 
 
 
 
 
-function llIII1l1l:_refreshLibrary() 
-local lI1lllII1l=self._libGrid;
-if not lI1lllII1l then 
+function l11lll111l:_refreshLibrary() 
+local lIII11l1111l1=self._libGrid;
+if not lIII11l1111l1 then 
 return  end;
 
-for l11llI1IIll,lI1IlIIll1 in ipairs(lI1lllII1l:GetChildren()) do 
-if lI1IlIIll1:IsA(lI1I1IlII1("\39\131\94\236\49\216\200\182\90",151)) then 
-lI1IlIIll1:Destroy() end end;
+for l11I11lIllll1,ll1llIIl11Il in ipairs(lIII11l1111l1:GetChildren()) do 
+if ll1llIIl11Il:IsA(l1II11I1lllII("\231\26\9\214\63\145\1\223\4",49)) then 
+ll1llIIl11Il:Destroy() end end;
 
 
-local llI1I11IIl=self._allTabs or {};
-local llll1I1Il=((type(self.Settings.phoneUsage) == lI1I1IlII1("\95\175\53\34\92",80)) and self.Settings.phoneUsage[tostring(game.PlaceId)]) or {};
-local llIIIlIII,lI11lIIl={},{};
-local llI1lI1l1ll1={};
-for llll1IlII,lIlI11l1lI1l1 in ipairs(llI1I11IIl) do 
-table.insert(llI1lI1l1ll1,lIlI11l1lI1l1) end;
+local lI1lIIIll1ll=self._allTabs or {};
+local l11I1IlllI11l=((type(self.Settings.phoneUsage) == l1II11I1lllII("\130\87\53\73\91",40)) and self.Settings.phoneUsage[tostring(game.PlaceId)]) or {};
+local l111lllI11,lll11lIIIl={},{};
+local l1lI1l1l1l1I={};
+for l1l111lI1IIII,l1lllII1l1IIl in ipairs(lI1lIIIll1ll) do 
+table.insert(l1lI1l1l1l1I,l1lllII1l1IIl) end;
 
-table.sort(llI1lI1l1ll1,function(l11l1111ll,llIIIIII111l1) 
-local l11I11l1l11,l1IIll1l1lll1=llll1I1Il[l11l1111ll.Name] or 0,llll1I1Il[llIIIIII111l1.Name] or 0;
-if l11I11l1l11 ~= l1IIll1l1lll1 then 
-return l11I11l1l11 > l1IIll1l1lll1 end;
+table.sort(l1lI1l1l1l1I,function(ll1lIII1l1,lIllIllIIl1) 
+local lIlIIlIl,llIII1lIl1lIl=l11I1IlllI11l[ll1lIII1l1.Name] or 0,l11I1IlllI11l[lIllIllIIl1.Name] or 0;
+if lIlIIlIl ~= llIII1lIl1lIl then 
+return lIlIIlIl > llIII1lIl1lIl end;
 
-return l11l1111ll._seq < llIIIIII111l1._seq end);
+return ll1lIII1l1._seq < lIllIllIIl1._seq end);
 
-local l11I111l11I={};
-for ll1111I1=1,math.min(4,# llI1lI1l1ll1) do 
-table.insert(l11I111l11I,llI1lI1l1ll1[ll1111I1]) end;
+local l1I1Ill111I={};
+for llIIIlIlIlI1I=1,math.min(4,# l1lI1l1l1l1I) do 
+table.insert(l1I1Ill111I,l1lI1l1l1l1I[llIIIlIlIlI1I]) end;
 
-table.insert(llIIIlIII,{lI1I1IlII1("\195\115\128\20\6\241\137\236\17\179\71",103),l11I111l11I});
-for lIlll1lI,llI1lI1Il1III in ipairs(lIIIIlIlIl) do 
-local l1I11I1I1ll1={};
-for l1llll1lII,lI1IIllIIl1 in ipairs(llI1lI1Il1III[2]) do 
-for lI11l11I1,lIIIll1l111 in ipairs(llI1I11IIl) do 
-if string.lower(lIIIll1l111.Name) == lI1IIllIIl1 then 
-table.insert(l1I11I1I1ll1,lIIIll1l111);
-lI11lIIl[lIIIll1l111]=true end end end;
-
-
-
-table.insert(llIIIlIII,{llI1lI1Il1III[1],l1I11I1I1ll1}) end;
-
-local lI1l1Il1=llIIIlIII[# llIIIlIII][2];
-for lll11ll1lI,lI1I111I1l1 in ipairs(llI1I11IIl) do 
-if not lI11lIIl[lI1I111I1l1] then 
-table.insert(lI1l1Il1,lI1I111I1l1) end end;
+table.insert(l111lllI11,{l1II11I1lllII("\31\176\86\224\117\155\80\76\60\70\25",19),l1I1Ill111I});
+for lll1IlIl,lIlIIlll1II1l in ipairs(lllIl1IlllI1I) do 
+local lI11I11I1Il={};
+for llI111IIllll,l1II1l1I in ipairs(lIlIIlll1II1l[2]) do 
+for lIlIl11lIl,l1ll1II11 in ipairs(lI1lIIIll1ll) do 
+if string.lower(l1ll1II11.Name) == l1II1l1I then 
+table.insert(lI11I11I1Il,l1ll1II11);
+lll11lIIIl[l1ll1II11]=true end end end;
 
 
-local l11IIII1=0;
-for llllllllI1ll1,lll1l1I1lI1I in ipairs(llIIIlIII) do 
-if (# lll1l1I1lI1I[2]) > 0 then 
-l11IIII1=l11IIII1 + 1;
-local l1111IIIl=l11l1lIIll1I(lI1I1IlII1("\191\127\13\73\132\32\216\65\7\113",11),{Text=lI1I1IlII1("",184),AutoButtonColor=false,BackgroundTransparency=1,LayoutOrder=l11IIII1,Parent=lI1lllII1l});
-local ll11lI1llI11=l11l1lIIll1I(lI1I1IlII1("\178\29\118\157\6",252),{Size=UDim2.new(1,0,1,- 20),BackgroundTransparency=0.25,BorderSizePixel=0,Parent=l1111IIIl});
-ll1I1I11II(ll11lI1llI11,lI1I1IlII1("\41\54\55\169\68\197\48\187\207\173\121\246\28\150\174\152",149),lI1I1IlII1("\88\218\53\192\184\194\71",153));
-lI1I1I11(ll11lI1llI11,22);
-l11l1lIIll1I(lI1I1IlII1("\142\119\244\234\155\82\106\67",160),{Color=ll1Il1lII,Transparency=0.88,Thickness=1,Parent=ll11lI1llI11});
-for llI1l1IlII=1,math.min(4,# lll1l1I1lI1I[2]) do 
-local ll1IllII1IIlI=lll1l1I1lI1I[2][llI1l1IlII];
-local llI1l1l1=l11l1lIIll1I(lI1I1IlII1("\14\77\238\222\237",99),{Position=UDim2.new((((llI1l1IlII % 2) == 1) and 0.08) or 0.54,0,((llI1l1IlII <= 2) and 0.08) or 0.54,0),Size=UDim2.new(0.38,0,0.38,0),BackgroundColor3=ll1Il1lII,BorderSizePixel=0,Parent=ll11lI1llI11});
-l11l1lIIll1I(lI1I1IlII1("\33\166\212\31\145\104\202\244",124),{CornerRadius=UDim.new(0.22,0),Parent=llI1l1l1});
-l11l1lIIll1I(lI1I1IlII1("\29\118\200\193\233\138\118\254\21\222",99),{Color=ColorSequence.new(ll1IllII1IIlI._pal[1],ll1IllII1IIlI._pal[2]),Rotation=55,Parent=llI1l1l1});
-ll1l1II1l(llI1l1l1,ll1IllII1IIlI._glyphValue,UDim2.new(0.6,0,0.6,0),2) end;
 
-llllIlI1({Parent=l1111IIIl,Text=lll1l1I1lI1I[1],Font=Enum.Font.GothamMedium,TextSize=10,Align=Enum.TextXAlignment.Center,Position=UDim2.new(0,0,1,- 17),Size=UDim2.new(1,0,0,14)});
-l1111IIIl.MouseButton1Click:Connect(function() 
+table.insert(l111lllI11,{lIlIIlll1II1l[1],lI11I11I1Il}) end;
+
+local lIl1II1I11II=l111lllI11[# l111lllI11][2];
+for l1IllIII1,ll1IlI11II in ipairs(lI1lIIIll1ll) do 
+if not lll11lIIIl[ll1IlI11II] then 
+table.insert(lIl1II1I11II,ll1IlI11II) end end;
+
+
+local llI1IIII1I1l=0;
+for lIIIll1l11lII,lIlllIllI in ipairs(l111lllI11) do 
+if (# lIlllIllI[2]) > 0 then 
+llI1IIII1I1l=llI1IIII1I1l + 1;
+local ll11lIlIll1ll=llIII1llIl1Il(l1II11I1lllII("\13\51\225\254\65\134\49\186\73\136",192),{Text=l1II11I1lllII("",11),AutoButtonColor=false,BackgroundTransparency=1,LayoutOrder=llI1IIII1I1l,Parent=lIII11l1111l1});
+local l1I1Il11llI=llIII1llIl1Il(l1II11I1lllII("\224\162\119\101\4",220),{Size=UDim2.new(1,0,1,- 20),BackgroundTransparency=0.25,BorderSizePixel=0,Parent=ll11lIlIll1ll});
+lI1IlI1I1III(l1I1Il11llI,l1II11I1lllII("\48\13\102\89\154\156\8\218\7\150\73\173\239\158\248\247",142),l1II11I1lllII("\75\133\94\59\58\83\7",39));
+ll1llIIIl1(l1I1Il11llI,22);
+llIII1llIl1Il(l1II11I1lllII("\213\136\236\160\244\47\81\54",153),{Color=l1I1I11l1lllI,Transparency=0.88,Thickness=1,Parent=l1I1Il11llI});
+for llll1I1Il11=1,math.min(4,# lIlllIllI[2]) do 
+local l1lI1I11lIl1=lIlllIllI[2][llll1I1Il11];
+local lIIIIl1I=llIII1llIl1Il(l1II11I1lllII("\181\250\171\145\155",235),{Position=UDim2.new((((llll1I1Il11 % 2) == 1) and 0.08) or 0.54,0,((llll1I1Il11 <= 2) and 0.08) or 0.54,0),Size=UDim2.new(0.38,0,0.38,0),BackgroundColor3=l1I1I11l1lllI,BorderSizePixel=0,Parent=l1I1Il11llI});
+llIII1llIl1Il(l1II11I1lllII("\110\178\30\169\172\112\10\127",228),{CornerRadius=UDim.new(0.22,0),Parent=lIIIIl1I});
+llIII1llIl1Il(l1II11I1lllII("\30\194\74\228\15\202\182\184\216\148",148),{Color=ColorSequence.new(l1lI1I11lIl1._pal[1],l1lI1I11lIl1._pal[2]),Rotation=55,Parent=lIIIIl1I});
+l1I1l111II11I(lIIIIl1I,l1lI1I11lIl1._glyphValue,UDim2.new(0.6,0,0.6,0),2) end;
+
+lI1I11l1II1Il({Parent=ll11lIlIll1ll,Text=lIlllIllI[1],Font=Enum.Font.GothamMedium,TextSize=10,Align=Enum.TextXAlignment.Center,Position=UDim2.new(0,0,1,- 17),Size=UDim2.new(1,0,0,14)});
+ll11lIlIll1ll.MouseButton1Click:Connect(function() 
 if self._swipeAt and ((os.clock() - self._swipeAt) < 0.4) then 
 return  end;
 
-self:_phoneSheet(lll1l1I1lI1I[1],lll1l1I1lI1I[2]) end) end end end;
+self:_phoneSheet(lIlllIllI[1],lIlllIllI[2]) end) end end end;
 
 
 
 
 
-function llIII1l1l:SetPhoneEditing(lIIIIIIl1) 
+function l11lll111l:SetPhoneEditing(l1I1IIIIl) 
 if not self._phone then 
 return  end;
 
-lIIIIIIl1=lIIIIIIl1 == true;
-if lIIIIIIl1 == (self._editing == true) then 
+l1I1IIIIl=l1I1IIIIl == true;
+if l1I1IIIIl == (self._editing == true) then 
 return  end;
 
-self._editing,self._editSel=lIIIIIIl1,nil;
-self._searchPill.Visible=(not lIIIIIIl1) and (self.Settings.phoneSearch ~= false);
-self._donePill.Visible=lIIIIIIl1;
-self._folderPill.Visible=lIIIIIIl1;
+self._editing,self._editSel=l1I1IIIIl,nil;
+self._searchPill.Visible=(not l1I1IIIIl) and (self.Settings.phoneSearch ~= false);
+self._donePill.Visible=l1I1IIIIl;
+self._folderPill.Visible=l1I1IIIIl;
 self._folderMode=false;
-self._folderPill.Text=lI1I1IlII1("\198\18\149\121\105\21",232);
+self._folderPill.Text=l1II11I1lllII("\63\141\86\150\246\147",214);
 self:_layoutHome();
-if lIIIIIIl1 then 
+if l1I1IIIIl then 
 self:_goPage(2);
-local lIlIl1111Il=os.clock();
-self._wiggle=llII1l1111IlI(lIlI1llllllIl.RenderStepped:Connect(function() 
-local l111ll1I1I11=os.clock() - lIlIl1111Il;
-for lIIlI1I11Il1I,lII1llI111I1 in ipairs(self._order or {}) do 
-if lII1llI111I1._face then 
-lII1llI111I1._face.Rotation=math.sin((l111ll1I1I11 * 16) + (lIIlI1I11Il1I * 1.7)) * 2.2 end end end)) else 
+local l1I111Il11=os.clock();
+self._wiggle=l11l11I1Il1I(lIll1I1ll.RenderStepped:Connect(function() 
+local l1111IIlI=os.clock() - l1I111Il11;
+for lIl11l111lI,lI1l1llIIll in ipairs(self._order or {}) do 
+if lI1l1llIIll._face then 
+lI1l1llIIll._face.Rotation=math.sin((l1111IIlI * 16) + (lIl11l111lI * 1.7)) * 2.2 end end end)) else 
 
 
 
@@ -3278,10 +3278,10 @@ if self._wiggle then
 self._wiggle:Disconnect();
 self._wiggle=nil end;
 
-for ll1II1111l,l11I1lIlIIl in ipairs(self._order or {}) do 
-if l11I1lIlIIl._face then 
-l11I1lIlIIl._face.Rotation=0;
-l11I1lIlIIl._rim.Transparency=((self.Settings.phoneTiles == lI1I1IlII1("\194\29\241\128\200",138)) and 0.55) or 1 end end;
+for l1lllIlI1I1lI,ll1lII11II in ipairs(self._order or {}) do 
+if ll1lII11II._face then 
+ll1lII11II._face.Rotation=0;
+ll1lII11II._rim.Transparency=((self.Settings.phoneTiles == l1II11I1lllII("\46\10\200\41\160",240)) and 0.55) or 1 end end;
 
 
 self:_queueSave() end end;
@@ -3289,7 +3289,7 @@ self:_queueSave() end end;
 
 
 
-function llIII1l1l:StartPhoneEdit() 
+function l11lll111l:StartPhoneEdit() 
 if not self._phone then 
 return  end;
 
@@ -3302,407 +3302,407 @@ self:SetPhoneEditing(true) end) end;
 
 
 
-function llIII1l1l:_phoneEditTap(l1I1IIlll11l) 
-local lIlI1l1llI1I=self._editSel;
-if (not lIlI1l1llI1I) or (lIlI1l1llI1I == l1I1IIlll11l) then 
-if lIlI1l1llI1I then 
-lIlI1l1llI1I._rim.Transparency=((self.Settings.phoneTiles == lI1I1IlII1("\220\230\132\254\5",123)) and 0.55) or 1 end;
+function l11lll111l:_phoneEditTap(lIl11lllIllII) 
+local ll1Ill1I1Il=self._editSel;
+if (not ll1Ill1I1Il) or (ll1Ill1I1Il == lIl11lllIllII) then 
+if ll1Ill1I1Il then 
+ll1Ill1I1Il._rim.Transparency=((self.Settings.phoneTiles == l1II11I1lllII("\252\149\243\175\121",218)) and 0.55) or 1 end;
 
-self._editSel=((lIlI1l1llI1I ~= l1I1IIlll11l) and l1I1IIlll11l) or nil;
+self._editSel=((ll1Ill1I1Il ~= lIl11lllIllII) and lIl11lllIllII) or nil;
 if self._editSel then 
-l1I1IIlll11l._rim.Transparency,l1I1IIlll11l._rim.Thickness,l1I1IIlll11l._rim.Color=0,2,lI1llII1I1.Theme.Accent end;
+lIl11lllIllII._rim.Transparency,lIl11lllIllII._rim.Thickness,lIl11lllIllII._rim.Color=0,2,lllIIIll11I1l.Theme.Accent end;
 
 return  end;
 
-local l1IlIIIIl=self._order;
-local llIII1lIII,lll1Il1lIlI1;
-for l1IIllll1l,lII1III1IlI1 in ipairs(l1IlIIIIl) do 
-if lII1III1IlI1 == lIlI1l1llI1I then 
-llIII1lIII=l1IIllll1l elseif lII1III1IlI1 == l1I1IIlll11l then 
+local lll1111Il=self._order;
+local lIl11II1lll,lIlI111II1I;
+for l11IIl1I111,lI11l1l1 in ipairs(lll1111Il) do 
+if lI11l1l1 == ll1Ill1I1Il then 
+lIl11II1lll=l11IIl1I111 elseif lI11l1l1 == lIl11lllIllII then 
 
-lll1Il1lIlI1=l1IIllll1l end end;
+lIlI111II1I=l11IIl1I111 end end;
 
 
-if not (llIII1lIII and lll1Il1lIlI1) then 
+if not (lIl11II1lll and lIlI111II1I) then 
 return  end;
 
 if self._folderMode then 
 
-if ((not lIlI1l1llI1I._isFolder) and (not lIlI1l1llI1I._inDock)) and (not l1I1IIlll11l._inDock) then 
+if ((not ll1Ill1I1Il._isFolder) and (not ll1Ill1I1Il._inDock)) and (not lIl11lllIllII._inDock) then 
 self._editSel=nil;
-self:_phoneFolderMerge(lIlI1l1llI1I,l1I1IIlll11l) end;
+self:_phoneFolderMerge(ll1Ill1I1Il,lIl11lllIllII) end;
 
 return  end;
 
-if (lIlI1l1llI1I._isFolder and l1I1IIlll11l._inDock) or (l1I1IIlll11l._isFolder and lIlI1l1llI1I._inDock) then 
+if (ll1Ill1I1Il._isFolder and lIl11lllIllII._inDock) or (lIl11lllIllII._isFolder and ll1Ill1I1Il._inDock) then 
 return  end;
 
-l1IlIIIIl[llIII1lIII],l1IlIIIIl[lll1Il1lIlI1]=l1IlIIIIl[lll1Il1lIlI1],l1IlIIIIl[llIII1lIII];
-local l1Il1llI={};
-for llIIl1lllIll1,lI111lllll in ipairs(l1IlIIIIl) do 
-table.insert(l1Il1llI,lI111lllll.Name) end;
+lll1111Il[lIl11II1lll],lll1111Il[lIlI111II1I]=lll1111Il[lIlI111II1I],lll1111Il[lIl11II1lll];
+local l111Il11lll1l={};
+for lIl1IlII,l1lll1IlI in ipairs(lll1111Il) do 
+table.insert(l111Il11lll1l,l1lll1IlI.Name) end;
 
-self.Settings.phoneOrder,self.Settings.phoneDockN=l1Il1llI,self._dockN;
+self.Settings.phoneOrder,self.Settings.phoneDockN=l111Il11lll1l,self._dockN;
 self._editSel=nil;
 self:_phoneRebuildTiles();
 self:_queueSave() end;
 
 
-function llIII1l1l:SetPhoneSearch(ll11l11l) 
+function l11lll111l:SetPhoneSearch(lIIIl1111I1) 
 if (not self._phone) or (not self._searchPill) then 
 return  end;
 
-self.Settings.phoneSearch=ll11l11l == true;
-self._searchPill.Visible=(ll11l11l == true) and (not self._editing);
+self.Settings.phoneSearch=lIIIl1111I1 == true;
+self._searchPill.Visible=(lIIIl1111I1 == true) and (not self._editing);
 self:_layoutHome() end;
 
 
-function llIII1l1l:_layoutHome() 
-local l11III1I=((self._searchPill.Visible or self._donePill.Visible) and 40) or 8;
-self._grid.Position=UDim2.new(0,0,0,l11III1I);
-self._grid.Size=UDim2.new(1,0,1,- ((l11III1I + lI111Ill.dockH) + 20)) end;
+function l11lll111l:_layoutHome() 
+local lIl1ll1lllI=((self._searchPill.Visible or self._donePill.Visible) and 40) or 8;
+self._grid.Position=UDim2.new(0,0,0,lIl1ll1lllI);
+self._grid.Size=UDim2.new(1,0,1,- ((lIl1ll1lllI + l1Il1l1l1l111.dockH) + 20)) end;
 
 
-function llIII1l1l:_phoneBanner(lI1Il1I1I1l) 
-local lII1lIIl1l1I=self._banner;
-if not lII1lIIl1l1I then 
+function l11lll111l:_phoneBanner(lIlI11111l) 
+local lIll11l111=self._banner;
+if not lIll11l111 then 
 return  end;
 
-self._bannerTitle.Text=tostring((lI1Il1I1I1l.Title or self.Name) or lI1I1IlII1("\15\138\138\170\45\215\95\192",20));
-self._bannerBody.Text=tostring(lI1Il1I1I1l.Content or lI1I1IlII1("",33));
-self._bannerDot.BackgroundColor3=lIIllI11l1I[lI1Il1I1I1l.Type or lI1I1IlII1("\40\191\198\174\83\214\15",187)] or lI1llII1I1.Theme.Accent;
-lII1lIIl1l1I.Visible=true;
-local llIII111III1=(self.Settings.phoneLowFx and l111l111ll) or l1I1I111llI1;
-lIIII1II(lII1lIIl1l1I,llIII111III1,{Position=UDim2.new(0.5,0,0,40)});
+self._bannerTitle.Text=tostring((lIlI11111l.Title or self.Name) or l1II11I1lllII("\231\93\169\118\54\67\36\97",6));
+self._bannerBody.Text=tostring(lIlI11111l.Content or l1II11I1lllII("",111));
+self._bannerDot.BackgroundColor3=l1Ill1I111I1[lIlI11111l.Type or l1II11I1lllII("\218\211\10\121\246\48\134",48)] or lllIIIll11I1l.Theme.Accent;
+lIll11l111.Visible=true;
+local l1lIllIll=(self.Settings.phoneLowFx and llI11111l1) or lIIl11lI;
+l1I1II1I1I1(lIll11l111,l1lIllIll,{Position=UDim2.new(0.5,0,0,40)});
 self._bannerToken=(self._bannerToken or 0) + 1;
-local l11l11lI=self._bannerToken;
-task.delay(lI1Il1I1I1l.Duration or 2.4,function() 
-if (self._bannerToken == l11l11lI) and lII1lIIl1l1I.Parent then 
-lIIII1II(lII1lIIl1l1I,lI1IllIl11l11,{Position=UDim2.new(0.5,0,0,- 50)}) end end) end;
+local llIlIlI1lII=self._bannerToken;
+task.delay(lIlI11111l.Duration or 2.4,function() 
+if (self._bannerToken == llIlIlI1lII) and lIll11l111.Parent then 
+l1I1II1I1I1(lIll11l111,l1lII11llI,{Position=UDim2.new(0.5,0,0,- 50)}) end end) end;
 
 
 
 
-function llIII1l1l:_phoneCC(l11I1IIl1IIl1) 
+function l11lll111l:_phoneCC(l1I11lIl11) 
 if not self._cc then 
 return  end;
 
-self._ccOpen=l11I1IIl1IIl1;
-if l11I1IIl1IIl1 then 
+self._ccOpen=l1I11lIl11;
+if l1I11lIl11 then 
 self:_refreshFavs();
 self:_refreshCC() end;
 
-self._ccScrim.Visible=l11I1IIl1IIl1;
-lIIII1II(self._cc,(self.Settings.phoneLowFx and l111l111ll) or l1lIIlIl1Il1l,{Position=(l11I1IIl1IIl1 and UDim2.new(0.5,0,0,44)) or UDim2.new(0.5,0,0,- (self._phoneH + 40))}) end;
+self._ccScrim.Visible=l1I11lIl11;
+l1I1II1I1I1(self._cc,(self.Settings.phoneLowFx and llI11111l1) or lllIIllIl,{Position=(l1I11lIl11 and UDim2.new(0.5,0,0,44)) or UDim2.new(0.5,0,0,- (self._phoneH + 40))}) end;
 
 
-function llIII1l1l:_refreshCC() 
-for l11l11l1IIIll,l1llIIl1Illl1 in ipairs(self._ccSliders or {}) do 
-l1llIIl1Illl1() end;
+function l11lll111l:_refreshCC() 
+for lII1IlIlI,l1I11l1IlI1l in ipairs(self._ccSliders or {}) do 
+l1I11l1IlI1l() end;
 
-for lI1111111,llI1III111l11 in ipairs(self._ccQuick or {}) do 
-local l111lIlI=llI1III111l11.isOn();
-llI1III111l11.fill.BackgroundTransparency=(l111lIlI and 0) or 1;
-local l11lllIll1Il1=(l111lIlI and lI1llII1I1.Theme.OnAccent) or lI1llII1I1.Theme.Text;
-llI1III111l11.img.ImageColor3=l11lllIll1Il1;
-llI1III111l11.name.TextColor3=l11lllIll1Il1 end;
+for lIIIIllIIII,lll1I1II in ipairs(self._ccQuick or {}) do 
+local l11l1lllI=lll1I1II.isOn();
+lll1I1II.fill.BackgroundTransparency=(l11l1lllI and 0) or 1;
+local ll1IIlIIl1Il=(l11l1lllI and lllIIIll11I1l.Theme.OnAccent) or lllIIIll11I1l.Theme.Text;
+lll1I1II.img.ImageColor3=ll1IIlIIl1Il;
+lll1I1II.name.TextColor3=ll1IIlIIl1Il end;
 
 self:_refreshActive() end;
 
 
 
-function llIII1l1l:_refreshActive() 
-local lII11IIIlIlI=self._activeHolder;
-if not lII11IIIlIlI then 
+function l11lll111l:_refreshActive() 
+local lll1IlIlI=self._activeHolder;
+if not lll1IlIlI then 
 return  end;
 
-for lll1II11,lIlIllIIl in ipairs(lII11IIIlIlI:GetChildren()) do 
-if lIlIllIIl:IsA(lI1I1IlII1("\202\207\85\134\15\227\29\120\23",70)) then 
-lIlIllIIl:Destroy() end end;
+for ll1ll1III1I,l11l111lIII1 in ipairs(lll1IlIlI:GetChildren()) do 
+if l11l111lIII1:IsA(l1II11I1lllII("\9\13\27\68\106\157\157\18\209",125)) then 
+l11l111lIII1:Destroy() end end;
 
 
-local lIIl1IllIl={};
-for lIllIllI,lIl1ll1IlI1I in pairs(self._activeInfo or {}) do 
-table.insert(lIIl1IllIl,{flag=lIllIllI,info=lIl1ll1IlI1I}) end;
+local l11llI11I1llI={};
+for ll1Ill1II1,l1II1IIl11l in pairs(self._activeInfo or {}) do 
+table.insert(l11llI11I1llI,{flag=ll1Ill1II1,info=l1II1IIl11l}) end;
 
-table.sort(lIIl1IllIl,function(l111II1lI,lIIIIIll1lll) 
-return l111II1lI.info.since < lIIIIIll1lll.info.since end);
+table.sort(l11llI11I1llI,function(l1lllIl1,l1lI1Il1lIll) 
+return l1lllIl1.info.since < l1lI1Il1lIll.info.since end);
 
-if (# lIIl1IllIl) == 0 then 
-llllIlI1({Parent=lII11IIIlIlI,Text=lI1I1IlII1("\245\80\163\94\64\63\213\1\145\18\100\76\237\97",41),Font=Enum.Font.Gotham,TextSize=11,Color=lI1I1IlII1("\162\32\27\26\205\45\181",164),Size=UDim2.new(1,0,0,20),ZIndex=27}) end;
+if (# l11llI11I1llI) == 0 then 
+lI1I11l1II1Il({Parent=lll1IlIlI,Text=l1II11I1lllII("\246\63\248\149\210\190\229\100\47\44\124\236\234\19",135),Font=Enum.Font.Gotham,TextSize=11,Color=l1II11I1lllII("\90\115\171\174\22\219\97",144),Size=UDim2.new(1,0,0,20),ZIndex=27}) end;
 
-for l1llIl1IlI,l1IIl111lII1I in ipairs(lIIl1IllIl) do 
-local ll11lIl1=l11l1lIIll1I(lI1I1IlII1("\247\65\207\62\145\191\201\101\82\100",190),{Text=l1IIl111lII1I.info.name,Font=Enum.Font.GothamBold,TextSize=11,AutoButtonColor=false,AutomaticSize=Enum.AutomaticSize.X,Size=UDim2.new(0,0,0,28),LayoutOrder=l1llIl1IlI,BackgroundColor3=ll1Il1lII,ZIndex=27,Parent=lII11IIIlIlI});
-ll11llIlllI(ll11lIl1);
-ll1I1I11II(ll11lIl1,lI1I1IlII1("\197\124\146\29\195\70\96\20\185\196",253),lI1I1IlII1("\130\148\61\234\78\172\86\47",6));
-lI1I1I11(ll11lIl1,14);
-l1II111l1l1I1(ll11lIl1,12,12);
-ll11lIl1.MouseButton1Click:Connect(function() 
-local lIIIl1lll1=lI1llII1I1.Options[l1IIl111lII1I.flag];
-if lIIIl1lll1 then 
-lIIIl1lll1:Set(false) end;
+for lllll11II,lI1lI11II111 in ipairs(l11llI11I1llI) do 
+local lIl1IlIllI=llIII1llIl1Il(l1II11I1lllII("\56\128\41\147\50\253\48\113\28\102",51),{Text=lI1lI11II111.info.name,Font=Enum.Font.GothamBold,TextSize=11,AutoButtonColor=false,AutomaticSize=Enum.AutomaticSize.X,Size=UDim2.new(0,0,0,28),LayoutOrder=lllll11II,BackgroundColor3=l1I1I11l1lllI,ZIndex=27,Parent=lll1IlIlI});
+l1IIII1ll(lIl1IlIllI);
+lI1IlI1I1III(lIl1IlIllI,l1II11I1lllII("\210\35\127\1\77\39\18\31\123\53",88),l1II11I1lllII("\51\155\96\244\99\253\58\65",35));
+ll1llIIIl1(lIl1IlIllI,14);
+lllI1lII11II(lIl1IlIllI,12,12);
+lIl1IlIllI.MouseButton1Click:Connect(function() 
+local l1I1l11Il1=lllIIIll11I1l.Options[lI1lI11II111.flag];
+if l1I1l11Il1 then 
+l1I1l11Il1:Set(false) end;
 
 self:_refreshCC() end) end end;
 
 
 
 
-function llIII1l1l:SetPhoneDim(lllIlIlIIII) 
-lllIlIlIIII=math.clamp(lllIlIlIIII or 0,0,0.7);
-self._dim=lllIlIlIIII;
-if (lllIlIlIIII <= 0.01) and (not self._dimFrame) then 
+function l11lll111l:SetPhoneDim(l1Il1l111l1I1) 
+l1Il1l111l1I1=math.clamp(l1Il1l111l1I1 or 0,0,0.7);
+self._dim=l1Il1l111l1I1;
+if (l1Il1l111l1I1 <= 0.01) and (not self._dimFrame) then 
 return  end;
 
 if not self._dimFrame then 
-local l11II1lIl1=l11l1lIIll1I(lI1I1IlII1("\72\81\7\188\128\172\19\164\44",18),{Name=lI1Illl1l1IlI:GenerateGUID(false),ResetOnSpawn=false,IgnoreGuiInset=true,DisplayOrder=99999,ZIndexBehavior=Enum.ZIndexBehavior.Sibling});
-l11II1lIl1.Parent=lIIII1Il();
-self._dimGui=l11II1lIl1;
-self._dimFrame=l11l1lIIll1I(lI1I1IlII1("\253\224\244\84\96",178),{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.new(0,0,0),BorderSizePixel=0,Active=false,Parent=l11II1lIl1}) end;
+local l1lI1lIl1=llIII1llIl1Il(l1II11I1lllII("\113\127\7\7\200\48\144\106\208",222),{Name=lIIllllIIl111:GenerateGUID(false),ResetOnSpawn=false,IgnoreGuiInset=true,DisplayOrder=99999,ZIndexBehavior=Enum.ZIndexBehavior.Sibling});
+l1lI1lIl1.Parent=lI111I1IIll();
+self._dimGui=l1lI1lIl1;
+self._dimFrame=llIII1llIl1Il(l1II11I1lllII("\90\231\32\154\5",67),{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.new(0,0,0),BorderSizePixel=0,Active=false,Parent=l1lI1lIl1}) end;
 
-self._dimFrame.BackgroundTransparency=1 - lllIlIlIIII end;
+self._dimFrame.BackgroundTransparency=1 - l1Il1l111l1I1 end;
 
 
-function llIII1l1l:SetPhoneFlashlight(l1lIllllIll) 
-self._flash=l1lIllllIll == true;
+function l11lll111l:SetPhoneFlashlight(lI1I111IIl) 
+self._flash=lI1I111IIl == true;
 if self._flashLight then 
 self._flashLight:Destroy();
 self._flashLight=nil end;
 
-local llI1I1IllII1=llllll1lI1.Character and llllll1lI1.Character:FindFirstChild(lI1I1IlII1("\227\63\84\25",75));
-if self._flash and llI1I1IllII1 then 
-local ll1111l1I1Il=Instance.new(lI1I1IlII1("\177\230\19\183\68\245\245\140\83\115",141));
-ll1111l1I1Il.Range,ll1111l1I1Il.Brightness=40,2.5;
-ll1111l1I1Il.Parent=llI1I1IllII1;
-self._flashLight=ll1111l1I1Il end end;
+local lllI1Il11ll=lI1l1I1llI1.Character and lI1l1I1llI1.Character:FindFirstChild(l1II11I1lllII("\58\9\100\86",142));
+if self._flash and lllI1Il11ll then 
+local l11III1I=Instance.new(l1II11I1lllII("\149\28\181\90\156\213\142\27\86\156",213));
+l11III1I.Range,l11III1I.Brightness=40,2.5;
+l11III1I.Parent=lllI1Il11ll;
+self._flashLight=l11III1I end end;
 
 
 
 
-function llIII1l1l:_phoneIsland() 
-local lII1l1Ill=self._island;
-if not lII1l1Ill then 
+function l11lll111l:_phoneIsland() 
+local lIllI11lIl=self._island;
+if not lIllI11lIl then 
 return  end;
 
-local lII1lI1Illl={};
-for lllI11lI,l1Ill11lll in pairs(self._activeInfo or {}) do 
-table.insert(lII1lI1Illl,l1Ill11lll) end;
+local llI1l1IlII={};
+for l1I1llIll,llIll111lIlI in pairs(self._activeInfo or {}) do 
+table.insert(llI1l1IlII,llIll111lIlI) end;
 
-table.sort(lII1lI1Illl,function(lI1llI1I11I,l11I11l1111) 
-return lI1llI1I11I.since < l11I11l1111.since end);
+table.sort(llI1l1IlII,function(l1I111lI,l11I1Ill) 
+return l1I111lI.since < l11I1Ill.since end);
 
-local l1lllIlll1l1l=# lII1lI1Illl;
+local lIIl1l11IllI=# llI1l1IlII;
 if self._floatText and (not self._edgeTab) then 
-self._floatText.Text=((l1lllIlll1l1l > 0) and (lI1I1IlII1("\213\135\164",101) .. l1lllIlll1l1l)) or lI1I1IlII1("\123",58) end;
+self._floatText.Text=((lIIl1l11IllI > 0) and (l1II11I1lllII("\181\153\242",154) .. lIIl1l11IllI)) or l1II11I1lllII("\53",164) end;
 
-if (l1lllIlll1l1l == 0) or (self.Settings.phoneIsland == false) then 
+if (lIIl1l11IllI == 0) or (self.Settings.phoneIsland == false) then 
 if self._islandOn then 
 self._islandOn,self._islandWidth=false,nil;
-lIIII1II(lII1l1Ill,lI1IllIl11l11,{Size=UDim2.new(0,78,0,20)});
+l1I1II1I1I1(lIllI11lIl,l1lII11llI,{Size=UDim2.new(0,78,0,20)});
 self._islandBtn.Size=UDim2.new(0,90,0,28);
 self._islandDot.Visible,self._islandText.Visible=false,false end;
 
 return  end;
 
-local lI1I1IlIl;
-if l1lllIlll1l1l == 1 then 
-local l1l1I1IlIl=math.floor(os.clock() - lII1lI1Illl[1].since);
-lI1I1IlIl=lII1lI1Illl[1].name .. (lI1I1IlII1("\251\210",210) .. string.format(lI1I1IlII1("\110\202\13\75\41\159\245",48),math.floor(l1l1I1IlIl / 60),l1l1I1IlIl % 60)) else 
+local lI1llI111I;
+if lIIl1l11IllI == 1 then 
+local lIll1I1lI1=math.floor(os.clock() - llI1l1IlII[1].since);
+lI1llI111I=llI1l1IlII[1].name .. (l1II11I1lllII("\24\240",7) .. string.format(l1II11I1lllII("\83\68\220\253\129\140\5",12),math.floor(lIll1I1lI1 / 60),lIll1I1lI1 % 60)) else 
 
-lI1I1IlIl=l1lllIlll1l1l .. lI1I1IlII1("\5\190\94",42) end;
+lI1llI111I=lIIl1l11IllI .. l1II11I1lllII("\41\253\4",166) end;
 
-self._islandText.Text=lI1I1IlIl;
-self._islandDot.BackgroundColor3=lI1llII1I1.Theme.Accent;
-local l1111I11l1I=math.clamp(((# lI1I1IlIl) * 6) + 40,100,self._phoneW - 110);
+self._islandText.Text=lI1llI111I;
+self._islandDot.BackgroundColor3=lllIIIll11I1l.Theme.Accent;
+local lIII11II1lllI=math.clamp(((# lI1llI111I) * 6) + 40,100,self._phoneW - 110);
 if not self._islandOn then 
 self._islandOn=true;
 self._islandDot.Visible,self._islandText.Visible=true,true end;
 
-if self._islandWidth ~= l1111I11l1I then 
-self._islandWidth=l1111I11l1I;
-lIIII1II(lII1l1Ill,lI1IllIl11l11,{Size=UDim2.new(0,l1111I11l1I,0,20)});
-self._islandBtn.Size=UDim2.new(0,l1111I11l1I + 12,0,28) end end;
+if self._islandWidth ~= lIII11II1lllI then 
+self._islandWidth=lIII11II1lllI;
+l1I1II1I1I1(lIllI11lIl,l1lII11llI,{Size=UDim2.new(0,lIII11II1lllI,0,20)});
+self._islandBtn.Size=UDim2.new(0,lIII11II1lllI + 12,0,28) end end;
 
 
 
-function llIII1l1l:_refreshFavs() 
-for l1lll111Il1l,lIIII11I in ipairs(self._favTiles or {}) do 
-local l11ll11Il11I=lI1llII1I1.Flags[lIIII11I.flag] == true;
-lIIII11I.fill.BackgroundTransparency=(l11ll11Il11I and 0) or 1;
-local l1Il1I1I1Il11=(l11ll11Il11I and lI1llII1I1.Theme.OnAccent) or lI1llII1I1.Theme.Text;
-lIIII11I.img.ImageColor3=l1Il1I1I1Il11;
-lIIII11I.name.TextColor3=l1Il1I1I1Il11 end end;
+function l11lll111l:_refreshFavs() 
+for lIl11IIIl,lIIllIllI1II in ipairs(self._favTiles or {}) do 
+local llI11IlIl1l=lllIIIll11I1l.Flags[lIIllIllI1II.flag] == true;
+lIIllIllI1II.fill.BackgroundTransparency=(llI11IlIl1l and 0) or 1;
+local lIIl1llIl1=(llI11IlIl1l and lllIIIll11I1l.Theme.OnAccent) or lllIIIll11I1l.Theme.Text;
+lIIllIllI1II.img.ImageColor3=lIIl1llIl1;
+lIIllIllI1II.name.TextColor3=lIIl1llIl1 end end;
 
 
 
-function llIII1l1l:_favTile(l11Il1l11I,lIllIl1IllIl,lIlIII1l11) 
-local lIllllI1IIl11=l11l1lIIll1I(lI1I1IlII1("\159\146\204\86\129\34\203\26\110\7",53),{Text=lI1I1IlII1("",169),AutoButtonColor=false,BackgroundTransparency=0.2,LayoutOrder=lIlIII1l11,ZIndex=27,Parent=l11Il1l11I});
-ll1I1I11II(lIllllI1IIl11,lI1I1IlII1("\19\148\186\133\47\199\78\160\90\75\20\223\79\169\29\117",4),lI1I1IlII1("\184\162\166\36\194\84\186",21));
-lI1I1I11(lIllllI1IIl11,14);
-local ll1I1Ill1l=l11l1lIIll1I(lI1I1IlII1("\231\119\168\147\29",244),{Size=UDim2.new(1,0,1,0),BackgroundColor3=ll1Il1lII,BackgroundTransparency=1,BorderSizePixel=0,ZIndex=27,Parent=lIllllI1IIl11});
-lI1I1I11(ll1I1Ill1l,14);
-ll11llIlllI(ll1I1Ill1l,45);
-local l11I111IIl=l11l1lIIll1I(lI1I1IlII1("\200\72\72\121\253\41\144\135\97\19",212),{BackgroundTransparency=1,Image=lI1llII1I1.IconIds[lIllIl1IllIl[3]] or lI1I1IlII1("",144),ScaleType=Enum.ScaleType.Fit,Position=UDim2.new(0,10,0,8),Size=UDim2.new(0,18,0,18),ZIndex=28,Parent=lIllllI1IIl11});
-local l111I11I=llllIlI1({Parent=lIllllI1IIl11,Text=lIllIl1IllIl[2],Font=Enum.Font.GothamBold,TextSize=11,Position=UDim2.new(0,10,1,- 22),Size=UDim2.new(1,- 16,0,16),ZIndex=28});
-lIllllI1IIl11.MouseButton1Click:Connect(function() 
-local lIII1lIlI=lI1llII1I1.Options[lIllIl1IllIl[1]];
-if lIII1lIlI then 
-lIII1lIlI:Set(not lIII1lIlI.Value) end;
+function l11lll111l:_favTile(l11llIIl1,lII1ll1Ill11,l1III1Il) 
+local ll1ll1llIlI1I=llIII1llIl1Il(l1II11I1lllII("\214\25\109\118\143\139\3\203\118\236",126),{Text=l1II11I1lllII("",142),AutoButtonColor=false,BackgroundTransparency=0.2,LayoutOrder=l1III1Il,ZIndex=27,Parent=l11llIIl1});
+lI1IlI1I1III(ll1ll1llIlI1I,l1II11I1lllII("\43\147\105\169\228\131\229\177\108\152\214\237\33\17\133\12",198),l1II11I1lllII("\138\163\107\108\226\16\160",64));
+ll1llIIIl1(ll1ll1llIlI1I,14);
+local l1ll1I1I1l=llIII1llIl1Il(l1II11I1lllII("\239\64\171\111\38",6),{Size=UDim2.new(1,0,1,0),BackgroundColor3=l1I1I11l1lllI,BackgroundTransparency=1,BorderSizePixel=0,ZIndex=27,Parent=ll1ll1llIlI1I});
+ll1llIIIl1(l1ll1I1I1l,14);
+l1IIII1ll(l1ll1I1I1l,45);
+local l111llIIIllll=llIII1llIl1Il(l1II11I1lllII("\12\158\61\211\13\85\6\158\219\4",85),{BackgroundTransparency=1,Image=lllIIIll11I1l.IconIds[lII1ll1Ill11[3]] or l1II11I1lllII("",220),ScaleType=Enum.ScaleType.Fit,Position=UDim2.new(0,10,0,8),Size=UDim2.new(0,18,0,18),ZIndex=28,Parent=ll1ll1llIlI1I});
+local ll1I1llIl1=lI1I11l1II1Il({Parent=ll1ll1llIlI1I,Text=lII1ll1Ill11[2],Font=Enum.Font.GothamBold,TextSize=11,Position=UDim2.new(0,10,1,- 22),Size=UDim2.new(1,- 16,0,16),ZIndex=28});
+ll1ll1llIlI1I.MouseButton1Click:Connect(function() 
+local lI1lI1I1lll11=lllIIIll11I1l.Options[lII1ll1Ill11[1]];
+if lI1lI1I1lll11 then 
+lI1lI1I1lll11:Set(not lI1lI1I1lll11.Value) end;
 
 self:_refreshFavs() end);
 
-return {flag=lIllIl1IllIl[1],fill=ll1I1Ill1l,img=l11I111IIl,name=l111I11I} end;
+return {flag=lII1ll1Ill11[1],fill=l1ll1I1I1l,img=l111llIIIllll,name=ll1I1llIl1} end;
 
 
 
-function llIII1l1l:SetPhoneFavorites(ll1II1lII1I) 
+function l11lll111l:SetPhoneFavorites(l1lll1Ill) 
 if not self._phone then 
 return  end;
 
-self._favList=ll1II1lII1I or {};
-for lIIlIIIl1lII1,ll11ll11l in ipairs({self._favGrid,self._ccGrid}) do 
-for ll1lllIlI,llll111l1 in ipairs(ll11ll11l:GetChildren()) do 
-if llll111l1:IsA(lI1I1IlII1("\148\65\206\53\129\176\200\98\185",206)) then 
-llll111l1:Destroy() end end end;
+self._favList=l1lll1Ill or {};
+for l1l1l1lIl1Il,l1I1ll1llIll in ipairs({self._favGrid,self._ccGrid}) do 
+for l1lIl1lllI1l1,lI1I1111lll in ipairs(l1I1ll1llIll:GetChildren()) do 
+if lI1I1111lll:IsA(l1II11I1lllII("\188\78\244\73\252\52\74\46\82",36)) then 
+lI1I1111lll:Destroy() end end end;
 
 
 
 self._favTiles={};
-local l11lI1lII=0;
-for lIlIlllIl,lI11II11 in ipairs(self._favList) do 
-if lI1llII1I1.Options[lI11II11[1]] and (l11lI1lII < 6) then 
-l11lI1lII=l11lI1lII + 1;
-table.insert(self._favTiles,self:_favTile(self._favGrid,lI11II11,l11lI1lII));
-table.insert(self._favTiles,self:_favTile(self._ccGrid,lI11II11,l11lI1lII)) end end;
+local l1lllll1I1ll=0;
+for ll1ll1l1l,l111I1I11lllI in ipairs(self._favList) do 
+if lllIIIll11I1l.Options[l111I1I11lllI[1]] and (l1lllll1I1ll < 6) then 
+l1lllll1I1ll=l1lllll1I1ll + 1;
+table.insert(self._favTiles,self:_favTile(self._favGrid,l111I1I11lllI,l1lllll1I1ll));
+table.insert(self._favTiles,self:_favTile(self._ccGrid,l111I1I11lllI,l1lllll1I1ll)) end end;
 
 
 self:_refreshFavs() end;
 
 
-function llIII1l1l:_phoneBadges() 
-for l1lI111111I,l11llIlll11 in ipairs(self._allTabs or {}) do 
-if l11llIlll11._badge then 
-l11llIlll11._badge.Visible=(l11llIlll11._active ~= nil) and (next(l11llIlll11._active) ~= nil) end end end;
+function l11lll111l:_phoneBadges() 
+for lIIlIlIIlI1Il,ll1II1Il in ipairs(self._allTabs or {}) do 
+if ll1II1Il._badge then 
+ll1II1Il._badge.Visible=(ll1II1Il._active ~= nil) and (next(ll1II1Il._active) ~= nil) end end end;
 
 
 
 
 
-function llIII1l1l:_phoneNote(lI1Il11l11) 
-local l11lllII1I=lI1Il11l11._tab;
-if l11lllII1I then 
-l11lllII1I._active=l11lllII1I._active or {};
-l11lllII1I._active[lI1Il11l11.Flag]=(lI1Il11l11.Value == true) or nil;
+function l11lll111l:_phoneNote(ll1Il1lllIl1l) 
+local ll11III1Ill=ll1Il1lllIl1l._tab;
+if ll11III1Ill then 
+ll11III1Ill._active=ll11III1Ill._active or {};
+ll11III1Ill._active[ll1Il1lllIl1l.Flag]=(ll1Il1lllIl1l.Value == true) or nil;
 self:_phoneBadges() end;
 
 self._activeInfo=self._activeInfo or {};
-if lI1Il11l11.Value == true then 
-self._activeInfo[lI1Il11l11.Flag]=self._activeInfo[lI1Il11l11.Flag] or {name=lI1Il11l11.Name,since=os.clock()} else 
+if ll1Il1lllIl1l.Value == true then 
+self._activeInfo[ll1Il1lllIl1l.Flag]=self._activeInfo[ll1Il1lllIl1l.Flag] or {name=ll1Il1lllIl1l.Name,since=os.clock()} else 
 
-self._activeInfo[lI1Il11l11.Flag]=nil end;
+self._activeInfo[ll1Il1lllIl1l.Flag]=nil end;
 
 self:_phoneIsland();
 self._recent=self._recent or {};
-for lIlI1l1lIl,l111ll11 in ipairs(self._recent) do 
-if l111ll11.flag == lI1Il11l11.Flag then 
-table.remove(self._recent,lIlI1l1lIl);
+for lI1IIl1l11II,l11I1II1 in ipairs(self._recent) do 
+if l11I1II1.flag == ll1Il1lllIl1l.Flag then 
+table.remove(self._recent,lI1IIl1l11II);
 break end end;
 
 
-table.insert(self._recent,1,{flag=lI1Il11l11.Flag,name=lI1Il11l11.Name});
+table.insert(self._recent,1,{flag=ll1Il1lllIl1l.Flag,name=ll1Il1lllIl1l.Name});
 while (# self._recent) > 3 do 
 table.remove(self._recent) end;
 
 self:_refreshRecent() end;
 
 
-function llIII1l1l:_refreshRecent() 
+function l11lll111l:_refreshRecent() 
 if not self._recentRows then 
 return  end;
 
-local llIllI1Il11I=0;
-for lIIlll1l1I1,llIIIIlI11ll in pairs(lI1llII1I1.Options) do 
-if (((llIIIIlI11ll.Type == lI1I1IlII1("\111\177\32\25\101\248",64)) and (llIIIIlI11ll.Value == true)) and (not llIIIIlI11ll.Default)) and (string.sub(lIIlll1l1I1,1,3) ~= lI1I1IlII1("\8\35\243",182)) then 
-llIllI1Il11I=llIllI1Il11I + 1 end end;
+local llll1lI1l=0;
+for lIIlI1lI,l1I11I1ll in pairs(lllIIIll11I1l.Options) do 
+if (((l1I11I1ll.Type == l1II11I1lllII("\70\99\2\245\49\43",238)) and (l1I11I1ll.Value == true)) and (not l1I11I1ll.Default)) and (string.sub(lIIlI1lI,1,3) ~= l1II11I1lllII("\93\169\99",23)) then 
+llll1lI1l=llll1lI1l + 1 end end;
 
 
-self._onCount.Text=((llIllI1Il11I > 0) and (llIllI1Il11I .. lI1I1IlII1("\1\234\39",116))) or lI1I1IlII1("",146);
-local l11IIll1II=self._recent or {};
-self._recentEmpty.Visible=(# l11IIll1II) == 0;
-for llIlll111lIll,l1llI1lll in ipairs(self._recentRows) do 
-local llIl111IIIl1=l11IIll1II[llIlll111lIll];
-l1llI1lll.row.Visible=llIl111IIIl1 ~= nil;
-if llIl111IIIl1 then 
-local ll111Ill1lI1l=lI1llII1I1.Options[llIl111IIIl1.flag];
-local llI1Il1lll1I=ll111Ill1lI1l and (ll111Ill1lI1l.Value == true);
-l1llI1lll.name.Text=llIl111IIIl1.name;
-l1llI1lll.state.Text=(llI1Il1lll1I and lI1I1IlII1("\180\49",105)) or lI1I1IlII1("\58\39\198",122);
-l1llI1lll.state.TextColor3=(llI1Il1lll1I and lI1llII1I1.Theme.Accent) or lI1llII1I1.Theme.Muted end end end;
+self._onCount.Text=((llll1lI1l > 0) and (llll1lI1l .. l1II11I1lllII("\144\16\30",33))) or l1II11I1lllII("",60);
+local llI1I11llI=self._recent or {};
+self._recentEmpty.Visible=(# llI1I11llI) == 0;
+for l1lll1Il,l1lIllI1l1l in ipairs(self._recentRows) do 
+local l1l1l1II1=llI1I11llI[l1lll1Il];
+l1lIllI1l1l.row.Visible=l1l1l1II1 ~= nil;
+if l1l1l1II1 then 
+local l1lII111llI=lllIIIll11I1l.Options[l1l1l1II1.flag];
+local ll11lIIlII1I1=l1lII111llI and (l1lII111llI.Value == true);
+l1lIllI1l1l.name.Text=l1l1l1II1.name;
+l1lIllI1l1l.state.Text=(ll11lIIlII1I1 and l1II11I1lllII("\228\135",202)) or l1II11I1lllII("\191\215\169",233);
+l1lIllI1l1l.state.TextColor3=(ll11lIIlII1I1 and lllIIIll11I1l.Theme.Accent) or lllIIIll11I1l.Theme.Muted end end end;
 
 
 
 
 
-function llIII1l1l:PhonePresetNames() 
-local lIIl1lI1IIlI={};
-for l1ll11l1II,ll11lI1IIl in ipairs(self.Settings.phonePresets or {}) do 
-table.insert(lIIl1lI1IIlI,ll11lI1IIl.name) end;
+function l11lll111l:PhonePresetNames() 
+local lIIlllIllI1I={};
+for lIlIl11I,lll1I1llI111 in ipairs(self.Settings.phonePresets or {}) do 
+table.insert(lIIlllIllI1I,lll1I1llI111.name) end;
 
-return lIIl1lI1IIlI end;
+return lIIlllIllI1I end;
 
 
-function llIII1l1l:SavePhonePreset(lIIlIII1I1I) 
-lIIlIII1I1I=string.gsub(tostring(lIIlIII1I1I or lI1I1IlII1("",104)),lI1I1IlII1("\85\223\230\54",235),lI1I1IlII1("",150));
-lIIlIII1I1I=string.gsub(lIIlIII1I1I,lI1I1IlII1("\208\146\43\71",250),lI1I1IlII1("",186));
-if lIIlIII1I1I == lI1I1IlII1("",15) then 
+function l11lll111l:SavePhonePreset(llIl1llIlI1) 
+llIl1llIlI1=string.gsub(tostring(llIl1llIlI1 or l1II11I1lllII("",33)),l1II11I1lllII("\199\39\233\121",54),l1II11I1lllII("",221));
+llIl1llIlI1=string.gsub(llIl1llIlI1,l1II11I1lllII("\252\49\113\182",118),l1II11I1lllII("",87));
+if llIl1llIlI1 == l1II11I1lllII("",147) then 
 return false end;
 
-local l11l1III1={};
-for lIIll11I,l1l11111IIl in pairs(lI1llII1I1.Options) do 
-if ((l1l11111IIl.Type == lI1I1IlII1("\215\43\176\77\223\143",158)) and (l1l11111IIl.Value == true)) and (string.sub(lIIll11I,1,3) ~= lI1I1IlII1("\189\56\43",81)) then 
-l11l1III1[lIIll11I]=true end end;
+local llI1lIllII1l={};
+for l1I1IIIl,l11I11l1l in pairs(lllIIIll11I1l.Options) do 
+if ((l11I11l1l.Type == l1II11I1lllII("\65\121\232\32\157\63",66)) and (l11I11l1l.Value == true)) and (string.sub(l1I1IIIl,1,3) ~= l1II11I1lllII("\163\127\40",8)) then 
+llI1lIllII1l[l1I1IIIl]=true end end;
 
 
-local ll1Ill1I11Il1=self.Settings.phonePresets or {};
-local lIlI1Il1I=false;
-for lIlIl1II,lIIlII1lll in ipairs(ll1Ill1I11Il1) do 
-if lIIlII1lll.name == lIIlIII1I1I then 
-lIIlII1lll.flags,lIlI1Il1I=l11l1III1,true end end;
+local l1lIIlI1I1l=self.Settings.phonePresets or {};
+local l111IIIlI=false;
+for l111IIll,l11IlII11 in ipairs(l1lIIlI1I1l) do 
+if l11IlII11.name == llIl1llIlI1 then 
+l11IlII11.flags,l111IIIlI=llI1lIllII1l,true end end;
 
 
-if (not lIlI1Il1I) and ((# ll1Ill1I11Il1) < 8) then 
-table.insert(ll1Ill1I11Il1,{name=lIIlIII1I1I,flags=l11l1III1}) end;
+if (not l111IIIlI) and ((# l1lIIlI1I1l) < 8) then 
+table.insert(l1lIIlI1I1l,{name=llIl1llIlI1,flags=llI1lIllII1l}) end;
 
-self.Settings.phonePresets=ll1Ill1I11Il1;
+self.Settings.phonePresets=l1lIIlI1I1l;
 self:_queueSave();
 self:_refreshPresets();
-lI1llII1I1:Notify({Title=lI1I1IlII1("\241\187\95\234\21\141\252\216\154\177\129\22",205),Content=lIIlIII1I1I});
+lllIIIll11I1l:Notify({Title=l1II11I1lllII("\195\154\207\47\59\67\4\152\253\99\164\19",139),Content=llIl1llIlI1});
 return true end;
 
 
-function llIII1l1l:ApplyPhonePreset(l11II1IIll1) 
-for lI1Il1II11ll,lIll111lIlI in ipairs(self.Settings.phonePresets or {}) do 
-if lIll111lIlI.name == l11II1IIll1 then 
-for l11I1Il1I,lII1I111Ill1I in pairs(lI1llII1I1.Options) do 
-if (lII1I111Ill1I.Type == lI1I1IlII1("\116\178\62\218\0\98",72)) and (string.sub(l11I1Il1I,1,3) ~= lI1I1IlII1("\30\243\170",139)) then 
-local llIIIllII=lIll111lIlI.flags[l11I1Il1I] == true;
-if lII1I111Ill1I.Value ~= llIIIllII then 
-pcall(lII1I111Ill1I.Set,lII1I111Ill1I,llIIIllII) end end end;
+function l11lll111l:ApplyPhonePreset(lIIl11Il11IIl) 
+for llIIII1l,llIlI1IlI in ipairs(self.Settings.phonePresets or {}) do 
+if llIlI1IlI.name == lIIl11Il11IIl then 
+for l11I11II,l11l1l11I1l1 in pairs(lllIIIll11I1l.Options) do 
+if (l11l1l11I1l1.Type == l1II11I1lllII("\72\250\38\144\12\221",67)) and (string.sub(l11I11II,1,3) ~= l1II11I1lllII("\109\153\115",39)) then 
+local l11ll1lIlIl1l=llIlI1IlI.flags[l11I11II] == true;
+if l11l1l11I1l1.Value ~= l11ll1lIlIl1l then 
+pcall(l11l1l11I1l1.Set,l11l1l11I1l1,l11ll1lIlIl1l) end end end;
 
 
 
 self:_refreshFavs();
-lI1llII1I1:Notify({Title=l11II1IIll1,Content=lI1I1IlII1("\68\61\82\163\38\210\111\7\113\213\197\247\125\129",28)});
+lllIIIll11I1l:Notify({Title=lIIl11Il11IIl,Content=l1II11I1lllII("\181\148\122\164\4\158\34\155\251\153\238\165\159\144",178)});
 return true end end;
 
 
 return false end;
 
 
-function llIII1l1l:DeletePhonePreset(lIIll11lIl1Il) 
-local lI1l1I11=self.Settings.phonePresets or {};
-for lI1I11IIlIl,llIII1IlllIIl in ipairs(lI1l1I11) do 
-if llIII1IlllIIl.name == lIIll11lIl1Il then 
-table.remove(lI1l1I11,lI1I11IIlIl);
+function l11lll111l:DeletePhonePreset(l1lIllI1llI) 
+local llII111l1=self.Settings.phonePresets or {};
+for lIlIIIlIll1l1,lIIlI1ll1ll1I in ipairs(llII111l1) do 
+if lIIlI1ll1ll1I.name == l1lIllI1llI then 
+table.remove(llII111l1,lIlIIIlIll1l1);
 break end end;
 
 
@@ -3710,84 +3710,84 @@ self:_queueSave();
 self:_refreshPresets() end;
 
 
-function llIII1l1l:_refreshPresets() 
-local l1IllI1lIll1=self._presetHolder;
-if not l1IllI1lIll1 then 
+function l11lll111l:_refreshPresets() 
+local lIIl1ll1Il=self._presetHolder;
+if not lIIl1ll1Il then 
 return  end;
 
-for l11l1Ill1,ll1IIl1Il1 in ipairs(l1IllI1lIll1:GetChildren()) do 
-if ll1IIl1Il1:IsA(lI1I1IlII1("\220\199\156\22\7\40\177\50\177",146)) then 
-ll1IIl1Il1:Destroy() end end;
+for ll1I1lI11lI,lI1I1lll in ipairs(lIIl1ll1Il:GetChildren()) do 
+if lI1I1lll:IsA(l1II11I1lllII("\135\122\105\246\31\177\33\63\228",81)) then 
+lI1I1lll:Destroy() end end;
 
 
-local llIlIl1II1=self:PhonePresetNames();
-if (# llIlIl1II1) == 0 then 
-llllIlI1({Parent=l1IllI1lIll1,Text=lI1I1IlII1("\54\96\241\198\184\103\138\255\69\186\166\220\48\176\12\218\134\250\15\122\70\174\44\158\111\126\12\99\145\22\146",83),Font=Enum.Font.Gotham,TextSize=11,Color=lI1I1IlII1("\30\15\158\93\200\49\204",134),Size=UDim2.new(1,0,0,20),ZIndex=27}) end;
+local l1l11l1IIl1lI=self:PhonePresetNames();
+if (# l1l11l1IIl1lI) == 0 then 
+lI1I11l1II1Il({Parent=lIIl1ll1Il,Text=l1II11I1lllII("\214\31\194\184\251\201\135\80\8\95\47\194\210\184\57\208\70\165\28\36\69\96\33\209\194\187\165\93\83\222\71",167),Font=Enum.Font.Gotham,TextSize=11,Color=l1II11I1lllII("\54\166\222\0\237\129\243",117),Size=UDim2.new(1,0,0,20),ZIndex=27}) end;
 
-for l11l1Il111,llII1l11 in ipairs(llIlIl1II1) do 
-local l1l11IlII1=l11l1lIIll1I(lI1I1IlII1("\71\145\31\206\97\111\25\181\226\212",14),{Text=llII1l11,Font=Enum.Font.GothamBold,TextSize=11,AutoButtonColor=false,AutomaticSize=Enum.AutomaticSize.X,Size=UDim2.new(0,0,0,28),LayoutOrder=l11l1Il111,ZIndex=27,Parent=l1IllI1lIll1});
-ll1I1I11II(l1l11IlII1,lI1I1IlII1("\74\240\215\152\52\13\35\223\53\187\116\185\229\158\96\178",145),lI1I1IlII1("\152\79\39\59\199\86\169",43));
-ll1I1I11II(l1l11IlII1,lI1I1IlII1("\31\223\173\169\101\218\32\186\186\140",171),lI1I1IlII1("\100\195\63\167",199));
-lI1I1I11(l1l11IlII1,14);
-l1II111l1l1I1(l1l11IlII1,12,12);
-l1l11IlII1.MouseButton1Click:Connect(function() 
-self:ApplyPhonePreset(llII1l11) end) end;
+for l11llllIlII,llIllI1II1lI in ipairs(l1l11l1IIl1lI) do 
+local lIlll1I1III1=llIII1llIl1Il(l1II11I1lllII("\106\141\154\207\250\18\28\149\58\141",13),{Text=llIllI1II1lI,Font=Enum.Font.GothamBold,TextSize=11,AutoButtonColor=false,AutomaticSize=Enum.AutomaticSize.X,Size=UDim2.new(0,0,0,28),LayoutOrder=l11llllIlII,ZIndex=27,Parent=lIIl1ll1Il});
+lI1IlI1I1III(lIlll1I1III1,l1II11I1lllII("\201\136\225\167\157\134\226\255\27\18\172\72\253\21\224\121",234),l1II11I1lllII("\51\148\237\146\199\3\63",121));
+lI1IlI1I1III(lIlll1I1III1,l1II11I1lllII("\178\245\46\60\98\65\253\253\121\248",156),l1II11I1lllII("\34\106\116\135",143));
+ll1llIIIl1(lIlll1I1III1,14);
+lllI1lII11II(lIlll1I1III1,12,12);
+lIlll1I1III1.MouseButton1Click:Connect(function() 
+self:ApplyPhonePreset(llIllI1II1lI) end) end;
 
 
 if self.OnPresetsChanged then 
-lI1II1111I(self.OnPresetsChanged,llIlIl1II1) end end;
+lII1l1llll1l(self.OnPresetsChanged,l1l11l1IIl1lI) end end;
 
 
 
-function llIII1l1l:_goPage(lll1IIl1ll1) 
-if ((lll1IIl1ll1 < 1) or (lll1IIl1ll1 > 3)) or (lll1IIl1ll1 == self._pageIdx) then 
+function l11lll111l:_goPage(ll111lIIII) 
+if ((ll111lIIII < 1) or (ll111lIIII > 3)) or (ll111lIIII == self._pageIdx) then 
 return  end;
 
-self._pageIdx=lll1IIl1ll1;
-local ll1l1I11IIII1=(self.Settings.phoneLowFx and l111l111ll) or lI1IllIl11l11;
-for lI1lI1lIIlIIl,l11llI1lI in ipairs(self._pages) do 
-lIIII1II(l11llI1lI,ll1l1I11IIII1,{Position=UDim2.new(lI1lI1lIIlIIl - lll1IIl1ll1,0,0,0)}) end;
+self._pageIdx=ll111lIIII;
+local l1llII1Il=(self.Settings.phoneLowFx and llI11111l1) or l1lII11llI;
+for lllI1l1l1I1,l1llIl111I in ipairs(self._pages) do 
+l1I1II1I1I1(l1llIl111I,l1llII1Il,{Position=UDim2.new(lllI1l1l1I1 - ll111lIIII,0,0,0)}) end;
 
-for llllIl11I1I1,llIl1lIlI in ipairs(self._dots) do 
-lIIII1II(llIl1lIlI,lIlI1l11l1,{BackgroundTransparency=((llllIl11I1I1 == lll1IIl1ll1) and 0) or 0.6}) end end;
+for l11lI11I1l,lll1l1lIlll in ipairs(self._dots) do 
+l1I1II1I1I1(lll1l1lIlll,ll11IIII11I1l,{BackgroundTransparency=((l11lI11I1l == ll111lIIII) and 0) or 0.6}) end end;
 
 
 
-function llIII1l1l:_phoneTheme() 
+function l11lll111l:_phoneTheme() 
 self:SetPhoneWall(self.Settings.phoneWall) end;
 
 
-function llIII1l1l:SetPhoneWall(lII11ll1) 
+function l11lll111l:SetPhoneWall(lIlI1lI1l1II1) 
 if (not self._phone) or (not self._wallGrad) then 
 return  end;
 
-local llll11I11l11=1;
-for lIl1I1l11I,lllI1I1lI11 in ipairs(lI111Ill.walls) do 
-if lllI1I1lI11[1] == lII11ll1 then 
-llll11I11l11=lIl1I1l11I end end;
+local l1l1I111ll11=1;
+for l111l11I1llI,lIIIIl1lIl in ipairs(l1Il1l1l1l111.walls) do 
+if lIIIIl1lIl[1] == lIlI1lI1l1II1 then 
+l1l1I111ll11=l111l11I1llI end end;
 
 
-local llII11lll111=lI111Ill.walls[llll11I11l11];
-self.Settings.phoneWall=llII11lll111[1];
-self._wallGrad.Color=ColorSequence.new(llII11lll111[2],llII11lll111[3]);
-self._spheres.Visible=llll11I11l11 == 1;
-local lIIIl1l11=((llII11lll111[1] == lI1I1IlII1("\77\0\236\156\48\221\221\185\48",109)) and (self._live ~= nil)) or ((llII11lll111[1] == lI1I1IlII1("\224\72\171\3\96\100\238\57\19\147\110\231",79)) and (self._neon ~= nil));
+local lII1llII1Ill=l1Il1l1l1l111.walls[l1l1I111ll11];
+self.Settings.phoneWall=lII1llII1Ill[1];
+self._wallGrad.Color=ColorSequence.new(lII1llII1Ill[2],lII1llII1Ill[3]);
+self._spheres.Visible=l1l1I111ll11 == 1;
+local l11lI1111I=((lII1llII1Ill[1] == l1II11I1lllII("\62\5\115\87\221\170\6\221\2",142)) and (self._live ~= nil)) or ((lII1llII1Ill[1] == l1II11I1lllII("\226\64\126\201\16\139\109\55\80\61\99\200",243)) and (self._neon ~= nil));
 if self._live then 
-self._live.Visible=llII11lll111[1] == lI1I1IlII1("\52\136\178\198\35\139\157\8\224",225) end;
+self._live.Visible=lII1llII1Ill[1] == l1II11I1lllII("\103\130\219\83\238\74\30\79\61",244) end;
 
 if self._neon then 
-self._neon.Visible=llII11lll111[1] == lI1I1IlII1("\70\244\219\157\115\60\37\216\56\170\94\162",145) end;
+self._neon.Visible=lII1llII1Ill[1] == l1II11I1lllII("\53\222\114\232\62\157\198\191\197\165\127\124",164) end;
 
-self._liveCur=((llII11lll111[1] == lI1I1IlII1("\53\251\104\80\105\158\136\180\51\216\32\217",0)) and self._neonStep) or self._liveStep;
-if lIIIl1l11 then 
+self._liveCur=((lII1llII1Ill[1] == l1II11I1lllII("\30\250\255\103\237\8\189\94\131\20\118\0",193)) and self._neonStep) or self._liveStep;
+if l11lI1111I then 
 if not self._liveConn then 
-local l11ll1lII=0;
-self._liveConn=llII1l1111IlI(lIlI1llllllIl.Heartbeat:Connect(function(lll1Il1ll1I) 
-l11ll1lII=l11ll1lII + lll1Il1ll1I;
-if l11ll1lII < (1 / 30) then 
+local llllI1I1Il1II=0;
+self._liveConn=l11l11I1Il1I(lIll1I1ll.Heartbeat:Connect(function(lI11llII1) 
+llllI1I1Il1II=llllI1I1Il1II + lI11llII1;
+if llllI1I1Il1II < (1 / 30) then 
 return  end;
 
-l11ll1lII=0;
+llllI1I1Il1II=0;
 if self.Settings.phoneLowFx or (not self.Main.Visible) then 
 return  end;
 
@@ -3801,80 +3801,80 @@ self._liveConn:Disconnect();
 self._liveConn=nil end;
 
 if self.OnWallpaper then 
-lI1II1111I(self.OnWallpaper,llII11lll111[1]) end end;
+lII1l1llll1l(self.OnWallpaper,lII1llII1Ill[1]) end end;
 
 
 
-function llIII1l1l:SetPhoneTileSize(ll1III11) 
+function l11lll111l:SetPhoneTileSize(lI1lIl11IllI1) 
 if (not self._phone) or (not self._gridLayout) then 
 return  end;
 
-self.Settings.phoneTileSize=ll1III11;
-local ll11llI11=((ll1III11 == lI1I1IlII1("\55\114\6\12\159",108)) and 0.85) or (((ll1III11 == lI1I1IlII1("\56\142\229\23\134",124)) and 1.15) or 1);
-local lll11I11=math.floor(self._cw * ll11llI11);
-self._gridLayout.CellSize=UDim2.new(0,lll11I11,0,lll11I11 + 20) end;
+self.Settings.phoneTileSize=lI1lIl11IllI1;
+local l11l1III1I1I=((lI1lIl11IllI1 == l1II11I1lllII("\166\46\173\72\116",229)) and 0.85) or (((lI1lIl11IllI1 == l1II11I1lllII("\21\55\235\237\102",192)) and 1.15) or 1);
+local lIl1lIlI11lI=math.floor(self._cw * l11l1III1I1I);
+self._gridLayout.CellSize=UDim2.new(0,lIl1lIlI11lI,0,lIl1lIlI11lI + 20) end;
 
 
-function llIII1l1l:SetPhoneTiles(l1llll1IIl1) 
+function l11lll111l:SetPhoneTiles(lIl1IIl11) 
 if not self._phone then 
 return  end;
 
-self.Settings.phoneTiles=l1llll1IIl1;
-local ll11IlI1IIIlI=l1llll1IIl1 == lI1I1IlII1("\204\206\164\26\38",130);
-local l1I11lIl=l1llll1IIl1 == lI1I1IlII1("\129\94\218\56\162\211",168);
-local l1I1l1llII11={self._settingsTab};
-for ll1I11l1IlI1,llIIl1lIlI1 in ipairs(self.Tabs) do 
-table.insert(l1I1l1llII11,llIIl1lIlI1) end;
+self.Settings.phoneTiles=lIl1IIl11;
+local l1lIl1IlIIl=lIl1IIl11 == l1II11I1lllII("\146\186\46\244\66",130);
+local lIlI1I1lIIl1I=lIl1IIl11 == l1II11I1lllII("\234\170\193\137\116\96",202);
+local l1l1I1l1lIII1={self._settingsTab};
+for lIlII1lI,lII1l1ll111l1 in ipairs(self.Tabs) do 
+table.insert(l1l1I1l1lIII1,lII1l1ll111l1) end;
 
-for lI1lIIll1,l1lIlll1IIIl1 in ipairs(l1I1l1llII11) do 
-if l1lIlll1IIIl1._face then 
-l1lIlll1IIIl1._face.BackgroundTransparency=(ll11IlI1IIIlI and 0.8) or 0;
-l1lIlll1IIIl1._rim.Transparency=(ll11IlI1IIIlI and 0.55) or 1;
-l1lIlll1IIIl1._grad.Enabled=not l1I11lIl;
-l1lIlll1IIIl1._accGrad.Enabled=l1I11lIl end end end;
-
-
+for ll1l1IlIl,ll11llIlll in ipairs(l1l1I1l1lIII1) do 
+if ll11llIlll._face then 
+ll11llIlll._face.BackgroundTransparency=(l1lIl1IlIIl and 0.8) or 0;
+ll11llIlll._rim.Transparency=(l1lIl1IlIIl and 0.55) or 1;
+ll11llIlll._grad.Enabled=not lIlI1I1lIIl1I;
+ll11llIlll._accGrad.Enabled=lIlI1I1lIIl1I end end end;
 
 
-function llIII1l1l:SetPhoneShape(l111lI11lI1I) 
+
+
+function l11lll111l:SetPhoneShape(llIl1IllIlII) 
 if not self._phone then 
 return  end;
 
-self.Settings.phoneShape=l111lI11lI1I;
-local lIll1l1111I1={self._settingsTab};
-for ll111lllI,lIl1I1l1 in ipairs(self.Tabs) do 
-table.insert(lIll1l1111I1,lIl1I1l1) end;
+self.Settings.phoneShape=llIl1IllIlII;
+local lI1lIlIl={self._settingsTab};
+for ll1II1lIlIlI1,l1lIllIll11II in ipairs(self.Tabs) do 
+table.insert(lI1lIlIl,l1lIllIll11II) end;
 
-for llIIIII1lII,lIlIl1I1l11 in ipairs(lIll1l1111I1) do 
-if lIlIl1I1l11._corner then 
-lIlIl1I1l11._corner.CornerRadius=UDim.new(((l111lI11lI1I == lI1I1IlII1("\48\253\117\121\239\223",110)) and 0.5) or 0.22,0) end end end;
-
-
+for ll1ll1lI1lI,llII1lII11 in ipairs(lI1lIlIl) do 
+if llII1lII11._corner then 
+llII1lII11._corner.CornerRadius=UDim.new(((llIl1IllIlII == l1II11I1lllII("\243\184\221\167\154\85",169)) and 0.5) or 0.22,0) end end end;
 
 
-function llIII1l1l:SetPhoneNames(l1llIl1ll) 
+
+
+function l11lll111l:SetPhoneNames(ll111lIIIIl) 
 if not self._phone then 
 return  end;
 
-self.Settings.phoneNames=l1llIl1ll == true;
-local ll1lI1lI1lI1={self._settingsTab};
-for l1lI1lIl1,llI11II11II in ipairs(self.Tabs) do 
-table.insert(ll1lI1lI1lI1,llI11II11II) end;
+self.Settings.phoneNames=ll111lIIIIl == true;
+local llI1I11l={self._settingsTab};
+for lIlI1ll1l,l1I11llI in ipairs(self.Tabs) do 
+table.insert(llI1I11l,l1I11llI) end;
 
-for llI11I1Illl,lIII1ll111 in ipairs(ll1lI1lI1lI1) do 
-if lIII1ll111._nameLabel then 
-lIII1ll111._nameLabel.Visible=l1llIl1ll == true end end end;
-
-
+for lI1lIl1I111Il,l1lI111lIl in ipairs(llI1I11l) do 
+if l1lI111lIl._nameLabel then 
+l1lI111lIl._nameLabel.Visible=ll111lIIIIl == true end end end;
 
 
-function llIII1l1l:SetPhoneStatus(l1lIl1IIl) 
+
+
+function l11lll111l:SetPhoneStatus(lI1IlI1111II) 
 if self._statLabel then 
-self._statLabel.Visible=l1lIl1IIl == true end end;
+self._statLabel.Visible=lI1IlI1111II == true end end;
 
 
 
-local lI1IIIlIl1I11={{lI1I1IlII1("\134\184\162\39",21),lI1I1IlII1("\172\147\217\114",210)},{lI1I1IlII1("\99\46\91\187",28),lI1I1IlII1("\118\196\197\245",84)},{lI1I1IlII1("\68\216\41\157",207),lI1I1IlII1("\35\213\92\171\62\72\33\203\54\139\23",40)},{lI1I1IlII1("\167\197\35",173),lI1I1IlII1("\11\198\164\195\51",155)},{lI1I1IlII1("\231\158\234\37\161\87",140),lI1I1IlII1("\171\48\25\86\225\222",81)},{lI1I1IlII1("\239\45\176\66\199",158),lI1I1IlII1("\168\146\170",37)},{lI1I1IlII1("\156\117\7\81\162",11),lI1I1IlII1("\148\120\232\248\102",238)},{lI1I1IlII1("\96\42\91\181\51\201\61\18",28),lI1I1IlII1("\227\108\148\160\208\174\9",111)},{lI1I1IlII1("\36\90\170",45),lI1I1IlII1("\46\215\82",48)},{lI1I1IlII1("\254\150\60\26\39\192",163),lI1I1IlII1("\94\198\50",169)},{lI1I1IlII1("\59\31\148\96\206\37\221",134),lI1I1IlII1("\101\86\130\11\228\118\139\71\46\71",245)},{lI1I1IlII1("\66\229\220\235\140",100),lI1I1IlII1("\247\12\124\138\121",248)},{lI1I1IlII1("\206\170\1",131),lI1I1IlII1("\158\12\246\89\121",15)},{lI1I1IlII1("\163\85\216\41",168),lI1I1IlII1("\198\43\164\189\216\106\84",208)},{lI1I1IlII1("\59\180\134\197\118\77",209),lI1I1IlII1("\162\93\191\209\158",202)},{lI1I1IlII1("\86\180\68\39\50\194\72",42),lI1I1IlII1("\189\40\208\57\9\105\192\216",47)},{lI1I1IlII1("\187\222\105\86\124\23",227),lI1I1IlII1("\107\233\205\166\15\11",129)},{lI1I1IlII1("\19\151\65\198",151),lI1I1IlII1("\136\30\225\19",105)},{lI1I1IlII1("\24\198\172\206\61",155),lI1I1IlII1("\24\158\189\61\135\186\158",241)},{lI1I1IlII1("\64\71\50\221\70",60),lI1I1IlII1("\70\205\41\71\46\206\108",58)},{lI1I1IlII1("\252\19\123\249\9\130",107),lI1I1IlII1("\50\69\179\93\181\43\15",45)},{lI1I1IlII1("\203\87\184\88\76",41),lI1I1IlII1("\88\122\125\238\6",213)},{lI1I1IlII1("\17\123\149\63\217\85\121",13),lI1I1IlII1("\103\46\65\181",28)},{lI1I1IlII1("\92\64\39",60),lI1I1IlII1("\147\236\28\171\85\202\244\198\88\112",141)},{lI1I1IlII1("\5\126\204\225\199",67),lI1I1IlII1("\199\68\176\198\170\72",186)},{lI1I1IlII1("\64\171\46",80),lI1I1IlII1("\177\198\51\215\36\188\142",173)},{lI1I1IlII1("\241\216\27\143",117),lI1I1IlII1("\65\177\40\19\36\244\207",64)},{lI1I1IlII1("\75\111\75\198\28",197),lI1I1IlII1("\90\154\224\159\98\240\238\96",219)},{lI1I1IlII1("\170\140\241\64",194),lI1I1IlII1("\112\172\62\207\95\14",30)},{lI1I1IlII1("\48\80\40\236",76),lI1I1IlII1("\169\92\186\57",63)},{lI1I1IlII1("\143\22\250\19",105),lI1I1IlII1("\229\92\116\75\250",196)},{lI1I1IlII1("\16\154\86\218\54\192",151),lI1I1IlII1("\198\39\162\40",174)},{lI1I1IlII1("\104\125\12\96",251),lI1I1IlII1("\172\134\178\55\160",37)},{lI1I1IlII1("\215\33\128\105\153",216),lI1I1IlII1("\248\152\117\233\216\146\37",127)},{lI1I1IlII1("\242\51\193\179\219\48\218",154),lI1I1IlII1("\80\251\218\230\135\103",100)}};
+local l1II11lll1I={{l1II11I1lllII("\54\244\75\195",132),l1II11I1lllII("\191\65\112\6",247)},{l1II11I1lllII("\21\61\89\73",158),l1II11I1lllII("\52\121\54\231",91)},{l1II11I1lllII("\136\169\216\210",30),l1II11I1lllII("\250\254\60\60\177\92\235\125\203\83\87",0)},{l1II11I1lllII("\56\228\251",109),l1II11I1lllII("\235\55\156\8\219",68)},{l1II11I1lllII("\154\3\215\23\97\0",86),l1II11I1lllII("\147\94\93\204\31\74",97)},{l1II11I1lllII("\90\159\240\141\10",232),l1II11I1lllII("\79\192\15",99)},{l1II11I1lllII("\114\105\205\27\165",82),l1II11I1lllII("\225\42\104\23\107",88)},{l1II11I1lllII("\162\229\42\93\33\49\243\246",172),l1II11I1lllII("\49\180\113\154\80\145\90",3)},{l1II11I1lllII("\7\47\69",158),l1II11I1lllII("\131\95\66",56)},{l1II11I1lllII("\126\137\47\68\36\78",55),l1II11I1lllII("\182\209\143",203)},{l1II11I1lllII("\35\51\167\110\210\118\151",2),l1II11I1lllII("\12\61\67\75\138\255\99\182\22\140",158)},{l1II11I1lllII("\33\60\64\55\249",174),l1II11I1lllII("\103\32\74\51\99",25)},{l1II11I1lllII("\181\221\132",203),l1II11I1lllII("\188\36\195\115\233",147)},{l1II11I1lllII("\129\180\212\214",30),l1II11I1lllII("\198\14\94\197\47\233\154",116)},{l1II11I1lllII("\251\5\174\219\174\210",183),l1II11I1lllII("\215\189\192\166\147",169)},{l1II11I1lllII("\75\181\120\9\82\62\101",7),l1II11I1lllII("\117\163\243\129\231\166\153\131",216)},{l1II11I1lllII("\170\35\60\247\135\248",118),l1II11I1lllII("\216\161\203\137\118\112",202)},{l1II11I1lllII("\86\242\10\241",53),l1II11I1lllII("\113\157\227\231",254)},{l1II11I1lllII("\8\199\4\149\101",180),l1II11I1lllII("\21\9\246\57\149\15\240",50)},{l1II11I1lllII("\226\62\82\40\123",72),l1II11I1lllII("\205\4\11\95\93\149\155",141)},{l1II11I1lllII("\245\21\123\102\162\137",126),l1II11I1lllII("\104\245\155\216\15\22\78",122)},{l1II11I1lllII("\219\3\66\216\43",116),l1II11I1lllII("\8\214\116\234\123",164)},{l1II11I1lllII("\155\251\141\202\51\56\72",138),l1II11I1lllII("\118\103\201\18",82)},{l1II11I1lllII("\81\89\137",160),l1II11I1lllII("\209\221\156\94\75\52\28\150\207\82",187)},{l1II11I1lllII("\152\34\175\86\119",229),l1II11I1lllII("\180\99\55\80\47\124",24)},{l1II11I1lllII("\104\61\99",27),l1II11I1lllII("\166\121\30\107\42\125\188",8)},{l1II11I1lllII("\242\15\179\192",183),l1II11I1lllII("\28\201\200\184\131\129\112",184)},{l1II11I1lllII("\5\171\35\208\247",101),l1II11I1lllII("\10\121\7\94\174\161\223\207",10)},{l1II11I1lllII("\164\168\11\222",146),l1II11I1lllII("\170\42\51\247\159\229",118)},{l1II11I1lllII("\226\57\88\41",72),l1II11I1lllII("\85\125\27\6",222)},{l1II11I1lllII("\209\122\145\113",181),l1II11I1lllII("\113\111\210\18\179",82)},{l1II11I1lllII("\75\151\60\191\187\108",228),l1II11I1lllII("\211\21\130\231",120)},{l1II11I1lllII("\152\254\139\193",138),l1II11I1lllII("\132\233\188\153\141",235)},{l1II11I1lllII("\113\3\5\55\49",239),l1II11I1lllII("\163\163\30\195\105\239\16",146)},{l1II11I1lllII("\212\186\235\76\78\59\33",171),l1II11I1lllII("\227\18\118\106\162\140",126)}};
 
 
 
@@ -3882,231 +3882,231 @@ local lI1IIIlIl1I11={{lI1I1IlII1("\134\184\162\39",21),lI1I1IlII1("\172\147\217\
 
 
 
-local llIII1l11IlII={l11ll1lll(255,95,162),l11ll1lll(255,154,77),l11ll1lll(110,168,255),l11ll1lll(59,227,195),l11ll1lll(181,123,255),l11ll1lll(255,210,77),l11ll1lll(79,209,255),l11ll1lll(255,122,122)};
-local function l11l11I1IIIl(lI111IIllIIll) 
-local lI1l1lIIll11=string.lower(lI111IIllIIll);
-for l1I1IlIl1IIl,llllII1llIlIl in ipairs(lI1IIIlIl1I11) do 
-if string.find(lI1l1lIIll11,llllII1llIlIl[1],1,true) then 
-return lI1llII1I1.IconIds[llllII1llIlIl[2]] or lI1llII1I1.IconIds.layers end end;
+local llI1lllIl11={l11lll1l11II(255,95,162),l11lll1l11II(255,154,77),l11lll1l11II(110,168,255),l11lll1l11II(59,227,195),l11lll1l11II(181,123,255),l11lll1l11II(255,210,77),l11lll1l11II(79,209,255),l11lll1l11II(255,122,122)};
+local function llIllII1lII(l1IllIIll11l) 
+local lllII1IlII11l=string.lower(l1IllIIll11l);
+for l11Il1l111,lIl111Ill1II1 in ipairs(l1II11lll1I) do 
+if string.find(lllII1IlII11l,lIl111Ill1II1[1],1,true) then 
+return lllIIIll11I1l.IconIds[lIl111Ill1II1[2]] or lllIIIll11I1l.IconIds.layers end end;
 
 
-return lI1llII1I1.IconIds.layers end;
+return lllIIIll11I1l.IconIds.layers end;
 
 
 
-function llIII1l1l:_phoneGroupInit(llIIll1l) 
-if llIIll1l._groupInit then 
+function l11lll111l:_phoneGroupInit(l11111ll1IlI) 
+if l11111ll1IlI._groupInit then 
 return  end;
 
-llIIll1l._groupInit=true;
-local l1lIlIlII1l={};
-for llIIll1I1l,l1llI111IIlll in ipairs(llIIll1l._sections) do 
-if l1llI111IIlll.Name ~= lI1I1IlII1("",187) then 
-table.insert(l1lIlIlII1l,l1llI111IIlll) end end;
+l11111ll1IlI._groupInit=true;
+local llI1lI11I={};
+for llI11l11l,lllll1ll11l1I in ipairs(l11111ll1IlI._sections) do 
+if lllll1ll11l1I.Name ~= l1II11I1lllII("",248) then 
+table.insert(llI1lI11I,lllll1ll11l1I) end end;
 
 
-if (# l1lIlIlII1l) < 3 then 
+if (# llI1lI11I) < 3 then 
 return  end;
 
-llIIll1l._grouped=true;
-local lII1IlIlllII=l11l1lIIll1I(lI1I1IlII1("\18\125\22\253\102",92),{Name=lI1I1IlII1("\246\103\86\123\24\220\111\145\113\55",228),Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=- 1,Parent=llIIll1l._page});
-lII111111l1l(lII1IlIlllII,1);
-local llIII1111=setmetatable({Tab=llIIll1l,Name=lI1I1IlII1("",50),_frame=lII1IlIlllII,_count=0},ll11lI11lll);
-for l111I1ll11I,lIIlIIIll1Ill in ipairs(l1lIlIlII1l) do 
-local lllI1111lI1=llIII1111:_row(lIIlIIIll1Ill.Name);
+l11111ll1IlI._grouped=true;
+local l1111Il1=llIII1llIl1Il(l1II11I1lllII("\79\116\168\151\22",144),{Name=l1II11I1lllII("\130\1\179\65\152\208\137\24\91\144",213),Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=- 1,Parent=l11111ll1IlI._page});
+l1I1lIl111l(l1111Il1,1);
+local l11Il11lll11l=setmetatable({Tab=l11111ll1IlI,Name=l1II11I1lllII("",250),_frame=l1111Il1,_count=0},lllI1III);
+for lIl11lllIlIl,ll11lIIlI1 in ipairs(llI1lI11I) do 
+local lIIl11lII1=l11Il11lll11l:_row(ll11lIIlI1.Name);
 table.remove(self._index);
-local l1l1lIIl1II=l11l1lIIll1I(lI1I1IlII1("\200\127\133\224\197",111),{Position=UDim2.new(0,12,0.5,- 14),Size=UDim2.new(0,28,0,28),BackgroundColor3=llIII1l11IlII[((l111I1ll11I - 1) % (# llIII1l11IlII)) + 1],BorderSizePixel=0,Parent=lllI1111lI1._frame});
-lI1I1I11(l1l1lIIl1II,8);
-l11l1lIIll1I(lI1I1IlII1("\253\194\182\87\198\10\142\164\196\105",188),{BackgroundTransparency=1,Image=l11l11I1IIIl(lIIlIIIll1Ill.Name),ImageColor3=ll1Il1lII,ScaleType=Enum.ScaleType.Fit,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.new(0,16,0,16),Parent=l1l1lIIl1II});
-lllI1111lI1._title.Position,lllI1111lI1._title.Size=UDim2.new(0,50,0,0),UDim2.new(1,- 90,0,44);
-llllIlI1({Parent=lllI1111lI1._frame,Text=lI1I1IlII1("\230\255\189",12),Font=Enum.Font.GothamBold,TextSize=20,Color=lI1I1IlII1("\246\43\179\155\237",192),Align=Enum.TextXAlignment.Center,Position=UDim2.new(1,- 34,0,0),Size=UDim2.new(0,24,1,0)});
-local llI1IIIIII=l11l1lIIll1I(lI1I1IlII1("\172\4\60\87\193\58\8\142\100\193",97),{Text=lI1I1IlII1("",16),BackgroundTransparency=1,Size=UDim2.new(1,0,1,0),Parent=lllI1111lI1._frame});
-llI1IIIIII.MouseButton1Click:Connect(function() 
-self:_phoneOpenGroup(llIIll1l,lIIlIIIll1Ill) end);
+local l11l1I11=llIII1llIl1Il(l1II11I1lllII("\202\119\144\42\181",211),{Position=UDim2.new(0,12,0.5,- 14),Size=UDim2.new(0,28,0,28),BackgroundColor3=llI1lllIl11[((lIl11lllIlIl - 1) % (# llI1lllIl11)) + 1],BorderSizePixel=0,Parent=lIIl11lII1._frame});
+ll1llIIIl1(l11l1I11,8);
+llIII1llIl1Il(l1II11I1lllII("\79\171\230\146\235\132\159\146\236\234",216),{BackgroundTransparency=1,Image=llIllII1lII(ll11lIIlI1.Name),ImageColor3=l1I1I11l1lllI,ScaleType=Enum.ScaleType.Fit,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.new(0,16,0,16),Parent=l11l1I11});
+lIIl11lII1._title.Position,lIIl11lII1._title.Size=UDim2.new(0,50,0,0),UDim2.new(1,- 90,0,44);
+lI1I11l1II1Il({Parent=lIIl11lII1._frame,Text=l1II11I1lllII("\212\118\45",232),Font=Enum.Font.GothamBold,TextSize=20,Color=l1II11I1lllII("\70\190\57\179\74",212),Align=Enum.TextXAlignment.Center,Position=UDim2.new(1,- 34,0,0),Size=UDim2.new(0,24,1,0)});
+local l11Il1IllIIII=llIII1llIl1Il(l1II11I1lllII("\7\77\18\232\220\130\144\95\179\59",75),{Text=l1II11I1lllII("",141),BackgroundTransparency=1,Size=UDim2.new(1,0,1,0),Parent=lIIl11lII1._frame});
+l11Il1IllIIII.MouseButton1Click:Connect(function() 
+self:_phoneOpenGroup(l11111ll1IlI,ll11lIIlI1) end);
 
-lIIlIIIll1Ill._frame.Visible=false;
-local l1I1Il1IlI=lIIlIIIll1Ill._frame:FindFirstChildOfClass(lI1I1IlII1("\236\68\124\23\143\238\222\95\167",33));
-if l1I1Il1IlI then 
-l1I1Il1IlI.Visible=false;
-l1I1Il1IlI.Size=UDim2.new(1,0,0,0) end end;
-
-
-llIIll1l._indexFrame=lII1IlIlllII end;
+ll11lIIlI1._frame.Visible=false;
+local llIIIIIllIl=ll11lIIlI1._frame:FindFirstChildOfClass(l1II11I1lllII("\34\106\116\135\184\12\203\10\148",143));
+if llIIIIIllIl then 
+llIIIIIllIl.Visible=false;
+llIIIIIllIl.Size=UDim2.new(1,0,0,0) end end;
 
 
-function llIII1l1l:_phoneRefreshTitle(lIll111llII) 
-if lIll111llII._group then 
-self._phoneTitle.Text,self._phoneHint.Text=lIll111llII._group.Name,lIll111llII.Name else 
+l11111ll1IlI._indexFrame=l1111Il1 end;
 
-self._phoneTitle.Text,self._phoneHint.Text=lIll111llII.Name,lIll111llII.Hint or lI1I1IlII1("",59) end;
+
+function l11lll111l:_phoneRefreshTitle(l1lIIIlIl1l) 
+if l1lIIIlIl1l._group then 
+self._phoneTitle.Text,self._phoneHint.Text=l1lIIIlIl1l._group.Name,l1lIIIlIl1l.Name else 
+
+self._phoneTitle.Text,self._phoneHint.Text=l1lIIIlIl1l.Name,l1lIIIlIl1l.Hint or l1II11I1lllII("",16) end;
 
 if not self.Settings.phoneLowFx then 
 self._phoneTitle.TextTransparency,self._phoneHint.TextTransparency=1,1;
-lIIII1II(self._phoneTitle,lI1IllIl11l11,{TextTransparency=0});
-lIIII1II(self._phoneHint,lI1IllIl11l11,{TextTransparency=0}) end end;
+l1I1II1I1I1(self._phoneTitle,l1lII11llI,{TextTransparency=0});
+l1I1II1I1I1(self._phoneHint,l1lII11llI,{TextTransparency=0}) end end;
 
 
 
-function llIII1l1l:_phoneOpenGroup(lIIlIlIIlI1,l1l1lIIIl) 
-if not lIIlIlIIlI1._grouped then 
+function l11lll111l:_phoneOpenGroup(ll1l11l1lI,l11l1111IlIlI) 
+if not ll1l11l1lI._grouped then 
 return  end;
 
-lIIlIlIIlI1._group=l1l1lIIIl;
-lIIlIlIIlI1._indexFrame.Visible=false;
-for lll11I1111I1l,l1Il111ll in ipairs(lIIlIlIIlI1._sections) do 
-if l1Il111ll.Name ~= lI1I1IlII1("",129) then 
-l1Il111ll._frame.Visible=l1Il111ll == l1l1lIIIl end end;
+ll1l11l1lI._group=l11l1111IlIlI;
+ll1l11l1lI._indexFrame.Visible=false;
+for ll1l1lI1l11I,l111IIIIIIll1 in ipairs(ll1l11l1lI._sections) do 
+if l111IIIIIIll1.Name ~= l1II11I1lllII("",217) then 
+l111IIIIIIll1._frame.Visible=l111IIIIIIll1 == l11l1111IlIlI end end;
 
 
-lIIlIlIIlI1._page.CanvasPosition=Vector2.new(0,0);
-self:_phoneRefreshTitle(lIIlIlIIlI1);
+ll1l11l1lI._page.CanvasPosition=Vector2.new(0,0);
+self:_phoneRefreshTitle(ll1l11l1lI);
 if not self.Settings.phoneLowFx then 
-lIIlIlIIlI1._page.Position=UDim2.new(0,28,0,40);
-lIIII1II(lIIlIlIIlI1._page,lI1IllIl11l11,{Position=UDim2.new(0,0,0,40)}) end end;
+ll1l11l1lI._page.Position=UDim2.new(0,28,0,40);
+l1I1II1I1I1(ll1l11l1lI._page,l1lII11llI,{Position=UDim2.new(0,0,0,40)}) end end;
 
 
 
-function llIII1l1l:_phoneGroupReset(lIl11l1I1I,l1I1I1lIl) 
-if (not lIl11l1I1I._grouped) or (not lIl11l1I1I._group) then 
+function l11lll111l:_phoneGroupReset(llI11lIlI1,ll1lI1llIIl1) 
+if (not llI11lIlI1._grouped) or (not llI11lIlI1._group) then 
 return false end;
 
-lIl11l1I1I._group=nil;
-lIl11l1I1I._indexFrame.Visible=true;
-for ll1I1111lI,lIlIllll in ipairs(lIl11l1I1I._sections) do 
-if lIlIllll.Name ~= lI1I1IlII1("",177) then 
-lIlIllll._frame.Visible=false end end;
+llI11lIlI1._group=nil;
+llI11lIlI1._indexFrame.Visible=true;
+for lIllIIIIll11,l1111111Illll in ipairs(llI11lIlI1._sections) do 
+if l1111111Illll.Name ~= l1II11I1lllII("",102) then 
+l1111111Illll._frame.Visible=false end end;
 
 
-lIl11l1I1I._page.CanvasPosition=Vector2.new(0,0);
-self:_phoneRefreshTitle(lIl11l1I1I);
-if l1I1I1lIl and (not self.Settings.phoneLowFx) then 
-lIl11l1I1I._page.Position=UDim2.new(0,- 28,0,40);
-lIIII1II(lIl11l1I1I._page,lI1IllIl11l11,{Position=UDim2.new(0,0,0,40)}) end;
+llI11lIlI1._page.CanvasPosition=Vector2.new(0,0);
+self:_phoneRefreshTitle(llI11lIlI1);
+if ll1lI1llIIl1 and (not self.Settings.phoneLowFx) then 
+llI11lIlI1._page.Position=UDim2.new(0,- 28,0,40);
+l1I1II1I1I1(llI11lIlI1._page,l1lII11llI,{Position=UDim2.new(0,0,0,40)}) end;
 
 return true end;
 
 
-function llIII1l1l:_phoneShow(llll1IIl1,lIll11llIIIl,lIll1lIl) 
-local l1llIII11lIlI=self._app;
-self._appSource=llll1IIl1;
-self._splashGrad.Color=ColorSequence.new(lIll11llIIIl[1],lIll11llIIIl[2]);
-local llIII1II1I=self._splashIcon;
+function l11lll111l:_phoneShow(llIl1I1l,ll1I1Il1,llll1IllI) 
+local lI11lIl1Il=self._app;
+self._appSource=llIl1I1l;
+self._splashGrad.Color=ColorSequence.new(ll1I1Il1[1],ll1I1Il1[2]);
+local lI1l1I1IIlIl=self._splashIcon;
 if self._splashNote then 
 self._splashNote:Destroy();
 self._splashNote=nil end;
 
-if lIll1lIl == lI1I1IlII1("\15\48\68\254\143\31\145\114\252\34",98) then 
-if llIII1II1I:IsA(lI1I1IlII1("\82\242\22\241\172\253\51\163\61\173",137)) then 
-llIII1II1I.Image=lI1I1IlII1("",201) else 
+if llll1IllI == l1II11I1lllII("\31\201\124\241\36\179\218\190\207\179",164) then 
+if lI1l1I1IIlIl:IsA(l1II11I1lllII("\111\139\6\114\11\100\191\178\204\202",248)) then 
+lI1l1I1IIlIl.Image=l1II11I1lllII("",230) else 
 
-llIII1II1I.Text=lI1I1IlII1("",137) end;
+lI1l1I1IIlIl.Text=l1II11I1lllII("",122) end;
 
-self._splashNote=lllII1II1I1ll(llIII1II1I.Parent,UDim2.new(0.5,0,0.5,0),llIII1II1I.ZIndex) elseif llIII1II1I:IsA(lI1I1IlII1("\194\23\116\250\3\185\109\247\237\147",107)) then 
+self._splashNote=l1IIlI1IlIlI(lI1l1I1IIlIl.Parent,UDim2.new(0.5,0,0.5,0),lI1l1I1IIlIl.ZIndex) elseif lI1l1I1IIlIl:IsA(l1II11I1lllII("\218\133\203\59\59\123\69\137\249\121",139)) then 
 
-llIII1II1I.Image=((type(lIll1lIl) == lI1I1IlII1("\104\138\21\55\71\26",96)) and lIll1lIl) or lI1I1IlII1("",77) else 
+lI1l1I1IIlIl.Image=((type(llll1IllI) == l1II11I1lllII("\182\7\174\93\134\254",213)) and llll1IllI) or l1II11I1lllII("",129) else 
 
-llIII1II1I.Text=tostring(lIll1lIl or lI1I1IlII1("\44\205\6",47)) end;
+lI1l1I1IIlIl.Text=tostring(llll1IllI or l1II11I1lllII("\4\16\244",156)) end;
 
-l1llIII11lIlI.Visible=true;
-if (self.Settings.phoneLowFx or (not llll1IIl1)) or (not llll1IIl1.Parent) then 
-l1llIII11lIlI.Position,l1llIII11lIlI.Size=lI111Ill.pos,lI111Ill.size;
+lI11lIl1Il.Visible=true;
+if (self.Settings.phoneLowFx or (not llIl1I1l)) or (not llIl1I1l.Parent) then 
+lI11lIl1Il.Position,lI11lIl1Il.Size=l1Il1l1l1l111.pos,l1Il1l1l1l111.size;
 self._appCorner.CornerRadius=UDim.new(0,32);
 self._appSplash.Visible=false;
 self._body.GroupTransparency=0;
 self._home.GroupTransparency=1;
 return  end;
 
-local lIll111IlIlI1=math.max(self._scale.Scale,0.01);
-local l11ll1ll=(llll1IIl1.AbsolutePosition - self.Main.AbsolutePosition) / lIll111IlIlI1;
-local lIlIIll1Il1=llll1IIl1.AbsoluteSize / lIll111IlIlI1;
-l1llIII11lIlI.Position,l1llIII11lIlI.Size=UDim2.new(0,l11ll1ll.X,0,l11ll1ll.Y),UDim2.new(0,lIlIIll1Il1.X,0,lIlIIll1Il1.Y);
+local l1I1I1I1I1l1=math.max(self._scale.Scale,0.01);
+local ll1lI1lI=(llIl1I1l.AbsolutePosition - self.Main.AbsolutePosition) / l1I1I1I1I1l1;
+local llllll11lI1=llIl1I1l.AbsoluteSize / l1I1I1I1I1l1;
+lI11lIl1Il.Position,lI11lIl1Il.Size=UDim2.new(0,ll1lI1lI.X,0,ll1lI1lI.Y),UDim2.new(0,llllll11lI1.X,0,llllll11lI1.Y);
 self._appCorner.CornerRadius=UDim.new(0,14);
 self._body.GroupTransparency=1;
 self._appSplash.Visible=true;
 self._appSplash.BackgroundTransparency=0;
-lIIII1II(l1llIII11lIlI,l1lIIlIl1Il1l,{Position=lI111Ill.pos,Size=lI111Ill.size});
-lIIII1II(self._appCorner,l1lIIlIl1Il1l,{CornerRadius=UDim.new(0,32)});
-lIIII1II(self._home,l1lIIlIl1Il1l,{GroupTransparency=1});
-lIIII1II(self._homeScale,l1lIIlIl1Il1l,{Scale=0.9});
+l1I1II1I1I1(lI11lIl1Il,lllIIllIl,{Position=l1Il1l1l1l111.pos,Size=l1Il1l1l1l111.size});
+l1I1II1I1I1(self._appCorner,lllIIllIl,{CornerRadius=UDim.new(0,32)});
+l1I1II1I1I1(self._home,lllIIllIl,{GroupTransparency=1});
+l1I1II1I1I1(self._homeScale,lllIIllIl,{Scale=0.9});
 task.delay(0.12,function() 
-lIIII1II(self._appSplash,TweenInfo.new(0.28),{BackgroundTransparency=1});
-if llIII1II1I:IsA(lI1I1IlII1("\146\138\165\53\182\11\206\60\84\21",37)) then 
-lIIII1II(llIII1II1I,TweenInfo.new(0.22),{ImageTransparency=1}) else 
+l1I1II1I1I1(self._appSplash,TweenInfo.new(0.28),{BackgroundTransparency=1});
+if lI1l1I1IIlIl:IsA(l1II11I1lllII("\112\91\152\141\6\159\4\140\99\170",160)) then 
+l1I1II1I1I1(lI1l1I1IIlIl,TweenInfo.new(0.22),{ImageTransparency=1}) else 
 
-lIIII1II(llIII1II1I,TweenInfo.new(0.22),{TextTransparency=1}) end;
+l1I1II1I1I1(lI1l1I1IIlIl,TweenInfo.new(0.22),{TextTransparency=1}) end;
 
 task.delay(0.1,function() 
-lIIII1II(self._body,lI1IllIl11l11,{GroupTransparency=0}) end) end);
+l1I1II1I1I1(self._body,l1lII11llI,{GroupTransparency=0}) end) end);
 
 
 task.delay(0.55,function() 
-if llIII1II1I:IsA(lI1I1IlII1("\157\226\150\119\230\42\110\68\36\137",220)) then 
-llIII1II1I.ImageTransparency=0 else 
+if lI1l1I1IIlIl:IsA(l1II11I1lllII("\23\229\227\124\125\139\169\35\208\111",109)) then 
+lI1l1I1IIlIl.ImageTransparency=0 else 
 
-llIII1II1I.TextTransparency=0 end;
+lI1l1I1IIlIl.TextTransparency=0 end;
 
 self._appSplash.Visible=false end) end;
 
 
 
-function llIII1l1l:_phoneOpen(l1I11lII) 
-if ((not l1I11lII) or (not l1I11lII._page)) or self._closing then 
+function l11lll111l:_phoneOpen(llI11II11llI) 
+if ((not llI11II11llI) or (not llI11II11llI._page)) or self._closing then 
 return  end;
 
-local l1llIIlllI1I=self._app;
-if (l1llIIlllI1I.Visible and (self._appTab == l1I11lII)) and (not self._searchMode) then 
+local llII1I11Ill=self._app;
+if (llII1I11Ill.Visible and (self._appTab == llI11II11llI)) and (not self._searchMode) then 
 return  end;
 
 self:_searchExit();
-self:_phoneGroupInit(l1I11lII);
-for lIlII1I11I111,lIlI1IlIIIlI in ipairs(self._allTabs or {}) do 
-lIlI1IlIIIlI._page.Visible=false end;
+self:_phoneGroupInit(llI11II11llI);
+for llll1IIl1lI,lII11l1ll11 in ipairs(self._allTabs or {}) do 
+lII11l1ll11._page.Visible=false end;
 
 self._results.Visible=false;
-l1I11lII._page.Visible=true;
-self._appTab,self.ActiveTab=l1I11lII,l1I11lII;
-self:_phoneRefreshTitle(l1I11lII);
-local ll1I1111IlI1=self.Settings.phoneUsage;
-if type(ll1I1111IlI1) ~= lI1I1IlII1("\208\190\197\76\214",172) then 
-ll1I1111IlI1={};
-self.Settings.phoneUsage=ll1I1111IlI1 end;
+llI11II11llI._page.Visible=true;
+self._appTab,self.ActiveTab=llI11II11llI,llI11II11llI;
+self:_phoneRefreshTitle(llI11II11llI);
+local l1ll111IlI1Il=self.Settings.phoneUsage;
+if type(l1ll111IlI1Il) ~= l1II11I1lllII("\205\67\152\94\54",22) then 
+l1ll111IlI1Il={};
+self.Settings.phoneUsage=l1ll111IlI1Il end;
 
-local l1I1lllll=tostring(game.PlaceId);
-ll1I1111IlI1[l1I1lllll]=ll1I1111IlI1[l1I1lllll] or {};
-ll1I1111IlI1[l1I1lllll][l1I11lII.Name]=(ll1I1111IlI1[l1I1lllll][l1I11lII.Name] or 0) + 1;
+local l1Il1ll1=tostring(game.PlaceId);
+l1ll111IlI1Il[l1Il1ll1]=l1ll111IlI1Il[l1Il1ll1] or {};
+l1ll111IlI1Il[l1Il1ll1][llI11II11llI.Name]=(l1ll111IlI1Il[l1Il1ll1][llI11II11llI.Name] or 0) + 1;
 self._recentApps=self._recentApps or {};
-for lI11lI11I111I,lIIlllIIl in ipairs(self._recentApps) do 
-if lIIlllIIl == l1I11lII.Name then 
-table.remove(self._recentApps,lI11lI11I111I);
+for lll11lIlII,ll1111l11Il1 in ipairs(self._recentApps) do 
+if ll1111l11Il1 == llI11II11llI.Name then 
+table.remove(self._recentApps,lll11lIlII);
 break end end;
 
 
-table.insert(self._recentApps,1,l1I11lII.Name);
+table.insert(self._recentApps,1,llI11II11llI.Name);
 while (# self._recentApps) > 6 do 
 table.remove(self._recentApps) end;
 
 self:_queueSave();
-if l1llIIlllI1I.Visible then 
+if llII1I11Ill.Visible then 
 return  end;
 
-self:_phoneShow(l1I11lII._face,l1I11lII._pal or lI111Ill.fallback,l1I11lII._glyphValue) end;
+self:_phoneShow(llI11II11llI._face,llI11II11llI._pal or l1Il1l1l1l111.fallback,llI11II11llI._glyphValue) end;
 
 
-function llIII1l1l:_phoneOpenSearch(llIllIl111) 
+function l11lll111l:_phoneOpenSearch(lIlII11I1) 
 if (self._app.Visible or self._closing) or self._editing then 
 return  end;
 
 self._searchMode=true;
-local llIl1IIl1I1I=self._searchBox;
-llIl1IIl1I1I.Parent=self._searchHolder;
-llIl1IIl1I1I.Position,llIl1IIl1I1I.Size=UDim2.new(),UDim2.new(1,0,1,0);
+local llI1II1ll1=self._searchBox;
+llI1II1ll1.Parent=self._searchHolder;
+llI1II1ll1.Position,llI1II1ll1.Size=UDim2.new(),UDim2.new(1,0,1,0);
 self._searchHolder.Visible=true;
 self._phoneTitle.Visible,self._phoneHint.Visible=false,false;
-for lIllII1III1,lIll11l11 in ipairs(self._allTabs or {}) do 
-lIll11l11._page.Visible=false end;
+for lIIIllIlI1,l1111IlI in ipairs(self._allTabs or {}) do 
+l1111IlI._page.Visible=false end;
 
 self._appTab,self.ActiveTab=nil,nil;
-self:_phoneShow(llIllIl111 or self._searchPill,lI111Ill.searchPal,lI1llII1I1.IconIds.search);
+self:_phoneShow(lIlII11I1 or self._searchPill,l1Il1l1l1l111.searchPal,lllIIIll11I1l.IconIds.search);
 task.delay(0.4,function() 
 if self._searchMode then 
 self._search:CaptureFocus() end end) end;
@@ -4114,7 +4114,7 @@ self._search:CaptureFocus() end end) end;
 
 
 
-function llIII1l1l:_searchExit() 
+function l11lll111l:_searchExit() 
 if not self._searchMode then 
 return  end;
 
@@ -4122,60 +4122,60 @@ self._searchMode=false;
 self._searchBox.Parent=self._topbar;
 self._searchHolder.Visible=false;
 self._phoneTitle.Visible,self._phoneHint.Visible=true,true;
-if self._search.Text ~= lI1I1IlII1("",62) then 
-self._search.Text=lI1I1IlII1("",122) end;
+if self._search.Text ~= l1II11I1lllII("",100) then 
+self._search.Text=l1II11I1lllII("",225) end;
 
 self._results.Visible=false end;
 
 
-function llIII1l1l:_phoneClose() 
-local lllIIl11IlI=self._app;
-local ll1I1IIIIlI=self._appTab;
-if ((not lllIIl11IlI) or (not lllIIl11IlI.Visible)) or self._closing then 
+function l11lll111l:_phoneClose() 
+local lI11l1Il=self._app;
+local l1l1ll11ll1=self._appTab;
+if ((not lI11l1Il) or (not lI11l1Il.Visible)) or self._closing then 
 return  end;
 
 self._closing=true;
 self.ActiveTab=nil;
-local l1lI11l1lIl=self._appSource;
+local lIIlll1111Il=self._appSource;
 self:_searchExit();
-local function lII11I1l() 
-lllIIl11IlI.Visible=false;
+local function lIIlIIII1II1() 
+lI11l1Il.Visible=false;
 self._appSplash.Visible=false;
 self._closing=false;
-if ll1I1IIIIlI and ll1I1IIIIlI._grouped then 
-self:_phoneGroupReset(ll1I1IIIIlI) end end;
+if l1l1ll11ll1 and l1l1ll11ll1._grouped then 
+self:_phoneGroupReset(l1l1ll11ll1) end end;
 
 
-if (self.Settings.phoneLowFx or (not l1lI11l1lIl)) or (not l1lI11l1lIl.Parent) then 
+if (self.Settings.phoneLowFx or (not lIIlll1111Il)) or (not lIIlll1111Il.Parent) then 
 self._home.GroupTransparency=0;
 self._homeScale.Scale=1;
-lII11I1l();
+lIIlIIII1II1();
 return  end;
 
-local lI1III1II=math.max(self._scale.Scale,0.01);
-local l11llI11IlI1=(l1lI11l1lIl.AbsolutePosition - self.Main.AbsolutePosition) / lI1III1II;
-local llI1lI11III=l1lI11l1lIl.AbsoluteSize / lI1III1II;
+local lll1IIl1l1I=math.max(self._scale.Scale,0.01);
+local lI1lIl1I1=(lIIlll1111Il.AbsolutePosition - self.Main.AbsolutePosition) / lll1IIl1l1I;
+local lllIIllIl1IlI=lIIlll1111Il.AbsoluteSize / lll1IIl1l1I;
 self._appSplash.Visible=true;
 self._appSplash.BackgroundTransparency=1;
-lIIII1II(self._body,lIlI1l11l1,{GroupTransparency=1});
-lIIII1II(self._appSplash,lIlI1l11l1,{BackgroundTransparency=0});
-lIIII1II(lllIIl11IlI,l1lIIlIl1Il1l,{Position=UDim2.new(0,l11llI11IlI1.X,0,l11llI11IlI1.Y),Size=UDim2.new(0,llI1lI11III.X,0,llI1lI11III.Y)});
-lIIII1II(self._appCorner,l1lIIlIl1Il1l,{CornerRadius=UDim.new(0,14)});
-lIIII1II(self._home,l1lIIlIl1Il1l,{GroupTransparency=0});
-lIIII1II(self._homeScale,l1lIIlIl1Il1l,{Scale=1});
-task.delay(0.5,lII11I1l) end;
+l1I1II1I1I1(self._body,ll11IIII11I1l,{GroupTransparency=1});
+l1I1II1I1I1(self._appSplash,ll11IIII11I1l,{BackgroundTransparency=0});
+l1I1II1I1I1(lI11l1Il,lllIIllIl,{Position=UDim2.new(0,lI1lIl1I1.X,0,lI1lIl1I1.Y),Size=UDim2.new(0,lllIIllIl1IlI.X,0,lllIIllIl1IlI.Y)});
+l1I1II1I1I1(self._appCorner,lllIIllIl,{CornerRadius=UDim.new(0,14)});
+l1I1II1I1I1(self._home,lllIIllIl,{GroupTransparency=0});
+l1I1II1I1I1(self._homeScale,lllIIllIl,{Scale=1});
+task.delay(0.5,lIIlIIII1II1) end;
 
 
-function llIII1l1l:_runSearch(ll111lIII1Il) 
-ll111lIII1Il=string.lower(ll111lIII1Il or lI1I1IlII1("",223));
-local llIIl1lI=self._results;
-for llI111II,llII1lI1l in ipairs(llIIl1lI:GetChildren()) do 
-if llII1lI1l:IsA(lI1I1IlII1("\89\8\253\82\82\29\178\152\180",255)) then 
-llII1lI1l:Destroy() end end;
+function l11lll111l:_runSearch(llIIllI1IIlI) 
+llIIllI1IIlI=string.lower(llIIllI1IIlI or l1II11I1lllII("",95));
+local ll11IIlI11I=self._results;
+for lll1lIllI,l1I1Il11 in ipairs(ll11IIlI11I:GetChildren()) do 
+if l1I1Il11:IsA(l1II11I1lllII("\162\38\85\155\106\19\98\63\106",245)) then 
+l1I1Il11:Destroy() end end;
 
 
-if ll111lIII1Il == lI1I1IlII1("",80) then 
-llIIl1lI.Visible=false;
+if llIIllI1IIlI == l1II11I1lllII("",20) then 
+ll11IIlI11I.Visible=false;
 if self.ActiveTab then 
 self.ActiveTab._page.Visible=true;
 self._pageTitle.Text=self.ActiveTab.Name;
@@ -4186,61 +4186,47 @@ return  end;
 if self.ActiveTab then 
 self.ActiveTab._page.Visible=false end;
 
-llIIl1lI.Visible=true;
+ll11IIlI11I.Visible=true;
 
 
-local llIl1Ill,l11Il1I11llII={},{};
-for llIlI1IllI,ll1Il11I1 in ipairs(self._index) do 
-if ll1Il11I1.Hidden or (ll1Il11I1.Tab and ll1Il11I1.Tab._hidden) then  elseif string.find(string.lower(ll1Il11I1.Name),ll111lIII1Il,1,true) then 
+local llIll11llI,lIlIIlI1l={},{};
+for lII1IIl1lllI,l1lII11l111 in ipairs(self._index) do 
+if l1lII11l111.Hidden or (l1lII11l111.Tab and l1lII11l111.Tab._hidden) then  elseif string.find(string.lower(l1lII11l111.Name),llIIllI1IIlI,1,true) then 
 
 
-table.insert(llIl1Ill,ll1Il11I1) elseif string.find(string.lower(ll1Il11I1.Section or lI1I1IlII1("",153)),ll111lIII1Il,1,true) then 
+table.insert(llIll11llI,l1lII11l111) elseif string.find(string.lower(l1lII11l111.Section or l1II11I1lllII("",197)),llIIllI1IIlI,1,true) then 
 
-table.insert(l11Il1I11llII,ll1Il11I1) end end;
-
-
-for llllI11lI1l1I,lIIl1llI1l1 in ipairs(l11Il1I11llII) do 
-table.insert(llIl1Ill,lIIl1llI1l1) end;
+table.insert(lIlIIlI1l,l1lII11l111) end end;
 
 
-local l111l1lIIl=Color3.new(1,1,1);
-local lllll1IlI11I=0;
-for ll1l11I11ll,l1Illl1lI in ipairs(llIl1Ill) do 
-if lllll1IlI11I >= 60 then 
+for llI1I1IIII,llIIIl11I1I1 in ipairs(lIlIIlI1l) do 
+table.insert(llIll11llI,llIIIl11I1I1) end;
+
+
+local ll1IIl111I1II=Color3.new(1,1,1);
+local llI11llI=0;
+for lI111Il1I,l1Il1lll11I1l in ipairs(llIll11llI) do 
+if llI11llI >= 60 then 
 break end;
 
-lllll1IlI11I=lllll1IlI11I + 1;
-local l1I1l11ll1=l11l1lIIll1I(lI1I1IlII1("\36\131\127\231\1\215\169\209\49\211",135),{Size=UDim2.new(1,0,0,52),Text=lI1I1IlII1("",176),AutoButtonColor=false,LayoutOrder=lllll1IlI11I,Parent=llIIl1lI});
+llI11llI=llI11llI + 1;
+local lIl1IlIll=llIII1llIl1Il(l1II11I1lllII("\196\148\247\144\212\37\62\87\63\241",137),{Size=UDim2.new(1,0,0,52),Text=l1II11I1lllII("",20),AutoButtonColor=false,LayoutOrder=llI11llI,Parent=ll11IIlI11I});
 
 
 
 
 
 
-ll1I1I11II(l1I1l11ll1,lI1I1IlII1("\226\60\186\86\139\245\128\109\21\250\68\81\37\178\147\245",200),lI1I1IlII1("\72\139\21\56\72\30\36",96));
-lI1I1I11(l1I1l11ll1,12);
-lIllll1I1(l1I1l11ll1);
-lll11ll11(l1I1l11ll1,l1I1l11ll1);
-llllIlI1({Parent=l1I1l11ll1,Text=l1Illl1lI.Name,Font=Enum.Font.GothamBold,TextSize=13,Position=UDim2.new(0,14,0,9),Size=UDim2.new(1,- 76,0,18)});
-llllIlI1({Parent=l1I1l11ll1,Text=l1Illl1lI.Tab.Name .. (((l1Illl1lI.Section ~= lI1I1IlII1("",192)) and (lI1I1IlII1("\112\111\254\141",56) .. l1Illl1lI.Section)) or lI1I1IlII1("",156)),Font=Enum.Font.Gotham,TextSize=11,Color=lI1I1IlII1("\18\144\139\138\61\221\69",20),Position=UDim2.new(0,14,0,28),Size=UDim2.new(1,- 76,0,14)});
-local llIIII11Il1=l1Illl1lI.El;
-if llIIII11Il1 and (llIIII11Il1.Type == lI1I1IlII1("\69\218\254\201\100\144",68)) then 
+lI1IlI1I1III(lIl1IlIll,l1II11I1lllII("\135\167\28\220\102\248\13\175\197\173\225\131\118\123\31\89",146),l1II11I1lllII("\128\221\152\122\127\20\1",203));
+ll1llIIIl1(lIl1IlIll,12);
+ll1Illl11llI(lIl1IlIll);
+ll1I1l1l1I1(lIl1IlIll,lIl1IlIll);
+lI1I11l1II1Il({Parent=lIl1IlIll,Text=l1Il1lll11I1l.Name,Font=Enum.Font.GothamBold,TextSize=13,Position=UDim2.new(0,14,0,9),Size=UDim2.new(1,- 76,0,18)});
+lI1I11l1II1Il({Parent=lIl1IlIll,Text=l1Il1lll11I1l.Tab.Name .. (((l1Il1lll11I1l.Section ~= l1II11I1lllII("",91)) and (l1II11I1lllII("\9\112\253\162",134) .. l1Il1lll11I1l.Section)) or l1II11I1lllII("",228)),Font=Enum.Font.Gotham,TextSize=11,Color=l1II11I1lllII("\173\93\64\47\29\223\220",205),Position=UDim2.new(0,14,0,28),Size=UDim2.new(1,- 76,0,14)});
+local l11llI1I11l=l1Il1lll11I1l.El;
+if l11llI1I11l and (l11llI1I11l.Type == l1II11I1lllII("\199\135\205\59\50\82",139)) then 
 
-local l111II1lll=l11l1lIIll1I(lI1I1IlII1("\156\218\119\71\74\27\235\111\148\68",227),{AnchorPoint=Vector2.new(1,0.5),Size=UDim2.new(0,42,0,24),Position=UDim2.new(1,- 14,0.5,0),Text=lI1I1IlII1("",22),AutoButtonColor=false,ZIndex=2,Parent=l1I1l11ll1});
-
-
-
-
-
-
-
-
-ll1I1I11II(l111II1lll,lI1I1IlII1("\215\32\195\168\204\46\208\39\181\150\246\118\73\109\230\162",154),lI1I1IlII1("\222\83\127",196));
-lI1I1I11(l111II1lll,12);
-local lII1lII11llI=l11l1lIIll1I(lI1I1IlII1("\197\54\182\71\214",158),{Size=UDim2.new(1,0,1,0),BackgroundColor3=l111l1lIIl,BackgroundTransparency=(llIIII11Il1.Value and 0) or 1,ZIndex=2,Parent=l111II1lll});
-lI1I1I11(lII1lII11llI,12);
-ll11llIlllI(lII1lII11llI);
-local lIIlII1l=l11l1lIIll1I(lI1I1IlII1("\45\252\118\99\28",16),{AnchorPoint=Vector2.new(0,0.5),Size=UDim2.new(0,20,0,20),Position=(llIIII11Il1.Value and UDim2.new(1,- 22,0.5,0)) or UDim2.new(0,2,0.5,0),BackgroundColor3=l111l1lIIl,ZIndex=3,Parent=l111II1lll});
+local lIIl11IIl1l1=llIII1llIl1Il(l1II11I1lllII("\34\69\158\172\243\203\21\22\244\53",12),{AnchorPoint=Vector2.new(1,0.5),Size=UDim2.new(0,42,0,24),Position=UDim2.new(1,- 14,0.5,0),Text=l1II11I1lllII("",72),AutoButtonColor=false,ZIndex=2,Parent=lIl1IlIll});
 
 
 
@@ -4248,97 +4234,103 @@ local lIIlII1l=l11l1lIIll1I(lI1I1IlII1("\45\252\118\99\28",16),{AnchorPoint=Vect
 
 
 
-lI1I1I11(lIIlII1l,10);
-l111II1lll.MouseButton1Click:Connect(function() 
-llIIII11Il1:Set(not llIIII11Il1.Value);
-lIIII1II(lII1lII11llI,lIlI1l11l1,{BackgroundTransparency=(llIIII11Il1.Value and 0) or 1});
-lIIII1II(lIIlII1l,l1I1I111llI1,{Position=(llIIII11Il1.Value and UDim2.new(1,- 22,0.5,0)) or UDim2.new(0,2,0.5,0)}) end) else 
 
-
-llllIlI1({Parent=l1I1l11ll1,Text=lI1I1IlII1("\233\47\253",153),Font=Enum.Font.GothamBold,TextSize=20,Color=lI1I1IlII1("\54\50\16\151\87",133),Align=Enum.TextXAlignment.Center,Position=UDim2.new(1,- 40,0,0),Size=UDim2.new(0,30,1,0)}) end;
-
-l1I1l11ll1.MouseButton1Click:Connect(function() 
-self:Reveal(l1Illl1lI) end) end;
-
-
-if lllll1IlI11I == 0 then 
-llllIlI1({Parent=llIIl1lI,Text=lI1I1IlII1("\213\229\145\229\31\139\91\133\245\142\75\96\80\219\60\203\127\146\244\105\198\6\233\116\122\28\167\221",123),Font=Enum.Font.Gotham,TextSize=13,Color=lI1I1IlII1("\86\132\114\39\94\180\59",10),Align=Enum.TextXAlignment.Center,Size=UDim2.new(1,0,0,60)}) end;
-
-self._pageTitle.Text=lI1I1IlII1("\43\106\254\209\251\118\207\249\14\233\128\209\50\166",83);
-self._pageHint.Text=(# llIl1Ill) .. ((((# llIl1Ill) == 1) and lI1I1IlII1("\232\60\21\71\240\215",81)) or lI1I1IlII1("\240\43\198\71\192\42\88\54",39)) end;
+lI1IlI1I1III(lIIl11IIl1l1,l1II11I1lllII("\50\222\211\66\138\217\91\185\110\37\124\59\106\175\200\224",225),l1II11I1lllII("\38\0\207",240));
+ll1llIIIl1(lIIl11IIl1l1,12);
+local lll111III111l=llIII1llIl1Il(l1II11I1lllII("\142\82\125\0\110",247),{Size=UDim2.new(1,0,1,0),BackgroundColor3=ll1IIl111I1II,BackgroundTransparency=(l11llI1I11l.Value and 0) or 1,ZIndex=2,Parent=lIIl11IIl1l1});
+ll1llIIIl1(lll111III111l,12);
+l1IIII1ll(lll111III111l);
+local llllllII1lI=llIII1llIl1Il(l1II11I1lllII("\126\162\109\16\94",7),{AnchorPoint=Vector2.new(0,0.5),Size=UDim2.new(0,20,0,20),Position=(l11llI1I11l.Value and UDim2.new(1,- 22,0.5,0)) or UDim2.new(0,2,0.5,0),BackgroundColor3=ll1IIl111I1II,ZIndex=3,Parent=lIIl11IIl1l1});
 
 
 
-function llIII1l1l:Reveal(lII1II1I1) 
-self:SelectTab(lII1II1I1.Tab);
-if self._phone and lII1II1I1.Tab._grouped then 
-for l11l1lIIl1Il,l1IIIlll in ipairs(lII1II1I1.Tab._sections) do 
-if l1IIIlll.Name == lII1II1I1.Section then 
-self:_phoneOpenGroup(lII1II1I1.Tab,l1IIIlll);
+
+
+
+
+ll1llIIIl1(llllllII1lI,10);
+lIIl11IIl1l1.MouseButton1Click:Connect(function() 
+l11llI1I11l:Set(not l11llI1I11l.Value);
+l1I1II1I1I1(lll111III111l,ll11IIII11I1l,{BackgroundTransparency=(l11llI1I11l.Value and 0) or 1});
+l1I1II1I1I1(llllllII1lI,lIIl11lI,{Position=(l11llI1I11l.Value and UDim2.new(1,- 22,0.5,0)) or UDim2.new(0,2,0.5,0)}) end) else 
+
+
+lI1I11l1II1Il({Parent=lIl1IlIll,Text=l1II11I1lllII("\196\255\198",223),Font=Enum.Font.GothamBold,TextSize=20,Color=l1II11I1lllII("\212\227\45\47\167",0),Align=Enum.TextXAlignment.Center,Position=UDim2.new(1,- 40,0,0),Size=UDim2.new(0,30,1,0)}) end;
+
+lIl1IlIll.MouseButton1Click:Connect(function() 
+self:Reveal(l1Il1lll11I1l) end) end;
+
+
+if llI11llI == 0 then 
+lI1I11l1II1Il({Parent=ll11IIlI11I,Text=l1II11I1lllII("\82\250\53\159\9\214\19\53\14\153\206\15\6\98\71\219\152\13\176\19\208\123\161\228\129\235\162\210",67),Font=Enum.Font.Gotham,TextSize=13,Color=l1II11I1lllII("\149\115\37\97\43\112\202",24),Align=Enum.TextXAlignment.Center,Size=UDim2.new(1,0,0,60)}) end;
+
+self._pageTitle.Text=l1II11I1lllII("\232\156\243\174\105\108\189\232\32\53\138\91\245\121",218);
+self._pageHint.Text=(# llIll11llI) .. ((((# llIll11llI) == 1) and l1II11I1lllII("\160\172\222\160\229\40",153)) or l1II11I1lllII("\182\130\141\167\183\37\236\124",111)) end;
+
+
+
+function l11lll111l:Reveal(l11lI1IIII11I) 
+self:SelectTab(l11lI1IIII11I.Tab);
+if self._phone and l11lI1IIII11I.Tab._grouped then 
+for llI11l1II111,l1l1lll1 in ipairs(l11lI1IIII11I.Tab._sections) do 
+if l1l1lll1.Name == l11lI1IIII11I.Section then 
+self:_phoneOpenGroup(l11lI1IIII11I.Tab,l1l1lll1);
 break end end end;
 
 
 
-local l1I1lI1Il1l1I=lII1II1I1.SectionObj;
-if l1I1lI1Il1l1I and l1I1lI1Il1l1I.Collapsed then 
-l1I1lI1Il1l1I:SetCollapsed(false,true) end;
+local lIII1IlIIIIl=l11lI1IIII11I.SectionObj;
+if lIII1IlIIIIl and lIII1IlIIIIl.Collapsed then 
+lIII1IlIIIIl:SetCollapsed(false,true) end;
 
-if lII1II1I1.OpenPanel then 
+if l11lI1IIII11I.OpenPanel then 
 task.delay(0.35,function() 
-self:OpenPanel(lII1II1I1.OpenPanel) end) end;
+self:OpenPanel(l11lI1IIII11I.OpenPanel) end) end;
 
 
 task.defer(function() 
-local l1ll11lII=lII1II1I1.Tab._page;
-local l11IlIlI11II=((lII1II1I1.Frame.AbsolutePosition.Y - l1ll11lII.AbsolutePosition.Y) + l1ll11lII.CanvasPosition.Y) - 20;
-lIIII1II(l1ll11lII,lI1IllIl11l11,{CanvasPosition=Vector2.new(0,math.max(0,l11IlIlI11II))});
-local l1lIlIlII1=lII1II1I1.Frame:FindFirstChildOfClass(lI1I1IlII1("\4\188\138\154\58\218\74\176",4));
-if l1lIlIlII1 then 
-for ll1l111l1IllI=1,2 do 
-lIIII1II(l1lIlIlII1,lIlI1l11l1,{Color=lI1llII1I1.Theme.Accent,Thickness=2});
+local l11lI111I=l11lI1IIII11I.Tab._page;
+local lI1I1l1I=((l11lI1IIII11I.Frame.AbsolutePosition.Y - l11lI111I.AbsolutePosition.Y) + l11lI111I.CanvasPosition.Y) - 20;
+l1I1II1I1I1(l11lI111I,l1lII11llI,{CanvasPosition=Vector2.new(0,math.max(0,lI1I1l1I))});
+local l1lIllII=l11lI1IIII11I.Frame:FindFirstChildOfClass(l1II11I1lllII("\131\201\21\76\35\49\234\231",172));
+if l1lIllII then 
+for llllI111lIl=1,2 do 
+l1I1II1I1I1(l1lIllII,ll11IIII11I1l,{Color=lllIIIll11I1l.Theme.Accent,Thickness=2});
 task.wait(0.35);
-lIIII1II(l1lIlIlII1,lIlI1l11l1,{Color=lI1llII1I1.Theme.Stroke,Thickness=1});
+l1I1II1I1I1(l1lIllII,ll11IIII11I1l,{Color=lllIIIll11I1l.Theme.Stroke,Thickness=1});
 task.wait(0.25) end end end) end;
 
 
 
 
 
-function l1llIllI1l:Section(lI1IIlI1Il) 
-local lI111I11111I=setmetatable({},ll11lI11lll);
-lI111I11111I.Tab=self;
-lI111I11111I.Name=lI1IIlI1Il or lI1I1IlII1("",252);
-lI111I11111I._count=0;
-local llIIII1lIII=self.Window;
-local llIl1l1I=l11l1lIIll1I(lI1I1IlII1("\235\232\125\132\232",102),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=(# self._sections) + 1,Parent=self._page});
+function llIIIIl1IIl1:Section(lII1llI111I1l) 
+local l1llIl1IlllI=setmetatable({},lllI1III);
+l1llIl1IlllI.Tab=self;
+l1llIl1IlllI.Name=lII1llI111I1l or l1II11I1lllII("",201);
+l1llIl1IlllI._count=0;
+local l1ll11lI1III=self.Window;
+local l1IlIIl1I=llIII1llIl1Il(l1II11I1lllII("\227\212\190\122\196",242),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=(# self._sections) + 1,Parent=self._page});
 
 
 
 
 
 
-lII111111l1l(llIl1l1I,6);
-local l11l1lI11Il=l11l1lIIll1I(lI1I1IlII1("\101\214\86\167\54",62),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=2,Parent=llIl1l1I});
+l1I1lIl111l(l1IlIIl1I,6);
+local l1I1IIl1lI=llIII1llIl1Il(l1II11I1lllII("\192\109\125\174\161",127),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=2,Parent=l1IlIIl1I});
 
 
 
 
 
 
-lII111111l1l(l11l1lI11Il,((llIIII1lIII and llIIII1lIII._phone) and 1) or 6);
-lI111I11111I._frame=l11l1lI11Il;
-lI111I11111I.Container=llIl1l1I;
-local l1l111II1=llIIII1lIII and llIIII1lIII._phone;
-if lI1IIlI1Il and (lI1IIlI1Il ~= lI1I1IlII1("",127)) then 
-local l1IIlIlII=l11l1lIIll1I(lI1I1IlII1("\196\8\113\153\94\2\75\188\36\192",248),{Size=UDim2.new(1,0,0,28),BackgroundTransparency=1,Text=lI1I1IlII1("",159),AutoButtonColor=false,LayoutOrder=1,Parent=llIl1l1I});
-
-
-
-
-
-
-
-llllIlI1({Parent=l1IIlIlII,Text=string.upper(lI1IIlI1Il),Font=(l1l111II1 and Enum.Font.GothamMedium) or Enum.Font.GothamBold,TextSize=(l1l111II1 and 11) or 10,Color=(l1l111II1 and lI1I1IlII1("\88\87\39\189\176\170\48",2)) or lI1I1IlII1("\38\122\147\99\29",249),AlignY=Enum.TextYAlignment.Bottom,Position=(l1l111II1 and UDim2.new(0,14,0,0)) or UDim2.new(0,2,0,0),Size=(l1l111II1 and UDim2.new(1,- 104,1,- 3)) or UDim2.new(1,- 92,1,- 3)});
+l1I1lIl111l(l1I1IIl1lI,((l1ll11lI1III and l1ll11lI1III._phone) and 1) or 6);
+l1llIl1IlllI._frame=l1I1IIl1lI;
+l1llIl1IlllI.Container=l1IlIIl1I;
+local l1llI1IIlII1l=l1ll11lI1III and l1ll11lI1III._phone;
+if lII1llI111I1l and (lII1llI111I1l ~= l1II11I1lllII("",78)) then 
+local lI1l1lIllI=llIII1llIl1Il(l1II11I1lllII("\168\16\217\99\194\109\160\193\172\246",163),{Size=UDim2.new(1,0,0,28),BackgroundTransparency=1,Text=l1II11I1lllII("",95),AutoButtonColor=false,LayoutOrder=1,Parent=l1IlIIl1I});
 
 
 
@@ -4346,9 +4338,7 @@ llllIlI1({Parent=l1IIlIlII,Text=string.upper(lI1IIlI1Il),Font=(l1l111II1 and Enu
 
 
 
-
-
-lI111I11111I._countLabel=llllIlI1({Parent=l1IIlIlII,Text=lI1I1IlII1("",60),Font=Enum.Font.GothamBold,TextSize=10,Color=lI1I1IlII1("\124\105\15\252\115\141",246),Align=Enum.TextXAlignment.Right,AlignY=Enum.TextYAlignment.Bottom,Position=UDim2.new(1,- 88,0,0),Size=UDim2.new(0,62,1,- 3)});
+lI1I11l1II1Il({Parent=lI1l1lIllI,Text=string.upper(lII1llI111I1l),Font=(l1llI1IIlII1l and Enum.Font.GothamMedium) or Enum.Font.GothamBold,TextSize=(l1llI1IIlII1l and 11) or 10,Color=(l1llI1IIlII1l and l1II11I1lllII("\96\61\104\232\219\175\176",43)) or l1II11I1lllII("\125\138\132\12\201",161),AlignY=Enum.TextYAlignment.Bottom,Position=(l1llI1IIlII1l and UDim2.new(0,14,0,0)) or UDim2.new(0,2,0,0),Size=(l1llI1IIlII1l and UDim2.new(1,- 104,1,- 3)) or UDim2.new(1,- 92,1,- 3)});
 
 
 
@@ -4358,71 +4348,79 @@ lI111I11111I._countLabel=llllIlI1({Parent=l1IIlIlII,Text=lI1I1IlII1("",60),Font=
 
 
 
-
-local ll1IlI1I=l11l1lIIll1I(lI1I1IlII1("\57\139\102\244\38\238\188\199\59\209",135),{AnchorPoint=Vector2.new(1,1),Position=UDim2.new(1,- 4,1,- 3),Size=UDim2.new(0,14,0,14),BackgroundTransparency=1,Image=l1I1lI1I1[lI1I1IlII1("\11\119\202\229\218\97\145\86\255\229\146\227",67)],Parent=l1IIlIlII});
-
+l1llIl1IlllI._countLabel=lI1I11l1II1Il({Parent=lI1l1lIllI,Text=l1II11I1lllII("",67),Font=Enum.Font.GothamBold,TextSize=10,Color=l1II11I1lllII("\183\85\52\64\80\12",40),Align=Enum.TextXAlignment.Right,AlignY=Enum.TextYAlignment.Bottom,Position=UDim2.new(1,- 88,0,0),Size=UDim2.new(0,62,1,- 3)});
 
 
 
 
 
 
-ll1I1I11II(ll1IlI1I,lI1I1IlII1("\23\208\53\186\149\244\120\87\111\228\164",191),lI1I1IlII1("\188\204\62\172\68",157));
-lI111I11111I._chevron=ll1IlI1I;
-lI111I11111I._key=self.Name .. (lI1I1IlII1("\203",236) .. lI111I11111I.Name);
 
-local llIlIIlIIl1=lll1ll1lIll1(l1IIlIlII,function() 
-for l1IlII1lll,ll1lI1lI in ipairs(self._sections) do 
-if ll1lI1lI._chevron then 
-ll1lI1lI:SetCollapsed(ll1lI1lI ~= lI111I11111I,true) end end;
+
+
+
+local lIllI1l1lI1Il=llIII1llIl1Il(l1II11I1lllII("\66\166\44\177\75\162\254\127\19\76",212),{AnchorPoint=Vector2.new(1,1),Position=UDim2.new(1,- 4,1,- 3),Size=UDim2.new(0,14,0,14),BackgroundTransparency=1,Image=lI1l1I1l1l1l1[l1II11I1lllII("\248\51\152\16\204\17\97\64\98\223\1\6",68)],Parent=lI1l1lIllI});
+
+
+
+
+
+
+
+lI1IlI1I1III(lIllI1l1lI1Il,l1II11I1lllII("\223\59\86\34\123\27\225\236\118\100\234",72),l1II11I1lllII("\123\21\210\253\149",76));
+l1llIl1IlllI._chevron=lIllI1l1lI1Il;
+l1llIl1IlllI._key=self.Name .. (l1II11I1lllII("\132",202) .. l1llIl1IlllI.Name);
+
+local lII11111I=llIllI1I111II(lI1l1lIllI,function() 
+for lIl1I1Il,llIl1Ill1Il1I in ipairs(self._sections) do 
+if llIl1Ill1Il1I._chevron then 
+llIl1Ill1Il1I:SetCollapsed(llIl1Ill1Il1I ~= l1llIl1IlllI,true) end end;
 
 
 return true end);
 
-l1IIlIlII.MouseButton1Click:Connect(function() 
-if llIlIIlIIl1() then 
+lI1l1lIllI.MouseButton1Click:Connect(function() 
+if lII11111I() then 
 return  end;
 
-lI111I11111I:SetCollapsed(not lI111I11111I.Collapsed,true) end);
+l1llIl1IlllI:SetCollapsed(not l1llIl1IlllI.Collapsed,true) end);
 
-local lI11Il1Ill=(llIIII1lIII and llIIII1lIII.Settings) and llIIII1lIII.Settings.collapsed;
-if (type(lI11Il1Ill) == lI1I1IlII1("\132\7\229\127\166",7)) and lI11Il1Ill[lI111I11111I._key] then 
-lI111I11111I:SetCollapsed(true) end end;
-
-
-table.insert(self._sections,lI111I11111I);
-if llIIII1lIII and llIIII1lIII._allSections then 
-table.insert(llIIII1lIII._allSections,lI111I11111I) end;
-
-return lI111I11111I end;
+local l111IlI1=(l1ll11lI1III and l1ll11lI1III.Settings) and l1ll11lI1III.Settings.collapsed;
+if (type(l111IlI1) == l1II11I1lllII("\156\97\158\225\142",215)) and l111IlI1[l1llIl1IlllI._key] then 
+l1llIl1IlllI:SetCollapsed(true) end end;
 
 
-function ll11lI11lll:SetCollapsed(ll1l1l1111,lIll1l1I) 
+table.insert(self._sections,l1llIl1IlllI);
+if l1ll11lI1III and l1ll11lI1III._allSections then 
+table.insert(l1ll11lI1III._allSections,l1llIl1IlllI) end;
+
+return l1llIl1IlllI end;
+
+
+function lllI1III:SetCollapsed(l1l11lI11I1,lIII11lllIlll) 
 if not self._chevron then 
 return  end;
 
-self.Collapsed=ll1l1l1111 == true;
+self.Collapsed=l1l11lI11I1 == true;
 self._frame.Visible=not self.Collapsed;
-lIIII1II(self._chevron,lIlI1l11l1,{Rotation=(self.Collapsed and (- 90)) or 0});
-local lIII11I1l11I1=self.Tab.Window;
-if lIll1l1I and lIII11I1l11I1 then 
-if type(lIII11I1l11I1.Settings.collapsed) ~= lI1I1IlII1("\127\206\37\202\188",153) then 
-lIII11I1l11I1.Settings.collapsed={} end;
+l1I1II1I1I1(self._chevron,ll11IIII11I1l,{Rotation=(self.Collapsed and (- 90)) or 0});
+local ll1II1111l1ll=self.Tab.Window;
+if lIII11lllIlll and ll1II1111l1ll then 
+if type(ll1II1111l1ll.Settings.collapsed) ~= l1II11I1lllII("\127\170\47\186\75",212) then 
+ll1II1111l1ll.Settings.collapsed={} end;
 
-lIII11I1l11I1.Settings.collapsed[self._key]=self.Collapsed or nil;
-lIII11I1l11I1:_queueSave() end end;
-
-
-
-function llIII1l1l:_applyCollapsed() 
-local lIIlIIlI=((type(self.Settings.collapsed) == lI1I1IlII1("\95\187\215\145\99",203)) and self.Settings.collapsed) or {};
-for lI1lI11I1l11l,l1II1I1I in ipairs(self._allSections) do 
-if l1II1I1I._key then 
-local l1II1lI1=lIIlIIlI[l1II1I1I._key] == true;
-if l1II1lI1 ~= (l1II1I1I.Collapsed == true) then 
-l1II1I1I:SetCollapsed(l1II1lI1) end end end end;
+ll1II1111l1ll.Settings.collapsed[self._key]=self.Collapsed or nil;
+ll1II1111l1ll:_queueSave() end end;
 
 
+
+function l11lll111l:_applyCollapsed() 
+local llllIllII=((type(self.Settings.collapsed) == l1II11I1lllII("\10\201\192\151\157",77)) and self.Settings.collapsed) or {};
+for l1lIllI1,l1lIl1111l in ipairs(self._allSections) do 
+if l1lIl1111l._key then 
+local l111I1ll=llllIllII[l1lIl1111l._key] == true;
+if l111I1ll ~= (l1lIl1111l.Collapsed == true) then 
+l1lIl1111l:SetCollapsed(l111I1ll) end end end end;
 
 
 
@@ -4430,136 +4428,138 @@ l1II1I1I:SetCollapsed(l1II1lI1) end end end end;
 
 
 
-local function l1IIllllI1(ll1IlIlII1I) 
-if ll1IlIlII1I.Flag then 
-lI1llII1I1.Flags[ll1IlIlII1I.Flag]=ll1IlIlII1I:Get();
-lI1llII1I1.Options[ll1IlIlII1I.Flag]=ll1IlIlII1I;
-local l11l11I11lII=lI1llII1I1._pendingFlags and lI1llII1I1._pendingFlags[ll1IlIlII1I.Flag];
-if l11l11I11lII ~= nil then 
-lI1llII1I1._pendingFlags[ll1IlIlII1I.Flag]=nil;
+
+
+local function lI11lI1I(l11I1III) 
+if l11I1III.Flag then 
+lllIIIll11I1l.Flags[l11I1III.Flag]=l11I1III:Get();
+lllIIIll11I1l.Options[l11I1III.Flag]=l11I1III;
+local llI1I1l1III=lllIIIll11I1l._pendingFlags and lllIIIll11I1l._pendingFlags[l11I1III.Flag];
+if llI1I1l1III ~= nil then 
+lllIIIll11I1l._pendingFlags[l11I1III.Flag]=nil;
 task.defer(function() 
-pcall(ll1IlIlII1I.Set,ll1IlIlII1I,l11l11I11lII) end) end end end;
+pcall(l11I1III.Set,l11I1III,llI1I1l1III) end) end end end;
 
 
 
 
 
-local function lI1lllI1IIll(ll11Il1lII) 
-if ll11Il1lII.Flag then 
-lI1llII1I1.Flags[ll11Il1lII.Flag]=ll11Il1lII:Get() end;
+local function lll1l11lllllI(l1I11111ll) 
+if l1I11111ll.Flag then 
+lllIIIll11I1l.Flags[l1I11111ll.Flag]=l1I11111ll:Get() end;
 
-lI1II1111I(ll11Il1lII.Callback,ll11Il1lII:Get());
-local l1Il11l111lI=lI1llII1I1.Window;
-if l1Il11l111lI and ll11Il1lII.Flag then 
-l1Il11l111lI:_queueSave();
-if ((l1Il11l111lI._phone and (ll11Il1lII.Type == lI1I1IlII1("\239\5\98\10\250\96",91))) and (not ll11Il1lII.Default)) and (string.sub(ll11Il1lII.Flag,1,3) ~= lI1I1IlII1("\155\4\219",15)) then 
-l1Il11l111lI:_phoneNote(ll11Il1lII) end end end;
-
-
+lII1l1llll1l(l1I11111ll.Callback,l1I11111ll:Get());
+local llIl1l1ll1=lllIIIll11I1l.Window;
+if llIl1l1ll1 and l1I11111ll.Flag then 
+llIl1l1ll1:_queueSave();
+if ((llIl1l1ll1._phone and (l1I11111ll.Type == l1II11I1lllII("\205\109\253\53\95\36",54))) and (not l1I11111ll.Default)) and (string.sub(l1I11111ll.Flag,1,3) ~= l1II11I1lllII("\227\169\89",236)) then 
+llIl1l1ll1:_phoneNote(l1I11111ll) end end end;
 
 
 
-local llIIIIIlll1=false;
-local function lllII1I11Il() 
-if llIIIIIlll1 then 
+
+
+local l11lII1lllI=false;
+local function llllI1l1l() 
+if l11lII1lllI then 
 return  end;
 
-llIIIIIlll1=true;
+l11lII1lllI=true;
 task.defer(function() 
-llIIIIIlll1=false;
-local lI1l1I1Il1Il=lI1llII1I1.Window;
-if lI1l1I1Il1Il then 
-local lllII11II,llII1ll1IlIll=pcall(lI1l1I1Il1Il._refreshBadges,lI1l1I1Il1Il);
-if not lllII11II then 
-warn(lI1I1IlII1("\187\83\246\30\216\178\221\54\222\3\231",136) .. tostring(llII1ll1IlIll)) end end end) end;
+l11lII1lllI=false;
+local lIllIllIlI=lllIIIll11I1l.Window;
+if lIllIllIlI then 
+local ll1l11lIl11,lIII1IllIl1=pcall(lIllIllIlI._refreshBadges,lIllIllIlI);
+if not ll1l11lIl11 then 
+warn(l1II11I1lllII("\98\120\150\137\23\166\23\128\99\155\167",160) .. tostring(lIII1IllIl1)) end end end) end;
 
 
 
 
-lI1llII1I1.QueueBadges=lllII1I11Il;
+lllIIIll11I1l.QueueBadges=llllI1l1l;
 
 
 
-function llIII1l1l:_refreshBadges() 
-local lllll1ll1I1,lI1llIlII,l1I1IIIIl={},{},{};
-for ll1lI1ll,lIII1111lII in pairs(lI1llII1I1.Options) do 
-if (((lIII1111lII.Type == lI1I1IlII1("\95\129\16\201\181\8",112)) and (lIII1111lII.Value == true)) and (lIII1111lII.Default ~= true)) and (string.sub(tostring(ll1lI1ll),1,3) ~= lI1I1IlII1("\81\54\120",44)) then 
-local ll1IlIII11=lIII1111lII._tab;
-local lIll1lIl1I=ll1IlIII11 and (ll1IlIII11.PanelOf ~= nil);
-ll1IlIII11=ll1IlIII11 and (ll1IlIII11.Owner or ll1IlIII11);
-if (ll1IlIII11 ~= self._settingsTab) and (not lIll1lIl1I) then 
-table.insert(l1I1IIIIl,lIII1111lII);
-if ll1IlIII11 then 
-lllll1ll1I1[ll1IlIII11]=(lllll1ll1I1[ll1IlIII11] or 0) + 1 end;
+function l11lll111l:_refreshBadges() 
+local llIII11I1,l1I1ll1ll,l1lllIllllIl={},{},{};
+for l1l1lIlIIl1,lII11I1l in pairs(lllIIIll11I1l.Options) do 
+if (((lII11I1l.Type == l1II11I1lllII("\246\243\146\133\65\187",94)) and (lII11I1l.Value == true)) and (lII11I1l.Default ~= true)) and (string.sub(tostring(l1l1lIlIIl1),1,3) ~= l1II11I1lllII("\44\171\133",246)) then 
+local l11llIllIll=lII11I1l._tab;
+local l1lIl11lI=l11llIllIll and (l11llIllIll.PanelOf ~= nil);
+l11llIllIll=l11llIllIll and (l11llIllIll.Owner or l11llIllIll);
+if (l11llIllIll ~= self._settingsTab) and (not l1lIl11lI) then 
+table.insert(l1lllIllllIl,lII11I1l);
+if l11llIllIll then 
+llIII11I1[l11llIllIll]=(llIII11I1[l11llIllIll] or 0) + 1 end;
 
-if lIII1111lII._section then 
-lI1llIlII[lIII1111lII._section]=(lI1llIlII[lIII1111lII._section] or 0) + 1 end end end end;
-
-
+if lII11I1l._section then 
+l1I1ll1ll[lII11I1l._section]=(l1I1ll1ll[lII11I1l._section] or 0) + 1 end end end end;
 
 
-table.sort(l1I1IIIIl,function(ll1ll11lI,lIlI1IIl11l) 
-return tostring(ll1ll11lI.Name) < tostring(lIlI1IIl11l.Name) end);
-
-self._tabCounts=lllll1ll1I1;
-self.ActiveList=l1I1IIIIl;
-for llI1lII111l,l11lI1llI in ipairs(self.Tabs) do 
-if l11lI1llI._badge then 
-local l1111IlIII1Il=lllll1ll1I1[l11lI1llI] or 0;
-l11lI1llI._badge.Visible=l1111IlIII1Il > 0;
-l11lI1llI._badge.Size=UDim2.new(0,((l1111IlIII1Il >= 10) and 24) or 18,0,18);
-l11lI1llI._badgeText.Text=tostring(l1111IlIII1Il) end end;
 
 
-for l1lllIIl1,ll1llllIll11 in ipairs(self._allSections) do 
-if ll1llllIll11._countLabel then 
-local l1lI1IIl1=lI1llIlII[ll1llllIll11] or 0;
-ll1llllIll11._countLabel.Text=((l1lI1IIl1 > 0) and (l1lI1IIl1 .. lI1I1IlII1("\157\197\162",118))) or lI1I1IlII1("",20) end end;
+table.sort(l1lllIllllIl,function(lIIlI11ll,lllll1III1) 
+return tostring(lIIlI11ll.Name) < tostring(lllll1III1.Name) end);
+
+self._tabCounts=llIII11I1;
+self.ActiveList=l1lllIllllIl;
+for lll1Il1Ill1I,lllllI1ll in ipairs(self.Tabs) do 
+if lllllI1ll._badge then 
+local lIIll1111=llIII11I1[lllllI1ll] or 0;
+lllllI1ll._badge.Visible=lIIll1111 > 0;
+lllllI1ll._badge.Size=UDim2.new(0,((lIIll1111 >= 10) and 24) or 18,0,18);
+lllllI1ll._badgeText.Text=tostring(lIIll1111) end end;
+
+
+for ll11IIll,l1l1lIl1l in ipairs(self._allSections) do 
+if l1l1lIl1l._countLabel then 
+local l11ll1I11=l1I1ll1ll[l1l1lIl1l] or 0;
+l1l1lIl1l._countLabel.Text=((l11ll1I11 > 0) and (l11ll1I11 .. l1II11I1lllII("\25\237\52",150))) or l1II11I1lllII("",199) end end;
 
 
 if self.ActiveTab and (not self._results.Visible) then 
 self._pageHint.Text=self:_hintFor(self.ActiveTab) end;
 
 if self._floatBadge then 
-self._floatBadge.Visible=(# l1I1IIIIl) > 0;
-self._floatBadgeText.Text=(((# l1I1IIIIl) > 99) and lI1I1IlII1("\50\215",112)) or tostring(# l1I1IIIIl) end;
+self._floatBadge.Visible=(# l1lllIllllIl) > 0;
+self._floatBadgeText.Text=(((# l1lllIllllIl) > 99) and l1II11I1lllII("\39\241",45)) or tostring(# l1lllIllllIl) end;
 
-lI1II1111I(self.OnActiveChanged,l1I1IIIIl) end;
+lII1l1llll1l(self.OnActiveChanged,l1lllIllllIl) end;
 
 
 
-function ll11lI11lll:_row(lIIIlI1llllIl,llI1llI1III1,l1IlIIIlIIlI1) 
-if not lI1llII1I1.ShowDescriptions then 
-llI1llI1III1=nil end;
+function lllI1III:_row(lllIll11ll,l1I11I11I1,lI1l1l1III) 
+if not lllIIIll11I1l.ShowDescriptions then 
+l1I11I11I1=nil end;
 
 self._count=self._count + 1;
-local l1III11lIl=self.Tab.Window._phone;
-local llI1I1IIlI1I=l1IlIIIlIIlI1;
-if (l1III11lIl and (not llI1llI1III1)) and ((llI1I1IIlI1I == nil) or ((llI1I1IIlI1I >= 50) and (llI1I1IIlI1I <= 58))) then 
-llI1I1IIlI1I=44 end;
+local l1Il1llI11I=self.Tab.Window._phone;
+local l11ll111=lI1l1l1III;
+if (l1Il1llI11I and (not l1I11I11I1)) and ((l11ll111 == nil) or ((l11ll111 >= 50) and (l11ll111 <= 58))) then 
+l11ll111=44 end;
 
-local l1llIlIIIlI1l=l11l1lIIll1I(lI1I1IlII1("\110\45\142\190\141",3),{Size=UDim2.new(1,0,0,llI1I1IIlI1I or ((llI1llI1III1 and ((l1III11lIl and 52) or 54)) or 46)),LayoutOrder=self._count + 1,ClipsDescendants=false,Parent=self._frame});
-
-
+local l11I1Il1Ill=llIII1llIl1Il(l1II11I1lllII("\112\18\199\245\148",76),{Size=UDim2.new(1,0,0,l11ll111 or ((l1I11I11I1 and ((l1Il1llI11I and 52) or 54)) or 46)),LayoutOrder=self._count + 1,ClipsDescendants=false,Parent=self._frame});
 
 
 
-ll1I1I11II(l1llIlIIIlI1l,lI1I1IlII1("\82\231\4\152\132\112\18\112\144\57\247\82\124\120\197\168",231),lI1I1IlII1("\232\74\165\80\72\50\215",41));
-lI1I1I11(l1llIlIIIlI1l,(l1III11lIl and 14) or 12);
-if l1III11lIl then 
 
-local lIIII1Il1llll=l11l1lIIll1I(lI1I1IlII1("\190\253\126\78\125",211),{Size=UDim2.new(1,0,0,14),BorderSizePixel=0,Visible=self._count > 1,Parent=l1llIlIIIlI1l});
-ll1I1I11II(lIIII1Il1llll,lI1I1IlII1("\44\140\103\198\231\149\40\126\94\194\4\188\111\141\239\214",143),lI1I1IlII1("\3\179\85\213\66\161\216",167));
-local l111lllI=l11l1lIIll1I(lI1I1IlII1("\221\109\150\123\44",9),{AnchorPoint=Vector2.new(0,1),Position=UDim2.new(0,0,1,0),Size=UDim2.new(1,0,0,14),BorderSizePixel=0,Visible=false,Parent=l1llIlIIIlI1l});
-ll1I1I11II(l111lllI,lI1I1IlII1("\185\166\135\25\212\85\160\75\63\61\233\70\172\6\62\8",5),lI1I1IlII1("\167\26\101\150\2\229\74",252));
+
+lI1IlI1I1III(l11I1Il1Ill,l1II11I1lllII("\208\237\134\121\186\188\40\250\103\246\41\205\207\190\216\215",110),l1II11I1lllII("\200\46\143\0\223\29\106",68));
+ll1llIIIl1(l11I1Il1Ill,(l1Il1llI11I and 14) or 12);
+if l1Il1llI11I then 
+
+local llI1111ll1lI=llIII1llIl1Il(l1II11I1lllII("\94\130\77\48\62",39),{Size=UDim2.new(1,0,0,14),BorderSizePixel=0,Visible=self._count > 1,Parent=l11I1Il1Ill});
+lI1IlI1I1III(llI1111ll1lI,l1II11I1lllII("\44\249\241\128\143\165\183\36\235\87\223\27\196\182\213\143",93),l1II11I1lllII("\139\69\158\251\122\19\71",231));
+local l1IlI1I1II=llIII1llIl1Il(l1II11I1lllII("\141\219\163\225\95",170),{AnchorPoint=Vector2.new(0,1),Position=UDim2.new(0,0,1,0),Size=UDim2.new(1,0,0,14),BorderSizePixel=0,Visible=false,Parent=l11I1Il1Ill});
+lI1IlI1I1III(l1IlI1I1II,l1II11I1lllII("\139\167\106\81\212\17\186\203\56\242\180\234\178\247\60\115",80),l1II11I1lllII("\56\124\16\74\187\183\200",10));
 if self._lastBottom then 
 self._lastBottom.Visible=true end;
 
-self._lastBottom=l111lllI else 
+self._lastBottom=l1IlI1I1II else 
 
-lIllll1I1(l1llIlIIIlI1l) end;
+ll1Illl11llI(l11I1Il1Ill) end;
 
-local l11ll1lI1I1ll=llllIlI1({Parent=l1llIlIIIlI1l,Text=lIIIlI1llllIl or lI1I1IlII1("",213),Font=(l1III11lIl and Enum.Font.GothamMedium) or Enum.Font.GothamBold,TextSize=13,Position=UDim2.new(0,14,0,(llI1llI1III1 and 10) or 0),Size=UDim2.new(1,- 28,0,(llI1llI1III1 and 18) or (llI1I1IIlI1I or 46))});
+local llIl1l11Il1=lI1I11l1II1Il({Parent=l11I1Il1Ill,Text=lllIll11ll or l1II11I1lllII("",109),Font=(l1Il1llI11I and Enum.Font.GothamMedium) or Enum.Font.GothamBold,TextSize=13,Position=UDim2.new(0,14,0,(l1I11I11I1 and 10) or 0),Size=UDim2.new(1,- 28,0,(l1I11I11I1 and 18) or (l11ll111 or 46))});
 
 
 
@@ -4567,9 +4567,9 @@ local l11ll1lI1I1ll=llllIlI1({Parent=l1llIlIIIlI1l,Text=lIIIlI1llllIl or lI1I1Il
 
 
 
-local l1l1I111lIll;
-if llI1llI1III1 then 
-l1l1I111lIll=llllIlI1({Parent=l1llIlIIIlI1l,Text=llI1llI1III1,Font=Enum.Font.Gotham,TextSize=(l1III11lIl and 10) or 11,Color=(l1III11lIl and lI1I1IlII1("\102\175\193\152\98",203)) or lI1I1IlII1("\2\44\200\125\165\17\56",61),Position=UDim2.new(0,14,0,(l1III11lIl and 28) or 29),Size=UDim2.new(1,- 28,0,14)}) end;
+local lIl1l11ll;
+if l1I11I11I1 then 
+lIl1l11ll=lI1I11l1II1Il({Parent=l11I1Il1Ill,Text=l1I11I11I1,Font=Enum.Font.Gotham,TextSize=(l1Il1llI11I and 10) or 11,Color=(l1Il1llI11I and l1II11I1lllII("\4\167\94\135\7",230)) or l1II11I1lllII("\58\19\203\14\182\123\193",240),Position=UDim2.new(0,14,0,(l1Il1llI11I and 28) or 29),Size=UDim2.new(1,- 28,0,14)}) end;
 
 
 
@@ -4579,34 +4579,34 @@ l1l1I111lIll=llllIlI1({Parent=l1llIlIIIlI1l,Text=llI1llI1III1,Font=Enum.Font.Got
 
 
 
-local ll1l1I1Il1I1={Name=lIIIlI1llllIl or lI1I1IlII1("",30),_frame=l1llIlIIIlI1l,_title=l11ll1lI1I1ll,_desc=l1l1I111lIll};
-if lIIIlI1llllIl and (lIIIlI1llllIl ~= lI1I1IlII1("",93)) then 
-local lI11lIl1II1={Name=lIIIlI1llllIl,Tab=self.Tab,Section=self.Name,Frame=l1llIlIIIlI1l,SectionObj=self};
-local lI1I1llII1II=self.Tab.PanelOf;
-if lI1I1llII1II then 
+local lll1l11lIll={Name=lllIll11ll or l1II11I1lllII("",4),_frame=l11I1Il1Ill,_title=llIl1l11Il1,_desc=lIl1l11ll};
+if lllIll11ll and (lllIll11ll ~= l1II11I1lllII("",93)) then 
+local l1II1I1ll={Name=lllIll11ll,Tab=self.Tab,Section=self.Name,Frame=l11I1Il1Ill,SectionObj=self};
+local l1IIII1I=self.Tab.PanelOf;
+if l1IIII1I then 
 
-local l11lI1IIll1lI=lI1I1llII1II._tab;
-lI11lIl1II1.Tab=(l11lI1IIll1lI and (l11lI1IIll1lI.Owner or l11lI1IIll1lI)) or self.Tab;
-lI11lIl1II1.Section=lI1I1llII1II.Name;
-lI11lIl1II1.Frame=lI1I1llII1II._frame;
-lI11lIl1II1.SectionObj=lI1I1llII1II._section;
-lI11lIl1II1.OpenPanel=lI1I1llII1II end;
+local ll11IllllIl1=l1IIII1I._tab;
+l1II1I1ll.Tab=(ll11IllllIl1 and (ll11IllllIl1.Owner or ll11IllllIl1)) or self.Tab;
+l1II1I1ll.Section=l1IIII1I.Name;
+l1II1I1ll.Frame=l1IIII1I._frame;
+l1II1I1ll.SectionObj=l1IIII1I._section;
+l1II1I1ll.OpenPanel=l1IIII1I end;
 
-ll1l1I1Il1I1._entry=lI11lIl1II1;
-table.insert(self.Tab.Window._index,lI11lIl1II1) end;
+lll1l11lIll._entry=l1II1I1ll;
+table.insert(self.Tab.Window._index,l1II1I1ll) end;
 
-return ll1l1I1Il1I1 end;
+return lll1l11lIll end;
 
 
-local function llI1111llI(lIl111I11I,l111III1) 
-lIl111I11I._title.Size=UDim2.new(1,- (14 + l111III1),0,lIl111I11I._title.Size.Y.Offset);
-if lIl111I11I._desc then 
-lIl111I11I._desc.Size=UDim2.new(1,- (14 + l111III1),0,14) end end;
+local function l1l1lIII(lIIlI1Ill1lI1,l1lll111llI) 
+lIIlI1Ill1lI1._title.Size=UDim2.new(1,- (14 + l1lll111llI),0,lIIlI1Ill1lI1._title.Size.Y.Offset);
+if lIIlI1Ill1lI1._desc then 
+lIIlI1Ill1lI1._desc.Size=UDim2.new(1,- (14 + l1lll111llI),0,14) end end;
 
 
 
-local function ll1IlIll1(lll1lI1l,l1lI11Il1l) 
-local l1lIIIl111I=l11l1lIIll1I(lI1I1IlII1("\69\252\18\157\66\220\248\143\36\25",125),{AnchorPoint=Vector2.new(1,0.5),Size=UDim2.new(0,0,0,28),AutomaticSize=Enum.AutomaticSize.X,Text=l1lI11Il1l,Font=Enum.Font.GothamBold,TextSize=11,AutoButtonColor=false,Parent=lll1lI1l});
+local function llIII1Il1l1l(lI11IlIlI1,llI1II11lIl) 
+local lIlI1l11l=llIII1llIl1Il(l1II11I1lllII("\231\173\242\72\124\34\48\255\211\91",171),{AnchorPoint=Vector2.new(1,0.5),Size=UDim2.new(0,0,0,28),AutomaticSize=Enum.AutomaticSize.X,Text=llI1II11lIl,Font=Enum.Font.GothamBold,TextSize=11,AutoButtonColor=false,Parent=lI11IlIlI1});
 
 
 
@@ -4616,82 +4616,82 @@ local l1lIIIl111I=l11l1lIIll1I(lI1I1IlII1("\69\252\18\157\66\220\248\143\36\25",
 
 
 
-ll1I1I11II(l1lIIIl111I,lI1I1IlII1("\249\243\246\82\98\80\219\4\139\117\179\252\119\131\29\177",178),lI1I1IlII1("\216\91\106\75\252",196));
-ll1I1I11II(l1lIIIl111I,lI1I1IlII1("\79\155\31\42\106\18\45\9\130\62",96),lI1I1IlII1("\24\154\101\178\252\153\150",217));
-lI1I1I11(l1lIIIl111I,8);
-lIllll1I1(l1lIIIl111I);
-l1II111l1l1I1(l1lIIIl111I,10,10);
-return l1lIIIl111I end;
+lI1IlI1I1III(lIlI1l11l,l1II11I1lllII("\219\247\58\33\164\65\234\123\136\66\100\58\66\7\236\163",0),l1II11I1lllII("\255\24\100\0\138",104));
+lI1IlI1I1III(lIlI1l11l,l1II11I1lllII("\17\150\36\192\43\118\11\147\204\91",85),l1II11I1lllII("\195\42\50\157\104\243\96",1));
+ll1llIIIl1(lIlI1l11l,8);
+ll1Illl11llI(lIlI1l11l);
+lllI1lII11II(lIlI1l11l,10,10);
+return lIlI1l11l end;
 
 
 
-local l1IIl11I1I11;
-local function l1111I1I1I1I(lI1ll1l1lll1l) 
-l1IIl11I1I11=lI1ll1l1lll1l end;
+local l1l1lIlIl;
+local function lI1llI11I(lIllll1l1l) 
+l1l1lIlIl=lIllll1l1l end;
 
 
-llII1l1111IlI(lll1IIlIl1ll.InputBegan:Connect(function(lIl1IIlIII) 
-if l1IIl11I1I11 and (lIl1IIlIII.UserInputType == Enum.UserInputType.Keyboard) then 
-local l1lI11l11=l1IIl11I1I11;
-l1IIl11I1I11=nil;
-local llllllI1Ill=lIl1IIlIII.KeyCode.Name;
-if (lIl1IIlIII.KeyCode == Enum.KeyCode.Escape) or (lIl1IIlIII.KeyCode == Enum.KeyCode.Backspace) then 
-llllllI1Ill=lI1I1IlII1("\58\128\249\21",124) end;
+l11l11I1Il1I(lI1lIlI1Illl.InputBegan:Connect(function(l1IIIllll) 
+if l1l1lIlIl and (l1IIIllll.UserInputType == Enum.UserInputType.Keyboard) then 
+local lIlII11I11=l1l1lIlIl;
+l1l1lIlIl=nil;
+local l11ll1I1Il=l1IIIllll.KeyCode.Name;
+if (l1IIIllll.KeyCode == Enum.KeyCode.Escape) or (l1IIIllll.KeyCode == Enum.KeyCode.Backspace) then 
+l11ll1I1Il=l1II11I1lllII("\231\201\7\127",48) end;
 
-l1lI11l11(llllllI1Ill) end end));
+lIlII11I11(l11ll1I1Il) end end));
 
 
 
-function ll11lI11lll:Toggle(l1lIIIIllI) 
-local lIIlll11III=self:_row(l1lIIIIllI.Name,l1lIIIIllI.Description);
-lIIlll11III.Type,lIIlll11III.Flag,lIIlll11III.Callback=lI1I1IlII1("\84\249\240\100\159\119",247),l1lIIIIllI.Flag,l1lIIIIllI.Callback;
-lIIlll11III.Title=l1lIIIIllI.Name;
-lIIlll11III.TabName=(self.Tab and self.Tab.Name) or nil;
-lIIlll11III.Value=l1lIIIIllI.Default == true;
-lIIlll11III.Default=l1lIIIIllI.Default == true;
-lIIlll11III._tab,lIIlll11III._section=self.Tab,self;
-if lIIlll11III._entry then 
-lIIlll11III._entry.El=lIIlll11III end;
+function lllI1III:Toggle(lI11IIllIlI) 
+local ll1ll111ll=self:_row(lI11IIllIlI.Name,lI11IIllIlI.Description);
+ll1ll111ll.Type,ll1ll111ll.Flag,ll1ll111ll.Callback=l1II11I1lllII("\104\218\6\176\44\61",99),lI11IIllIlI.Flag,lI11IIllIlI.Callback;
+ll1ll111ll.Title=lI11IIllIlI.Name;
+ll1ll111ll.TabName=(self.Tab and self.Tab.Name) or nil;
+ll1ll111ll.Value=lI11IIllIlI.Default == true;
+ll1ll111ll.Default=lI11IIllIlI.Default == true;
+ll1ll111ll._tab,ll1ll111ll._section=self.Tab,self;
+if ll1ll111ll._entry then 
+ll1ll111ll._entry.El=ll1ll111ll end;
 
-lIIlll11III.Key=((l1lIIIIllI.Keybind and (not lI1llII1I1.IsTouch)) and l1lIIIIllI.Keybind.Name) or nil;
+ll1ll111ll.Key=((lI11IIllIlI.Keybind and (not lllIIIll11I1l.IsTouch)) and lI11IIllIlI.Keybind.Name) or nil;
 
 
-local l1IIIlI1=l11l1lIIll1I(lI1I1IlII1("\22\180\70\222\70",167),{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,Parent=lIIlll11III._frame});
+local lIllllIIIII1=llIII1llIl1Il(l1II11I1lllII("\198\61\33\148\88",17),{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,Parent=ll1ll111ll._frame});
 
 
 
 
 
-lI1I1I11(l1IIIlI1,12);
-ll11llIlllI(l1IIIlI1);
-local lII111llI1II=l11l1lIIll1I(lI1I1IlII1("\14\59\102\237\215\237\127\116",82),{Thickness=1.5,Transparency=1,Color=Color3.new(1,1,1),ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Parent=l1IIIlI1});
+ll1llIIIl1(lIllllIIIII1,12);
+l1IIII1ll(lIllllIIIII1);
+local lI1Il1I11I1=llIII1llIl1Il(l1II11I1lllII("\131\95\36\113\44\119\165\165",8),{Thickness=1.5,Transparency=1,Color=Color3.new(1,1,1),ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Parent=lIllllIIIII1});
 
 
 
 
 
 
-ll11llIlllI(lII111llI1II);
+l1IIII1ll(lI1Il1I11I1);
 
-local ll111lll=lI1llII1I1.Window and lI1llII1I1.Window._phone;
-local l1lII1lllll1=(ll111lll and 24) or 20;
-local l1l1ll111ll=l11l1lIIll1I(lI1I1IlII1("\179\147\97\14\110",250),{AnchorPoint=Vector2.new(1,0.5),Size=(ll111lll and UDim2.new(0,48,0,28)) or UDim2.new(0,42,0,24),Position=UDim2.new(1,- 14,0.5,0),Parent=lIIlll11III._frame});
+local llIll1I11IlI=lllIIIll11I1l.Window and lllIIIll11I1l.Window._phone;
+local llIIlll111=(llIll1I11IlI and 24) or 20;
+local l1l1I1l1l1lIl=llIII1llIl1Il(l1II11I1lllII("\31\176\187\127\22",246),{AnchorPoint=Vector2.new(1,0.5),Size=(llIll1I11IlI and UDim2.new(0,48,0,28)) or UDim2.new(0,42,0,24),Position=UDim2.new(1,- 14,0.5,0),Parent=ll1ll111ll._frame});
 
 
 
 
 
-ll1I1I11II(l1l1ll111ll,lI1I1IlII1("\26\78\28\40\31\140\96\222\37\222\150\178\74\218\62\230",115),lI1I1IlII1("\47\144\81",151));
-lI1I1I11(l1l1ll111ll,(ll111lll and 14) or 12);
-local lIIl11l1lI1I=l11l1lIIll1I(lI1I1IlII1("\150\95\168\64\185",184),{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,Parent=l1l1ll111ll});
+lI1IlI1I1III(l1l1I1l1l1lIl,l1II11I1lllII("\108\185\177\192\207\101\119\228\43\151\31\219\4\118\21\207",29),l1II11I1lllII("\9\224\161",152));
+ll1llIIIl1(l1l1I1l1l1lIl,(llIll1I11IlI and 14) or 12);
+local llI11I111IlIl=llIII1llIl1Il(l1II11I1lllII("\143\32\203\15\134",102),{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,Parent=l1l1I1l1l1lIl});
 
 
 
 
 
-lI1I1I11(lIIl11l1lI1I,(ll111lll and 14) or 12);
-ll11llIlllI(lIIl11l1lI1I);
-local llIl1lII=l11l1lIIll1I(lI1I1IlII1("\158\221\158\174\157",243),{AnchorPoint=Vector2.new(0,0.5),Size=UDim2.new(0,l1lII1lllll1,0,l1lII1lllll1),Position=UDim2.new(0,2,0.5,0),BackgroundColor3=Color3.new(1,1,1),ZIndex=2,Parent=l1l1ll111ll});
+ll1llIIIl1(llI11I111IlIl,(llIll1I11IlI and 14) or 12);
+l1IIII1ll(llI11I111IlIl);
+local lIll1I11II=llIII1llIl1Il(l1II11I1lllII("\21\90\11\241\251",75),{AnchorPoint=Vector2.new(0,0.5),Size=UDim2.new(0,llIIlll111,0,llIIlll111),Position=UDim2.new(0,2,0.5,0),BackgroundColor3=Color3.new(1,1,1),ZIndex=2,Parent=l1l1I1l1l1lIl});
 
 
 
@@ -4699,193 +4699,177 @@ local llIl1lII=l11l1lIIll1I(lI1I1IlII1("\158\221\158\174\157",243),{AnchorPoint=
 
 
 
-lI1I1I11(llIl1lII,l1lII1lllll1 / 2);
-if ll111lll then 
-local l1IllI1l11I=l11l1lIIll1I(lI1I1IlII1("\214\116\134\30\6",103),{AnchorPoint=Vector2.new(0,0.5),Size=UDim2.new(0,l1lII1lllll1,0,l1lII1lllll1),Position=UDim2.new(0,2,0.5,2),BackgroundColor3=Color3.new(0,0,0),BackgroundTransparency=0.8,BorderSizePixel=0,Parent=l1l1ll111ll});
-lI1I1I11(l1IllI1l11I,l1lII1lllll1 / 2);
-lIIlll11III._knobShadow=l1IllI1l11I end;
+ll1llIIIl1(lIll1I11II,llIIlll111 / 2);
+if llIll1I11IlI then 
+local lIl111lI111lI=llIII1llIl1Il(l1II11I1lllII("\109\153\204\91\171",244),{AnchorPoint=Vector2.new(0,0.5),Size=UDim2.new(0,llIIlll111,0,llIIlll111),Position=UDim2.new(0,2,0.5,2),BackgroundColor3=Color3.new(0,0,0),BackgroundTransparency=0.8,BorderSizePixel=0,Parent=l1l1I1l1l1lIl});
+ll1llIIIl1(lIl111lI111lI,llIIlll111 / 2);
+ll1ll111ll._knobShadow=lIl111lI111lI end;
 
 
-local llIlIIIIl1II;
-local l1lIl1l11lII=(ll111lll and 76) or 70;
-if (lIIlll11III.Key ~= nil) and (not lI1llII1I1.IsMobile) then 
-llIlIIIIl1II=ll1IlIll1(lIIlll11III._frame,lIIlll11III.Key);
-llIlIIIIl1II.Position=UDim2.new(1,- 66,0.5,0);
-l1lIl1l11lII=130 end;
+local lllI11I1l;
+local lI1l1llIl=(llIll1I11IlI and 76) or 70;
+if (ll1ll111ll.Key ~= nil) and (not lllIIIll11I1l.IsMobile) then 
+lllI11I1l=llIII1Il1l1l(ll1ll111ll._frame,ll1ll111ll.Key);
+lllI11I1l.Position=UDim2.new(1,- 66,0.5,0);
+lI1l1llIl=130 end;
 
-llI1111llI(lIIlll11III,l1lIl1l11lII);
-lIIlll11III._right=l1lIl1l11lII;
+l1l1lIII(ll1ll111ll,lI1l1llIl);
+ll1ll111ll._right=lI1l1llIl;
 
-function lIIlll11III._refresh(ll1lI1lIl1) 
-local l1l1I11I1lI=(ll1lI1lIl1 and l111l111ll) or lIlI1l11l1;
-lIIII1II(lIIl11l1lI1I,l1l1I11I1lI,{BackgroundTransparency=(lIIlll11III.Value and 0) or 1});
-lIIII1II(llIl1lII,(ll1lI1lIl1 and l111l111ll) or l1I1I111llI1,{Position=(lIIlll11III.Value and UDim2.new(1,- (l1lII1lllll1 + 2),0.5,0)) or UDim2.new(0,2,0.5,0)});
-if ((lIIlll11III._pop and (not ll1lI1lIl1)) and lI1llII1I1.Window) and (lI1llII1I1.Window.Settings.phoneHaptic ~= false) then 
-lIIlll11III._pop.Scale=1.12;
-lIIII1II(lIIlll11III._pop,l1I1I111llI1,{Scale=1}) end;
+function ll1ll111ll._refresh(l111Il1l1l1l) 
+local lIl1111111I=(l111Il1l1l1l and llI11111l1) or ll11IIII11I1l;
+l1I1II1I1I1(llI11I111IlIl,lIl1111111I,{BackgroundTransparency=(ll1ll111ll.Value and 0) or 1});
+l1I1II1I1I1(lIll1I11II,(l111Il1l1l1l and llI11111l1) or lIIl11lI,{Position=(ll1ll111ll.Value and UDim2.new(1,- (llIIlll111 + 2),0.5,0)) or UDim2.new(0,2,0.5,0)});
+if ((ll1ll111ll._pop and (not l111Il1l1l1l)) and lllIIIll11I1l.Window) and (lllIIIll11I1l.Window.Settings.phoneHaptic ~= false) then 
+ll1ll111ll._pop.Scale=1.12;
+l1I1II1I1I1(ll1ll111ll._pop,lIIl11lI,{Scale=1}) end;
 
-if lIIlll11III._knobShadow then 
-lIIII1II(lIIlll11III._knobShadow,(ll1lI1lIl1 and l111l111ll) or l1I1I111llI1,{Position=(lIIlll11III.Value and UDim2.new(1,- (l1lII1lllll1 + 2),0.5,2)) or UDim2.new(0,2,0.5,2)}) end;
+if ll1ll111ll._knobShadow then 
+l1I1II1I1I1(ll1ll111ll._knobShadow,(l111Il1l1l1l and llI11111l1) or lIIl11lI,{Position=(ll1ll111ll.Value and UDim2.new(1,- (llIIlll111 + 2),0.5,2)) or UDim2.new(0,2,0.5,2)}) end;
 
-lIIII1II(l1IIIlI1,l1l1I11I1lI,{BackgroundTransparency=(lIIlll11III.Value and 0.93) or 1});
-lIIII1II(lII111llI1II,l1l1I11I1lI,{Transparency=(lIIlll11III.Value and 0.35) or 1});
-if llIlIIIIl1II then 
-llIlIIIIl1II.Text=(lIIlll11III._listening and lI1I1IlII1("\123\175\78",90)) or (lIIlll11III.Key or lI1I1IlII1("\197\64\169\67",25)) end end;
+l1I1II1I1I1(lIllllIIIII1,lIl1111111I,{BackgroundTransparency=(ll1ll111ll.Value and 0.93) or 1});
+l1I1II1I1I1(lI1Il1I11I1,lIl1111111I,{Transparency=(ll1ll111ll.Value and 0.35) or 1});
+if lllI11I1l then 
+lllI11I1l.Text=(ll1ll111ll._listening and l1II11I1lllII("\152\206\8",204)) or (ll1ll111ll.Key or l1II11I1lllII("\78\160\174\28",145)) end end;
 
 
-function lIIlll11III:Get() 
+function ll1ll111ll:Get() 
 return self.Value end;
 
-function lIIlll11III:Set(l1l111llll1l,llI1111II) 
-self.Value=l1l111llll1l == true;
+function ll1ll111ll:Set(llIIl1ll1,llI1I1I111l1l) 
+self.Value=llIIl1ll1 == true;
 self._refresh();
-lllII1I11Il();
+llllI1l1l();
 if self._panelSync then 
 self._panelSync() end;
 
-if not llI1111II then 
-lI1lllI1IIll(self) end end;
+if not llI1I1I111l1l then 
+lll1l11lllllI(self) end end;
 
 
 
 
-function lIIlll11III:Panel() 
+function ll1ll111ll:Panel() 
 if not self._panel then 
-self._panel=lI1llII1I1.Window:_makePanel(self) end;
+self._panel=lllIIIll11I1l.Window:_makePanel(self) end;
 
 return self._panel end;
 
-function lIIlll11III:SetKey(l11lI1IlIlIll) 
-self.Key=l11lI1IlIlIll;
+function ll1ll111ll:SetKey(l11lll1I) 
+self.Key=l11lll1I;
 self._refresh(true);
-lI1llII1I1.Window:_queueSave() end;
+lllIIIll11I1l.Window:_queueSave() end;
 
 
-local l1I1IIllll=l11l1lIIll1I(lI1I1IlII1("\239\90\175\66\107\36\198\85\151\15",41),{Size=UDim2.new(1,(llIlIIIIl1II and (- 130)) or 0,1,0),BackgroundTransparency=1,Text=lI1I1IlII1("",226),Parent=lIIlll11III._frame});
-lll11ll11(lIIlll11III._frame,l1I1IIllll);
-if ll111lll then 
-local ll11llI1=l11l1lIIll1I(lI1I1IlII1("\36\112\153\42\193\37\9",29),{Parent=l1l1ll111ll});
-lIIlll11III._pop=ll11llI1;
-l1I1IIllll.MouseButton1Down:Connect(function() 
-if lI1llII1I1.Window and (lI1llII1I1.Window.Settings.phoneHaptic ~= false) then 
-lIIII1II(lIIlll11III._frame,lIlI1l11l1,{BackgroundColor3=lI1llII1I1.Theme.SurfaceHover}) end end);
+local l11l11lI=llIII1llIl1Il(l1II11I1lllII("\17\150\36\192\42\108\19\136\209\6",85),{Size=UDim2.new(1,(lllI11I1l and (- 130)) or 0,1,0),BackgroundTransparency=1,Text=l1II11I1lllII("",44),Parent=ll1ll111ll._frame});
+ll1I1l1l1I1(ll1ll111ll._frame,l11l11lI);
+if llIll1I11IlI then 
+local l1111l1llI=llIII1llIl1Il(l1II11I1lllII("\157\105\79\14\106\12\119",247),{Parent=l1l1I1l1l1lIl});
+ll1ll111ll._pop=l1111l1llI;
+l11l11lI.MouseButton1Down:Connect(function() 
+if lllIIIll11I1l.Window and (lllIIIll11I1l.Window.Settings.phoneHaptic ~= false) then 
+l1I1II1I1I1(ll1ll111ll._frame,ll11IIII11I1l,{BackgroundColor3=lllIIIll11I1l.Theme.SurfaceHover}) end end);
 
 
-local function llI1lIIIl() 
-lIIII1II(lIIlll11III._frame,lIlI1l11l1,{BackgroundColor3=lI1llII1I1.Theme.Surface}) end;
+local function ll1IlIlllll() 
+l1I1II1I1I1(ll1ll111ll._frame,ll11IIII11I1l,{BackgroundColor3=lllIIIll11I1l.Theme.Surface}) end;
 
-l1I1IIllll.MouseButton1Up:Connect(llI1lIIIl);
-l1I1IIllll.MouseLeave:Connect(llI1lIIIl) end;
+l11l11lI.MouseButton1Up:Connect(ll1IlIlllll);
+l11l11lI.MouseLeave:Connect(ll1IlIlllll) end;
 
-local llI1II1I1I1I=l11l1lIIll1I(lI1I1IlII1("\94\126\167\1\226\123\154",245),{Parent=lIIlll11III._frame});
+local ll1IlIIlI=llIII1llIl1Il(l1II11I1lllII("\73\220\18\148\1\212\17",67),{Parent=ll1ll111ll._frame});
 
 
-local llllIll11=false;
-l1I1IIllll.MouseButton1Click:Connect(function() 
-if llllIll11 then 
+local l111II11l1l=false;
+l11l11lI.MouseButton1Click:Connect(function() 
+if l111II11l1l then 
 return  end;
 
-ll1lIl1I(llI1II1I1I1I);
-lIIlll11III:Set(not lIIlll11III.Value) end);
+lI11I11II1(ll1IlIIlI);
+ll1ll111ll:Set(not ll1ll111ll.Value) end);
 
-l1I1IIllll.InputBegan:Connect(function(ll1I1IIIl11Il) 
-if (ll1I1IIIl11Il.UserInputType ~= Enum.UserInputType.Touch) and (ll1I1IIIl11Il.UserInputType ~= Enum.UserInputType.MouseButton1) then 
+l11l11lI.InputBegan:Connect(function(lIlIl1IIIll1) 
+if (lIlIl1IIIll1.UserInputType ~= Enum.UserInputType.Touch) and (lIlIl1IIIll1.UserInputType ~= Enum.UserInputType.MouseButton1) then 
 return  end;
 
-llllIll11=false;
-if not (lI1llII1I1.OnToggleHold and lIIlll11III.Flag) then 
+l111II11l1l=false;
+if not (lllIIIll11I1l.OnToggleHold and ll1ll111ll.Flag) then 
 return  end;
 
-local lII1IlIl=Vector2.new(ll1I1IIIl11Il.Position.X,ll1I1IIIl11Il.Position.Y);
+local lIII11II1l1II=Vector2.new(lIlIl1IIIll1.Position.X,lIlIl1IIIll1.Position.Y);
 task.delay(0.5,function() 
-if ((ll1I1IIIl11Il.UserInputState ~= Enum.UserInputState.End) and (ll1I1IIIl11Il.UserInputState ~= Enum.UserInputState.Cancel)) and ((Vector2.new(ll1I1IIIl11Il.Position.X,ll1I1IIIl11Il.Position.Y) - lII1IlIl).Magnitude < 10) then 
+if ((lIlIl1IIIll1.UserInputState ~= Enum.UserInputState.End) and (lIlIl1IIIll1.UserInputState ~= Enum.UserInputState.Cancel)) and ((Vector2.new(lIlIl1IIIll1.Position.X,lIlIl1IIIll1.Position.Y) - lIII11II1l1II).Magnitude < 10) then 
 
-llllIll11=true;
-ll1lIl1I(llI1II1I1I1I);
-pcall(lI1llII1I1.OnToggleHold,lIIlll11III) end end) end);
+l111II11l1l=true;
+lI11I11II1(ll1IlIIlI);
+pcall(lllIIIll11I1l.OnToggleHold,ll1ll111ll) end end) end);
 
 
 
-l1I1IIllll.InputEnded:Connect(function() 
+l11l11lI.InputEnded:Connect(function() 
 task.delay(0.15,function() 
-llllIll11=false end) end);
+l111II11l1l=false end) end);
 
 
-if llIlIIIIl1II then 
-llIlIIIIl1II.MouseButton1Click:Connect(function() 
-lIIlll11III._listening=true;
-lIIlll11III._refresh(true);
-l1111I1I1I1I(function(lIIlIIlI1l) 
-lIIlll11III._listening=false;
-lIIlll11III:SetKey(lIIlIIlI1l) end) end);
+if lllI11I1l then 
+lllI11I1l.MouseButton1Click:Connect(function() 
+ll1ll111ll._listening=true;
+ll1ll111ll._refresh(true);
+lI1llI11I(function(lIIIl11Il11) 
+ll1ll111ll._listening=false;
+ll1ll111ll:SetKey(lIIIl11Il11) end) end);
 
 
-llII1l1111IlI(lll1IIlIl1ll.InputBegan:Connect(function(l1IlIllI1lIIl,llIlIl1l) 
-if (llIlIl1l or lIIlll11III._listening) or lll1IIlIl1ll:GetFocusedTextBox() then 
+l11l11I1Il1I(lI1lIlI1Illl.InputBegan:Connect(function(ll11IlIl1llI,ll1I1I1III11) 
+if (ll1I1I1III11 or ll1ll111ll._listening) or lI1lIlI1Illl:GetFocusedTextBox() then 
 return  end;
 
-if (lIIlll11III.Key and (lIIlll11III.Key ~= lI1I1IlII1("\149\157\219\124",210))) and (l1IlIllI1lIIl.KeyCode.Name == lIIlll11III.Key) then 
-lIIlll11III:Set(not lIIlll11III.Value) end end)) end;
+if (ll1ll111ll.Key and (ll1ll111ll.Key ~= l1II11I1lllII("\197\36\163\51",84))) and (ll11IlIl1llI.KeyCode.Name == ll1ll111ll.Key) then 
+ll1ll111ll:Set(not ll1ll111ll.Value) end end)) end;
 
 
 
-lIIlll11III._refresh(true);
-l1IIllllI1(lIIlll11III);
-if lIIlll11III.Value then 
-if ((lIIlll11III.Flag and (not lIIlll11III.Default)) and (string.sub(lIIlll11III.Flag,1,3) ~= lI1I1IlII1("\56\19\163",134))) and self.Tab then 
+ll1ll111ll._refresh(true);
+lI11lI1I(ll1ll111ll);
+if ll1ll111ll.Value then 
+if ((ll1ll111ll.Flag and (not ll1ll111ll.Default)) and (string.sub(ll1ll111ll.Flag,1,3) ~= l1II11I1lllII("\80\250\35",53))) and self.Tab then 
 self.Tab._active=self.Tab._active or {};
-self.Tab._active[lIIlll11III.Flag]=true end;
+self.Tab._active[ll1ll111ll.Flag]=true end;
 
-lI1II1111I(lIIlll11III.Callback,true) end;
+lII1l1llll1l(ll1ll111ll.Callback,true) end;
 
-return lIIlll11III end;
-
-
-function ll11lI11lll:Slider(llIIlIl1l1Il) 
-local ll1IlIII1111l=self:_row(llIIlIl1l1Il.Name,nil,66);
-ll1IlIII1111l.Type,ll1IlIII1111l.Flag,ll1IlIII1111l.Callback=lI1I1IlII1("\123\51\134\183\141\60",3),llIIlIl1l1Il.Flag,llIIlIl1l1Il.Callback;
-ll1IlIII1111l.Title=llIIlIl1l1Il.Name;
-ll1IlIII1111l.Min,ll1IlIII1111l.Max,ll1IlIII1111l.Increment=llIIlIl1l1Il.Min or 0,llIIlIl1l1Il.Max or 100,llIIlIl1l1Il.Increment or 1;
-ll1IlIII1111l.Suffix=llIIlIl1l1Il.Suffix or lI1I1IlII1("",36);
-ll1IlIII1111l._title.Size=UDim2.new(1,- 170,0,40);
-
-local function ll1l11lI1II(llII1ll11) 
-llII1ll11=math.floor((llII1ll11 / ll1IlIII1111l.Increment) + 0.5) * ll1IlIII1111l.Increment;
-return tonumber(string.format(lI1I1IlII1("\193\177\212\134",236),math.clamp(llII1ll11,ll1IlIII1111l.Min,ll1IlIII1111l.Max))) end;
-
-local function lI1l11lllll(l1I11lIIII1I1) 
-if l1I11lIIII1I1 == math.floor(l1I11lIIII1I1) then 
-return tostring(math.floor(l1I11lIIII1I1)) .. ll1IlIII1111l.Suffix end;
-
-return tostring(l1I11lIIII1I1) .. ll1IlIII1111l.Suffix end;
+return ll1ll111ll end;
 
 
+function lllI1III:Slider(l1lI1llI) 
+local lll1I1Il=self:_row(l1lI1llI.Name,nil,66);
+lll1I1Il.Type,lll1I1Il.Flag,lll1I1Il.Callback=l1II11I1lllII("\181\211\213\7\1\239",31),l1lI1llI.Flag,l1lI1llI.Callback;
+lll1I1Il.Title=l1lI1llI.Name;
+lll1I1Il.Min,lll1I1Il.Max,lll1I1Il.Increment=l1lI1llI.Min or 0,l1lI1llI.Max or 100,l1lI1llI.Increment or 1;
+lll1I1Il.Suffix=l1lI1llI.Suffix or l1II11I1lllII("",51);
+lll1I1Il._title.Size=UDim2.new(1,- 170,0,40);
 
-local l1I1Ill11lII=l11l1lIIll1I(lI1I1IlII1("\61\236\102\83\44",0),{AnchorPoint=Vector2.new(1,0),Size=UDim2.new(0,140,0,28),Position=UDim2.new(1,- 12,0,7),BackgroundTransparency=1,Parent=ll1IlIII1111l._frame});
+local function llll11I11I(llIIl1IIIlII) 
+llIIl1IIIlII=math.floor((llIIl1IIIlII / lll1I1Il.Increment) + 0.5) * lll1I1Il.Increment;
+return tonumber(string.format(l1II11I1lllII("\253\30\223\251",231),math.clamp(llIIl1IIIlII,lll1I1Il.Min,lll1I1Il.Max))) end;
+
+local function l11IIl1IIll(llIIIllI1IllI) 
+if llIIIllI1IllI == math.floor(llIIIllI1IllI) then 
+return tostring(math.floor(llIIIllI1IllI)) .. lll1I1Il.Suffix end;
+
+return tostring(llIIIllI1IllI) .. lll1I1Il.Suffix end;
 
 
 
-
-
-
-local function lI1l11l1I1(llIIlll11,llI1Illll) 
-local l111lIllIl1II=l11l1lIIll1I(lI1I1IlII1("\229\112\65\122\42\224\117\129\123\33",228),{Size=UDim2.new(0,28,0,28),Position=UDim2.new(0,llI1Illll,0,0),Text=llIIlll11,Font=Enum.Font.GothamBold,TextSize=15,AutoButtonColor=false,Parent=l1I1Ill11lII});
+local l1Il1lllll=llIII1llIl1Il(l1II11I1lllII("\51\4\142\74\244",34),{AnchorPoint=Vector2.new(1,0),Size=UDim2.new(0,140,0,28),Position=UDim2.new(1,- 12,0,7),BackgroundTransparency=1,Parent=lll1I1Il._frame});
 
 
 
 
 
 
-
-
-ll1I1I11II(l111lIllIl1II,lI1I1IlII1("\252\124\151\22\55\165\24\46\14\146\116\204\63\221\223\230",95),lI1I1IlII1("\66\89\135\7\247",245));
-ll1I1I11II(l111lIllIl1II,lI1I1IlII1("\95\71\61\157\150\189\40\206\71\146",2),lI1I1IlII1("\171\20\38\119\230\55\8",97));
-lI1I1I11(l111lIllIl1II,8);
-return l111lIllIl1II end;
-
-local l1IIIIll1l11=lI1l11l1I1(lI1I1IlII1("\121\47\22",101),0);
-local llIl1I11IIlI1=lI1l11l1I1(lI1I1IlII1("\75",151),112);
-local llIl1llI=l11l1lIIll1I(lI1I1IlII1("\218\104\156\249\226\168\31",111),{Size=UDim2.new(0,76,0,28),Position=UDim2.new(0,32,0,0),Font=Enum.Font.GothamBold,TextSize=12,ClearTextOnFocus=true,Parent=l1I1Ill11lII});
+local function lIlI11Ill1ll(l1l1Il1Il1,l1lIl11l11II) 
+local l1l1I1lI1II=llIII1llIl1Il(l1II11I1lllII("\205\103\226\38\113\52\110\32\253\226",54),{Size=UDim2.new(0,28,0,28),Position=UDim2.new(0,l1lIl11l11II,0,0),Text=l1l1Il1Il1,Font=Enum.Font.GothamBold,TextSize=15,AutoButtonColor=false,Parent=l1Il1lllll});
 
 
 
@@ -4893,21 +4877,15 @@ local llIl1llI=l11l1lIIll1I(lI1I1IlII1("\218\104\156\249\226\168\31",111),{Size=
 
 
 
-ll1I1I11II(llIl1llI,lI1I1IlII1("\163\36\106\85\223\55\190\112\138\251\164\143\31\249\109\5",180),lI1I1IlII1("\194\217\7\135\119",117));
-ll1I1I11II(llIl1llI,lI1I1IlII1("\127\103\29\189\182\221\72\174\39\178",34),lI1I1IlII1("\114\183\36\191\45\14",46));
-lI1I1I11(llIl1llI,8);
 
-local l1Il1l1Illl=l11l1lIIll1I(lI1I1IlII1("\101\214\86\167\54",62),{Size=UDim2.new(1,- 28,0,6),Position=UDim2.new(0,14,0,47),Parent=ll1IlIII1111l._frame});
+lI1IlI1I1III(l1l1I1lI1II,l1II11I1lllII("\212\55\84\46\121\42\225\245\119\114\154\165\47\220\119\189",72),l1II11I1lllII("\47\200\212\176\218",184));
+lI1IlI1I1III(l1l1I1lI1II,l1II11I1lllII("\130\229\62\76\18\49\237\237\73\200",172),l1II11I1lllII("\133\245\36\108\52\38\245",172));
+ll1llIIIl1(l1l1I1lI1II,8);
+return l1l1I1lI1II end;
 
-
-
-
-ll1I1I11II(l1Il1l1Illl,lI1I1IlII1("\202\112\87\24\180\141\163\95\181\59\244\57\101\30\224\50",17),lI1I1IlII1("\175\16\209",23));
-lI1I1I11(l1Il1l1Illl,3);
-local ll1lIl11=l11l1lIIll1I(lI1I1IlII1("\102\196\22\142\118",215),{Size=UDim2.new(0,0,1,0),BackgroundColor3=Color3.new(1,1,1),Parent=l1Il1l1Illl});
-lI1I1I11(ll1lIl11,3);
-ll11llIlllI(ll1lIl11);
-local lIl11IlllIIl=l11l1lIIll1I(lI1I1IlII1("\13\220\86\3\124",48),{AnchorPoint=Vector2.new(0.5,0.5),Size=UDim2.new(0,18,0,18),Position=UDim2.new(0,0,0.5,0),BackgroundColor3=Color3.new(1,1,1),ZIndex=2,Parent=l1Il1l1Illl});
+local lIllIll1III1I=lIlI11Ill1ll(l1II11I1lllII("\146\153\253",105),0);
+local lIl1lIllI1I=lIlI11Ill1ll(l1II11I1lllII("\201",30),112);
+local lIllI1llI1=llIII1llIl1Il(l1II11I1lllII("\196\58\40\189\79\228\108",1),{Size=UDim2.new(0,76,0,28),Position=UDim2.new(0,32,0,0),Font=Enum.Font.GothamBold,TextSize=12,ClearTextOnFocus=true,Parent=l1Il1lllll});
 
 
 
@@ -4915,247 +4893,267 @@ local lIl11IlllIIl=l11l1lIIll1I(lI1I1IlII1("\13\220\86\3\124",48),{AnchorPoint=V
 
 
 
-lI1I1I11(lIl11IlllIIl,9);
-local l1lI1I1I=l11l1lIIll1I(lI1I1IlII1("\64\136\115\55\89\179\84\183",26),{Thickness=3,Transparency=0.75,Color=Color3.new(1,1,1),Parent=lIl11IlllIIl});
-ll11llIlllI(l1lI1I1I);
+lI1IlI1I1III(lIllI1llI1,l1II11I1lllII("\224\253\150\137\74\172\56\234\87\198\57\221\191\206\200\199",94),l1II11I1lllII("\107\114\6\7\217",222));
+lI1IlI1I1III(lIllI1llI1,l1II11I1lllII("\182\185\205\214\46\113\251\48\139\81",30),l1II11I1lllII("\168\133\74\191\61\247",112));
+ll1llIIIl1(lIllI1llI1,8);
 
-function ll1IlIII1111l._refresh(l1lllIIlIll11) 
-local lII1l1III=(ll1IlIII1111l.Value - ll1IlIII1111l.Min) / math.max(ll1IlIII1111l.Max - ll1IlIII1111l.Min,1e-9);
-local l1IIlllII=(l1lllIIlIll11 and l111l111ll) or TweenInfo.new(0.08);
-lIIII1II(ll1lIl11,l1IIlllII,{Size=UDim2.new(lII1l1III,0,1,0)});
-lIIII1II(lIl11IlllIIl,l1IIlllII,{Position=UDim2.new(lII1l1III,0,0.5,0)});
-llIl1llI.Text=lI1l11lllll(ll1IlIII1111l.Value) end;
+local l11I1I1llll11=llIII1llIl1Il(l1II11I1lllII("\237\25\76\219\43",116),{Size=UDim2.new(1,- 28,0,6),Position=UDim2.new(0,14,0,47),Parent=lll1I1Il._frame});
 
-function ll1IlIII1111l:Get() 
+
+
+
+lI1IlI1I1III(l11I1I1llll11,l1II11I1lllII("\103\242\31\255\47\75\40\105\48\236\193\116\116\168\186\114",53),l1II11I1lllII("\212\61\155",68));
+ll1llIIIl1(l11I1I1llll11,3);
+local llI11II1llI1=llIII1llIl1Il(l1II11I1lllII("\80\50\231\21\116",108),{Size=UDim2.new(0,0,1,0),BackgroundColor3=Color3.new(1,1,1),Parent=l11I1I1llll11});
+ll1llIIIl1(llI11II1llI1,3);
+l1IIII1ll(llI11II1llI1);
+local ll111IIl1lI=llIII1llIl1Il(l1II11I1lllII("\90\231\32\154\5",67),{AnchorPoint=Vector2.new(0.5,0.5),Size=UDim2.new(0,18,0,18),Position=UDim2.new(0,0,0.5,0),BackgroundColor3=Color3.new(1,1,1),ZIndex=2,Parent=l11I1I1llll11});
+
+
+
+
+
+
+
+ll1llIIIl1(ll111IIl1lI,9);
+local llI1II1II1l1I=llIII1llIl1Il(l1II11I1lllII("\115\25\197\252\147\129\186\183",92),{Thickness=3,Transparency=0.75,Color=Color3.new(1,1,1),Parent=ll111IIl1lI});
+l1IIII1ll(llI1II1II1l1I);
+
+function lll1I1Il._refresh(llI1I1lIll) 
+local lIlIlIlII=(lll1I1Il.Value - lll1I1Il.Min) / math.max(lll1I1Il.Max - lll1I1Il.Min,1e-9);
+local ll1l1lllIlI=(llI1I1lIll and llI11111l1) or TweenInfo.new(0.08);
+l1I1II1I1I1(llI11II1llI1,ll1l1lllIlI,{Size=UDim2.new(lIlIlIlII,0,1,0)});
+l1I1II1I1I1(ll111IIl1lI,ll1l1lllIlI,{Position=UDim2.new(lIlIlIlII,0,0.5,0)});
+lIllI1llI1.Text=l11IIl1IIll(lll1I1Il.Value) end;
+
+function lll1I1Il:Get() 
 return self.Value end;
 
-function ll1IlIII1111l:Set(lI1I1l111l,lIlIll1l111) 
-lI1I1l111l=tonumber(lI1I1l111l);
-if not lI1I1l111l then 
+function lll1I1Il:Set(lI11IIl1Il,lIIl1I11) 
+lI11IIl1Il=tonumber(lI11IIl1Il);
+if not lI11IIl1Il then 
 self._refresh(true);
 return  end;
 
-lI1I1l111l=ll1l11lI1II(lI1I1l111l);
-local l111IlI1=lI1I1l111l ~= self.Value;
-self.Value=lI1I1l111l;
+lI11IIl1Il=llll11I11I(lI11IIl1Il);
+local llIIII11I11=lI11IIl1Il ~= self.Value;
+self.Value=lI11IIl1Il;
 self._refresh();
-if l111IlI1 and (not lIlIll1l111) then 
-lI1lllI1IIll(self) end end;
+if llIIII11I11 and (not lIIl1I11) then 
+lll1l11lllllI(self) end end;
 
 
-ll1IlIII1111l.Value=ll1l11lI1II(llIIlIl1l1Il.Default or ll1IlIII1111l.Min);
+lll1I1Il.Value=llll11I11I(l1lI1llI.Default or lll1I1Il.Min);
 
 
 
 
 
-local lIl11ll1II1ll,l1Ill1I1I,l1II111l,ll1IIllll111l=nil,nil,nil,false;
-local lIllI11I11;
-local function lI11I1II(lIIlllIl11I) 
-lIllI11I11=lIllI11I11 or ll1IlIII1111l._frame:FindFirstAncestorWhichIsA(lI1I1IlII1("\232\92\165\89\69\61\219\79\159\39\54\66\238\42",41));
-if lIllI11I11 then 
-lIllI11I11.ScrollingEnabled=lIIlllIl11I end end;
+local l1IllIIlIllI,ll1IIIl1Il,l1II11l111lI,l1lI1l1lIl=nil,nil,nil,false;
+local llIIIll1I1l;
+local function lIllllll1I(l1l1I1ll1l) 
+llIIIll1I1l=llIIIll1I1l or lll1I1Il._frame:FindFirstAncestorWhichIsA(l1II11I1lllII("\189\123\96\4\4\59\49\191\98\245\110\149\69\60",221));
+if llIIIll1I1l then 
+llIIIll1I1l.ScrollingEnabled=l1l1I1ll1l end end;
 
 
-local function l1I11I11(llIl1IIlllII) 
-local lI11ll1I=math.clamp((llIl1IIlllII.Position.X - l1Il1l1Illl.AbsolutePosition.X) / l1Il1l1Illl.AbsoluteSize.X,0,1);
-ll1IlIII1111l:Set(ll1IlIII1111l.Min + ((ll1IlIII1111l.Max - ll1IlIII1111l.Min) * lI11ll1I)) end;
+local function llIl11I1I(lIIIIIII1II1) 
+local llI1II1I1I=math.clamp((lIIIIIII1II1.Position.X - l11I1I1llll11.AbsolutePosition.X) / l11I1I1llll11.AbsoluteSize.X,0,1);
+lll1I1Il:Set(lll1I1Il.Min + ((lll1I1Il.Max - lll1I1Il.Min) * llI1II1I1I)) end;
 
-local function ll1lI1lIlI() 
-if ll1IIllll111l then 
-lIIII1II(lIl11IlllIIl,lIlI1l11l1,{Size=UDim2.new(0,18,0,18)});
-lI11I1II(true) end;
+local function lllll11l1I() 
+if l1lI1l1lIl then 
+l1I1II1I1I1(ll111IIl1lI,ll11IIII11I1l,{Size=UDim2.new(0,18,0,18)});
+lIllllll1I(true) end;
 
-lIl11ll1II1ll,ll1IIllll111l=nil,false end;
+l1IllIIlIllI,l1lI1l1lIl=nil,false end;
 
-local l11II111=l11l1lIIll1I(lI1I1IlII1("\79\250\15\226\139\196\38\181\55\175",137),{Size=UDim2.new(1,0,0,30),Position=UDim2.new(0,0,0,36),BackgroundTransparency=1,Text=lI1I1IlII1("",30),Parent=ll1IlIII1111l._frame});
-l11II111.InputBegan:Connect(function(ll1llI1IlI) 
-if ll1llI1IlI.UserInputType == Enum.UserInputType.MouseButton1 then 
-lIl11ll1II1ll,ll1IIllll111l=ll1llI1IlI,true;
-lIIII1II(lIl11IlllIIl,lIlI1l11l1,{Size=UDim2.new(0,22,0,22)});
-l1I11I11(ll1llI1IlI) elseif ll1llI1IlI.UserInputType == Enum.UserInputType.Touch then 
+local lIlIlI1lII1=llIII1llIl1Il(l1II11I1lllII("\38\9\125\70\191\155\19\219\6\156",142),{Size=UDim2.new(1,0,0,30),Position=UDim2.new(0,0,0,36),BackgroundTransparency=1,Text=l1II11I1lllII("",126),Parent=lll1I1Il._frame});
+lIlIlI1lII1.InputBegan:Connect(function(l11I11l1ll1) 
+if l11I11l1ll1.UserInputType == Enum.UserInputType.MouseButton1 then 
+l1IllIIlIllI,l1lI1l1lIl=l11I11l1ll1,true;
+l1I1II1I1I1(ll111IIl1lI,ll11IIII11I1l,{Size=UDim2.new(0,22,0,22)});
+llIl11I1I(l11I11l1ll1) elseif l11I11l1ll1.UserInputType == Enum.UserInputType.Touch then 
 
-lIl11ll1II1ll,ll1IIllll111l=ll1llI1IlI,false;
-l1Ill1I1I,l1II111l=Vector2.new(ll1llI1IlI.Position.X,ll1llI1IlI.Position.Y),ll1IlIII1111l.Value end end);
-
-
-llII1l1111IlI(lll1IIlIl1ll.InputEnded:Connect(function(llI1I1II1111) 
-if lIl11ll1II1ll and ((llI1I1II1111 == lIl11ll1II1ll) or (llI1I1II1111.UserInputType == Enum.UserInputType.MouseButton1)) then 
-ll1lI1lIlI() end end));
+l1IllIIlIllI,l1lI1l1lIl=l11I11l1ll1,false;
+ll1IIIl1Il,l1II11l111lI=Vector2.new(l11I11l1ll1.Position.X,l11I11l1ll1.Position.Y),lll1I1Il.Value end end);
 
 
-llII1l1111IlI(lll1IIlIl1ll.InputChanged:Connect(function(lIl11lIIl1IlI) 
-if not lIl11ll1II1ll then 
+l11l11I1Il1I(lI1lIlI1Illl.InputEnded:Connect(function(l1l1lIIII) 
+if l1IllIIlIllI and ((l1l1lIIII == l1IllIIlIllI) or (l1l1lIIII.UserInputType == Enum.UserInputType.MouseButton1)) then 
+lllll11l1I() end end));
+
+
+l11l11I1Il1I(lI1lIlI1Illl.InputChanged:Connect(function(l11IlIIl1IIll) 
+if not l1IllIIlIllI then 
 return  end;
 
-if lIl11ll1II1ll.UserInputType == Enum.UserInputType.MouseButton1 then 
-if llIIl11I1l11(lIl11lIIl1IlI) then 
-l1I11I11(lIl11lIIl1IlI) end;
-
-return  end;
-
-if lIl11lIIl1IlI ~= lIl11ll1II1ll then 
-return  end;
-
-local llIIll1II1IlI=Vector2.new(lIl11lIIl1IlI.Position.X,lIl11lIIl1IlI.Position.Y) - l1Ill1I1I;
-if not ll1IIllll111l then 
-if (math.abs(llIIll1II1IlI.Y) > 10) and (math.abs(llIIll1II1IlI.Y) > math.abs(llIIll1II1IlI.X)) then 
-lIl11ll1II1ll=nil;
-return  end;
-
-if (math.abs(llIIll1II1IlI.X) > 14) and (math.abs(llIIll1II1IlI.X) > (math.abs(llIIll1II1IlI.Y) * 1.6)) then 
-ll1IIllll111l=true;
-lI11I1II(false);
-lIIII1II(lIl11IlllIIl,lIlI1l11l1,{Size=UDim2.new(0,22,0,22)});
-l1Ill1I1I,l1II111l=Vector2.new(lIl11lIIl1IlI.Position.X,lIl11lIIl1IlI.Position.Y),ll1IlIII1111l.Value end;
+if l1IllIIlIllI.UserInputType == Enum.UserInputType.MouseButton1 then 
+if l11I1l11l1(l11IlIIl1IIll) then 
+llIl11I1I(l11IlIIl1IIll) end;
 
 return  end;
 
-local l1IIIl11I1l=math.max(l1Il1l1Illl.AbsoluteSize.X,1);
-ll1IlIII1111l:Set(l1II111l + (((ll1IlIII1111l.Max - ll1IlIII1111l.Min) * (lIl11lIIl1IlI.Position.X - l1Ill1I1I.X)) / l1IIIl11I1l)) end));
+if l11IlIIl1IIll ~= l1IllIIlIllI then 
+return  end;
 
-l1IIIIll1l11.MouseButton1Click:Connect(function() 
-ll1IlIII1111l:Set(ll1IlIII1111l.Value - ll1IlIII1111l.Increment) end);
+local l11Il1IlIIIII=Vector2.new(l11IlIIl1IIll.Position.X,l11IlIIl1IIll.Position.Y) - ll1IIIl1Il;
+if not l1lI1l1lIl then 
+if (math.abs(l11Il1IlIIIII.Y) > 10) and (math.abs(l11Il1IlIIIII.Y) > math.abs(l11Il1IlIIIII.X)) then 
+l1IllIIlIllI=nil;
+return  end;
 
-llIl1I11IIlI1.MouseButton1Click:Connect(function() 
-ll1IlIII1111l:Set(ll1IlIII1111l.Value + ll1IlIII1111l.Increment) end);
+if (math.abs(l11Il1IlIIIII.X) > 14) and (math.abs(l11Il1IlIIIII.X) > (math.abs(l11Il1IlIIIII.Y) * 1.6)) then 
+l1lI1l1lIl=true;
+lIllllll1I(false);
+l1I1II1I1I1(ll111IIl1lI,ll11IIII11I1l,{Size=UDim2.new(0,22,0,22)});
+ll1IIIl1Il,l1II11l111lI=Vector2.new(l11IlIIl1IIll.Position.X,l11IlIIl1IIll.Position.Y),lll1I1Il.Value end;
 
-llIl1llI.FocusLost:Connect(function() 
-ll1IlIII1111l:Set(string.gsub(llIl1llI.Text,lI1I1IlII1("\16\60\32\205\176\188\33\204\40",66),lI1I1IlII1("",104)));
-ll1IlIII1111l._refresh(true) end);
+return  end;
 
+local llllIIlI1IIl=math.max(l11I1I1llll11.AbsoluteSize.X,1);
+lll1I1Il:Set(l1II11l111lI + (((lll1I1Il.Max - lll1I1Il.Min) * (l11IlIIl1IIll.Position.X - ll1IIIl1Il.X)) / llllIIlI1IIl)) end));
 
-ll1IlIII1111l._refresh(true);
-l1IIllllI1(ll1IlIII1111l);
-return ll1IlIII1111l end;
+lIllIll1III1I.MouseButton1Click:Connect(function() 
+lll1I1Il:Set(lll1I1Il.Value - lll1I1Il.Increment) end);
 
+lIl1lIllI1I.MouseButton1Click:Connect(function() 
+lll1I1Il:Set(lll1I1Il.Value + lll1I1Il.Increment) end);
 
-function ll11lI11lll:Segmented(lIlII1II1) 
-local lIIIlIllll=(lI1llII1I1.Window and lI1llII1I1.Window._phone) and ((# (lIlII1II1.Options or {})) > 2);
-local l1Ill1lII1I=lI1llII1I1.ShowDescriptions and lIlII1II1.Description;
-local l11l1IlI11l1=self:_row(lIlII1II1.Name,lIlII1II1.Description,(lIIIlIllll and ((l1Ill1lII1I and 92) or 84)) or ((l1Ill1lII1I and 54) or 50));
-l11l1IlI11l1.Type,l11l1IlI11l1.Flag,l11l1IlI11l1.Callback=lI1I1IlII1("\163\3\224\126\166\76\41\64\186",7),lIlII1II1.Flag,lIlII1II1.Callback;
-l11l1IlI11l1.Options=lIlII1II1.Options or {};
-l11l1IlI11l1.Value=lIlII1II1.Default or l11l1IlI11l1.Options[1];
-if lIIIlIllll and (not lIlII1II1.Description) then 
-l11l1IlI11l1._title.Size=UDim2.new(1,- 28,0,42) end;
-
-
-local lIl1ll11IlI1=l11l1lIIll1I(lI1I1IlII1("\219\216\109\148\24",86),{AnchorPoint=(lIIIlIllll and Vector2.new(0.5,1)) or Vector2.new(1,0.5),Size=(lIIIlIllll and UDim2.new(1,- 20,0,32)) or UDim2.new(0,0,0,38),AutomaticSize=(lIIIlIllll and Enum.AutomaticSize.None) or Enum.AutomaticSize.X,Position=(lIIIlIllll and UDim2.new(0.5,0,1,- 10)) or UDim2.new(1,- 8,0.5,0),Parent=l11l1IlI11l1._frame});
+lIllI1llI1.FocusLost:Connect(function() 
+lll1I1Il:Set(string.gsub(lIllI1llI1.Text,l1II11I1lllII("\146\12\143\6\198\191\207\137\63",102),l1II11I1lllII("",219)));
+lll1I1Il._refresh(true) end);
 
 
+lll1I1Il._refresh(true);
+lI11lI1I(lll1I1Il);
+return lll1I1Il end;
 
 
+function lllI1III:Segmented(lllIlII11I) 
+local lIl11I1llI1l1=(lllIIIll11I1l.Window and lllIIIll11I1l.Window._phone) and ((# (lllIlII11I.Options or {})) > 2);
+local lIl1III1lll1l=lllIIIll11I1l.ShowDescriptions and lllIlII11I.Description;
+local ll1IlIlIllII=self:_row(lllIlII11I.Name,lllIlII11I.Description,(lIl11I1llI1l1 and ((lIl1III1lll1l and 92) or 84)) or ((lIl1III1lll1l and 54) or 50));
+ll1IlIlIllII.Type,ll1IlIlIllII.Flag,ll1IlIlIllII.Callback=l1II11I1lllII("\67\20\104\9\115\190\190\198\180",9),lllIlII11I.Flag,lllIlII11I.Callback;
+ll1IlIlIllII.Options=lllIlII11I.Options or {};
+ll1IlIlIllII.Value=lllIlII11I.Default or ll1IlIlIllII.Options[1];
+if lIl11I1llI1l1 and (not lllIlII11I.Description) then 
+ll1IlIlIllII._title.Size=UDim2.new(1,- 28,0,42) end;
 
 
-ll1I1I11II(lIl1ll11IlI1,lI1I1IlII1("\25\190\84\189\238\131\125\244\246\101\103\44\143\128\174\105",201),lI1I1IlII1("\8\71\169\92\164",45));
-lI1I1I11(lIl1ll11IlI1,10);
-l1II111l1l1I1(lIl1ll11IlI1,3,3,3,3);
-lII111111l1l(lIl1ll11IlI1,3,true);
-
-local lllI1l11IllI1,l1I1I11Il={},{};
-for l111II11I1lI,lIIl1I1II in ipairs(l11l1IlI11l1.Options) do 
-local l1llII11I11I=l11l1lIIll1I(lI1I1IlII1("\199\17\159\78\225\239\153\53\98\84",142),{Size=(lIIIlIllll and UDim2.new(1 / (# l11l1IlI11l1.Options),- 3,1,0)) or UDim2.new(0,0,1,0),AutomaticSize=(lIIIlIllll and Enum.AutomaticSize.None) or Enum.AutomaticSize.X,Text=lI1I1IlII1("",19),AutoButtonColor=false,BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,LayoutOrder=l111II11I1lI,Parent=lIl1ll11IlI1});
-
-
-
-
-
-
-
-
-
-lI1I1I11(l1llII11I11I,8);
-l1II111l1l1I1(l1llII11I11I,12,12);
-ll11llIlllI(l1llII11I11I);
-local lIl11II1Ill1=l11l1lIIll1I(lI1I1IlII1("\140\36\28\119\239\206\254\127\135",65),{BackgroundTransparency=1,Size=(lIIIlIllll and UDim2.new(1,0,1,0)) or UDim2.new(0,0,1,0),AutomaticSize=(lIIIlIllll and Enum.AutomaticSize.None) or Enum.AutomaticSize.X,Text=tostring(lIIl1I1II),Font=Enum.Font.GothamBold,TextSize=(lIIIlIllll and 11) or 12,Parent=l1llII11I11I});
+local lllIl1l1l1lIl=llIII1llIl1Il(l1II11I1lllII("\166\19\126\25\67",249),{AnchorPoint=(lIl11I1llI1l1 and Vector2.new(0.5,1)) or Vector2.new(1,0.5),Size=(lIl11I1llI1l1 and UDim2.new(1,- 20,0,32)) or UDim2.new(0,0,0,38),AutomaticSize=(lIl11I1llI1l1 and Enum.AutomaticSize.None) or Enum.AutomaticSize.X,Position=(lIl11I1llI1l1 and UDim2.new(0.5,0,1,- 10)) or UDim2.new(1,- 8,0.5,0),Parent=ll1IlIlIllII._frame});
 
 
 
 
 
 
+lI1IlI1I1III(lllIl1l1l1lIl,l1II11I1lllII("\212\161\101\147\246\236\46\55\149\95\222\105\242\49\93\126",236),l1II11I1lllII("\255\24\100\0\138",104));
+ll1llIIIl1(lllIl1l1l1lIl,10);
+lllI1lII11II(lllIl1l1l1lIl,3,3,3,3);
+l1I1lIl111l(lllIl1l1l1lIl,3,true);
+
+local l11II1ll1IIl,llllI1lIl1Il={},{};
+for lI1IIl1IIll1,llIIl1111II in ipairs(ll1IlIlIllII.Options) do 
+local l11ll1I11lIIl=llIII1llIl1Il(l1II11I1lllII("\207\124\10\72\168\145\201\206\10\8",250),{Size=(lIl11I1llI1l1 and UDim2.new(1 / (# ll1IlIlIllII.Options),- 3,1,0)) or UDim2.new(0,0,1,0),AutomaticSize=(lIl11I1llI1l1 and Enum.AutomaticSize.None) or Enum.AutomaticSize.X,Text=l1II11I1lllII("",145),AutoButtonColor=false,BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,LayoutOrder=lI1IIl1IIll1,Parent=lllIl1l1l1lIl});
 
 
-l1llII11I11I.MouseButton1Click:Connect(function() 
-l11l1IlI11l1:Set(lIIl1I1II) end);
-
-lllI1l11IllI1[lIIl1I1II]=l1llII11I11I;
-l1I1I11Il[lIIl1I1II]=lIl11II1Ill1 end;
 
 
-function l11l1IlI11l1._refresh(llllII1I) 
-for l1lIIIIIIlI,lIII1II1 in pairs(lllI1l11IllI1) do 
-local lIIl1IIII=l1lIIIIIIlI == l11l1IlI11l1.Value;
-lIIII1II(lIII1II1,(llllII1I and l111l111ll) or lIlI1l11l1,{BackgroundTransparency=(lIIl1IIII and 0) or 1});
-l1I1I11Il[l1lIIIIIIlI].TextColor3=(lIIl1IIII and lI1llII1I1.Theme.OnAccent) or lI1llII1I1.Theme.SubText end end;
 
 
-function l11l1IlI11l1:Get() 
+
+
+
+ll1llIIIl1(l11ll1I11lIIl,8);
+lllI1lII11II(l11ll1I11lIIl,12,12);
+l1IIII1ll(l11ll1I11lIIl);
+local l1I11l1ll1lI=llIII1llIl1Il(l1II11I1lllII("\125\215\50\246\143\208\168\225\46",134),{BackgroundTransparency=1,Size=(lIl11I1llI1l1 and UDim2.new(1,0,1,0)) or UDim2.new(0,0,1,0),AutomaticSize=(lIl11I1llI1l1 and Enum.AutomaticSize.None) or Enum.AutomaticSize.X,Text=tostring(llIIl1111II),Font=Enum.Font.GothamBold,TextSize=(lIl11I1llI1l1 and 11) or 12,Parent=l11ll1I11lIIl});
+
+
+
+
+
+
+
+
+l11ll1I11lIIl.MouseButton1Click:Connect(function() 
+ll1IlIlIllII:Set(llIIl1111II) end);
+
+l11II1ll1IIl[llIIl1111II]=l11ll1I11lIIl;
+llllI1lIl1Il[llIIl1111II]=l1I11l1ll1lI end;
+
+
+function ll1IlIlIllII._refresh(llI1lIl1IlIl) 
+for l11lIlllI,l1lI11lI1I in pairs(l11II1ll1IIl) do 
+local lII11l11llI=l11lIlllI == ll1IlIlIllII.Value;
+l1I1II1I1I1(l1lI11lI1I,(llI1lIl1IlIl and llI11111l1) or ll11IIII11I1l,{BackgroundTransparency=(lII11l11llI and 0) or 1});
+llllI1lIl1Il[l11lIlllI].TextColor3=(lII11l11llI and lllIIIll11I1l.Theme.OnAccent) or lllIIIll11I1l.Theme.SubText end end;
+
+
+function ll1IlIlIllII:Get() 
 return self.Value end;
 
-function l11l1IlI11l1:Set(ll11lIll1I1II,l1lIlIIl1II) 
-local lI1I1IIl=ll11lIll1I1II ~= self.Value;
-self.Value=ll11lIll1I1II;
+function ll1IlIlIllII:Set(lI1lIIl11II1,lllIIlI1Il1) 
+local lll1ll11=lI1lIIl11II1 ~= self.Value;
+self.Value=lI1lIIl11II1;
 self._refresh();
-if lI1I1IIl and (not l1lIlIIl1II) then 
-lI1lllI1IIll(self) end end;
+if lll1ll11 and (not lllIIlI1Il1) then 
+lll1l11lllllI(self) end end;
 
 
 
-if not lIIIlIllll then 
+if not lIl11I1llI1l1 then 
 task.defer(function() 
-llI1111llI(l11l1IlI11l1,math.max(lIl1ll11IlI1.AbsoluteSize.X,(# l11l1IlI11l1.Options) * 56) + 16) end) end;
+l1l1lIII(ll1IlIlIllII,math.max(lllIl1l1l1lIl.AbsoluteSize.X,(# ll1IlIlIllII.Options) * 56) + 16) end) end;
 
 
-l11l1IlI11l1._refresh(true);
-l1IIllllI1(l11l1IlI11l1);
-return l11l1IlI11l1 end;
+ll1IlIlIllII._refresh(true);
+lI11lI1I(ll1IlIlIllII);
+return ll1IlIlIllII end;
 
 
 
 
-function ll11lI11lll:Chips(lI11I1IIlI) 
+function lllI1III:Chips(l1IIIIIllII) 
 
-if ((type(lI11I1IIlI) == lI1I1IlII1("\47\190\85\186\236",201)) and (lI11I1IIlI[1] ~= nil)) and (lI11I1IIlI.Flag == nil) then 
-return self:_navChips(lI11I1IIlI) end;
+if ((type(l1IIIIIllII) == l1II11I1lllII("\218\57\48\71\77",157)) and (l1IIIIIllII[1] ~= nil)) and (l1IIIIIllII.Flag == nil) then 
+return self:_navChips(l1IIIIIllII) end;
 
 self._count=self._count + 1;
-local ll11lIII={Name=lI11I1IIlI.Name or lI1I1IlII1("",167),Type=lI1I1IlII1("\88\139\16\195\188\3\37\51\164",112),Flag=lI11I1IIlI.Flag,Callback=lI11I1IIlI.Callback};
-ll11lIII.Options=lI11I1IIlI.Options or {};
-ll11lIII.Value=lI11I1IIlI.Default or ll11lIII.Options[1];
-local llI11I1ll1=l11l1lIIll1I(lI1I1IlII1("\182\127\200\32\217",152),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=self._count + 1,Parent=self._frame});
+local lI11III1I1I1={Name=l1IIIIIllII.Name or l1II11I1lllII("",214),Type=l1II11I1lllII("\181\245\49\37\68\64\229\247\111",156),Flag=l1IIIIIllII.Flag,Callback=l1IIIIIllII.Callback};
+lI11III1I1I1.Options=l1IIIIIllII.Options or {};
+lI11III1I1I1.Value=l1IIIIIllII.Default or lI11III1I1I1.Options[1];
+local lI1I1lI1II1l=llIII1llIl1Il(l1II11I1lllII("\131\180\30\218\100",146),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=self._count + 1,Parent=self._frame});
 
 
 
 
 
 
-lII111111l1l(llI11I1ll1,6);
-ll11lIII._frame=llI11I1ll1;
-if lI11I1IIlI.Name and (lI11I1IIlI.Name ~= lI1I1IlII1("",114)) then 
-llllIlI1({Parent=llI11I1ll1,Text=string.upper(lI11I1IIlI.Name),Font=Enum.Font.GothamBold,TextSize=10,Color=lI1I1IlII1("\22\191\209\168\82",187),Size=UDim2.new(1,0,0,14),Order=1}) end;
+l1I1lIl111l(lI1I1lI1II1l,6);
+lI11III1I1I1._frame=lI1I1lI1II1l;
+if l1IIIIIllII.Name and (l1IIIIIllII.Name ~= l1II11I1lllII("",214)) then 
+lI1I11l1II1Il({Parent=lI1I1lI1II1l,Text=string.upper(l1IIIIIllII.Name),Font=Enum.Font.GothamBold,TextSize=10,Color=l1II11I1lllII("\150\172\198\153\78",186),Size=UDim2.new(1,0,0,14),Order=1}) end;
 
-local lIIlI1IlIll=l11l1lIIll1I(lI1I1IlII1("\2\77\38\237\118",76),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=2,Parent=llI11I1ll1});
-l11l1lIIll1I(lI1I1IlII1("\206\86\176\100\32\85\158\32\161\46\17\119",9),{CellSize=UDim2.new(1 / 3,- 4,0,40),CellPadding=UDim2.new(0,6,0,6),SortOrder=Enum.SortOrder.LayoutOrder,Parent=lIIlI1IlIll});
-
-
+local l111l1ll1II1l=llIII1llIl1Il(l1II11I1lllII("\141\121\236\123\139",20),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=2,Parent=lI1I1lI1II1l});
+llIII1llIl1Il(l1II11I1lllII("\19\207\128\199\167\236\114\81\48\41\252\206",152),{CellSize=UDim2.new(1 / 3,- 4,0,40),CellPadding=UDim2.new(0,6,0,6),SortOrder=Enum.SortOrder.LayoutOrder,Parent=l111l1ll1II1l});
 
 
 
-local l1IllI11lllll={};
-for l1l1ll1lllI,llllll1II111 in ipairs(ll11lIII.Options) do 
-local lIIIlIl1=l11l1lIIll1I(lI1I1IlII1("\252\186\23\39\42\187\75\207\52\164",131),{Text=lI1I1IlII1("",177),AutoButtonColor=false,LayoutOrder=l1l1ll1lllI,Parent=lIIlI1IlIll});
-ll1I1I11II(lIIIlIl1,lI1I1IlII1("\90\224\199\168\4\29\51\175\69\171\100\169\213\174\112\162",129),lI1I1IlII1("\24\219\69\8\120\206\244",48));
-lI1I1I11(lIIIlIl1,10);
-local l11Il11lII=lIllll1I1(lIIIlIl1);
-local llIlll1ll1=l11l1lIIll1I(lI1I1IlII1("\118\212\38\190\102",199),{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,Parent=lIIIlIl1});
-lI1I1I11(llIlll1ll1,10);
-ll11llIlllI(llIlll1ll1);
-
-local llI111ll1=l11l1lIIll1I(lI1I1IlII1("\17\212\40\71\55\237\109\135\231",74),{BackgroundTransparency=1,Text=tostring(llllll1II111),Font=Enum.Font.GothamBold,TextSize=12,TextTruncate=Enum.TextTruncate.AtEnd,Size=UDim2.new(1,- 8,1,0),Position=UDim2.new(0,4,0,0),ZIndex=2,Parent=lIIIlIl1});
 
 
+local ll111lll1I={};
+for lIlllllI11,ll1I1llII1IlI in ipairs(lI11III1I1I1.Options) do 
+local lll11IlI=llIII1llIl1Il(l1II11I1lllII("\82\213\14\28\67\123\133\134\4\197",124),{Text=l1II11I1lllII("",111),AutoButtonColor=false,LayoutOrder=lIlllllI11,Parent=l111l1ll1II1l});
+lI1IlI1I1III(lll11IlI,l1II11I1lllII("\162\78\67\50\250\73\203\9\222\181\236\171\154\95\88\112",113),l1II11I1lllII("\202\119\232\52\82\34\127",54));
+ll1llIIIl1(lll11IlI,10);
+local lllIIII11lI=ll1Illl11llI(lll11IlI);
+local l1IlIIII=llIII1llIl1Il(l1II11I1lllII("\19\36\174\106\212",2),{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,Parent=lll11IlI});
+ll1llIIIl1(l1IlIIII,10);
+l1IIII1ll(l1IlIIII);
+
+local lllI1l1l=llIII1llIl1Il(l1II11I1lllII("\104\208\25\163\12\57\246\144\239",99),{BackgroundTransparency=1,Text=tostring(ll1I1llII1IlI),Font=Enum.Font.GothamBold,TextSize=12,TextTruncate=Enum.TextTruncate.AtEnd,Size=UDim2.new(1,- 8,1,0),Position=UDim2.new(0,4,0,0),ZIndex=2,Parent=lll11IlI});
 
 
 
@@ -5164,58 +5162,60 @@ local llI111ll1=l11l1lIIll1I(lI1I1IlII1("\17\212\40\71\55\237\109\135\231",74),{
 
 
 
-local l11I1l11l=l11l1lIIll1I(lI1I1IlII1("\144\120\131\208\154\96\234",202),{Parent=lIIIlIl1});
-lIIIlIl1.MouseButton1Click:Connect(function() 
-ll1lIl1I(l11I1l11l);
-ll11lIII:Set(llllll1II111) end);
-
-l1IllI11lllll[llllll1II111]={fill=llIlll1ll1,text=llI111ll1,stroke=l11Il11lII} end;
-
-function ll11lIII._refresh(lllIlll1lI) 
-for l1lllIIll1,lII111IlllII in pairs(l1IllI11lllll) do 
-local l1IlIlll=l1lllIIll1 == ll11lIII.Value;
-lIIII1II(lII111IlllII.fill,(lllIlll1lI and l111l111ll) or lIlI1l11l1,{BackgroundTransparency=(l1IlIlll and 0) or 1});
-lII111IlllII.text.TextColor3=(l1IlIlll and lI1llII1I1.Theme.OnAccent) or lI1llII1I1.Theme.Text end end;
 
 
-function ll11lIII:Get() 
+local l11lllI111I1I=llIII1llIl1Il(l1II11I1lllII("\229\152\252\167\151\92\79",169),{Parent=lll11IlI});
+lll11IlI.MouseButton1Click:Connect(function() 
+lI11I11II1(l11lllI111I1I);
+lI11III1I1I1:Set(ll1I1llII1IlI) end);
+
+ll111lll1I[ll1I1llII1IlI]={fill=l1IlIIII,text=lllI1l1l,stroke=lllIIII11lI} end;
+
+function lI11III1I1I1._refresh(lI1I11l1l) 
+for lII1lll1I1I,l11l1I1llll in pairs(ll111lll1I) do 
+local l11llIIllI1l=lII1lll1I1I == lI11III1I1I1.Value;
+l1I1II1I1I1(l11l1I1llll.fill,(lI1I11l1l and llI11111l1) or ll11IIII11I1l,{BackgroundTransparency=(l11llIIllI1l and 0) or 1});
+l11l1I1llll.text.TextColor3=(l11llIIllI1l and lllIIIll11I1l.Theme.OnAccent) or lllIIIll11I1l.Theme.Text end end;
+
+
+function lI11III1I1I1:Get() 
 return self.Value end;
 
-function ll11lIII:Set(l1ll11I11l,lIlIII1II) 
-if not table.find(self.Options,l1ll11I11l) then 
+function lI11III1I1I1:Set(l1lII1IlII,lIl1lll11l) 
+if not table.find(self.Options,l1lII1IlII) then 
 return  end;
 
-local llIIIl11=l1ll11I11l ~= self.Value;
-self.Value=l1ll11I11l;
+local l1Ill1l1=l1lII1IlII ~= self.Value;
+self.Value=l1lII1IlII;
 self._refresh();
-if llIIIl11 and (not lIlIII1II) then 
-lI1lllI1IIll(self) end end;
+if l1Ill1l1 and (not lIl1lll11l) then 
+lll1l11lllllI(self) end end;
 
 
-ll11lIII._refresh(true);
-l1IIllllI1(ll11lIII);
-return ll11lIII end;
+lI11III1I1I1._refresh(true);
+lI11lI1I(lI11III1I1I1);
+return lI11III1I1I1 end;
 
 
-function ll11lI11lll:Dropdown(lllIlIllI1III) 
-local l11II11Il=self:_row(lllIlIllI1III.Name,lllIlIllI1III.Description,50);
-l11II11Il.Type,l11II11Il.Flag,l11II11Il.Callback=lI1I1IlII1("\119\166\40\170\39\21\122\207",46),lllIlIllI1III.Flag,lllIlIllI1III.Callback;
-l11II11Il.Multi=lllIlIllI1III.Multi == true;
-l11II11Il.Options=lllIlIllI1III.Options or {};
-l11II11Il._frame.ClipsDescendants=true;
-local lIlIIlIll=l11II11Il._frame.Size.Y.Offset;
-llI1111llI(l11II11Il,170);
+function lllI1III:Dropdown(l11lIlIll1Il) 
+local l1IIIl1l111l=self:_row(l11lIlIll1Il.Name,l11lIlIll1Il.Description,50);
+l1IIIl1l111l.Type,l1IIIl1l111l.Flag,l1IIIl1l111l.Callback=l1II11I1lllII("\61\144\85\130\247\142\13\90",214),l11lIlIll1Il.Flag,l11lIlIll1Il.Callback;
+l1IIIl1l111l.Multi=l11lIlIll1Il.Multi == true;
+l1IIIl1l111l.Options=l11lIlIll1Il.Options or {};
+l1IIIl1l111l._frame.ClipsDescendants=true;
+local l11I1lIl1=l1IIIl1l111l._frame.Size.Y.Offset;
+l1l1lIII(l1IIIl1l111l,170);
 
-if l11II11Il.Multi then 
-l11II11Il.Value={};
-for l1lIIIIl11,ll1IIIlIll1I1 in ipairs(lllIlIllI1III.Default or {}) do 
-l11II11Il.Value[ll1IIIlIll1I1]=true end else 
+if l1IIIl1l111l.Multi then 
+l1IIIl1l111l.Value={};
+for lIIIIII1,lIl1llllI in ipairs(l11lIlIll1Il.Default or {}) do 
+l1IIIl1l111l.Value[lIl1llllI]=true end else 
 
 
-l11II11Il.Value=lllIlIllI1III.Default end;
+l1IIIl1l111l.Value=l11lIlIll1Il.Default end;
 
 
-local ll1IlI111=l11l1lIIll1I(lI1I1IlII1("\140\202\135\183\180\31\237\78\167",243),{AnchorPoint=Vector2.new(1,0),Size=UDim2.new(0,0,0,28),AutomaticSize=Enum.AutomaticSize.X,Position=UDim2.new(1,- 38,0,(lIlIIlIll - 28) / 2),Font=Enum.Font.GothamBold,TextSize=12,Parent=l11II11Il._frame});
+local ll1llIlll=llIII1llIl1Il(l1II11I1lllII("\168\16\217\99\204\121\182\208\175",163),{AnchorPoint=Vector2.new(1,0),Size=UDim2.new(0,0,0,28),AutomaticSize=Enum.AutomaticSize.X,Position=UDim2.new(1,- 38,0,(l11I1lIl1 - 28) / 2),Font=Enum.Font.GothamBold,TextSize=12,Parent=l1IIIl1l111l._frame});
 
 
 
@@ -5224,13 +5224,13 @@ local ll1IlI111=l11l1lIIll1I(lI1I1IlII1("\140\202\135\183\180\31\237\78\167",243
 
 
 
-ll1I1I11II(ll1IlI111,lI1I1IlII1("\122\192\231\136\36\125\83\207\37\139\68\137\245\142\144\66",161),lI1I1IlII1("\60\15\243\134\255",122));
-ll1I1I11II(ll1IlI111,lI1I1IlII1("\208\154\255\52\144\89\211\249\227\6",140),lI1I1IlII1("\52\248\97\137",8));
-lI1I1I11(ll1IlI111,8);
-l1II111l1l1I1(ll1IlI111,10,10);
-l11l1lIIll1I(lI1I1IlII1("\224\104\147\202\177\89\220\29\149\161\33\139\164\139\26\197",186),{MaxSize=Vector2.new(150,28),Parent=ll1IlI111});
-ll1IlI111.TextTruncate=Enum.TextTruncate.AtEnd;
-local lll111l1I1=llllIlI1({Parent=l11II11Il._frame,Text=lI1I1IlII1("\60\171\106",63),Font=Enum.Font.GothamBold,TextSize=14,Color=lI1I1IlII1("\195\115\133\39\6\250\137",103),Align=Enum.TextXAlignment.Center,AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,- 10,0,0),Size=UDim2.new(0,24,0,lIlIIlIll)});
+lI1IlI1I1III(ll1llIlll,l1II11I1lllII("\11\179\73\137\4\99\5\81\140\184\246\205\1\113\229\108",230),l1II11I1lllII("\236\125\143\113\188",181));
+lI1IlI1I1III(ll1llIlll,l1II11I1lllII("\236\53\244\137\248\191\238\43\52\108",135),l1II11I1lllII("\20\100\7\96",89));
+ll1llIIIl1(ll1llIlll,8);
+lllI1lII11II(ll1llIlll,10,10);
+llIII1llIl1Il(l1II11I1lllII("\128\42\191\109\130\236\180\227\160\139\134\249\233\30\22\133",197),{MaxSize=Vector2.new(150,28),Parent=ll1llIlll});
+ll1llIlll.TextTruncate=Enum.TextTruncate.AtEnd;
+local ll111IIl1=lI1I11l1II1Il({Parent=l1IIIl1l111l._frame,Text=l1II11I1lllII("\170\54\34",119),Font=Enum.Font.GothamBold,TextSize=14,Color=l1II11I1lllII("\77\189\160\143\189\127\124",45),Align=Enum.TextXAlignment.Center,AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,- 10,0,0),Size=UDim2.new(0,24,0,l11I1lIl1)});
 
 
 
@@ -5241,21 +5241,21 @@ local lll111l1I1=llllIlI1({Parent=l11II11Il._frame,Text=lI1I1IlII1("\60\171\106"
 
 
 
-local lll11ll1I1l=l11l1lIIll1I(lI1I1IlII1("\127\170\95\178\251\180\118\229\7\159",185),{Size=UDim2.new(1,0,0,lIlIIlIll),BackgroundTransparency=1,Text=lI1I1IlII1("",36),Parent=l11II11Il._frame});
-lll11ll11(l11II11Il._frame,lll11ll1I1l);
+local lIl1lIlI=llIII1llIl1Il(l1II11I1lllII("\246\249\141\150\111\171\35\235\86\204",94),{Size=UDim2.new(1,0,0,l11I1lIl1),BackgroundTransparency=1,Text=l1II11I1lllII("",217),Parent=l1IIIl1l111l._frame});
+ll1I1l1l1I1(l1IIIl1l111l._frame,lIl1lIlI);
 
-local l11l1I1I1l1=l11l1lIIll1I(lI1I1IlII1("\38\239\120\144\73",8),{Size=UDim2.new(1,- 16,0,0),Position=UDim2.new(0,8,0,lIlIIlIll),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,Parent=l11II11Il._frame});
+local lIlIlIl1l=llIII1llIl1Il(l1II11I1lllII("\176\210\7\53\84",140),{Size=UDim2.new(1,- 16,0,0),Position=UDim2.new(0,8,0,l11I1lIl1),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,Parent=l1IIIl1l111l._frame});
 
 
 
 
 
 
-local lllllllIIlII=lII111111l1l(l11l1I1I1l1,4);
+local lI1I1IIlIllll=l1I1lIl111l(lIlIlIl1l,4);
 
-local ll11IIlIl1;
-if lllIlIllI1III.Searchable or ((# l11II11Il.Options) > 6) then 
-ll11IIlIl1=l11l1lIIll1I(lI1I1IlII1("\224\202\175\68\225\41\151",188),{Size=UDim2.new(1,0,0,34),Text=lI1I1IlII1("",183),PlaceholderText=lI1I1IlII1("\109\107\9\189\144\192\10\239\123",34),Font=Enum.Font.Gotham,TextSize=12,TextXAlignment=Enum.TextXAlignment.Left,ClearTextOnFocus=false,LayoutOrder=0,Parent=l11l1I1I1l1});
+local l1IlI111II1I;
+if l11lIlIll1Il.Searchable or ((# l1IIIl1l111l.Options) > 6) then 
+l1IlI111II1I=llIII1llIl1Il(l1II11I1lllII("\56\128\41\147\50\231\60",51),{Size=UDim2.new(1,0,0,34),Text=l1II11I1lllII("",64),PlaceholderText=l1II11I1lllII("\132\213\185\182\104\76\153\81\247",62),Font=Enum.Font.Gotham,TextSize=12,TextXAlignment=Enum.TextXAlignment.Left,ClearTextOnFocus=false,LayoutOrder=0,Parent=lIlIlIl1l});
 
 
 
@@ -5266,63 +5266,63 @@ ll11IIlIl1=l11l1lIIll1I(lI1I1IlII1("\224\202\175\68\225\41\151",188),{Size=UDim2
 
 
 
-ll1I1I11II(ll11IIlIl1,lI1I1IlII1("\25\6\39\185\52\181\64\171\223\157\73\230\12\102\94\104",165),lI1I1IlII1("\157\225\132\117\247",220));
-ll1I1I11II(ll11IIlIl1,lI1I1IlII1("\89\95\196\61\174\102\148\244\145\215",198),lI1I1IlII1("\133\16\33\26",132));
-ll1I1I11II(ll11IIlIl1,lI1I1IlII1("\59\246\148\222\35\189\67\217\140\250\93\80\71\226\16\137\40",139),lI1I1IlII1("\144\159\56\220\89",22));
-lI1I1I11(ll11IIlIl1,8);
-l1II111l1l1I1(ll11IIlIl1,10,10) end;
+lI1IlI1I1III(l1IlI111II1I,l1II11I1lllII("\162\0\124\31\65\146\181\198\206\11\35\246\49\148\22\143",249),l1II11I1lllII("\5\171\66\226\100",19));
+lI1IlI1I1III(l1IlI111II1I,l1II11I1lllII("\186\125\106\31\43\56\52\190\119\128",221),l1II11I1lllII("\161\38\180\80",229));
+lI1IlI1I1III(l1IlI111II1I,l1II11I1lllII("\208\173\222\183\227\40\85\63\36\234\242\122\146\55\171\174\35",153),l1II11I1lllII("\142\237\174\105\106",219));
+ll1llIIIl1(l1IlI111II1I,8);
+lllI1lII11II(l1IlI111II1I,10,10) end;
 
 
-local lIll111lllI1=false;
-local lIl11111l1l1={};
+local l1lI1I1l1=false;
+local lII1II11l1Il1={};
 
-local function ll1Illl1IIll1() 
-if l11II11Il.Multi then 
-local l1l1IlIlI1II1={};
-for lIl1lII1l11II,lI1llI1I in ipairs(l11II11Il.Options) do 
-if l11II11Il.Value[lI1llI1I] then 
-table.insert(l1l1IlIlI1II1,tostring(lI1llI1I)) end end;
+local function l111II1lI() 
+if l1IIIl1l111l.Multi then 
+local l11IlIIl11IIl={};
+for lI1I1IlIl,llIll1ll in ipairs(l1IIIl1l111l.Options) do 
+if l1IIIl1l111l.Value[llIll1ll] then 
+table.insert(l11IlIIl11IIl,tostring(llIll1ll)) end end;
 
 
-return (((# l1l1IlIlI1II1) > 0) and table.concat(l1l1IlIlI1II1,lI1I1IlII1("\249\33",218))) or lI1I1IlII1("\126\162\7\232",88) end;
+return (((# l11IlIIl11IIl) > 0) and table.concat(l11IlIIl11IIl,l1II11I1lllII("\103\9",42))) or l1II11I1lllII("\242\90\143\50",227) end;
 
-return ((l11II11Il.Value ~= nil) and tostring(l11II11Il.Value)) or lI1I1IlII1("\187\250\67\118\75\250",195) end;
+return ((l1IIIl1l111l.Value ~= nil) and tostring(l1IIIl1l111l.Value)) or l1II11I1lllII("\35\116\3\97\213\4",105) end;
 
 
-local function l1IIIl1l(lI1lI1III1) 
-local l1lI1I1Il11=lIlIIlIll;
-if lIll111lllI1 then 
-l1lI1I1Il11=(lIlIIlIll + lllllllIIlII.AbsoluteContentSize.Y) + 8 end;
+local function ll11lI1II(l11IllI1I1l11) 
+local lII111I1=l11I1lIl1;
+if l1lI1I1l1 then 
+lII111I1=(l11I1lIl1 + lI1I1IIlIllll.AbsoluteContentSize.Y) + 8 end;
 
-lIIII1II(l11II11Il._frame,(lI1lI1III1 and l111l111ll) or lI1IllIl11l11,{Size=UDim2.new(1,0,0,l1lI1I1Il11)});
-lIIII1II(lll111l1I1,(lI1lI1III1 and l111l111ll) or lI1IllIl11l11,{Rotation=(lIll111lllI1 and 180) or 0}) end;
+l1I1II1I1I1(l1IIIl1l111l._frame,(l11IllI1I1l11 and llI11111l1) or l1lII11llI,{Size=UDim2.new(1,0,0,lII111I1)});
+l1I1II1I1I1(ll111IIl1,(l11IllI1I1l11 and llI11111l1) or l1lII11llI,{Rotation=(l1lI1I1l1 and 180) or 0}) end;
 
 
-function l11II11Il._refresh() 
-ll1IlI111.Text=ll1Illl1IIll1();
-for ll11IIl1,lIIlII1IIII in pairs(lIl11111l1l1) do 
-local lI1I11II1;
-if l11II11Il.Multi then 
-lI1I11II1=l11II11Il.Value[ll11IIl1] == true else 
+function l1IIIl1l111l._refresh() 
+ll1llIlll.Text=l111II1lI();
+for lI111lI1l111,l1l11lllI in pairs(lII1II11l1Il1) do 
+local lII1IIII1ll;
+if l1IIIl1l111l.Multi then 
+lII1IIII1ll=l1IIIl1l111l.Value[lI111lI1l111] == true else 
 
-lI1I11II1=l11II11Il.Value == ll11IIl1 end;
+lII1IIII1ll=l1IIIl1l111l.Value == lI111lI1l111 end;
 
-lIIlII1IIII.BackgroundTransparency=(lI1I11II1 and 0) or 1;
-lIIlII1IIII.TextColor3=(lI1I11II1 and lI1llII1I1.Theme.OnAccent) or lI1llII1I1.Theme.Text;
-lIIlII1IIII.Text=((l11II11Il.Multi and ((lI1I11II1 and lI1I1IlII1("\201\82\196\110\25",80)) or lI1I1IlII1("\144\109\201\45",216))) or lI1I1IlII1("",4)) .. tostring(ll11IIl1) end end;
+l1l11lllI.BackgroundTransparency=(lII1IIII1ll and 0) or 1;
+l1l11lllI.TextColor3=(lII1IIII1ll and lllIIIll11I1l.Theme.OnAccent) or lllIIIll11I1l.Theme.Text;
+l1l11lllI.Text=((l1IIIl1l111l.Multi and ((lII1IIII1ll and l1II11I1lllII("\188\20\17\59\56",109)) or l1II11I1lllII("\104\128\188\205",119))) or l1II11I1lllII("",126)) .. tostring(lI111lI1l111) end end;
 
 
 
-local function l1I11ll111() 
-for l111I1llIIIl,lIlIl1lIIl in pairs(lIl11111l1l1) do 
-lIlIl1lIIl.Parent:Destroy() end;
+local function lll111III1l1I() 
+for l1IlIlI1I,l1IllllllI1I in pairs(lII1II11l1Il1) do 
+l1IllllllI1I.Parent:Destroy() end;
 
-lIl11111l1l1={};
-for l1III1l1llI1,ll111lI11 in ipairs(l11II11Il.Options) do 
-local ll11lI1l=l11l1lIIll1I(lI1I1IlII1("\231\119\168\147\29",244),{Size=UDim2.new(1,0,0,36),LayoutOrder=l1III1l1llI1,Parent=l11l1I1I1l1});
-ll1I1I11II(ll11lI1l,lI1I1IlII1("\57\38\7\153\84\213\32\203\191\189\105\198\44\134\190\136",133),lI1I1IlII1("\84\68\255\28\137",214));
-lI1I1I11(ll11lI1l,8);
-local ll1llIlI=l11l1lIIll1I(lI1I1IlII1("\175\79\61\89\148\48\168\49\23\97",27),{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,Font=Enum.Font.GothamMedium,TextSize=12,TextXAlignment=Enum.TextXAlignment.Left,AutoButtonColor=false,Parent=ll11lI1l});
+lII1II11l1Il1={};
+for lIl1I1lI111I,lIllI1l1lll in ipairs(l1IIIl1l111l.Options) do 
+local lI11llIl1I=llIII1llIl1Il(l1II11I1lllII("\64\237\253\46\33",255),{Size=UDim2.new(1,0,0,36),LayoutOrder=lIl1I1lI111I,Parent=lIlIlIl1l});
+lI1IlI1I1III(lI11llIl1I,l1II11I1lllII("\81\9\73\183\185\197\203\30\114\241\2\152\12\215\6\38",11),l1II11I1lllII("\48\24\202\207\87",224));
+ll1llIIIl1(lI11llIl1I,8);
+local lI1II1ll1l=llIII1llIl1Il(l1II11I1lllII("\172\117\180\201\185\229\182\112\105\241",199),{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,Font=Enum.Font.GothamMedium,TextSize=12,TextXAlignment=Enum.TextXAlignment.Left,AutoButtonColor=false,Parent=lI11llIl1I});
 
 
 
@@ -5332,89 +5332,86 @@ local ll1llIlI=l11l1lIIll1I(lI1I1IlII1("\175\79\61\89\148\48\168\49\23\97",27),{
 
 
 
-lI1I1I11(ll1llIlI,8);
-l1II111l1l1I1(ll1llIlI,12,12);
-ll11llIlllI(ll1llIlI);
-ll1llIlI.MouseButton1Click:Connect(function() 
-if l11II11Il.Multi then 
-l11II11Il.Value[ll111lI11]=(not l11II11Il.Value[ll111lI11]) or nil;
-l11II11Il._refresh();
-lI1lllI1IIll(l11II11Il) else 
+ll1llIIIl1(lI1II1ll1l,8);
+lllI1lII11II(lI1II1ll1l,12,12);
+l1IIII1ll(lI1II1ll1l);
+lI1II1ll1l.MouseButton1Click:Connect(function() 
+if l1IIIl1l111l.Multi then 
+l1IIIl1l111l.Value[lIllI1l1lll]=(not l1IIIl1l111l.Value[lIllI1l1lll]) or nil;
+l1IIIl1l111l._refresh();
+lll1l11lllllI(l1IIIl1l111l) else 
 
-l11II11Il:Set(ll111lI11);
-lIll111lllI1=false;
-l1IIIl1l() end end);
+l1IIIl1l111l:Set(lIllI1l1lll);
+l1lI1I1l1=false;
+ll11lI1II() end end);
 
 
-lIl11111l1l1[ll111lI11]=ll1llIlI end;
+lII1II11l1Il1[lIllI1l1lll]=lI1II1ll1l end;
 
-l11II11Il._refresh() end;
+l1IIIl1l111l._refresh() end;
 
 
-if ll11IIlIl1 then 
-ll11IIlIl1:GetPropertyChangedSignal(lI1I1IlII1("\223\210\12\150",117)):Connect(function() 
-local llllII1IIll=string.lower(ll11IIlIl1.Text);
-for lIllllllI,lIll11I1l in pairs(lIl11111l1l1) do 
-lIll11I1l.Parent.Visible=(llllII1IIll == lI1I1IlII1("",218)) or (string.find(string.lower(tostring(lIllllllI)),llllII1IIll,1,true) ~= nil) end;
+if l1IlI111II1I then 
+l1IlI111II1I:GetPropertyChangedSignal(l1II11I1lllII("\63\108\26\88",10)):Connect(function() 
+local l1lll111=string.lower(l1IlI111II1I.Text);
+for lIII111Il11,ll1111lll1l1 in pairs(lII1II11l1Il1) do 
+ll1111lll1l1.Parent.Visible=(l1lll111 == l1II11I1lllII("",37)) or (string.find(string.lower(tostring(lIII111Il11)),l1lll111,1,true) ~= nil) end;
 
-task.defer(l1IIIl1l,true) end) end;
+task.defer(ll11lI1II,true) end) end;
 
 
 
-function l11II11Il:Get() 
+function l1IIIl1l111l:Get() 
 if self.Multi then 
-local lII11II1l={};
-for l1lIIlII,l1l1Il11 in ipairs(self.Options) do 
-if self.Value[l1l1Il11] then 
-table.insert(lII11II1l,l1l1Il11) end end;
+local lll1llII1lI={};
+for lI11IIII,lI1IIIl1IIII in ipairs(self.Options) do 
+if self.Value[lI1IIIl1IIII] then 
+table.insert(lll1llII1lI,lI1IIIl1IIII) end end;
 
 
-return lII11II1l end;
+return lll1llII1lI end;
 
 return self.Value end;
 
-function l11II11Il:Set(l1IIlllll,lI1IIll11) 
+function l1IIIl1l111l:Set(l1IIlllIl1,lIlI1lll) 
 if self.Multi then 
 self.Value={};
-for llI1llllI1I,lI1lIIll1lI11 in ipairs(((type(l1IIlllll) == lI1I1IlII1("\217\251\126\133\232",102)) and l1IIlllll) or {}) do 
-self.Value[lI1lIIll1lI11]=true end else 
+for llI1llIl1I,lll1111II1l in ipairs(((type(l1IIlllIl1) == l1II11I1lllII("\103\9\72\176\187",11)) and l1IIlllIl1) or {}) do 
+self.Value[lll1111II1l]=true end else 
 
 
-self.Value=l1IIlllll end;
+self.Value=l1IIlllIl1 end;
 
 self._refresh();
-if not lI1IIll11 then 
-lI1lllI1IIll(self) end end;
+if not lIlI1lll then 
+lll1l11lllllI(self) end end;
 
 
-function l11II11Il:Refresh(llIIllI1l,llIlIllIII1I1) 
-self.Options=llIIllI1l or {};
-if not llIlIllIII1I1 then 
+function l1IIIl1l111l:Refresh(llII1l1l1Il,l11II1lIlI1) 
+self.Options=llII1l1l1Il or {};
+if not l11II1lIlI1 then 
 self.Value=(self.Multi and {}) or nil end;
 
-l1I11ll111();
-l1IIIl1l(true) end;
+lll111III1l1I();
+ll11lI1II(true) end;
 
 
-lll11ll1I1l.MouseButton1Click:Connect(function() 
-lIll111lllI1=not lIll111lllI1;
-l1IIIl1l() end);
+lIl1lIlI.MouseButton1Click:Connect(function() 
+l1lI1I1l1=not l1lI1I1l1;
+ll11lI1II() end);
 
 
-l1I11ll111();
-l1IIllllI1(l11II11Il);
-return l11II11Il end;
+lll111III1l1I();
+lI11lI1I(l1IIIl1l111l);
+return l1IIIl1l111l end;
 
 
-function ll11lI11lll:Input(l1lll1l1Il1) 
-local lllI1lIIl=self:_row(l1lll1l1Il1.Name,l1lll1l1Il1.Description,50);
-lllI1lIIl.Type,lllI1lIIl.Flag,lllI1lIIl.Callback=lI1I1IlII1("\34\224\103\123\13",16),l1lll1l1Il1.Flag,l1lll1l1Il1.Callback;
-lllI1lIIl.Value=l1lll1l1Il1.Default or lI1I1IlII1("",6);
-llI1111llI(lllI1lIIl,190);
-local l11l1lIlII=l11l1lIIll1I(lI1I1IlII1("\63\39\93\253\247\29\156",98),{AnchorPoint=Vector2.new(1,0.5),Size=UDim2.new(0,170,0,34),Position=UDim2.new(1,- 10,0.5,0),Text=tostring(lllI1lIIl.Value),PlaceholderText=l1lll1l1Il1.Placeholder or lI1I1IlII1("\44\152\180\198\35\167\153\8\238",225),Font=Enum.Font.GothamMedium,TextSize=12,TextXAlignment=Enum.TextXAlignment.Left,ClearTextOnFocus=false,TextTruncate=Enum.TextTruncate.AtEnd,Parent=lllI1lIIl._frame});
-
-
-
+function lllI1III:Input(llllIIlIl1) 
+local lI11l1II1II=self:_row(llllIIlIl1.Name,llllIIlIl1.Description,50);
+lI11l1II1II.Type,lI11l1II1II.Flag,lI11l1II1II.Callback=l1II11I1lllII("\170\22\74\153\154",251),llllIIlIl1.Flag,llllIIlIl1.Callback;
+lI11l1II1II.Value=llllIIlIl1.Default or l1II11I1lllII("",147);
+l1l1lIII(lI11l1II1II,190);
+local l1IlIll1=llIII1llIl1Il(l1II11I1lllII("\52\202\216\173\95\212\92",241),{AnchorPoint=Vector2.new(1,0.5),Size=UDim2.new(0,170,0,34),Position=UDim2.new(1,- 10,0.5,0),Text=tostring(lI11l1II1II.Value),PlaceholderText=llllIIlIl1.Placeholder or l1II11I1lllII("\246\229\133\135\13\182\50\237\92",94),Font=Enum.Font.GothamMedium,TextSize=12,TextXAlignment=Enum.TextXAlignment.Left,ClearTextOnFocus=false,TextTruncate=Enum.TextTruncate.AtEnd,Parent=lI11l1II1II._frame});
 
 
 
@@ -5424,128 +5421,110 @@ local l11l1lIlII=l11l1lIIll1I(lI1I1IlII1("\63\39\93\253\247\29\156",98),{AnchorP
 
 
 
-ll1I1I11II(l11l1lIlII,lI1I1IlII1("\243\116\90\101\15\231\110\128\122\43\116\191\47\201\61\85",228),lI1I1IlII1("\98\161\84\163\205",185));
-ll1I1I11II(l11l1lIlII,lI1I1IlII1("\183\129\15\254\80\101\17\190\143\249",254),lI1I1IlII1("\101\240\193\250",100));
-ll1I1I11II(l11l1lIlII,lI1I1IlII1("\139\139\165\49\182\47\192\50\85\28\248\74\143\229\195\169\88",37),lI1I1IlII1("\38\251\99\107\29",16));
-lI1I1I11(l11l1lIlII,8);
-lIllll1I1(l11l1lIlII);
-l1II111l1l1I1(l11l1lIlII,10,10);
-function lllI1lIIl:Get() 
+
+
+
+lI1IlI1I1III(l1IlIll1,l1II11I1lllII("\167\50\95\191\111\11\104\41\112\172\129\180\180\104\122\178",245),l1II11I1lllII("\31\65\95\246\224",175));
+lI1IlI1I1III(l1IlIll1,l1II11I1lllII("\244\10\24\237\30\148\8\211\2\34",49),l1II11I1lllII("\196\148\247\144",137));
+lI1IlI1I1III(l1IlIll1,l1II11I1lllII("\86\170\230\150\235\160\145\156\237\227\59\57\156\79\250\12\165",216),l1II11I1lllII("\77\186\180\28\217",145));
+ll1llIIIl1(l1IlIll1,8);
+ll1Illl11llI(l1IlIll1);
+lllI1lII11II(l1IlIll1,10,10);
+function lI11l1II1II:Get() 
 return self.Value end;
 
-function lllI1lIIl:Set(l111lII1IllI1,llIIIlI1II1l) 
-if l1lll1l1Il1.Numeric then 
-l111lII1IllI1=tonumber(l111lII1IllI1) or self.Value end;
+function lI11l1II1II:Set(lIIlII1III,llIlIllll1) 
+if llllIIlIl1.Numeric then 
+lIIlII1III=tonumber(lIIlII1III) or self.Value end;
 
-self.Value=l111lII1IllI1;
-l11l1lIlII.Text=tostring(l111lII1IllI1);
-if not llIIIlI1II1l then 
-lI1lllI1IIll(self) end end;
-
-
-l11l1lIlII.FocusLost:Connect(function() 
-if l11l1lIlII.Text ~= tostring(lllI1lIIl.Value) then 
-lllI1lIIl:Set(l11l1lIlII.Text) end end);
+self.Value=lIIlII1III;
+l1IlIll1.Text=tostring(lIIlII1III);
+if not llIlIllll1 then 
+lll1l11lllllI(self) end end;
 
 
-l1IIllllI1(lllI1lIIl);
-return lllI1lIIl end;
+l1IlIll1.FocusLost:Connect(function() 
+if l1IlIll1.Text ~= tostring(lI11l1II1II.Value) then 
+lI11l1II1II:Set(l1IlIll1.Text) end end);
 
 
-function ll11lI11lll:Keybind(lllI1IIII1III) 
-if lI1llII1I1.IsTouch then 
+lI11lI1I(lI11l1II1II);
+return lI11l1II1II end;
 
-local lll11lII={Name=lllI1IIII1III.Name or lI1I1IlII1("",206),Type=lI1I1IlII1("\112\187\62\28\96\243\197",64),Flag=lllI1IIII1III.Flag,Callback=lllI1IIII1III.Callback};
-lll11lII.Value=(lllI1IIII1III.Default and lllI1IIII1III.Default.Name) or lI1I1IlII1("\133\0\233\3",89);
-function lll11lII:Get() 
+
+function lllI1III:Keybind(lllIlll11lI) 
+if lllIIIll11I1l.IsTouch then 
+
+local l1111I111IIl={Name=lllIlll11lI.Name or l1II11I1lllII("",212),Type=l1II11I1lllII("\59\116\22\102\223\30\14",105),Flag=lllIlll11lI.Flag,Callback=lllIlll11lI.Callback};
+l1111I111IIl.Value=(lllIlll11lI.Default and lllIlll11lI.Default.Name) or l1II11I1lllII("\80\167\172\190",45);
+function l1111I111IIl:Get() 
 return self.Value end;
 
-function lll11lII:Set(l1I1I111) 
-self.Value=l1I1I111 or lI1I1IlII1("\166\240\65\118",195);
+function l1111I111IIl:Set(lI1II11llIl) 
+self.Value=lI1II11llIl or l1II11I1lllII("\48\199\204\158",77);
 if self.Flag then 
-lI1llII1I1.Flags[self.Flag]=self.Value end end;
+lllIIIll11I1l.Flags[self.Flag]=self.Value end end;
 
 
-lll11lII._refresh=function()  end;
-l1IIllllI1(lll11lII);
-return lll11lII end;
+l1111I111IIl._refresh=function()  end;
+lI11lI1I(l1111I111IIl);
+return l1111I111IIl end;
 
-local lllIIlll=self:_row(lllI1IIII1III.Name,lllI1IIII1III.Description,50);
-lllIIlll.Type,lllIIlll.Flag,lllIIlll.Callback=lI1I1IlII1("\160\127\12\95\175\59\200",11),lllI1IIII1III.Flag,lllI1IIII1III.Callback;
-lllIIlll.Value=(lllI1IIII1III.Default and lllI1IIII1III.Default.Name) or lI1I1IlII1("\117\208\57\211",169);
-llI1111llI(lllIIlll,120);
-local llIII1IIII11=ll1IlIll1(lllIIlll._frame,lllIIlll.Value);
-llIII1IIII11.Position=UDim2.new(1,- 12,0.5,0);
-local lIIl1I1111lI=false;
-function lllIIlll._refresh() 
-llIII1IIII11.Text=(lIIl1I1111lI and lI1I1IlII1("\59\48\64\250\198\82\133\33\254\36\217\237\133\114",98)) or lllIIlll.Value end;
+local l11I1II1lIl=self:_row(lllIlll11lI.Name,lllIlll11lI.Description,50);
+l11I1II1lIl.Type,l11I1II1lIl.Flag,l11I1II1lIl.Callback=l1II11I1lllII("\251\180\214\166\159\94\78",169),lllIlll11lI.Flag,lllIlll11lI.Callback;
+l11I1II1lIl.Value=(lllIlll11lI.Default and lllIlll11lI.Default.Name) or l1II11I1lllII("\253\167\228\89",171);
+l1l1lIII(l11I1II1lIl,120);
+local l1Il1l11ll1ll=llIII1Il1l1l(l11I1II1lIl._frame,l11I1II1lIl.Value);
+l1Il1l11ll1ll.Position=UDim2.new(1,- 12,0.5,0);
+local lI1l1Il11l=false;
+function l11I1II1lIl._refresh() 
+l1Il1l11ll1ll.Text=(lI1l1Il11l and l1II11I1lllII("\67\26\79\175\173\151\197\75\119\240\56\217\78\150",11)) or l11I1II1lIl.Value end;
 
-function lllIIlll:Get() 
+function l11I1II1lIl:Get() 
 return self.Value end;
 
 
-function lllIIlll:Set(llI1ll1IIIl) 
-self.Value=llI1ll1IIIl or lI1I1IlII1("\37\225\121\107",16);
+function l11I1II1lIl:Set(l11lllIlIIl11) 
+self.Value=l11lllIlIIl11 or l1II11I1lllII("\142\96\110\220",81);
 self._refresh();
 if self.Flag then 
-lI1llII1I1.Flags[self.Flag]=self.Value;
-lI1llII1I1.Window:_queueSave() end;
+lllIIIll11I1l.Flags[self.Flag]=self.Value;
+lllIIIll11I1l.Window:_queueSave() end;
 
-lI1II1111I(lllI1IIII1III.Changed,self.Value) end;
+lII1l1llll1l(lllIlll11lI.Changed,self.Value) end;
 
-llIII1IIII11.MouseButton1Click:Connect(function() 
-lIIl1I1111lI=true;
-lllIIlll._refresh();
-l1111I1I1I1I(function(lI11ll11Il) 
-lIIl1I1111lI=false;
-lllIIlll:Set(lI11ll11Il) end) end);
-
-
-if lI1llII1I1.IsMobile then 
-lllIIlll._frame.Visible=false;
-if lllIIlll._entry then 
-lllIIlll._entry.Hidden=true end end;
+l1Il1l11ll1ll.MouseButton1Click:Connect(function() 
+lI1l1Il11l=true;
+l11I1II1lIl._refresh();
+lI1llI11I(function(llIll1Il1IlI) 
+lI1l1Il11l=false;
+l11I1II1lIl:Set(llIll1Il1IlI) end) end);
 
 
-llII1l1111IlI(lll1IIlIl1ll.InputBegan:Connect(function(l1I1l1III,llIl1lIlIl) 
-if (llIl1lIlIl or lIIl1I1111lI) or lll1IIlIl1ll:GetFocusedTextBox() then 
+if lllIIIll11I1l.IsMobile then 
+l11I1II1lIl._frame.Visible=false;
+if l11I1II1lIl._entry then 
+l11I1II1lIl._entry.Hidden=true end end;
+
+
+l11l11I1Il1I(lI1lIlI1Illl.InputBegan:Connect(function(ll1IlllIl11lI,lII1I111lI1) 
+if (lII1I111lI1 or lI1l1Il11l) or lI1lIlI1Illl:GetFocusedTextBox() then 
 return  end;
 
-if (lllIIlll.Value ~= lI1I1IlII1("\182\14\42\70",97)) and (l1I1l1III.KeyCode.Name == lllIIlll.Value) then 
-lI1II1111I(lllIIlll.Callback) end end));
+if (l11I1II1lIl.Value ~= l1II11I1lllII("\59\172\34\193",101)) and (ll1IlllIl11lI.KeyCode.Name == l11I1II1lIl.Value) then 
+lII1l1llll1l(l11I1II1lIl.Callback) end end));
 
 
-l1IIllllI1(lllIIlll);
-return lllIIlll end;
+lI11lI1I(l11I1II1lIl);
+return l11I1II1lIl end;
 
 
-function ll11lI11lll:Button(l1Ill11IlI) 
-local lII1llll1=self:_row(l1Ill11IlI.Name,l1Ill11IlI.Description,((lI1llII1I1.ShowDescriptions and l1Ill11IlI.Description) and 58) or 50);
-lII1llll1.Type,lII1llll1.Callback=lI1I1IlII1("\34\131\67\215\60\220",151),l1Ill11IlI.Callback;
-local llIl1l1IIIIl1=l1Ill11IlI.Action or lI1I1IlII1("\57\122\137",249);
-local l11I1l11II11l=l1Ill11IlI.Danger == true;
-local lI1II11l=l11l1lIIll1I(lI1I1IlII1("\133\188\82\221\2\156\184\207\100\89",189),{AnchorPoint=Vector2.new(1,0.5),Size=UDim2.new(0,0,0,38),AutomaticSize=Enum.AutomaticSize.X,Position=UDim2.new(1,- 8,0.5,0),Text=lI1I1IlII1("",159),AutoButtonColor=false,BackgroundColor3=Color3.new(1,1,1),Parent=lII1llll1._frame});
-
-
-
-
-
-
-
-
-
-lI1I1I11(lI1II11l,10);
-l1II111l1l1I1(lI1II11l,16,16);
-l11l1lIIll1I(lI1I1IlII1("\142\3\118\36\204\64\191\10\54\92\11\49\25\151\97\223",59),{MinSize=Vector2.new(76,38),Parent=lI1II11l});
-l11l1lIIll1I(lI1I1IlII1("\174\87\203\215\186\41\45\39\169\66\188\89",128),{FillDirection=Enum.FillDirection.Horizontal,HorizontalAlignment=Enum.HorizontalAlignment.Center,VerticalAlignment=Enum.VerticalAlignment.Center,Parent=lI1II11l});
-
-
-
-
-
-
-
-local ll1I1II1I=l11l1lIIll1I(lI1I1IlII1("\191\167\221\125\121\147\6\228\121",226),{BackgroundTransparency=1,Size=UDim2.new(0,0,1,0),AutomaticSize=Enum.AutomaticSize.X,Text=llIl1l1IIIIl1,Font=Enum.Font.GothamBold,TextSize=12,Parent=lI1II11l});
+function lllI1III:Button(llI11111lIl) 
+local l1lllIlI1=self:_row(llI11111lIl.Name,llI11111lIl.Description,((lllIIIll11I1l.ShowDescriptions and llI11111lIl.Description) and 58) or 50);
+l1lllIlI1.Type,l1lllIlI1.Callback=l1II11I1lllII("\252\29\22\79\87\137",141),llI11111lIl.Callback;
+local lIl11IIllIl=llI11111lIl.Action or l1II11I1lllII("\121\60\76",74);
+local ll1l1lIllI11=llI11111lIl.Danger == true;
+local lIIllIl1I=llIII1llIl1Il(l1II11I1lllII("\242\181\110\124\35\27\37\38\164\101",220),{AnchorPoint=Vector2.new(1,0.5),Size=UDim2.new(0,0,0,38),AutomaticSize=Enum.AutomaticSize.X,Position=UDim2.new(1,- 8,0.5,0),Text=l1II11I1lllII("",92),AutoButtonColor=false,BackgroundColor3=Color3.new(1,1,1),Parent=l1lllIlI1._frame});
 
 
 
@@ -5554,204 +5533,209 @@ local ll1I1II1I=l11l1lIIll1I(lI1I1IlII1("\191\167\221\125\121\147\6\228\121",226
 
 
 
-if l11I1l11II11l then 
-lI1II11l.BackgroundTransparency=1;
-ll1I1II1I.TextColor3=l11ll1lll(255,128,140);
-l11l1lIIll1I(lI1I1IlII1("\48\216\35\103\233\3\132\103",106),{Color=l11ll1lll(110,44,52),Thickness=1,ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Parent=lI1II11l}) else 
 
-ll11llIlllI(lI1II11l);
-ll1I1I11II(ll1I1II1I,lI1I1IlII1("\80\26\127\180\16\217\83\121\99\134",12),lI1I1IlII1("\172\138\54\233\112\111\19\165",254)) end;
+ll1llIIIl1(lIIllIl1I,10);
+lllI1lII11II(lIIllIl1I,16,16);
+llIII1llIl1Il(l1II11I1lllII("\51\89\133\161\219\203\82\125\229\56\185\36\207\7\113\233",28),{MinSize=Vector2.new(76,38),Parent=lIIllIl1I});
+llIII1llIl1Il(l1II11I1lllII("\252\123\134\107\48\69\6\101\187\211\160\182",6),{FillDirection=Enum.FillDirection.Horizontal,HorizontalAlignment=Enum.HorizontalAlignment.Center,VerticalAlignment=Enum.VerticalAlignment.Center,Parent=lIIllIl1I});
 
-local ll1ll11I11I1=l11l1lIIll1I(lI1I1IlII1("\197\36\90\142\125\27\90",248),{Parent=lI1II11l});
-lI1II11l.MouseButton1Click:Connect(function() 
-ll1lIl1I(ll1ll11I11I1);
-lI1II1111I(lII1llll1.Callback) end);
 
-lII1llll1._right=100;
+
+
+
+
+
+local lIl1Il1lIl1ll=llIII1llIl1Il(l1II11I1lllII("\77\115\161\190\15\210\103\235\10",128),{BackgroundTransparency=1,Size=UDim2.new(0,0,1,0),AutomaticSize=Enum.AutomaticSize.X,Text=lIl11IIllIl,Font=Enum.Font.GothamBold,TextSize=12,Parent=lIIllIl1I});
+
+
+
+
+
+
+
+
+if ll1l1lIllI11 then 
+lIIllIl1I.BackgroundTransparency=1;
+lIl1Il1lIl1ll.TextColor3=l11lll1l11II(255,128,140);
+llIII1llIl1Il(l1II11I1lllII("\156\27\249\22\145\254\129\193",102),{Color=l11lll1l11II(110,44,52),Thickness=1,ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Parent=lIIllIl1I}) else 
+
+l1IIII1ll(lIIllIl1I);
+lI1IlI1I1III(lIl1Il1lIl1ll,l1II11I1lllII("\241\118\132\96\139\214\171\243\172\59",181),l1II11I1lllII("\169\72\102\54\77\13\240\228",56)) end;
+
+local lIlIIlIIIlll=llIII1llIl1Il(l1II11I1lllII("\203\1\17\56\57\235\237",173),{Parent=lIIllIl1I});
+lIIllIl1I.MouseButton1Click:Connect(function() 
+lI11I11II1(lIlIIlIIIlll);
+lII1l1llll1l(l1lllIlI1.Callback) end);
+
+l1lllIlI1._right=100;
 task.defer(function() 
-local l11I11ll11I1=math.max(lI1II11l.AbsoluteSize.X,76);
-llI1111llI(lII1llll1,(l11I11ll11I1 + 20) + ((lII1llll1._gear and 40) or 0));
-if lII1llll1._gear then 
-lII1llll1._gear.Position=UDim2.new(1,- (l11I11ll11I1 + 14),0.5,0) end end);
+local lI111111II=math.max(lIIllIl1I.AbsoluteSize.X,76);
+l1l1lIII(l1lllIlI1,(lI111111II + 20) + ((l1lllIlI1._gear and 40) or 0));
+if l1lllIlI1._gear then 
+l1lllIlI1._gear.Position=UDim2.new(1,- (lI111111II + 14),0.5,0) end end);
 
 
-function lII1llll1:SetAction(lIl11l11l1III) 
-ll1I1II1I.Text=lIl11l11l1III end;
+function l1lllIlI1:SetAction(l1Illl1l11Il) 
+lIl1Il1lIl1ll.Text=l1Illl1l11Il end;
 
 
-function lII1llll1:Panel() 
+function l1lllIlI1:Panel() 
 if not self._panel then 
-self._panel=lI1llII1I1.Window:_makePanel(self) end;
+self._panel=lllIIIll11I1l.Window:_makePanel(self) end;
 
 return self._panel end;
 
-return lII1llll1 end;
+return l1lllIlI1 end;
 
 
-function ll11lI11lll:ColorPicker(l1Il111l) 
-local l1lIIl1llIlll=self:_row(l1Il111l.Name,l1Il111l.Description,50);
-l1lIIl1llIlll.Type,l1lIIl1llIlll.Flag,l1lIIl1llIlll.Callback=lI1I1IlII1("\178\214\38\166\82\153\133\248\64\114\102",157),l1Il111l.Flag,l1Il111l.Callback;
-l1lIIl1llIlll._frame.ClipsDescendants=true;
-local l1IIl11111l=l1lIIl1llIlll._frame.Size.Y.Offset;
-local lII1lIII1=l1Il111l.Default or lI1llII1I1.Theme.Accent;
-local lIl1lI1I,lIll11ll,lII1Ill1I=lII1lIII1:ToHSV();
-llI1111llI(l1lIIl1llIlll,80);
+function lllI1III:ColorPicker(l1Illl1ll11l) 
+local l1ll111llll11=self:_row(l1Illl1ll11l.Name,l1Illl1ll11l.Description,50);
+l1ll111llll11.Type,l1ll111llll11.Flag,l1ll111llll11.Callback=l1II11I1lllII("\112\39\102\211\204\135\173\104\87\208\19",43),l1Illl1ll11l.Flag,l1Illl1ll11l.Callback;
+l1ll111llll11._frame.ClipsDescendants=true;
+local l1I11IlIl1=l1ll111llll11._frame.Size.Y.Offset;
+local ll1ll1lI1IIlI=l1Illl1ll11l.Default or lllIIIll11I1l.Theme.Accent;
+local lIllllllll1,llI1IIlllIlI,lI1lIl1l11l1I=ll1ll1lI1IIlI:ToHSV();
+l1l1lIII(l1ll111llll11,80);
 
-local lIIIllIl=l11l1lIIll1I(lI1I1IlII1("\45\125\134\107\28",249),{AnchorPoint=Vector2.new(1,0.5),Size=UDim2.new(0,46,0,28),Position=UDim2.new(1,- 12,0,l1IIl11111l / 2),BackgroundColor3=lII1lIII1,Parent=l1lIIl1llIlll._frame});
-
-
-
+local lI1I11l11I=llIII1llIl1Il(l1II11I1lllII("\243\113\237\9\189",165),{AnchorPoint=Vector2.new(1,0.5),Size=UDim2.new(0,46,0,28),Position=UDim2.new(1,- 12,0,l1I11IlIl1 / 2),BackgroundColor3=ll1ll1lI1IIlI,Parent=l1ll111llll11._frame});
 
 
 
-lI1I1I11(lIIIllIl,8);
-lIllll1I1(lIIIllIl);
-local lIl11llIl1=l11l1lIIll1I(lI1I1IlII1("\52\248\97\137\110\50\91\172\84\176",8),{Size=UDim2.new(1,0,0,l1IIl11111l),BackgroundTransparency=1,Text=lI1I1IlII1("",15),Parent=l1lIIl1llIlll._frame});
-lll11ll11(l1lIIl1llIlll._frame,lIl11llIl1);
-
-local lll111II11lI=l11l1lIIll1I(lI1I1IlII1("\67\131\113\30\94",10),{Size=UDim2.new(1,- 24,0,170),Position=UDim2.new(0,12,0,l1IIl11111l),BackgroundTransparency=1,Parent=l1lIIl1llIlll._frame});
-local lI1Ill1Il11=l11l1lIIll1I(lI1I1IlII1("\173\253\6\235\156",121),{Size=UDim2.new(1,- 40,0,128),BackgroundColor3=Color3.fromHSV(lIl1lI1I,1,1),Parent=lll111II11lI});
-lI1I1I11(lI1Ill1Il11,8);
-local llI1l11I11ll=l11l1lIIll1I(lI1I1IlII1("\226\173\198\77\214",172),{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.new(1,1,1),Parent=lI1Ill1Il11});
-lI1I1I11(llI1l11I11ll,8);
-l11l1lIIll1I(lI1I1IlII1("\126\134\96\180\216\165\107\244\6\133",185),{Transparency=NumberSequence.new(0,1),Parent=llI1l11I11ll});
-local l1I11lllI1II=l11l1lIIll1I(lI1I1IlII1("\75\72\221\36\136",198),{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.new(0,0,0),ZIndex=2,Parent=lI1Ill1Il11});
-lI1I1I11(l1I11lllI1II,8);
-l11l1lIIll1I(lI1I1IlII1("\176\88\183\225\122\136\6\231\69\118",234),{Rotation=90,Transparency=NumberSequence.new(1,0),Parent=l1I11lllI1II});
-local l1Il11l1l1l1=l11l1lIIll1I(lI1I1IlII1("\173\253\6\235\156",121),{AnchorPoint=Vector2.new(0.5,0.5),Size=UDim2.new(0,14,0,14),BackgroundTransparency=1,ZIndex=3,Parent=lI1Ill1Il11});
-lI1I1I11(l1Il11l1l1l1,7);
-l11l1lIIll1I(lI1I1IlII1("\78\183\52\42\91\18\42\3",96),{Color=Color3.new(1,1,1),Thickness=2,Parent=l1Il11l1l1l1});
-
-local l11II1ll=l11l1lIIll1I(lI1I1IlII1("\45\252\118\99\28",16),{AnchorPoint=Vector2.new(1,0),Size=UDim2.new(0,28,0,128),Position=UDim2.new(1,0,0,0),BackgroundColor3=Color3.new(1,1,1),Parent=lll111II11lI});
-lI1I1I11(l11II1ll,8);
-local lIl111IlII1={};
-for l1l1Ill1ll1l=0,6 do 
-table.insert(lIl111IlII1,ColorSequenceKeypoint.new(l1l1Ill1ll1l / 6,Color3.fromHSV(l1l1Ill1ll1l / 6,1,1))) end;
-
-l11l1lIIll1I(lI1I1IlII1("\110\163\194\159\119\225\245\96\86\59",219),{Rotation=90,Color=ColorSequence.new(lIl111IlII1),Parent=l11II1ll});
-local llIIIl1l1=l11l1lIIll1I(lI1I1IlII1("\214\31\104\128\121",248),{AnchorPoint=Vector2.new(0.5,0.5),Size=UDim2.new(1,6,0,6),Position=UDim2.new(0.5,0,lIl1lI1I,0),BackgroundColor3=Color3.new(1,1,1),Parent=l11II1ll});
-lI1I1I11(llIIIl1l1,3);
-
-local lIllIlll1I=l11l1lIIll1I(lI1I1IlII1("\149\70\198\23\134",206),{Size=UDim2.new(1,0,0,28),Position=UDim2.new(0,0,0,138),BackgroundTransparency=1,Parent=lll111II11lI});
-lII111111l1l(lIllIlll1I,6,true);
-
-local l1IlIllll=false;
-local function llll1l1Il(llIlIIll11) 
-lII1lIII1=Color3.fromHSV(lIl1lI1I,lIll11ll,lII1Ill1I);
-lIIIllIl.BackgroundColor3=lII1lIII1;
-lI1Ill1Il11.BackgroundColor3=Color3.fromHSV(lIl1lI1I,1,1);
-l1Il11l1l1l1.Position=UDim2.new(lIll11ll,0,1 - lII1Ill1I,0);
-llIIIl1l1.Position=UDim2.new(0.5,0,lIl1lI1I,0);
-if not llIlIIll11 then 
-lI1lllI1IIll(l1lIIl1llIlll) end end;
-
-
-function l1lIIl1llIlll:Get() 
-return {math.floor((lII1lIII1.R * 255) + 0.5),math.floor((lII1lIII1.G * 255) + 0.5),math.floor((lII1lIII1.B * 255) + 0.5)} end;
-
-function l1lIIl1llIlll:GetColor() 
-return lII1lIII1 end;
-
-function l1lIIl1llIlll:Set(l1IIIIlII1,l1Ill1ll11l11) 
-if type(l1IIIIlII1) == lI1I1IlII1("\245\68\75\114\253",212) then 
-l1IIIIlII1=l11ll1lll(l1IIIIlII1[1] or 255,l1IIIIlII1[2] or 255,l1IIIIlII1[3] or 255) end;
-
-if typeof(l1IIIIlII1) == lI1I1IlII1("\8\24\88\205\49\228",181) then 
-lIl1lI1I,lIll11ll,lII1Ill1I=l1IIIIlII1:ToHSV();
-llll1l1Il(l1Ill1ll11l11) end end;
 
 
 
-for llllIl1II11,lIII11lIll in ipairs(lI1llII1I1.Swatches) do 
-local lIIIllI1lIl1=l11l1lIIll1I(lI1I1IlII1("\140\202\135\183\186\11\251\95\164\84",243),{Size=UDim2.new(0,28,0,28),Text=lI1I1IlII1("",205),BackgroundColor3=lIII11lIll[2],AutoButtonColor=false,Parent=lIllIlll1I});
-lI1I1I11(lIIIllI1lIl1,14);
-lIIIllI1lIl1.MouseButton1Click:Connect(function() 
-l1lIIl1llIlll:Set(lIII11lIll[2]) end) end;
+ll1llIIIl1(lI1I11l11I,8);
+ll1Illl11llI(lI1I11l11I);
+local l1Il1lI11=llIII1llIl1Il(l1II11I1lllII("\173\7\194\6\81\20\142\192\29\2",86),{Size=UDim2.new(1,0,0,l1I11IlIl1),BackgroundTransparency=1,Text=l1II11I1lllII("",15),Parent=l1ll111llll11._frame});
+ll1I1l1l1I1(l1ll111llll11._frame,l1Il1lI11);
+
+local llIIlIll1=llIII1llIl1Il(l1II11I1lllII("\63\4\216\199\70",224),{Size=UDim2.new(1,- 24,0,170),Position=UDim2.new(0,12,0,l1I11IlIl1),BackgroundTransparency=1,Parent=l1ll111llll11._frame});
+local l1ll1I1ll=llIII1llIl1Il(l1II11I1lllII("\77\185\44\187\75",212),{Size=UDim2.new(1,- 40,0,128),BackgroundColor3=Color3.fromHSV(lIllllllll1,1,1),Parent=llIIlIll1});
+ll1llIIIl1(l1ll1I1ll,8);
+local l1I11I1l1l=llIII1llIl1Il(l1II11I1lllII("\112\132\246\136\27",232),{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.new(1,1,1),Parent=l1ll1I1ll});
+ll1llIIIl1(l1I11I1l1l,8);
+llIII1llIl1Il(l1II11I1lllII("\165\118\119\219\12\79\221\41\238\181",97),{Transparency=NumberSequence.new(0,1),Parent=l1I11I1l1l});
+local l11I1IIll11=llIII1llIl1Il(l1II11I1lllII("\224\162\119\101\4",220),{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.new(0,0,0),ZIndex=2,Parent=l1ll1I1ll});
+ll1llIIIl1(l11I1IIll11,8);
+llIII1llIl1Il(l1II11I1lllII("\60\187\77\176\226\149\227\161\108\136",198),{Rotation=90,Transparency=NumberSequence.new(1,0),Parent=l11I1IIll11});
+local llIlIlI1I=llIII1llIl1Il(l1II11I1lllII("\133\234\187\97\107",219),{AnchorPoint=Vector2.new(0.5,0.5),Size=UDim2.new(0,14,0,14),BackgroundTransparency=1,ZIndex=3,Parent=l1ll1I1ll});
+ll1llIIIl1(llIlIlI1I,7);
+llIII1llIl1Il(l1II11I1lllII("\163\127\4\81\76\23\197\197",40),{Color=Color3.new(1,1,1),Thickness=2,Parent=llIlIlI1I});
+
+local llIIIlI11lI=llIII1llIl1Il(l1II11I1lllII("\176\68\54\72\91",40),{AnchorPoint=Vector2.new(1,0),Size=UDim2.new(0,28,0,128),Position=UDim2.new(1,0,0,0),BackgroundColor3=Color3.new(1,1,1),Parent=llIIlIll1});
+ll1llIIIl1(llIIIlI11lI,8);
+local lIIl111l1I={};
+for lIlll1I1=0,6 do 
+table.insert(lIIl111l1I,ColorSequenceKeypoint.new(lIlll1I1 / 6,Color3.fromHSV(lIlll1I1 / 6,1,1))) end;
+
+llIII1llIl1Il(l1II11I1lllII("\110\48\85\46\235\224\116\127\171\178",90),{Rotation=90,Color=ColorSequence.new(lIIl111l1I),Parent=llIIIlI11lI});
+local lI1lIIIIll=llIII1llIl1Il(l1II11I1lllII("\32\77\93\142\129",159),{AnchorPoint=Vector2.new(0.5,0.5),Size=UDim2.new(1,6,0,6),Position=UDim2.new(0.5,0,lIllllllll1,0),BackgroundColor3=Color3.new(1,1,1),Parent=llIIIlI11lI});
+ll1llIIIl1(lI1lIIIIll,3);
+
+local lIlIlI1l=llIII1llIl1Il(l1II11I1lllII("\182\77\81\196\8",97),{Size=UDim2.new(1,0,0,28),Position=UDim2.new(0,0,0,138),BackgroundTransparency=1,Parent=llIIlIll1});
+l1I1lIl111l(lIlIlI1l,6,true);
+
+local l1ll1IIIIll1=false;
+local function lII1llIII(llII1l11I1llI) 
+ll1ll1lI1IIlI=Color3.fromHSV(lIllllllll1,llI1IIlllIlI,lI1lIl1l11l1I);
+lI1I11l11I.BackgroundColor3=ll1ll1lI1IIlI;
+l1ll1I1ll.BackgroundColor3=Color3.fromHSV(lIllllllll1,1,1);
+llIlIlI1I.Position=UDim2.new(llI1IIlllIlI,0,1 - lI1lIl1l11l1I,0);
+lI1lIIIIll.Position=UDim2.new(0.5,0,lIllllllll1,0);
+if not llII1l11I1llI then 
+lll1l11lllllI(l1ll111llll11) end end;
+
+
+function l1ll111llll11:Get() 
+return {math.floor((ll1ll1lI1IIlI.R * 255) + 0.5),math.floor((ll1ll1lI1IIlI.G * 255) + 0.5),math.floor((ll1ll1lI1IIlI.B * 255) + 0.5)} end;
+
+function l1ll111llll11:GetColor() 
+return ll1ll1lI1IIlI end;
+
+function l1ll111llll11:Set(llI1lIIllI,lIlIlIlIlIll) 
+if type(llI1lIIllI) == l1II11I1lllII("\98\14\14\63\49",239) then 
+llI1lIIllI=l11lll1l11II(llI1lIIllI[1] or 255,llI1lIIllI[2] or 255,llI1lIIllI[3] or 255) end;
+
+if typeof(llI1lIIllI) == l1II11I1lllII("\118\89\195\8\163\137",98) then 
+lIllllllll1,llI1IIlllIlI,lI1lIl1l11l1I=llI1lIIllI:ToHSV();
+lII1llIII(lIlIlIlIlIll) end end;
 
 
 
-local lIII11ll,lIIIIl1ll11=false,false;
-local function llI1I1IIl1(llIIlIlI) 
-if lIII11ll then 
-lIll11ll=math.clamp((llIIlIlI.Position.X - lI1Ill1Il11.AbsolutePosition.X) / lI1Ill1Il11.AbsoluteSize.X,0,1);
-lII1Ill1I=1 - math.clamp((llIIlIlI.Position.Y - lI1Ill1Il11.AbsolutePosition.Y) / lI1Ill1Il11.AbsoluteSize.Y,0,1);
-llll1l1Il() elseif lIIIIl1ll11 then 
-
-lIl1lI1I=math.clamp((llIIlIlI.Position.Y - l11II1ll.AbsolutePosition.Y) / l11II1ll.AbsoluteSize.Y,0,0.999);
-llll1l1Il() end end;
-
-
-lI1Ill1Il11.InputBegan:Connect(function(lIl1II11l1) 
-if l11l1I1lIl(lIl1II11l1) then 
-lIII11ll=true;
-llI1I1IIl1(lIl1II11l1) end end);
-
-
-l11II1ll.InputBegan:Connect(function(l1111I1I) 
-if l11l1I1lIl(l1111I1I) then 
-lIIIIl1ll11=true;
-llI1I1IIl1(l1111I1I) end end);
-
-
-llII1l1111IlI(lll1IIlIl1ll.InputEnded:Connect(function(lI11llll) 
-if l11l1I1lIl(lI11llll) then 
-lIII11ll,lIIIIl1ll11=false,false end end));
-
-
-llII1l1111IlI(lll1IIlIl1ll.InputChanged:Connect(function(lllllll11ll1l) 
-if (lIII11ll or lIIIIl1ll11) and llIIl11I1l11(lllllll11ll1l) then 
-llI1I1IIl1(lllllll11ll1l) end end));
-
-
-lIl11llIl1.MouseButton1Click:Connect(function() 
-l1IlIllll=not l1IlIllll;
-lIIII1II(l1lIIl1llIlll._frame,lI1IllIl11l11,{Size=UDim2.new(1,0,0,(l1IlIllll and (l1IIl11111l + 178)) or l1IIl11111l)}) end);
-
-
-llll1l1Il(true);
-l1IIllllI1(l1lIIl1llIlll);
-return l1lIIl1llIlll end;
+for lI1I1lII,lIlI11llI1l in ipairs(lllIIIll11I1l.Swatches) do 
+local llllll1l1111l=llIII1llIl1Il(l1II11I1lllII("\70\105\29\230\31\59\179\123\230\124",238),{Size=UDim2.new(0,28,0,28),Text=l1II11I1lllII("",169),BackgroundColor3=lIlI11llI1l[2],AutoButtonColor=false,Parent=lIlIlI1l});
+ll1llIIIl1(llllll1l1111l,14);
+llllll1l1111l.MouseButton1Click:Connect(function() 
+l1ll111llll11:Set(lIlI11llI1l[2]) end) end;
 
 
 
-function ll11lI11lll:Banner(l1IlIl1I1III) 
-l1IlIl1I1III=l1IlIl1I1III or {};
+local l1I111lll1l,l11111Il1II=false,false;
+local function ll1l11I1Il1I(lIllIll1ll) 
+if l1I111lll1l then 
+llI1IIlllIlI=math.clamp((lIllIll1ll.Position.X - l1ll1I1ll.AbsolutePosition.X) / l1ll1I1ll.AbsoluteSize.X,0,1);
+lI1lIl1l11l1I=1 - math.clamp((lIllIll1ll.Position.Y - l1ll1I1ll.AbsolutePosition.Y) / l1ll1I1ll.AbsoluteSize.Y,0,1);
+lII1llIII() elseif l11111Il1II then 
+
+lIllllllll1=math.clamp((lIllIll1ll.Position.Y - llIIIlI11lI.AbsolutePosition.Y) / llIIIlI11lI.AbsoluteSize.Y,0,0.999);
+lII1llIII() end end;
+
+
+l1ll1I1ll.InputBegan:Connect(function(lIIlI1IIl11Il) 
+if lIIll1l11lI(lIIlI1IIl11Il) then 
+l1I111lll1l=true;
+ll1l11I1Il1I(lIIlI1IIl11Il) end end);
+
+
+llIIIlI11lI.InputBegan:Connect(function(l11II1Il) 
+if lIIll1l11lI(l11II1Il) then 
+l11111Il1II=true;
+ll1l11I1Il1I(l11II1Il) end end);
+
+
+l11l11I1Il1I(lI1lIlI1Illl.InputEnded:Connect(function(lI1Il1lll1) 
+if lIIll1l11lI(lI1Il1lll1) then 
+l1I111lll1l,l11111Il1II=false,false end end));
+
+
+l11l11I1Il1I(lI1lIlI1Illl.InputChanged:Connect(function(llIlIll11l1I) 
+if (l1I111lll1l or l11111Il1II) and l11I1l11l1(llIlIll11l1I) then 
+ll1l11I1Il1I(llIlIll11l1I) end end));
+
+
+l1Il1lI11.MouseButton1Click:Connect(function() 
+l1ll1IIIIll1=not l1ll1IIIIll1;
+l1I1II1I1I1(l1ll111llll11._frame,l1lII11llI,{Size=UDim2.new(1,0,0,(l1ll1IIIIll1 and (l1I11IlIl1 + 178)) or l1I11IlIl1)}) end);
+
+
+lII1llIII(true);
+lI11lI1I(l1ll111llll11);
+return l1ll111llll11 end;
+
+
+
+function lllI1III:Banner(lIII1l1Il) 
+lIII1l1Il=lIII1l1Il or {};
 self._count=self._count + 1;
-local l1lIl1I1lI1=l11l1lIIll1I(lI1I1IlII1("\205\208\164\4\48",130),{Size=UDim2.new(1,0,0,l1IlIl1I1III.Height or 112),LayoutOrder=self._count + 1,ClipsDescendants=true,Parent=self._frame});
+local ll1lI1l1l1l=llIII1llIl1Il(l1II11I1lllII("\62\226\45\80\30",71),{Size=UDim2.new(1,0,0,lIII1l1Il.Height or 112),LayoutOrder=self._count + 1,ClipsDescendants=true,Parent=self._frame});
 
 
 
 
 
-ll1I1I11II(l1lIl1I1lI1,lI1I1IlII1("\127\107\15\242\122\139\71\62\93\176\4\181\47\21\127\146",246),lI1I1IlII1("\146\49\196\51\125",73));
-lI1I1I11(l1lIl1I1lI1,16);
-local lIIlIIllII=l11l1lIIll1I(lI1I1IlII1("\62\30\7\182\81\216\52\171",149),{Thickness=1,Transparency=0.35,ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Parent=l1lIl1I1lI1});
-ll1I1I11II(lIIlIIllII,lI1I1IlII1("\216\200\232\125\97",101),lI1I1IlII1("\50\247\100\127\237\206",110));
-local lIIIlIIl=l11l1lIIll1I(lI1I1IlII1("\237\60\182\163\220",208),{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.new(1,1,1),BorderSizePixel=0,Parent=l1lIl1I1lI1});
-local lIllI11Il1=ll11llIlllI(lIIIlIIl,0);
-lIllI11Il1.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(0.55,0.92),NumberSequenceKeypoint.new(1,0.7)});
+lI1IlI1I1III(ll1lI1l1l1l,l1II11I1lllII("\73\170\46\189\73\156\240\104\24\68\165\183\221\209\19\81",212),l1II11I1lllII("\48\24\202\207\87",224));
+ll1llIIIl1(ll1lI1l1l1l,16);
+local lIl1l1IIlI=llIII1llIl1Il(l1II11I1lllII("\83\249\37\28\115\97\154\151",124),{Thickness=1,Transparency=0.35,ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Parent=ll1lI1l1l1l});
+lI1IlI1I1III(lIl1l1IIlI,l1II11I1lllII("\115\62\67\43\4",41),l1II11I1lllII("\138\104\238\115\128\90",20));
+local l11l111l1Il=llIII1llIl1Il(l1II11I1lllII("\53\122\43\17\27",107),{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.new(1,1,1),BorderSizePixel=0,Parent=ll1lI1l1l1l});
+local lIl1l1ll11l=l1IIII1ll(l11l111l1Il,0);
+lIl1l1ll11l.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(0.55,0.92),NumberSequenceKeypoint.new(1,0.7)});
 
 
 
 
-for ll11ll1l,lllIlI1II1Il1 in ipairs({{0.62,4,0.35},{0.72,2,0.55},{0.8,7,0.7},{0.9,2,0.45}}) do 
-local l1lIl1lIl=l11l1lIIll1I(lI1I1IlII1("\109\189\70\171\220",185),{AnchorPoint=Vector2.new(0.5,0.5),Size=UDim2.new(0,220,0,lllIlI1II1Il1[2]),Position=UDim2.new(lllIlI1II1Il1[1],0,0.5,(ll11ll1l - 2) * 6),Rotation=- 35,BackgroundColor3=Color3.new(1,1,1),BorderSizePixel=0,Parent=l1lIl1I1lI1});
-
-
-
-
-
-
-
-
-local lIl11lI1lI1l=ll11llIlllI(l1lIl1lIl,0);
-lIl11lI1lI1l.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(0.5,lllIlI1II1Il1[3]),NumberSequenceKeypoint.new(1,1)}) end;
-
-
-
-
-
-local lIIII1lll111l=l11l1lIIll1I(lI1I1IlII1("\26\168\92\185\172\230\69\78\124",175),{BackgroundTransparency=1,RichText=true,Text=l1IlIl1I1III.Title or lI1I1IlII1("",148),Font=Enum.Font.GothamBlack,TextSize=l1IlIl1I1III.TitleSize or 30,TextXAlignment=Enum.TextXAlignment.Left,Position=UDim2.new(0,20,0,22),Size=UDim2.new(1,- 40,0,36),Parent=l1lIl1I1lI1});
+for l11lIIIl11I,l1IlII1llIII in ipairs({{0.62,4,0.35},{0.72,2,0.55},{0.8,7,0.7},{0.9,2,0.45}}) do 
+local lI11I1I1I=llIII1llIl1Il(l1II11I1lllII("\190\98\173\208\158",199),{AnchorPoint=Vector2.new(0.5,0.5),Size=UDim2.new(0,220,0,l1IlII1llIII[2]),Position=UDim2.new(l1IlII1llIII[1],0,0.5,(l11lIIIl11I - 2) * 6),Rotation=- 35,BackgroundColor3=Color3.new(1,1,1),BorderSizePixel=0,Parent=ll1lI1l1l1l});
 
 
 
@@ -5760,21 +5744,37 @@ local lIIII1lll111l=l11l1lIIll1I(lI1I1IlII1("\26\168\92\185\172\230\69\78\124",1
 
 
 
-
-
-ll1I1I11II(lIIII1lll111l,lI1I1IlII1("\17\212\40\71\56\227\99\141\249\145",74),lI1I1IlII1("\31\7\125\221",66));
-llllIlI1({Parent=l1lIl1I1lI1,Text=l1IlIl1I1III.Subtitle or lI1I1IlII1("",164),Font=Enum.Font.GothamMedium,TextSize=13,Color=lI1I1IlII1("\205\136\118\201\213\143\35",127),Position=UDim2.new(0,21,0,62),Size=UDim2.new(1,- 40,0,18)});
-local ll1lllI1Il1I1={_frame=l1lIl1I1lI1,_title=lIIII1lll111l};
-function ll1lllI1Il1I1:SetTitle(l1lll1I1) 
-lIIII1lll111l.Text=l1lll1I1 end;
-
-return ll1lllI1Il1I1 end;
+local lI1l1I1Il=l1IIII1ll(lI11I1I1I,0);
+lI1l1I1Il.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(0.5,l1IlII1llIII[3]),NumberSequenceKeypoint.new(1,1)}) end;
 
 
 
-function ll11lI11lll:_navChips(ll1IIIl1I1) 
+
+
+local l111II1lIIl11=llIII1llIl1Il(l1II11I1lllII("\164\244\151\240\122\145\136\230\220",233),{BackgroundTransparency=1,RichText=true,Text=lIII1l1Il.Title or l1II11I1lllII("",10),Font=Enum.Font.GothamBlack,TextSize=lIII1l1Il.TitleSize or 30,TextXAlignment=Enum.TextXAlignment.Left,Position=UDim2.new(0,20,0,22),Size=UDim2.new(1,- 40,0,36),Parent=ll1lI1l1l1l});
+
+
+
+
+
+
+
+
+
+
+lI1IlI1I1III(l111II1lIIl11,l1II11I1lllII("\120\192\233\83\243\39\232\170\193\251",115),l1II11I1lllII("\189\131\81\174",112));
+lI1I11l1II1Il({Parent=ll1lI1l1l1l,Text=lIII1l1Il.Subtitle or l1II11I1lllII("",134),Font=Enum.Font.GothamMedium,TextSize=13,Color=l1II11I1lllII("\58\19\203\14\182\123\193",240),Position=UDim2.new(0,21,0,62),Size=UDim2.new(1,- 40,0,18)});
+local lIIlll111111={_frame=ll1lI1l1l1l,_title=l111II1lIIl11};
+function lIIlll111111:SetTitle(l11II1lI1l1) 
+l111II1lIIl11.Text=l11II1lI1l1 end;
+
+return lIIlll111111 end;
+
+
+
+function lllI1III:_navChips(l1Il1I111) 
 self._count=self._count + 1;
-local llIll1Illl=l11l1lIIll1I(lI1I1IlII1("\91\28\189\156\164\66\182\53\220\44\119\12\251\96",35),{Size=UDim2.new(1,0,0,40),LayoutOrder=self._count + 1,BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=0,ScrollingDirection=Enum.ScrollingDirection.X,AutomaticCanvasSize=Enum.AutomaticSize.X,CanvasSize=UDim2.new(),Parent=self._frame});
+local l1l111I1Ill=llIII1llIl1Il(l1II11I1lllII("\31\166\67\232\124\132\77\75\52\110\24\253\243\146",19),{Size=UDim2.new(1,0,0,40),LayoutOrder=self._count + 1,BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=0,ScrollingDirection=Enum.ScrollingDirection.X,AutomaticCanvasSize=Enum.AutomaticSize.X,CanvasSize=UDim2.new(),Parent=self._frame});
 
 
 
@@ -5785,99 +5785,99 @@ local llIll1Illl=l11l1lIIll1I(lI1I1IlII1("\91\28\189\156\164\66\182\53\220\44\11
 
 
 
-lII111111l1l(llIll1Illl,8,true);
-local l11l1l1IlI1l1={};
-local l11llIlIIlI={};
-function l11llIlIIlI:Select(l11ll1lII11) 
-for llI1l11lII1,llIlI11I1 in ipairs(l11l1l1IlI1l1) do 
-local lII1III1lll=llI1l11lII1 == l11ll1lII11;
-llIlI11I1.BackgroundColor3=(lII1III1lll and lI1llII1I1.Theme.Accent) or lI1llII1I1.Theme.Surface;
-llIlI11I1.TextColor3=(lII1III1lll and lI1llII1I1.Theme.OnAccent) or lI1llII1I1.Theme.Text end end;
+l1I1lIl111l(l1l111I1Ill,8,true);
+local lI11l1Il1II={};
+local lIl111ll11={};
+function lIl111ll11:Select(lll1IIl1I1) 
+for l11Ill11II,lII1I1llI1Il in ipairs(lI11l1Il1II) do 
+local ll111I11I=l11Ill11II == lll1IIl1I1;
+lII1I1llI1Il.BackgroundColor3=(ll111I11I and lllIIIll11I1l.Theme.Accent) or lllIIIll11I1l.Theme.Surface;
+lII1I1llI1Il.TextColor3=(ll111I11I and lllIIIll11I1l.Theme.OnAccent) or lllIIIll11I1l.Theme.Text end end;
 
 
-for l1l1I1IIl,lIII11II in ipairs(ll1IIIl1I1) do 
-local llllllllI=l11l1lIIll1I(lI1I1IlII1("\31\138\127\146\219\148\150\5\231\127",217),{Size=UDim2.new(0,0,0,36),AutomaticSize=Enum.AutomaticSize.X,Text=lIII11II.Name or lIII11II[1],Font=Enum.Font.GothamBold,TextSize=13,AutoButtonColor=false,LayoutOrder=l1l1I1IIl,Parent=llIll1Illl});
-
-
-
+for llIl1llIl,llIl1ll1l1l in ipairs(l1Il1I111) do 
+local lIlIll1IIII1l=llIII1llIl1Il(l1II11I1lllII("\92\133\36\89\9\85\38\224\249\129",55),{Size=UDim2.new(0,0,0,36),AutomaticSize=Enum.AutomaticSize.X,Text=llIl1ll1l1l.Name or llIl1ll1l1l[1],Font=Enum.Font.GothamBold,TextSize=13,AutoButtonColor=false,LayoutOrder=llIl1llIl,Parent=l1l111I1Ill});
 
 
 
 
 
 
-lI1I1I11(llllllllI,18);
-lIllll1I1(llllllllI);
-l1II111l1l1I1(llllllllI,18,18);
-l11l1l1IlI1l1[l1l1I1IIl]=llllllllI;
-local llIIIl1lll=l11l1lIIll1I(lI1I1IlII1("\165\68\250\46\221\187\186",152),{Parent=llllllllI});
-llllllllI.MouseButton1Click:Connect(function() 
-ll1lIl1I(llIIIl1lll);
-l11llIlIIlI:Select(l1l1I1IIl);
-lI1II1111I(lIII11II.Callback or lIII11II[2]) end) end;
 
 
-l11llIlIIlI:Select(1);
-l11llIlIIlI._frame=llIll1Illl;
-return l11llIlIIlI end;
+
+ll1llIIIl1(lIlIll1IIII1l,18);
+ll1Illl11llI(lIlIll1IIII1l);
+lllI1lII11II(lIlIll1IIII1l,18,18);
+lI11l1Il1II[llIl1llIl]=lIlIll1IIII1l;
+local llllIlI1=llIII1llIl1Il(l1II11I1lllII("\245\232\140\215\135\76\127",185),{Parent=lIlIll1IIII1l});
+lIlIll1IIII1l.MouseButton1Click:Connect(function() 
+lI11I11II1(llllIlI1);
+lIl111ll11:Select(llIl1llIl);
+lII1l1llll1l(llIl1ll1l1l.Callback or llIl1ll1l1l[2]) end) end;
 
 
-function ll11lI11lll:Label(l11I1lII1l1I) 
-local l1111IlI111=self:_row(lI1I1IlII1("",236),nil,30);
-l1111IlI111._frame.BackgroundTransparency=1;
-local l1lIlI1I=l1111IlI111._frame:FindFirstChildOfClass(lI1I1IlII1("\241\150\244\84\193\57\180\147",172));
-if l1lIlI1I then 
-l1lIlI1I.Enabled=false end;
-
-if lI1llII1I1.Window and lI1llII1I1.Window._phone then 
-
-for llIl1IIII1,lIII1llllll in ipairs(l1111IlI111._frame:GetChildren()) do 
-if lIII1llllll:IsA(lI1I1IlII1("\158\51\5\110\198",65)) then 
-lIII1llllll.BackgroundTransparency=1 end end;
+lIl111ll11:Select(1);
+lIl111ll11._frame=l1l111I1Ill;
+return lIl111ll11 end;
 
 
-l1111IlI111._title.Position=UDim2.new(0,14,0,0) end;
+function lllI1III:Label(lII1lI11l) 
+local lIIllI1I=self:_row(l1II11I1lllII("",210),nil,30);
+lIIllI1I._frame.BackgroundTransparency=1;
+local lIlIII1lI=lIIllI1I._frame:FindFirstChildOfClass(l1II11I1lllII("\53\230\243\173\111\212\79\153",241));
+if lIlIII1lI then 
+lIlIII1lI.Enabled=false end;
 
-l1111IlI111._title.Text=l11I1lII1l1I or lI1I1IlII1("",32);
-l1111IlI111._title.Font=Enum.Font.Gotham;
-l1111IlI111._title.TextSize=12;
-l1111IlI111._title.TextColor3=lI1llII1I1.Theme.SubText;
-table.insert(lI1llII1I1._themed,{l1111IlI111._title,lI1I1IlII1("\28\180\140\199\80\80\96\5\233\44",209),lI1I1IlII1("\136\63\71\25\211\93\136",59)});
-function l1111IlI111:Set(ll1lI1I1Il) 
-self._title.Text=ll1lI1I1Il end;
+if lllIIIll11I1l.Window and lllIIIll11I1l.Window._phone then 
 
-return l1111IlI111 end;
+for ll1l11Il,llI1IlIIII11I in ipairs(lIIllI1I._frame:GetChildren()) do 
+if llI1IlIIII11I:IsA(l1II11I1lllII("\126\162\109\16\94",7)) then 
+llI1IlIIII11I.BackgroundTransparency=1 end end;
 
 
-function ll11lI11lll:Paragraph(l11I1lll1,ll11lI1III) 
+lIIllI1I._title.Position=UDim2.new(0,14,0,0) end;
+
+lIIllI1I._title.Text=lII1lI11l or l1II11I1lllII("",150);
+lIIllI1I._title.Font=Enum.Font.Gotham;
+lIIllI1I._title.TextSize=12;
+lIIllI1I._title.TextColor3=lllIIIll11I1l.Theme.SubText;
+table.insert(lllIIIll11I1l._themed,{lIIllI1I._title,l1II11I1lllII("\6\41\93\38\222\225\107\160\59\225",174),l1II11I1lllII("\3\234\242\93\168\51\160",193)});
+function lIIllI1I:Set(lI1lI1lII11lI) 
+self._title.Text=lI1lI1lII11lI end;
+
+return lIIllI1I end;
+
+
+function lllI1III:Paragraph(lll111I1lI,l111I1lIlIl1l) 
 self._count=self._count + 1;
-local llIll11II1=l11l1lIIll1I(lI1I1IlII1("\215\107\139\4\229",253),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,LayoutOrder=self._count + 1,Parent=self._frame});
+local lII111lllII=llIII1llIl1Il(l1II11I1lllII("\141\219\163\225\95",170),{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,LayoutOrder=self._count + 1,Parent=self._frame});
 
 
 
 
 
-ll1I1I11II(llIll11II1,lI1I1IlII1("\73\67\38\130\178\160\43\212\91\197\3\76\39\211\109\193",2),lI1I1IlII1("\49\97\236\198\236",83));
-lI1I1I11(llIll11II1,12);
-lIllll1I1(llIll11II1,lI1I1IlII1("\96\160\53\181\40\31",46));
-l1II111l1l1I1(llIll11II1,14,14,11,12);
-lII111111l1l(llIll11II1,4);
-local lII11I1I1111I=llllIlI1({Parent=llIll11II1,Text=l11I1lll1 or lI1I1IlII1("",246),Font=Enum.Font.GothamBold,TextSize=13,Order=1});
-local llIIll111=llllIlI1({Parent=llIll11II1,Text=ll11lI1III or lI1I1IlII1("",77),Font=Enum.Font.Gotham,TextSize=12,Color=lI1I1IlII1("\190\175\62\253\40\209\44",38),Wrap=true,AutoSize=Enum.AutomaticSize.Y,Size=UDim2.new(1,0,0,0),Order=2});
-llIIll111.Visible=llIIll111.Text ~= lI1I1IlII1("",174);
-local lIIII1Il11l={Name=l11I1lll1,_frame=llIll11II1};
-function lIIII1Il11l:Set(l1IIlIlllll,l1I1IIll11) 
-lII11I1I1111I.Text=l1IIlIlllll or lII11I1I1111I.Text;
-llIIll111.Text=l1I1IIll11 or llIIll111.Text;
-llIIll111.Visible=llIIll111.Text ~= lI1I1IlII1("",68) end;
+lI1IlI1I1III(lII111lllII,l1II11I1lllII("\206\100\146\44\183\90\139\16\125\12\105\179\178\216\214\88",211),l1II11I1lllII("\27\34\86\55\233",174));
+ll1llIIIl1(lII111lllII,12);
+ll1Illl11llI(lII111lllII,l1II11I1lllII("\54\18\237\56\138\15",50));
+lllI1lII11II(lII111lllII,14,14,11,12);
+l1I1lIl111l(lII111lllII,4);
+local lII11l1IIIl=lI1I11l1II1Il({Parent=lII111lllII,Text=lll111I1lI or l1II11I1lllII("",3),Font=Enum.Font.GothamBold,TextSize=13,Order=1});
+local lI1Il11II1lI1=lI1I11l1II1Il({Parent=lII111lllII,Text=l111I1lIlIl1l or l1II11I1lllII("",13),Font=Enum.Font.Gotham,TextSize=12,Color=l1II11I1lllII("\200\108\16\104\143\156\201",250),Wrap=true,AutoSize=Enum.AutomaticSize.Y,Size=UDim2.new(1,0,0,0),Order=2});
+lI1Il11II1lI1.Visible=lI1Il11II1lI1.Text ~= l1II11I1lllII("",15);
+local l1I1llIl={Name=lll111I1lI,_frame=lII111lllII};
+function l1I1llIl:Set(l1lI1Il1,lI11lIIIII) 
+lII11l1IIIl.Text=l1lI1Il1 or lII11l1IIIl.Text;
+lI1Il11II1lI1.Text=lI11lIIIII or lI1Il11II1lI1.Text;
+lI1Il11II1lI1.Visible=lI1Il11II1lI1.Text ~= l1II11I1lllII("",200) end;
 
-return lIIII1Il11l end;
+return l1I1llIl end;
 
 
 
-function ll11lI11lll:Custom(lI111IIl1II) 
+function lllI1III:Custom(l1l11lI1ll) 
 self._count=self._count + 1;
-return l11l1lIIll1I(lI1I1IlII1("\174\237\78\126\77",195),{Size=UDim2.new(1,0,0,lI111IIl1II or 0),AutomaticSize=(lI111IIl1II and Enum.AutomaticSize.None) or Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=self._count + 1,Parent=self._frame}) end;
+return llIII1llIl1Il(l1II11I1lllII("\245\186\235\81\91",171),{Size=UDim2.new(1,0,0,l1l11lI1ll or 0),AutomaticSize=(l1l11lI1ll and Enum.AutomaticSize.None) or Enum.AutomaticSize.Y,BackgroundTransparency=1,LayoutOrder=self._count + 1,Parent=self._frame}) end;
 
 
 
@@ -5887,32 +5887,32 @@ return l11l1lIIll1I(lI1I1IlII1("\174\237\78\126\77",195),{Size=UDim2.new(1,0,0,l
 
 
 
-lI1llII1I1.Create=l11l1lIIll1I;
+lllIIIll11I1l.Create=llIII1llIl1Il;
 
-if lI1llII1I1.ShowDescriptions == nil then 
-lI1llII1I1.ShowDescriptions=false end;
+if lllIIIll11I1l.ShowDescriptions == nil then 
+lllIIIll11I1l.ShowDescriptions=false end;
 
-lI1llII1I1.Corner=lI1I1I11;
-lI1llII1I1.Stroke=lIllll1I1;
-lI1llII1I1.Label=llllIlI1;
-lI1llII1I1.List=lII111111l1l;
-lI1llII1I1.Pad=l1II111l1l1I1;
-lI1llII1I1.Tween=lIIII1II;
-lI1llII1I1.Hover=lll11ll11;
-lI1llII1I1.Press=ll1lIl1I;
-lI1llII1I1.Holdable=lll1ll1lIll1;
-lI1llII1I1.Draggable=lIlI1IIlllIII;
-
-
+lllIIIll11I1l.Corner=ll1llIIIl1;
+lllIIIll11I1l.Stroke=ll1Illl11llI;
+lllIIIll11I1l.Label=lI1I11l1II1Il;
+lllIIIll11I1l.List=l1I1lIl111l;
+lllIIIll11I1l.Pad=lllI1lII11II;
+lllIIIll11I1l.Tween=l1I1II1I1I1;
+lllIIIll11I1l.Hover=ll1I1l1l1I1;
+lllIIIll11I1l.Press=lI11I11II1;
+lllIIIll11I1l.Holdable=llIllI1I111II;
+lllIIIll11I1l.Draggable=l11IIlI1l1l1l;
 
 
 
-local lll1ll11I1I=300;
 
-function llIII1l1l:_panelLayer() 
+
+local l1Il11lIllII=300;
+
+function l11lll111l:_panelLayer() 
 if not self._panelShade then 
 
-local ll11lII111IIl=l11l1lIIll1I(lI1I1IlII1("\140\36\28\119\225\218\232\110\132\225",65),{Name=lI1I1IlII1("\97\24\228\108\140\218\196\186\15\50",93),Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text=lI1I1IlII1("",128),AutoButtonColor=false,Visible=false,ZIndex=30,Parent=self.Gui});
+local lllII1lI=llIII1llIl1Il(l1II11I1lllII("\253\195\17\110\209\54\129\42\217\24",48),{Name=l1II11I1lllII("\0\80\33\65\58\195\226\130\116\186",73),Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text=l1II11I1lllII("",146),AutoButtonColor=false,Visible=false,ZIndex=30,Parent=self.Gui});
 
 
 
@@ -5922,67 +5922,67 @@ local ll11lII111IIl=l11l1lIIll1I(lI1I1IlII1("\140\36\28\119\225\218\232\110\132\
 
 
 
-ll11lII111IIl.MouseButton1Click:Connect(function() 
+lllII1lI.MouseButton1Click:Connect(function() 
 self:ClosePanel() end);
 
-self._panelShade=ll11lII111IIl end;
+self._panelShade=lllII1lI end;
 
 return self._panelShade end;
 
 
-function llIII1l1l:_makePanel(ll1IlIIIl) 
-local l1III1I1l=self;
+function l11lll111l:_makePanel(ll1l1II1II) 
+local lllIll1Ill=self;
 self:_panelLayer();
-local lII111IlI1=Color3.new(1,1,1);
-local lII11I1II1=l11l1lIIll1I(lI1I1IlII1("\227\60\183\75\141\244\168\106\20\235\119",200),{Name=lI1I1IlII1("\75\83\27\188\137",18),Size=UDim2.new(0,lll1ll11I1I,0,200),Visible=false,ZIndex=31,Parent=self.Gui});
+local ll1lIIIIIl111=Color3.new(1,1,1);
+local lI1l1lIIllIl1=llIII1llIl1Il(l1II11I1lllII("\106\71\135\236\114\176\50\172\89\131\231",176),{Name=l1II11I1lllII("\182\71\73\48\66",56),Size=UDim2.new(0,l1Il11lIllII,0,200),Visible=false,ZIndex=31,Parent=self.Gui});
 
 
 
 
 
 
-ll1I1I11II(lII11I1II1,lI1I1IlII1("\1\229\116\129\20\216\178\4\51\14\143\86\209\54\186\152",94),lI1I1IlII1("\201\15\148\69\62\159\190\163\46\217",240));
-lI1I1I11(lII11I1II1,16);
-lIllll1I1(lII11I1II1);
-local llIl1I1Il1Il=l11l1lIIll1I(lI1I1IlII1("\190\139\246\106\84\158\1",226),{Parent=lII11I1II1});
+lI1IlI1I1III(lI1l1lIIllIl1,l1II11I1lllII("\158\52\226\92\199\10\219\160\205\220\185\67\66\40\6\136",131),l1II11I1lllII("\139\51\201\9\132\227\133\209\12\56",102));
+ll1llIIIl1(lI1l1lIIllIl1,16);
+ll1Illl11llI(lI1l1lIIllIl1);
+local lIIl1III111I=llIII1llIl1Il(l1II11I1lllII("\121\236\194\68\209\36\225",115),{Parent=lI1l1lIIllIl1});
 
 
-local l1lllIllI=l11l1lIIll1I(lI1I1IlII1("\77\136\244\112\131",235),{Size=UDim2.new(1,0,0,50),BackgroundTransparency=1,Parent=lII11I1II1});
-ll1I1I11II(l11l1lIIll1I(lI1I1IlII1("\45\37\53\175\70",149),{Size=UDim2.new(1,0,0,1),Position=UDim2.new(0,0,1,- 1),BorderSizePixel=0,Parent=l1lllIllI}),lI1I1IlII1("\121\115\118\210\226\208\91\132\11\245\51\124\247\3\157\49",50),lI1I1IlII1("\19\201\75\178\39\66",40));
-local ll1IlI11=l11l1lIIll1I(lI1I1IlII1("\246\84\166\62\230",71),{Size=UDim2.new(1,0,1,0),BackgroundColor3=lII111IlI1,BorderSizePixel=0,Parent=l1lllIllI});
-local lIlII11I11=ll11llIlllI(ll1IlI11,90);
-lIlII11I11.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0.86),NumberSequenceKeypoint.new(1,1)});
-llllIlI1({Parent=l1lllIllI,Text=ll1IlIIIl.Name,Font=Enum.Font.GothamBold,TextSize=15,Position=UDim2.new(0,16,0,0),Size=UDim2.new(1,- 130,1,0)});
+local lllllIlI1=llIII1llIl1Il(l1II11I1lllII("\208\178\103\149\244",236),{Size=UDim2.new(1,0,0,50),BackgroundTransparency=1,Parent=lI1l1lIIllIl1});
+lI1IlI1I1III(llIII1llIl1Il(l1II11I1lllII("\96\13\29\206\193",223),{Size=UDim2.new(1,0,0,1),Position=UDim2.new(0,0,1,- 1),BorderSizePixel=0,Parent=lllllIlI1}),l1II11I1lllII("\39\178\223\63\239\139\232\169\240\44\1\52\52\232\250\50",117),l1II11I1lllII("\54\167\206\59\227\156",117));
+local ll1III1lllll=llIII1llIl1Il(l1II11I1lllII("\175\0\235\47\102",70),{Size=UDim2.new(1,0,1,0),BackgroundColor3=ll1lIIIIIl111,BorderSizePixel=0,Parent=lllllIlI1});
+local lI1IlIII1I11=l1IIII1ll(ll1III1lllll,90);
+lI1IlIII1I11.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0.86),NumberSequenceKeypoint.new(1,1)});
+lI1I11l1II1Il({Parent=lllllIlI1,Text=ll1l1II1II.Name,Font=Enum.Font.GothamBold,TextSize=15,Position=UDim2.new(0,16,0,0),Size=UDim2.new(1,- 130,1,0)});
 
-local l1IIl111l1=l11l1lIIll1I(lI1I1IlII1("\180\19\207\87\145\71\89\33\193\67",23),{AnchorPoint=Vector2.new(1,0.5),Size=UDim2.new(0,42,0,24),Position=UDim2.new(1,- 52,0.5,0),Text=lI1I1IlII1("",230),AutoButtonColor=false,Parent=l1lllIllI});
-
-
-
+local lIIIllll=llIII1llIl1Il(l1II11I1lllII("\189\23\242\54\65\4\126\48\237\18",70),{AnchorPoint=Vector2.new(1,0.5),Size=UDim2.new(0,42,0,24),Position=UDim2.new(1,- 52,0.5,0),Text=l1II11I1lllII("",111),AutoButtonColor=false,Parent=lllllIlI1});
 
 
 
 
-ll1I1I11II(l1IIl111l1,lI1I1IlII1("\199\16\243\152\220\62\160\87\165\134\198\70\121\125\246\82",138),lI1I1IlII1("\164\233\1",121));
-lI1I1I11(l1IIl111l1,12);
-local lllIl1lII=l11l1lIIll1I(lI1I1IlII1("\134\36\182\46\214",55),{Size=UDim2.new(1,0,1,0),BackgroundColor3=lII111IlI1,BackgroundTransparency=1,Parent=l1IIl111l1});
-lI1I1I11(lllIl1lII,12);
-ll11llIlllI(lllIl1lII);
-local lIIIll1I1l1=l11l1lIIll1I(lI1I1IlII1("\125\205\54\219\204",169),{AnchorPoint=Vector2.new(0,0.5),Size=UDim2.new(0,20,0,20),Position=UDim2.new(0,2,0.5,0),BackgroundColor3=lII111IlI1,ZIndex=2,Parent=l1IIl111l1});
-lI1I1I11(lIIIll1I1l1,10);
-l1IIl111l1.Visible=ll1IlIIIl.Type == lI1I1IlII1("\149\10\14\57\180\64",148);
-local function lI1I1IlI1(llII1IlI1Il) 
-if ll1IlIIIl.Type ~= lI1I1IlII1("\100\162\14\234\16\114",88) then 
+
+
+
+lI1IlI1I1III(lIIIllll,l1II11I1lllII("\11\39\234\209\84\145\58\75\184\114\52\106\50\119\188\243",208),l1II11I1lllII("\156\206\140",203));
+ll1llIIIl1(lIIIllll,12);
+local l1lIllllI1=llIII1llIl1Il(l1II11I1lllII("\159\164\120\103\230",64),{Size=UDim2.new(1,0,1,0),BackgroundColor3=ll1lIIIIIl111,BackgroundTransparency=1,Parent=lIIIllll});
+ll1llIIIl1(l1lIllllI1,12);
+l1IIII1ll(l1lIllllI1);
+local lll1lI11I=llIII1llIl1Il(l1II11I1lllII("\133\234\187\97\107",219),{AnchorPoint=Vector2.new(0,0.5),Size=UDim2.new(0,20,0,20),Position=UDim2.new(0,2,0.5,0),BackgroundColor3=ll1lIIIIIl111,ZIndex=2,Parent=lIIIllll});
+ll1llIIIl1(lll1lI11I,10);
+lIIIllll.Visible=ll1l1II1II.Type == l1II11I1lllII("\228\16\23\142\65\142",33);
+local function lI111l1III1(l1l1l11III1) 
+if ll1l1II1II.Type ~= l1II11I1lllII("\167\231\173\155\146\242",235) then 
 return  end;
 
-local l11I11Il11I=(llII1IlI1Il and l111l111ll) or lIlI1l11l1;
-lIIII1II(lllIl1lII,l11I11Il11I,{BackgroundTransparency=(ll1IlIIIl.Value and 0) or 1});
-lIIII1II(lIIIll1I1l1,(llII1IlI1Il and l111l111ll) or l1I1I111llI1,{Position=(ll1IlIIIl.Value and UDim2.new(1,- 22,0.5,0)) or UDim2.new(0,2,0.5,0)}) end;
+local lIlIlIll11=(l1l1l11III1 and llI11111l1) or ll11IIII11I1l;
+l1I1II1I1I1(l1lIllllI1,lIlIlIll11,{BackgroundTransparency=(ll1l1II1II.Value and 0) or 1});
+l1I1II1I1I1(lll1lI11I,(l1l1l11III1 and llI11111l1) or lIIl11lI,{Position=(ll1l1II1II.Value and UDim2.new(1,- 22,0.5,0)) or UDim2.new(0,2,0.5,0)}) end;
 
-ll1IlIIIl._panelSync=lI1I1IlI1;
-l1IIl111l1.MouseButton1Click:Connect(function() 
-ll1IlIIIl:Set(not ll1IlIIIl.Value) end);
+ll1l1II1II._panelSync=lI111l1III1;
+lIIIllll.MouseButton1Click:Connect(function() 
+ll1l1II1II:Set(not ll1l1II1II.Value) end);
 
-local lllI1llIl=l11l1lIIll1I(lI1I1IlII1("\7\160\69\170\133\197\82\95\100\233\9",175),{AnchorPoint=Vector2.new(1,0.5),Size=UDim2.new(0,32,0,32),Position=UDim2.new(1,- 10,0.5,0),BackgroundTransparency=1,Image=l1I1lI1I1.x,Parent=l1lllIllI});
+local lIl11Ill=llIII1llIl1Il(l1II11I1lllII("\245\88\128\48\165\154\97\1\119\55\116",227),{AnchorPoint=Vector2.new(1,0.5),Size=UDim2.new(0,32,0,32),Position=UDim2.new(1,- 10,0.5,0),BackgroundTransparency=1,Image=lI1l1I1l1l1l1.x,Parent=lllllIlI1});
 
 
 
@@ -5990,13 +5990,13 @@ local lllI1llIl=l11l1lIIll1I(lI1I1IlII1("\7\160\69\170\133\197\82\95\100\233\9",
 
 
 
-ll1I1I11II(lllI1llIl,lI1I1IlII1("\50\42\5\149\86\228\32\210\190\171\25",133),lI1I1IlII1("\56\251\117\90\28\181\133",16));
-lllI1llIl.MouseButton1Click:Connect(function() 
-l1III1I1l:ClosePanel() end);
+lI1IlI1I1III(lIl11Ill,l1II11I1lllII("\231\53\51\76\77\212\247\125\170\1\239",157),l1II11I1lllII("\235\37\238\169\222\168\246",135));
+lIl11Ill.MouseButton1Click:Connect(function() 
+lllIll1Ill:ClosePanel() end);
 
 
 
-local ll11l111l1l=l11l1lIIll1I(lI1I1IlII1("\232\61\181\145\229\113\72\104\247\43\123\140\113\18",192),{Size=UDim2.new(1,0,1,- 100),Position=UDim2.new(0,0,0,50),BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=3,AutomaticCanvasSize=Enum.AutomaticSize.Y,CanvasSize=UDim2.new(),Parent=lII11I1II1});
+local lIl11lI1lIl1I=llIII1llIl1Il(l1II11I1lllII("\72\250\128\211\6\8\84\84\130\160\109\182\12\143",122),{Size=UDim2.new(1,0,1,- 100),Position=UDim2.new(0,0,0,50),BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=3,AutomaticCanvasSize=Enum.AutomaticSize.Y,CanvasSize=UDim2.new(),Parent=lI1l1lIIllIl1});
 
 
 
@@ -6006,39 +6006,39 @@ local ll11l111l1l=l11l1lIIll1I(lI1I1IlII1("\232\61\181\145\229\113\72\104\247\43
 
 
 
-ll1I1I11II(ll11l111l1l,lI1I1IlII1("\232\228\214\93\159\11\205\31\99\208\7\136\103\204\207\148\39\24\70\145",69),lI1I1IlII1("\234\55\214",170));
-local lll1ll11l1IIl=lII111111l1l(ll11l111l1l,6);
-l1II111l1l1I1(ll11l111l1l,10,12,10,10);
+lI1IlI1I1III(lIl11lI1lIl1I,l1II11I1lllII("\213\124\110\172\168\17\251\126\250\41\177\204\172\197\145\123\122\0\30\96",127),l1II11I1lllII("\233\153\154",95));
+local lIl1I1Ill1l=l1I1lIl111l(lIl11lI1lIl1I,6);
+lllI1lII11II(lIl11lI1lIl1I,10,12,10,10);
 
 
-local lII1IIlIl11=l11l1lIIll1I(lI1I1IlII1("\237\61\198\43\92",57),{AnchorPoint=Vector2.new(0,1),Size=UDim2.new(1,0,0,50),Position=UDim2.new(0,0,1,0),BackgroundTransparency=1,Parent=lII11I1II1});
-ll1I1I11II(l11l1lIIll1I(lI1I1IlII1("\99\163\81\62\62",42),{Size=UDim2.new(1,0,0,1),BorderSizePixel=0,Parent=lII1IIlIl11}),lI1I1IlII1("\211\84\122\69\239\7\142\96\154\11\84\159\15\233\93\53",196),lI1I1IlII1("\119\43\85\207\88\179",44));
-local function ll111l1l(l1IllI1I1l1,l1IIl11lIl,l111IllI1ll1l) 
-local lIIlI1I1=l11l1lIIll1I(lI1I1IlII1("\116\211\15\151\81\135\25\97\129\3",215),{Size=UDim2.new(0.5,l111IllI1ll1l,0,34),Position=UDim2.new(l1IIl11lIl,((l1IIl11lIl == 0) and 10) or 4,0,8),Text=lI1I1IlII1("",43),AutoButtonColor=false,Parent=lII1IIlIl11});
+local lII1l11Il1Il=llIII1llIl1Il(l1II11I1lllII("\180\158\228\223\24",14),{AnchorPoint=Vector2.new(0,1),Size=UDim2.new(1,0,0,50),Position=UDim2.new(0,0,1,0),BackgroundTransparency=1,Parent=lI1l1lIIllIl1});
+lI1IlI1I1III(llIII1llIl1Il(l1II11I1lllII("\45\123\3\65\191",10),{Size=UDim2.new(1,0,0,1),BorderSizePixel=0,Parent=lII1l11Il1Il}),l1II11I1lllII("\33\153\217\7\9\117\91\142\130\1\146\8\156\103\182\182",123),l1II11I1lllII("\125\172\160\196\195\114",29));
+local function l1ll11IlI(ll1IlIlI1ll1l,lIl1IlI11I1Il,l11I1llIIl1) 
+local llll11lIlI1=llIII1llIl1Il(l1II11I1lllII("\71\13\82\168\156\194\208\31\115\251",11),{Size=UDim2.new(0.5,l11I1llIIl1,0,34),Position=UDim2.new(lIl1IlI11I1Il,((lIl1IlI11I1Il == 0) and 10) or 4,0,8),Text=l1II11I1lllII("",107),AutoButtonColor=false,Parent=lII1l11Il1Il});
 
 
 
 
 
 
-ll1I1I11II(lIIlI1I1,lI1I1IlII1("\74\240\215\152\52\13\35\223\53\187\116\185\229\158\96\178",145),lI1I1IlII1("\189\24\246\75\97\4\162",15));
-lI1I1I11(lIIlI1I1,10);
-lIllll1I1(lIIlI1I1);
-llllIlI1({Parent=lIIlI1I1,Text=l1IllI1I1l1,Font=Enum.Font.GothamBold,TextSize=12,Align=Enum.TextXAlignment.Center,Size=UDim2.new(1,0,1,0)});
-local lIl1Illlllll=l11l1lIIll1I(lI1I1IlII1("\209\182\212\35\178\90\218",140),{Parent=lIIlI1I1});
-lIIlI1I1.MouseButton1Click:Connect(function() 
-ll1lIl1I(lIl1Illlllll) end);
+lI1IlI1I1III(llll11lIlI1,l1II11I1lllII("\82\190\179\34\234\121\251\25\206\197\156\219\138\79\104\64",129),l1II11I1lllII("\120\158\223\80\175\109\26",244));
+ll1llIIIl1(llll11lIlI1,10);
+ll1Illl11llI(llll11lIlI1);
+lI1I11l1II1Il({Parent=llll11lIlI1,Text=ll1IlIlI1ll1l,Font=Enum.Font.GothamBold,TextSize=12,Align=Enum.TextXAlignment.Center,Size=UDim2.new(1,0,1,0)});
+local lI1I1lI1l=llIII1llIl1Il(l1II11I1lllII("\99\41\245\251\144\146\68",76),{Parent=llll11lIlI1});
+llll11lIlI1.MouseButton1Click:Connect(function() 
+lI11I11II1(lI1I1lI1l) end);
 
-return lIIlI1I1 end;
+return llll11lIlI1 end;
 
-local lIlIIIIlll1=ll111l1l(lI1I1IlII1("\246\186\212\69\199",172),0,- 14);
-local lIl1IIIl1IlI=ll111l1l(lI1I1IlII1("\251\254\250\34\151\24\191\198\142\228\31",85),0.5,- 14);
-if ll1IlIIIl.Type ~= lI1I1IlII1("\117\38\221\126\156\28",77) then 
-lIl1IIIl1IlI.Visible=false;
-lIlIIIIlll1.Size=UDim2.new(1,- 20,0,34) end;
+local l1I11III=l1ll11IlI(l1II11I1lllII("\135\6\159\97\140",197),0,- 14);
+local l1IIIIlI1=l1ll11IlI(l1II11I1lllII("\149\175\17\151\117\229\66\146\196\164\199",146),0.5,- 14);
+if ll1l1II1II.Type ~= l1II11I1lllII("\226\143\65\127\29\27",204) then 
+l1IIIIlI1.Visible=false;
+l1I11III.Size=UDim2.new(1,- 20,0,34) end;
 
 
-local l11I1l1I=setmetatable({Window=self,Name=ll1IlIIIl.Name,Hint=lI1I1IlII1("",229),_sections={},_page=ll11l111l1l,PanelOf=ll1IlIIIl,Owner=(ll1IlIIIl._tab and (ll1IlIIIl._tab.Owner or ll1IlIIIl._tab)) or nil},l1llIllI1l);
+local lIlIl11lIl1I=setmetatable({Window=self,Name=ll1l1II1II.Name,Hint=l1II11I1lllII("",57),_sections={},_page=lIl11lI1lIl1I,PanelOf=ll1l1II1II,Owner=(ll1l1II1II._tab and (ll1l1II1II._tab.Owner or ll1l1II1II._tab)) or nil},llIIIIl1IIl1);
 
 
 
@@ -6047,50 +6047,50 @@ local l11I1l1I=setmetatable({Window=self,Name=ll1IlIIIl.Name,Hint=lI1I1IlII1("",
 
 
 
-local lIl1IIIl1ll=l11I1l1I:Section(lI1I1IlII1("",147));
+local lI1lIlI1lIl11=lIlIl11lIl1I:Section(l1II11I1lllII("",235));
 
-local ll1IllIlI1lI={};
-local llll1lII1I111=setmetatable({},{__index=function(lIlI1I11llI,lI1I1I1l1) 
+local lIIl1IIIlI={};
+local lI11ll1IIl=setmetatable({},{__index=function(llIII1Il1,l1l1II11Ill) 
 
-local llll1llIIl1l=lIl1IIIl1ll[lI1I1I1l1];
-if type(llll1llIIl1l) ~= lI1I1IlII1("\173\151\235\74\97\123\235\15",194) then 
-return llll1llIIl1l end;
+local lIlll11IlI=lI1lIlI1lIl11[l1l1II11Ill];
+if type(lIlll11IlI) ~= l1II11I1lllII("\20\25\107\81\137\135\8\193",142) then 
+return lIlll11IlI end;
 
-return function(llI1l1IIl,lI11lI11ll,...) 
-local lllIllllIl1l1=llll1llIIl1l(lIl1IIIl1ll,lI11lI11ll,...);
-if ((type(lI11lI11ll) == lI1I1IlII1("\60\176\150\223\118",209)) and (type(lllIllllIl1l1) == lI1I1IlII1("\133\52\27\34\205",164))) and lllIllllIl1l1.Flag then 
-table.insert(ll1IllIlI1lI,{el=lllIllllIl1l1,default=lI11lI11ll.Default}) end;
+return function(l11Ill1lIII,l1l11IlIII,...) 
+local l1Ill11l1II1=lIlll11IlI(lI1lIlI1lIl11,l1l11IlIII,...);
+if ((type(l1l11IlIII) == l1II11I1lllII("\237\99\248\62\86",54)) and (type(l1Ill11l1II1) == l1II11I1lllII("\82\135\5\121\11",248))) and l1Ill11l1II1.Flag then 
+table.insert(lIIl1IIIlI,{el=l1Ill11l1II1,default=l1l11IlIII.Default}) end;
 
-return lllIllllIl1l1 end end});
+return l1Ill11l1II1 end end});
 
 
 
-lIlIIIIlll1.MouseButton1Click:Connect(function() 
-for l111l11I11I1,lIIII1lII in ipairs(ll1IllIlI1lI) do 
-local l11IIIl1II,l1l1lI1ll=lIIII1lII.el,lIIII1lII.default;
-if l1l1lI1ll == nil then 
-if l11IIIl1II.Type == lI1I1IlII1("\226\149\99\237\5\123",221) then 
-l1l1lI1ll=l11IIIl1II.Min elseif l11IIIl1II.Type == lI1I1IlII1("\99\195\32\190\102\140\233\128\122",199) then 
+l1I11III.MouseButton1Click:Connect(function() 
+for lIl1I111I1,lIIl11lIl in ipairs(lIIl1IIIlI) do 
+local lIl11IlII,l1lIlll11=lIIl11lIl.el,lIIl11lIl.default;
+if l1lIlll11 == nil then 
+if lIl11IlII.Type == l1II11I1lllII("\37\76\143\188\212\204",12) then 
+l1lIlll11=lIl11IlII.Min elseif lIl11IlII.Type == l1II11I1lllII("\170\7\221\31\118\15\142\209\22",86) then 
 
-l1l1lI1ll=l11IIIl1II.Options and l11IIIl1II.Options[1] elseif l11IIIl1II.Type == lI1I1IlII1("\111\104\67\213\31\130",197) then 
+l1lIlll11=lIl11IlII.Options and lIl11IlII.Options[1] elseif lIl11IlII.Type == l1II11I1lllII("\76\159\75\58\55\85",39) then 
 
-l1l1lI1ll=false end end;
+l1lIlll11=false end end;
 
 
-if (l1l1lI1ll ~= nil) and l11IIIl1II.Set then 
-pcall(l11IIIl1II.Set,l11IIIl1II,l1l1lI1ll) end end end);
+if (l1lIlll11 ~= nil) and lIl11IlII.Set then 
+pcall(lIl11IlII.Set,lIl11IlII,l1lIlll11) end end end);
 
 
 
-lIl1IIIl1IlI.MouseButton1Click:Connect(function() 
-local llIIIlIIl=lI1llII1I1.OnToggleHold;
-if llIIIlIIl then 
-llIIIlIIl(ll1IlIIIl) end end);
+l1IIIIlI1.MouseButton1Click:Connect(function() 
+local lIl1llllll11=lllIIIll11I1l.OnToggleHold;
+if lIl1llllll11 then 
+lIl1llllll11(ll1l1II1II) end end);
 
 
 
 
-local llI1lIl1III1I=l11l1lIIll1I(lI1I1IlII1("\226\55\84\26\227\87\153\1\220\176\1",75),{AnchorPoint=Vector2.new(1,0.5),Size=UDim2.new(0,34,0,34),Position=UDim2.new(1,- ((ll1IlIIIl._right or 70) - 8),0.5,0),BackgroundTransparency=1,Image=lI1I1IlII1("",194),ZIndex=3,Parent=ll1IlIIIl._frame});
+local l11IlI111=llIII1llIl1Il(l1II11I1lllII("\117\216\0\176\37\26\225\129\247\183\244",99),{AnchorPoint=Vector2.new(1,0.5),Size=UDim2.new(0,34,0,34),Position=UDim2.new(1,- ((ll1l1II1II._right or 70) - 8),0.5,0),BackgroundTransparency=1,Image=l1II11I1lllII("",197),ZIndex=3,Parent=ll1l1II1II._frame});
 
 
 
@@ -6099,7 +6099,7 @@ local llI1lIl1III1I=l11l1lIIll1I(lI1I1IlII1("\226\55\84\26\227\87\153\1\220\176\
 
 
 
-local l1lI111l1=l11l1lIIll1I(lI1I1IlII1("\129\210\110\84\109\34\254\121\158\70",227),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.new(0,18,0,18),BackgroundTransparency=1,Image=l1I1lI1I1.settings,ZIndex=3,Parent=llI1lIl1III1I});
+local ll1I1lllIl=llIII1llIl1Il(l1II11I1lllII("\43\49\84\69\136\210\118\189\28\142",158),{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Size=UDim2.new(0,18,0,18),BackgroundTransparency=1,Image=lI1l1I1l1l1l1.settings,ZIndex=3,Parent=l11IlI111});
 
 
 
@@ -6108,100 +6108,100 @@ local l1lI111l1=l11l1lIIll1I(lI1I1IlII1("\129\210\110\84\109\34\254\121\158\70",
 
 
 
-ll1I1I11II(l1lI111l1,lI1I1IlII1("\39\128\101\202\229\164\40\103\95\212\116",143),lI1I1IlII1("\216\215\167\61\48\42\176",130));
-ll1IlIIIl._gear=llI1lIl1III1I;
-local llI1l1I1IllII=l11l1lIIll1I(lI1I1IlII1("\176\88\163\240\122\128\10",234),{Parent=llI1lIl1III1I});
-llI1lIl1III1I.MouseButton1Click:Connect(function() 
-ll1lIl1I(llI1l1I1IllII);
-if l1III1I1l._openPanel == ll1IlIIIl then 
-l1III1I1l:ClosePanel() else 
+lI1IlI1I1III(ll1I1lllIl,l1II11I1lllII("\31\251\150\226\187\219\33\44\54\36\170",136),l1II11I1lllII("\38\3\141\115\244\2\230",34));
+ll1l1II1II._gear=l11IlI111;
+local lIIl1lIIll1I1=llIII1llIl1Il(l1II11I1lllII("\206\80\33\95\139\136\216",250),{Parent=l11IlI111});
+l11IlI111.MouseButton1Click:Connect(function() 
+lI11I11II1(lIIl1lIIll1I1);
+if lllIll1Ill._openPanel == ll1l1II1II then 
+lllIll1Ill:ClosePanel() else 
 
-l1III1I1l:OpenPanel(ll1IlIIIl) end end);
+lllIll1Ill:OpenPanel(ll1l1II1II) end end);
 
 
-llI1111llI(ll1IlIIIl,(ll1IlIIIl._right or 70) + 42);
+l1l1lIII(ll1l1II1II,(ll1l1II1II._right or 70) + 42);
 
-ll1IlIIIl._panelFrame,ll1IlIIIl._panelScale,ll1IlIIIl._panelBody,ll1IlIIIl._panelList=lII11I1II1,llIl1I1Il1Il,ll11l111l1l,lll1ll11l1IIl;
-lIlI1IIlllIII(l1lllIllI,lII11I1II1,function(l1lIlIII1lII) 
-if l1lIlIII1lII then 
-l1III1I1l:_keepPanelOnScreen(lII11I1II1);
-local lIIl1IIl1lI=lII11I1II1.Position;
-l1III1I1l.Settings.panelPos={lIIl1IIl1lI.X.Offset,lIIl1IIl1lI.Y.Offset};
-l1III1I1l:_queueSave() end end);
+ll1l1II1II._panelFrame,ll1l1II1II._panelScale,ll1l1II1II._panelBody,ll1l1II1II._panelList=lI1l1lIIllIl1,lIIl1III111I,lIl11lI1lIl1I,lIl1I1Ill1l;
+l11IIlI1l1l1l(lllllIlI1,lI1l1lIIllIl1,function(l11lIIl1lI) 
+if l11lIIl1lI then 
+lllIll1Ill:_keepPanelOnScreen(lI1l1lIIllIl1);
+local l11Il1lII1l=lI1l1lIIllIl1.Position;
+lllIll1Ill.Settings.panelPos={l11Il1lII1l.X.Offset,l11Il1lII1l.Y.Offset};
+lllIll1Ill:_queueSave() end end);
 
 
-lI1I1IlI1(true);
-return llll1lII1I111 end;
+lI111l1III1(true);
+return lI11ll1IIl end;
 
 
-function llIII1l1l:_keepPanelOnScreen(llllIl1l1llI1) 
-local ll1ll11III1Il=self._panelShade.AbsoluteSize;
-local lIlllI1I=llllIl1l1llI1.AbsoluteSize;
-local ll1lIIll=llllIl1l1llI1.Position;
-llllIl1l1llI1.Position=UDim2.fromOffset(math.clamp(ll1lIIll.X.Offset,6,math.max(6,(ll1ll11III1Il.X - lIlllI1I.X) - 6)),math.clamp(ll1lIIll.Y.Offset,6,math.max(6,(ll1ll11III1Il.Y - lIlllI1I.Y) - 6))) end;
+function l11lll111l:_keepPanelOnScreen(lllII1IlIII1) 
+local l1Il1III=self._panelShade.AbsoluteSize;
+local lll1ll1llI=lllII1IlIII1.AbsoluteSize;
+local ll111I11=lllII1IlIII1.Position;
+lllII1IlIII1.Position=UDim2.fromOffset(math.clamp(ll111I11.X.Offset,6,math.max(6,(l1Il1III.X - lll1ll1llI.X) - 6)),math.clamp(ll111I11.Y.Offset,6,math.max(6,(l1Il1III.Y - lll1ll1llI.Y) - 6))) end;
 
 
 
 
 
-function llIII1l1l:OpenPanel(llI1IllIIIIlI) 
-if not llI1IllIIIIlI._panelFrame then 
+function l11lll111l:OpenPanel(l111ll111lIII) 
+if not l111ll111lIII._panelFrame then 
 return  end;
 
-if self._openPanel and (self._openPanel ~= llI1IllIIIIlI) then 
+if self._openPanel and (self._openPanel ~= l111ll111lIII) then 
 self:ClosePanel(true) end;
 
-local llIIllI1I=self:_panelLayer();
-local llI1lllI=llI1IllIIIIlI._panelFrame;
-local llI1Il111I1=llIIllI1I.AbsoluteSize;
+local llIIl11IIll1l=self:_panelLayer();
+local lI1I1IllIl=l111ll111lIII._panelFrame;
+local l1lIIIIllII1=llIIl11IIll1l.AbsoluteSize;
 
-local l1ll11I1Il=llI1IllIIIIlI._panelList.AbsoluteContentSize.Y + 20;
-local lIlI111IIII=math.clamp(l1ll11I1Il,70,math.max(120,(llI1Il111I1.Y * 0.8) - 100)) + 100;
-local lIIIl11llI=math.min(lll1ll11I1I,llI1Il111I1.X - 24);
-llI1lllI.Size=UDim2.fromOffset(lIIIl11llI,lIlI111IIII);
-local l11lllll11=self.Settings.panelPos;
-if ((type(l11lllll11) == lI1I1IlII1("\127\206\37\202\188",153)) and tonumber(l11lllll11[1])) and tonumber(l11lllll11[2]) then 
-llI1lllI.Position=UDim2.fromOffset(l11lllll11[1],l11lllll11[2]) else 
-
-
-local lI1lIIIIIlIll=self.Main.AbsolutePosition - llIIllI1I.AbsolutePosition;
-local lll1IIl1=self.Main.AbsoluteSize;
-local l11l111l11I1l=(lI1lIIIIIlIll.X + lll1IIl1.X) + 10;
-if (l11l111l11I1l + lIIIl11llI) > (llI1Il111I1.X - 6) then 
-l11l111l11I1l=((lI1lIIIIIlIll.X + lll1IIl1.X) - lIIIl11llI) - 14 end;
-
-llI1lllI.Position=UDim2.fromOffset(l11l111l11I1l,lI1lIIIIIlIll.Y + 60) end;
-
-self:_keepPanelOnScreen(llI1lllI);
-llI1IllIIIIlI._panelSync(true);
-llIIllI1I.Visible=true;
-llI1lllI.Visible=true;
-llI1lllI.GroupTransparency=1;
-llI1IllIIIIlI._panelScale.Scale=0.92;
-lIIII1II(llI1lllI,lI1IllIl11l11,{GroupTransparency=0});
-lIIII1II(llI1IllIIIIlI._panelScale,l1I1I111llI1,{Scale=1});
-self._openPanel=llI1IllIIIIlI end;
+local llI1IllI1l=l111ll111lIII._panelList.AbsoluteContentSize.Y + 20;
+local l111lI11IIl=math.clamp(llI1IllI1l,70,math.max(120,(l1lIIIIllII1.Y * 0.8) - 100)) + 100;
+local lII1IIlI=math.min(l1Il11lIllII,l1lIIIIllII1.X - 24);
+lI1I1IllIl.Size=UDim2.fromOffset(lII1IIlI,l111lI11IIl);
+local ll1l1I111l=self.Settings.panelPos;
+if ((type(ll1l1I111l) == l1II11I1lllII("\198\205\167\158\88",78)) and tonumber(ll1l1I111l[1])) and tonumber(ll1l1I111l[2]) then 
+lI1I1IllIl.Position=UDim2.fromOffset(ll1l1I111l[1],ll1l1I111l[2]) else 
 
 
-function llIII1l1l:ClosePanel(llIIlIIIII1) 
-local lIl11Illl1lI=self._openPanel;
-if not lIl11Illl1lI then 
+local l1Illll1=self.Main.AbsolutePosition - llIIl11IIll1l.AbsolutePosition;
+local lII111lll=self.Main.AbsoluteSize;
+local l11lI1l1llI=(l1Illll1.X + lII111lll.X) + 10;
+if (l11lI1l1llI + lII1IIlI) > (l1lIIIIllII1.X - 6) then 
+l11lI1l1llI=((l1Illll1.X + lII111lll.X) - lII1IIlI) - 14 end;
+
+lI1I1IllIl.Position=UDim2.fromOffset(l11lI1l1llI,l1Illll1.Y + 60) end;
+
+self:_keepPanelOnScreen(lI1I1IllIl);
+l111ll111lIII._panelSync(true);
+llIIl11IIll1l.Visible=true;
+lI1I1IllIl.Visible=true;
+lI1I1IllIl.GroupTransparency=1;
+l111ll111lIII._panelScale.Scale=0.92;
+l1I1II1I1I1(lI1I1IllIl,l1lII11llI,{GroupTransparency=0});
+l1I1II1I1I1(l111ll111lIII._panelScale,lIIl11lI,{Scale=1});
+self._openPanel=l111ll111lIII end;
+
+
+function l11lll111l:ClosePanel(llIl1I1lIl11) 
+local llllIIIl1=self._openPanel;
+if not llllIIIl1 then 
 return  end;
 
 self._openPanel=nil;
 if self._panelShade then 
 self._panelShade.Visible=false end;
 
-local ll1IlIl11Il=lIl11Illl1lI._panelFrame;
-if llIIlIIIII1 then 
-ll1IlIl11Il.Visible=false;
+local lI1l1llI=llllIIIl1._panelFrame;
+if llIl1I1lIl11 then 
+lI1l1llI.Visible=false;
 return  end;
 
-lIIII1II(ll1IlIl11Il,lIlI1l11l1,{GroupTransparency=1});
-lIIII1II(lIl11Illl1lI._panelScale,lIlI1l11l1,{Scale=0.94});
+l1I1II1I1I1(lI1l1llI,ll11IIII11I1l,{GroupTransparency=1});
+l1I1II1I1I1(llllIIIl1._panelScale,ll11IIII11I1l,{Scale=0.94});
 task.delay(0.16,function() 
-if self._openPanel ~= lIl11Illl1lI then 
-ll1IlIl11Il.Visible=false end end) end;
+if self._openPanel ~= llllIIIl1 then 
+lI1l1llI.Visible=false end end) end;
 
 
 
@@ -6210,55 +6210,55 @@ ll1IlIl11Il.Visible=false end end) end;
 
 
 
-function llIII1l1l:_configPath(lll1I1II1I) 
-return self.ConfigFolder .. (lI1I1IlII1("\68",139) .. (lll1I1II1I .. lI1I1IlII1("\181\205\247\125\125",101))) end;
+function l11lll111l:_configPath(l1I11Il111l) 
+return self.ConfigFolder .. (l1II11I1lllII("\138",242) .. (l1I11Il111l .. l1II11I1lllII("\194\15\162\8\158",179))) end;
 
 
-function llIII1l1l:SaveConfig(lll1IIlI) 
-local l1lI1lllI={theme=lI1llII1I1.ThemeName,accent=(lI1llII1I1._accentOverride and {lI1llII1I1._accentOverride.R,lI1llII1I1._accentOverride.G,lI1llII1I1._accentOverride.B}) or nil,accent2=(lI1llII1I1._accent2Override and {lI1llII1I1._accent2Override.R,lI1llII1I1._accent2Override.G,lI1llII1I1._accent2Override.B}) or nil,settings=self.Settings,flags={},keys={}};
-
-
-
+function l11lll111l:SaveConfig(l1l111IIllI1) 
+local lII1lI1l1Ill={theme=lllIIIll11I1l.ThemeName,accent=(lllIIIll11I1l._accentOverride and {lllIIIll11I1l._accentOverride.R,lllIIIll11I1l._accentOverride.G,lllIIIll11I1l._accentOverride.B}) or nil,accent2=(lllIIIll11I1l._accent2Override and {lllIIIll11I1l._accent2Override.R,lllIIIll11I1l._accent2Override.G,lllIIIll11I1l._accent2Override.B}) or nil,settings=self.Settings,flags={},keys={}};
 
 
 
 
 
-for l1Il11IlIl1,l11Il1III1l1l in pairs(lI1llII1I1._pendingFlags or {}) do 
-l1lI1lllI.flags[l1Il11IlIl1]=l11Il1III1l1l end;
-
-for l1l1IIII1lll,ll1IllIl in pairs(lI1llII1I1.Options) do 
-l1lI1lllI.flags[l1l1IIII1lll]=ll1IllIl:Get();
-if (ll1IllIl.Type == lI1I1IlII1("\197\90\126\73\228\16",196)) and ll1IllIl.Key then 
-l1lI1lllI.keys[l1l1IIII1lll]=ll1IllIl.Key end end;
 
 
-return lI1llII1I1:WriteJSON(self:_configPath(lll1IIlI or lI1I1IlII1("\25\122\235\204\235\127\153\238",83)),l1lI1lllI) end;
+
+for lI1ll11I11Ill,lIlII11IlI1I in pairs(lllIIIll11I1l._pendingFlags or {}) do 
+lII1lI1l1Ill.flags[lI1ll11I11Ill]=lIlII11IlI1I end;
+
+for l1Illlll,l1lI1lll1 in pairs(lllIIIll11I1l.Options) do 
+lII1lI1l1Ill.flags[l1Illlll]=l1lI1lll1:Get();
+if (l1lI1lll1.Type == l1II11I1lllII("\226\160\171\84\88\200",79)) and l1lI1lll1.Key then 
+lII1lI1l1Ill.keys[l1Illlll]=l1lI1lll1.Key end end;
 
 
-function llIII1l1l:LoadConfig(lI1I1111llll1) 
-local l11lI1lI=lI1llII1I1:ReadJSON(self:_configPath(lI1I1111llll1 or lI1I1IlII1("\63\200\32\178\131\214\97\94",191)));
-if type(l11lI1lI) ~= lI1I1IlII1("\63\22\86\206\38",181) then 
+return lllIIIll11I1l:WriteJSON(self:_configPath(l1l111IIllI1 or l1II11I1lllII("\95\157\150\212\203\6\30\132",13)),lII1lI1l1Ill) end;
+
+
+function l11lll111l:LoadConfig(ll11llIIl1lI) 
+local lI1lIllIl1=lllIIIll11I1l:ReadJSON(self:_configPath(ll11llIIl1lI or l1II11I1lllII("\231\51\115\26\125\41\8\21",88)));
+if type(lI1lIllIl1) ~= l1II11I1lllII("\248\100\147\43\181",211) then 
 return false end;
 
 self._loading=true;
-if l11lI1lI.theme and lI1llII1I1.Themes[l11lI1lI.theme] then 
-lI1llII1I1.ThemeName=l11lI1lI.theme end;
+if lI1lIllIl1.theme and lllIIIll11I1l.Themes[lI1lIllIl1.theme] then 
+lllIIIll11I1l.ThemeName=lI1lIllIl1.theme end;
 
-if type(l11lI1lI.accent) == lI1I1IlII1("\252\112\86\31\182",17) then 
-lI1llII1I1._accentOverride=Color3.new(l11lI1lI.accent[1],l11lI1lI.accent[2],l11lI1lI.accent[3]) else 
+if type(lI1lIllIl1.accent) == l1II11I1lllII("\54\93\55\46\232",190) then 
+lllIIIll11I1l._accentOverride=Color3.new(lI1lIllIl1.accent[1],lI1lIllIl1.accent[2],lI1lIllIl1.accent[3]) else 
 
-lI1llII1I1._accentOverride=nil end;
+lllIIIll11I1l._accentOverride=nil end;
 
-if type(l11lI1lI.accent2) == lI1I1IlII1("\204\174\61\15\61",147) then 
-lI1llII1I1._accent2Override=Color3.new(l11lI1lI.accent2[1],l11lI1lI.accent2[2],l11lI1lI.accent2[3]) else 
+if type(lI1lIllIl1.accent2) == l1II11I1lllII("\28\225\30\97\14",87) then 
+lllIIIll11I1l._accent2Override=Color3.new(lI1lIllIl1.accent2[1],lI1lIllIl1.accent2[2],lI1lIllIl1.accent2[3]) else 
 
-lI1llII1I1._accent2Override=nil end;
+lllIIIll11I1l._accent2Override=nil end;
 
-lIIll1lI1I(true);
-if type(l11lI1lI.settings) == lI1I1IlII1("\95\187\215\145\99",203) then 
-for llll1IlI1l,lIIIIIl1I1ll1 in pairs(l11lI1lI.settings) do 
-self.Settings[llll1IlI1l]=lIIIIIl1I1ll1 end;
+lI11lll1Il1(true);
+if type(lI1lIllIl1.settings) == l1II11I1lllII("\173\35\56\254\150",118) then 
+for l111lI11,l11I1lIl1lI1 in pairs(lI1lIllIl1.settings) do 
+self.Settings[l111lI11]=l11I1lIl1lI1 end;
 
 self:SetOpacity(self.Settings.opacity);
 self:SetScale(self.Settings.scale);
@@ -6274,62 +6274,62 @@ self:_refreshPresets() end end;
 
 
 
-lI1llII1I1._pendingFlags={};
-for lI1I1Il1,lIIllIlI1l in pairs(l11lI1lI.flags or {}) do 
-local lIIlIIII1=lI1llII1I1.Options[lI1I1Il1];
-if lIIlIIII1 then 
-pcall(lIIlIIII1.Set,lIIlIIII1,lIIllIlI1l) else 
+lllIIIll11I1l._pendingFlags={};
+for l111l1Il,l1lllII1IlI1 in pairs(lI1lIllIl1.flags or {}) do 
+local llllIIlI=lllIIIll11I1l.Options[l111l1Il];
+if llllIIlI then 
+pcall(llllIIlI.Set,llllIIlI,l1lllII1IlI1) else 
 
-lI1llII1I1._pendingFlags[lI1I1Il1]=lIIllIlI1l end end;
+lllIIIll11I1l._pendingFlags[l111l1Il]=l1lllII1IlI1 end end;
 
 
-for lIlII1llIlllI,lllIl1lI in pairs(l11lI1lI.keys or {}) do 
-local ll11lIIIlI=lI1llII1I1.Options[lIlII1llIlllI];
-if ll11lIIIlI and ll11lIIIlI.SetKey then 
-ll11lIIIlI:SetKey(lllIl1lI) end end;
+for lIlllIlI,lI11Il1I in pairs(lI1lIllIl1.keys or {}) do 
+local l1lIIllI1II=lllIIIll11I1l.Options[lIlllIlI];
+if l1lIIllI1II and l1lIIllI1II.SetKey then 
+l1lIIllI1II:SetKey(lI11Il1I) end end;
 
 
 self._loading=false;
-lllII1I11Il();
+llllI1l1l();
 return true end;
 
 
-function llIII1l1l:ListConfigs() 
-local l1lIII1I1={};
-if type(listfiles) ~= lI1I1IlII1("\45\23\107\202\225\251\107\143",66) then 
-return l1lIII1I1 end;
+function l11lll111l:ListConfigs() 
+local l1I1111llI1={};
+if type(listfiles) ~= l1II11I1lllII("\253\108\28\95\158\141\210\212",250) then 
+return l1I1111llI1 end;
 
-local l1lI1I1Il,l11lIl1l=pcall(listfiles,self.ConfigFolder);
-if (not l1lI1I1Il) or (type(l11lIl1l) ~= lI1I1IlII1("\239\126\149\122\44",9)) then 
-return l1lIII1I1 end;
+local llll1lllIlI,lIIl111I1II=pcall(listfiles,self.ConfigFolder);
+if (not llll1lllIlI) or (type(lIIl111I1II) ~= l1II11I1lllII("\17\178\222\56\237",117)) then 
+return l1I1111llI1 end;
 
-for ll1IllI11lI,l1I11I1lII in ipairs(l11lIl1l) do 
-local lI1l11Ill1III=string.match(l1I11I1lII,lI1I1IlII1("\56\221\57\220\191\95\86\44\219\115\222\78\127\121\147",231));
-if lI1l11Ill1III and (lI1l11Ill1III ~= lI1I1IlII1("\165\202\179\111\224\23\137\179",204)) then 
-table.insert(l1lIII1I1,lI1l11Ill1III) end end;
-
-
-table.sort(l1lIII1I1);
-return l1lIII1I1 end;
+for llllIlIIlI1,llIIlllIl in ipairs(lIIl111I1II) do 
+local lIllIIIl1IlI=string.match(llIIlllIl,l1II11I1lllII("\62\141\233\234\194\133\37\41\188\184\51\57\172\93\161",200));
+if lIllIIIl1IlI and (lIllIIIl1IlI ~= l1II11I1lllII("\65\154\148\118\174\26\146\89",177)) then 
+table.insert(l1I1111llI1,lIllIIIl1IlI) end end;
 
 
-function llIII1l1l:DeleteConfig(l1IlIl1ll1l) 
-if type(delfile) == lI1I1IlII1("\126\26\209\224\204\87\160\5",51) then 
-pcall(delfile,self:_configPath(l1IlIl1ll1l)) end end;
+table.sort(l1I1111llI1);
+return l1I1111llI1 end;
+
+
+function l11lll111l:DeleteConfig(ll11l1lI1) 
+if type(delfile) == l1II11I1lllII("\176\245\40\91\37\55\238\236",172) then 
+pcall(delfile,self:_configPath(ll11l1lI1)) end end;
 
 
 
-function llIII1l1l:_queueSave() 
-if ((not llIl1ll1l1l1I) or self._loading) or (self.AutoSave == false) then 
+function l11lll111l:_queueSave() 
+if ((not llIIlII1Il) or self._loading) or (self.AutoSave == false) then 
 return  end;
 
 self._saveToken=(self._saveToken or 0) + 1;
 self._savePending=true;
-local lI11III11I=self._saveToken;
+local lII1ll1l=self._saveToken;
 task.delay(1,function() 
-if (lI11III11I == self._saveToken) and (lI1llII1I1.Window == self) then 
+if (lII1ll1l == self._saveToken) and (lllIIIll11I1l.Window == self) then 
 self._savePending=false;
-self:SaveConfig(lI1I1IlII1("\26\235\115\81\58\188\151\163",0)) end end) end;
+self:SaveConfig(l1II11I1lllII("\255\61\54\52\43\230\254\100",173)) end end) end;
 
 
 
@@ -6338,90 +6338,90 @@ self:SaveConfig(lI1I1IlII1("\26\235\115\81\58\188\151\163",0)) end end) end;
 
 
 
-function lI1llII1I1:OnUnload(l1lllI1Illl) 
-table.insert(lI1llII1I1._unloadCallbacks,l1lllI1Illl) end;
+function lllIIIll11I1l:OnUnload(l1IlI11II) 
+table.insert(lllIIIll11I1l._unloadCallbacks,l1IlI11II) end;
 
 
-function lI1llII1I1:Unload() 
+function lllIIIll11I1l:Unload() 
 
-local l1l1IlllI=lI1llII1I1.Window;
-if l1l1IlllI and l1l1IlllI._savePending then 
-l1l1IlllI._savePending=false;
-pcall(l1l1IlllI.SaveConfig,l1l1IlllI,lI1I1IlII1("\57\90\11\44\11\159\121\206",115)) end;
+local l1l1l1I1l=lllIIIll11I1l.Window;
+if l1l1l1I1l and l1l1l1I1l._savePending then 
+l1l1l1I1l._savePending=false;
+pcall(l1l1l1I1l.SaveConfig,l1l1l1I1l,l1II11I1lllII("\186\110\201\73\141\95\57\72",4)) end;
 
-for l1I11IIl1,lIl1Ill11 in ipairs(lI1llII1I1._unloadCallbacks) do 
-pcall(lIl1Ill11) end;
+for lIllIllII1,ll111lI1 in ipairs(lllIIIll11I1l._unloadCallbacks) do 
+pcall(ll111lI1) end;
 
-for lIlI1Ill1,ll1llIl111 in ipairs(lI1llII1I1._connections) do 
+for l1Il1Ill1II,ll1lIIl1Ill in ipairs(lllIIIll11I1l._connections) do 
 pcall(function() 
-ll1llIl111:Disconnect() end) end;
+ll1lIIl1Ill:Disconnect() end) end;
 
 
-local l1lII1lIll=lI1llII1I1.Window;
-if l1lII1lIll then 
-l1lII1lIll.Settings.blur=false;
-lI1llII1I1.Window=nil;
+local lllllI111=lllIIIll11I1l.Window;
+if lllllI111 then 
+lllllI111.Settings.blur=false;
+lllIIIll11I1l.Window=nil;
 pcall(function() 
-l1lII1lIll:_applyBlur() end);
+lllllI111:_applyBlur() end);
 
-if l1lII1lIll._blur then 
-l1lII1lIll._blur:Destroy() end;
+if lllllI111._blur then 
+lllllI111._blur:Destroy() end;
 
-if l1lII1lIll._dimGui then 
-l1lII1lIll._dimGui:Destroy() end;
+if lllllI111._dimGui then 
+lllllI111._dimGui:Destroy() end;
 
-if l1lII1lIll._flashLight then 
-l1lII1lIll._flashLight:Destroy() end;
+if lllllI111._flashLight then 
+lllllI111._flashLight:Destroy() end;
 
-if l1lII1lIll.Gui then 
-l1lII1lIll.Gui:Destroy() end end;
+if lllllI111.Gui then 
+lllllI111.Gui:Destroy() end end;
 
 
-lI1llII1I1._unloadCallbacks={};
-lI1llII1I1._connections={};
-lI1llII1I1._themed={};
-lI1llII1I1._gradients={};
-lI1llII1I1.Options={};
-lI1llII1I1.Flags={};
-local lIllIIlI=(getgenv and getgenv()) or _G;
-lIllIIlI.Nocturne_Unload=nil end;
+lllIIIll11I1l._unloadCallbacks={};
+lllIIIll11I1l._connections={};
+lllIIIll11I1l._themed={};
+lllIIIll11I1l._gradients={};
+lllIIIll11I1l.Options={};
+lllIIIll11I1l.Flags={};
+local l1I1Ill1I=(getgenv and getgenv()) or _G;
+l1I1Ill1I.Nocturne_Unload=nil end;
 
 
 
 do 
-local function ll11l11ll11(l11I1II1l) 
-if type(l11I1II1l) ~= lI1I1IlII1("\134\149\114\10\101\155",250) then 
-return l11I1II1l end;
+local function lIl1ll1IllI1(lI1I1lll11) 
+if type(lI1I1lll11) ~= l1II11I1lllII("\145\168\199\203\3\121",30) then 
+return lI1I1lll11 end;
 
-local lI1I1I111I=string.match(l11I1II1l,lI1I1IlII1("\166\73\106\14\170\111\190\77\43",97));
-if lI1I1I111I then 
-return (((# lI1I1I111I) <= 22) and lI1I1I111I) or nil end;
+local lllll1lIl111=string.match(lI1I1lll11,l1II11I1lllII("\182\40\210\160\194\160\240\67\214",215));
+if lllll1lIl111 then 
+return (((# lllll1lIl111) <= 22) and lllll1lIl111) or nil end;
 
-local lll1II1ll1I=(string.match(l11I1II1l,lI1I1IlII1("\213\82\59\176\79\208\34\176\251",107)) or string.match(l11I1II1l,lI1I1IlII1("\245\170\203\100\92\23\138\101",162))) or l11I1II1l;
-if (# lll1II1ll1I) <= 36 then 
-return lll1II1ll1I end;
+local lIl1llII1=(string.match(lI1I1lll11,l1II11I1lllII("\242\13\63\138\25\237\42\96\64",243)) or string.match(lI1I1lll11,l1II11I1lllII("\54\168\82\32\66\37\156\80",87))) or lI1I1lll11;
+if (# lIl1llII1) <= 36 then 
+return lIl1llII1 end;
 
 return nil end;
 
-for llI1IllIllI,lI11l1IlII11 in ipairs({lI1I1IlII1("\71\155\0\221\79\127",14),lI1I1IlII1("\27\189\157\215\118\77",209),lI1I1IlII1("\139\202\152\174\157\16\251\78\175",243),lI1I1IlII1("\33\227\31\99\255\3\152\108",106),lI1I1IlII1("\81\239\212\182\23",129),lI1I1IlII1("\210\115\147\7\12\236",103),lI1I1IlII1("\88\145\11\49\91\45\40\5\155\104\219",96)}) do 
-local llIlllIl=ll11lI11lll[lI11l1IlII11];
-ll11lI11lll[lI11l1IlII11]=function(lIlI1l11,lIlIlIl1l,...) 
-if (((type(lIlIlIl1l) == lI1I1IlII1("\33\224\2\111\14",90)) and lIlIlIl1l.Description) and lI1llII1I1.Window) and lI1llII1I1.Window._phone then 
-lIlIlIl1l.Description=ll11l11ll11(lIlIlIl1l.Description) end;
+for l1ll11I1,llIlllll in ipairs({l1II11I1lllII("\159\100\234\113\130\75",20),l1II11I1lllII("\72\245\155\216\15\22",122),l1II11I1lllII("\88\12\101\33\31\26\121\111\145",106),l1II11I1lllII("\4\115\16\100\34\239\13\125",89),l1II11I1lllII("\48\24\201\223\87",224),l1II11I1lllII("\151\22\152\112\151\231",197),l1II11I1lllII("\139\79\112\2\121\48\123\183\189\202\222",247)}) do 
+local ll11l1IIIll=lllI1III[llIlllll];
+lllI1III[llIlllll]=function(lI11Il1llIl,llIIllllI1lII,...) 
+if (((type(llIIllllI1lII) == l1II11I1lllII("\225\247\109\171\20",194)) and llIIllllI1lII.Description) and lllIIIll11I1l.Window) and lllIIIll11I1l.Window._phone then 
+llIIllllI1lII.Description=lIl1ll1IllI1(llIIllllI1lII.Description) end;
 
-return llIlllIl(lIlI1l11,lIlIlIl1l,...) end end;
-
-
-local l1Il11I1=ll11lI11lll.Paragraph;
-ll11lI11lll.Paragraph=function(lIl1llI1l11l,lIl1IIIl11l1l,llll1I1llI) 
-if (lI1llII1I1.Window and lI1llII1I1.Window._phone) and (type(llll1I1llI) == lI1I1IlII1("\168\62\87\36\216\66",59)) then 
-llll1I1llI=string.match(llll1I1llI,lI1I1IlII1("\218\215\169\109\246\24\150\179\226",140)) or llll1I1llI;
-if (# llll1I1llI) > 90 then 
-llll1I1llI=string.sub(llll1I1llI,1,87) .. lI1I1IlII1("\118\239\202",193) end end;
+return ll11l1IIIll(lI11Il1llIl,llIIllllI1lII,...) end end;
 
 
-return l1Il11I1(lIl1llI1l11l,lIl1IIIl11l1l,llll1I1llI) end end;
+local lII1llll=lllI1III.Paragraph;
+lllI1III.Paragraph=function(llIl1l11I1llI,l1Ill1I1III1,lllll1lIIII) 
+if (lllIIIll11I1l.Window and lllIIIll11I1l.Window._phone) and (type(lllll1lIIII) == l1II11I1lllII("\61\12\0\98\102\144",125)) then 
+lllll1lIIII=string.match(lllll1lIIII,l1II11I1lllII("\144\208\220\166\173\89\81\212\86",253)) or lllll1lIIII;
+if (# lllll1lIIII) > 90 then 
+lllll1lIIII=string.sub(lllll1lIIII,1,87) .. l1II11I1lllII("\110\161\174",209) end end;
+
+
+return lII1llll(llIl1l11I1llI,l1Ill1I1III1,lllll1lIIII) end end;
 
 
 
-return lI1llII1I1 end)(...)
+return lllIIIll11I1l end)(...)
