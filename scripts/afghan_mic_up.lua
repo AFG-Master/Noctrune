@@ -1,5 +1,5 @@
 -- NOCTURNE · protected build. Copying or reselling is not allowed.
-return (function(...) local l1l1I1I1={};local llI11Il1={181,212,68,236,125,15,191,80,245,123,220,125,53,37,130,244};local function llIllIlIlI(lI1lIIII1I1l,lIll1Il11I1) local lIlIIIIl=lI1lIIII1I1l..lIll1Il11I1;local lII1l1l1=l1l1I1I1[lIlIIIIl];if lII1l1l1 then return lII1l1l1 end;lII1l1l1={};for lI11Il11l=1,#lI1lIIII1I1l do local l11II1I1l1I1l=string.byte(lI1lIIII1I1l,lI11Il11l);lII1l1l1[lI11Il11l]=string.char(bit32.bxor(bit32.bxor(l11II1I1l1I1l,llI11Il1[((lI11Il11l-1+lIll1Il11I1)%16)+1]),((lI11Il11l-1)*7+lIll1Il11I1)%256)) end;lII1l1l1=table.concat(lII1l1l1);l1l1I1I1[lIlIIIIl]=lII1l1l1;return lII1l1l1 end;
+return (function(...) local lIII1Il1I1I={};local lI1ll1l11I={72,234,178,19,102,54,98,216,48,9,95,226,188,254,3,190};local function l1ll1lI111Ill(ll111lllI1111,l111I1llIl1) local lII1IlIlI1lI1=ll111lllI1111..l111I1llIl1;local lllIIl11Il=lIII1Il1I1I[lII1IlIlI1lI1];if lllIIl11Il then return lllIIl11Il end;lllIIl11Il={};for lIIll11I=1,#ll111lllI1111 do local l111llII=string.byte(ll111lllI1111,lIIll11I);lllIIl11Il[lIIll11I]=string.char(bit32.bxor(bit32.bxor(l111llII,lI1ll1l11I[((lIIll11I-1+l111I1llIl1)%16)+1]),((lIIll11I-1)*7+l111I1llIl1)%256)) end;lllIIl11Il=table.concat(lllIIl11Il);lIII1Il1I1I[lII1IlIlI1lI1]=lllIIl11Il;return lllIIl11Il end;
 
 
 
@@ -8,281 +8,430 @@ return (function(...) local l1l1I1I1={};local llI11Il1={181,212,68,236,125,15,19
 
 
 
-local lll111Il=llIllIlIlI("\36\85\29\71\221\39\170\223\203\60\150\78\153\61\113\122\201\211\140\244\123\255\118\15\167\89\20\158\58\202\246\237\65\110\72\81\201\16\232\177\42\201\100\242\241\58\74\81\232\163\236\137\27\130\88\33\128\99\190\99\205\118\220\210\120\18\6\27\135\63\234\254\22\254\85\213\76\250\160\252\16\132\216",206);
-local llII11IlIIIIl=loadstring(game:HttpGet(lll111Il .. (llIllIlIlI("\23\248\140\170",13) .. tostring(math.floor(os.clock() * 1000)))))();
+local lII111IIII1=l1ll1lI111Ill("\8\190\242\161\255\23\227\37\39\146\211\207\66\250\8\185\133\56\67\18\89\207\63\21\75\23\81\31\225\13\143\46\109\133\231\183\235\32\161\139\198\103\33\115\42\253\51\146\228\72\35\111\57\178\17\59\108\237\251\226\22\177\165\17\84\249\233\253\165\15\163\132\250\80\16\84\151\61\217\63\220\111\23",210);
+local l1III11ll=loadstring(game:HttpGet(lII111IIII1 .. (l1ll1lI111Ill("\111\99\154\130",236) .. tostring(math.floor(os.clock() * 1000)))))();
 
-local l1lIIl11ll11I=game:GetService(llIllIlIlI("\75\47\72\57\130\29\101",239));
-local lI1111III=game:GetService(llIllIlIlI("\62\116\39\132\43\143\19\121\250\24",238));
-local l11l1lllll=game:GetService(llIllIlIlI("\233\194\156\245\87\227\101\21\189\126\20\130\56\141\246\231",62));
-local llll11IIl1II=l1lIIl11ll11I.LocalPlayer;
-local lllI1Ill=llII11IlIIIIl.Flags;
+local llll11I1=game:GetService(l1ll1lI111Ill("\240\176\150\211\114\148\167",179));
+local lll1lI1I=game:GetService(l1ll1lI111Ill("\143\46\202\74\45\96\24\80\23\160",222));
+local l1I1II1l=game:GetService(l1ll1lI111Ill("\183\206\149\51\217\192\129\34\116\110\172\29\230\92\55\155",132));
+local ll1llIlI1111l=llll11I1.LocalPlayer;
+local llllII1I1=l1III11ll.Flags;
 
 if getgenv and getgenv().NOCTURNE_MICUP_STOP then 
 pcall(getgenv().NOCTURNE_MICUP_STOP) end;
 
 
-local lI1l1III1II=llII11IlIIIIl:CreateWindow({Name=llIllIlIlI("\251\99\192\95\39\105\149\34",97),Tag=llIllIlIlI("\93\23\94\47\191\99\149\141\32\206\49\197\126",158),ConfigFolder=llIllIlIlI("\6\141\57\152\47\97\41\163\216\182\249",23),Theme=llIllIlIlI("\231\34\178\36\155\54\27\7",22),SplashText=llIllIlIlI("\74\243\188\174\29\103\214",218)});
+local lI111IlI=l1III11ll:CreateWindow({Name=l1ll1lI111Ill("\181\229\79\20\78\4\173\55",17),Tag=l1ll1lI111Ill("\225\154\176\226\86\168\244\246\64\13\39\86\233",179),ConfigFolder=l1ll1lI111Ill("\208\24\176\158\57\90\34\107\220\11\12",47),Theme=l1ll1lI111Ill("\142\224\86\22\110\157\35\215",201),SplashText=l1ll1lI111Ill("\51\241\221\135\72\24\72",167)});
 
 
 
 
 
 
-local llll1ll1I={};
-local function llll1IlI1IlI(ll11IIlI1Il1I,l1lI1IlIII) 
-local lI1111IlllIlI=ll11IIlI1Il1I:Connect(l1lI1IlIII);
-table.insert(llll1ll1I,lI1111IlllIlI);
-return lI1111IlllIlI end;
+local lll1ll1l={};
+local function lIIII1l1l1ll(ll1lIlI1IIlII,llIIlI11lIlIl) 
+local lI1Il1IlI1Il=ll1lIlI1IIlII:Connect(llIIlI11lIlIl);
+table.insert(lll1ll1l,lI1Il1IlI1Il);
+return lI1Il1IlI1Il end;
 
 
-local function lll1II11() 
-local lll1llI1II=llll11IIl1II.Character;
-local l1II1lIl=lll1llI1II and lll1llI1II:FindFirstChildOfClass(llIllIlIlI("\178\54\62\158\4\171\11\119",245));
-local l1lIlII1lIII1=lll1llI1II and lll1llI1II:FindFirstChild(llIllIlIlI("\149\33\135\33\31\1\185\201\135\220\69\237\81\237\71\181",40));
-if (l1II1lIl and l1lIlII1lIII1) and (l1II1lIl.Health > 0) then 
-return lll1llI1II,l1II1lIl,l1lIlII1lIII1 end end;
+local function llIl1II1() 
+local lI1lI1llIlll1=ll1llIlI1111l.Character;
+local llI1llllIl=lI1lI1llIlll1 and lI1lI1llIlll1:FindFirstChildOfClass(l1ll1lI111Ill("\119\171\145\194\143\217\134\127",231));
+local lIl1l1Il1=lI1lI1llIlll1 and lI1lI1llIlll1:FindFirstChild(l1ll1lI111Ill("\8\122\216\131\245\0\164\86\57\85\243\132\251\167\1\246",73));
+if (llI1llllIl and lIl1l1Il1) and (llI1llllIl.Health > 0) then 
+return lI1lI1llIlll1,llI1llllIl,lIl1l1Il1 end end;
 
 
 
 
-local ll1II11Il={chai=true,[llIllIlIlI("\175\225\188\194\90\77\150\239\64\161",94)]=true,flyingcarpet=true,[llIllIlIlI("\170\205\144\222\64\250\37\19\88\175\17\133\10",78)]=true};
-local llll1Il1Ill={llIllIlIlI("\192\103\17\166\11",247),llIllIlIlI("\41\148\92\237\110",85),llIllIlIlI("\51\104\22\65\40",125),llIllIlIlI("\167\194\78",112),llIllIlIlI("\85\59\45\130",91),llIllIlIlI("\213\73\253\152\234",113),llIllIlIlI("\95\45\158\125",68),llIllIlIlI("\178\2\222\114\239\86",213),llIllIlIlI("\88\78\253",12),llIllIlIlI("\222\195\118",140),llIllIlIlI("\249\77\254\170\78\239",233),llIllIlIlI("\159\245\160\52\165",110)};
-local function l1I1lI1111111(lIllll1Ill1) 
-local lIlIll1l=lIllll1Ill1.Character;
-local lII1lIll=lIlIll1l and lIlIll1l:FindFirstChildOfClass(llIllIlIlI("\1\92\197\117",224));
-if not lII1lIll then 
+local l1l1llllIIll={chai=true,[l1ll1lI111Ill("\146\94\226\163\12\196\220\157\38\194",95)]=true,flyingcarpet=true,[l1ll1lI111Ill("\101\107\204\51\157\245\20\43\98\44\235\31\44",253)]=true};
+local lllII1I1I1llI={l1ll1lI111Ill("\247\86\57\119\57",34),l1ll1lI111Ill("\12\233\211\145\69",167),l1ll1lI111Ill("\164\64\69\21\180",23),l1ll1lI111Ill("\99\239\83",191),l1ll1lI111Ill("\227\128\198\138",131),l1ll1lI111Ill("\221\126\154\74\16",174),l1ll1lI111Ill("\239\167\244\247",107),l1ll1lI111Ill("\69\234\25\196\157\48",46),l1ll1lI111Ill("\201\238\156",152),l1ll1lI111Ill("\210\102\42",234),l1ll1lI111Ill("\90\191\3\119\214\181",143),l1ll1lI111Ill("\114\250\78\5\163",191)};
+local function lllII1IIl11lI(lllllllll) 
+local lI11lIII11=lllllllll.Character;
+local lI11Illl=lI11lIII11 and lI11lIII11:FindFirstChildOfClass(l1ll1lI111Ill("\57\164\91\5",110));
+if not lI11Illl then 
 return nil end;
 
-local l1Illl1lIl1II=string.lower(lII1lIll.Name);
-if ll1II11Il[l1Illl1lIl1II] then 
+local l1II1I1II1l1=string.lower(lI11Illl.Name);
+if l1l1llllIIll[l1II1I1II1l1] then 
 return nil end;
 
-for lII1ll1l,lll1lI1llll in ipairs(llll1Il1Ill) do 
-if string.find(l1Illl1lIl1II,lll1lI1llll,1,true) then 
-return lII1lIll end end;
+for lll11Il1IllI,lIlI1IlI11ll in ipairs(lllII1I1I1llI) do 
+if string.find(l1II1I1II1l1,lIlI1IlI11ll,1,true) then 
+return lI11Illl end end;
 
 
-local l11I1IIlII=lII1lIll:FindFirstChild(llIllIlIlI("\69\229\180\20\77\91",248));
-if (l11I1IIlII and l11I1IIlII:FindFirstChildOfClass(llIllIlIlI("\108\201\170\228\133\80\217\82\52\144\94\246\126\208\103\193",29))) and lII1lIll:FindFirstChildOfClass(llIllIlIlI("\116\232\140\57\158\219",119)) then 
-return lII1lIll end end;
+local lI111I1IlI=lI11Illl:FindFirstChild(l1ll1lI111Ill("\136\221\185\238\91\163",211));
+if (lI111I1IlI and lI111I1IlI:FindFirstChildOfClass(l1ll1lI111Ill("\29\97\50\160\17\210\77\15\158\255\170\243\83\66\97\57",171))) and lI11Illl:FindFirstChildOfClass(l1ll1lI111Ill("\174\216\54\144\216\70",254)) then 
+return lI11Illl end end;
 
 
-local function llllll1ll1l1(lIIlll11Il,lIllI1I1II) 
-local lIIl1l1I,l11Il1lI1Il,l11I1l11;
-for lIIIlI11l,l111IIII in ipairs(l1lIIl11ll11I:GetPlayers()) do 
-if l111IIII ~= llll11IIl1II then 
-local lIIll11Il1=l111IIII.Character and l111IIII.Character:FindFirstChild(llIllIlIlI("\20\100\52\70\208\130\28\100\251\34\190\36\190\37\7\22",222));
-local l1ll11llII1=lIIll11Il1 and l1I1lI1111111(l111IIII);
-if l1ll11llII1 then 
-local l1IIlllI1l=(lIIll11Il1.Position - lIIlll11Il).Magnitude;
-if (l1IIlllI1l < lIllI1I1II) and ((not l11Il1lI1Il) or (l1IIlllI1l < l11Il1lI1Il)) then 
-lIIl1l1I,l11Il1lI1Il,l11I1l11=l111IIII,l1IIlllI1l,l1ll11llII1 end end end end;
-
-
-
-
-return lIIl1l1I,l11Il1lI1Il,l11I1l11 end;
+local function lII1II1I11(ll1III11l1ll1,llI111I1I) 
+local l1lI1II11I11,lII1llIIII,l1lI1lI1l;
+for l1l1IIl1,l1IllllIlIl11 in ipairs(llll11I1:GetPlayers()) do 
+if l1IllllIlIl11 ~= ll1llIlI1111l then 
+local l1Il111Il1I11=l1IllllIlIl11.Character and l1IllllIlIl11.Character:FindFirstChild(l1ll1lI111Ill("\11\178\24\251\93\61\157\236\145\241\180\78\72\38\143\238",189));
+local lll1lI1lI=l1Il111Il1I11 and lllII1IIl11lI(l1IllllIlIl11);
+if lll1lI1lI then 
+local lI11l11ll=(l1Il111Il1I11.Position - ll1III11l1ll1).Magnitude;
+if (lI11l11ll < llI111I1I) and ((not lII1llIIII) or (lI11l11ll < lII1llIIII)) then 
+l1lI1II11I11,lII1llIIII,l1lI1lI1l=l1IllllIlIl11,lI11l11ll,lll1lI1lI end end end end;
 
 
 
-local l1IlllIIlI=lI1l1III1II:Tab({Name=llIllIlIlI("\245\182\170\23\119\50",219),Icon=llIllIlIlI("\37\132\196\223\72\61",138),Hint=llIllIlIlI("\134\199\69\233\33\252\80\174\29\136\31\240\234\247\44\81\12\109\253\41\232\147\48",96)});
-local l11l11lllI=lI1l1III1II:Tab({Name=llIllIlIlI("\248\67\245\110",97),Icon=llIllIlIlI("\75\62\63\145",91),Hint=llIllIlIlI("\97\252\79\14\36\206\230\161\49\236\9\158\255\107\136",73)});
 
-local lIII1lIl1I=l1IlllIIlI:Section(llIllIlIlI("\200\142\199\208\26\253\34\85\141\61\201\73\202",14));
-local l1ll1IlIIl=lIII1lIl1I:Toggle({Name=llIllIlIlI("\178\35\105\125\161\153\135\230\65\237\121\29\179\166",42),Description=llIllIlIlI("\2\91\207\119\161\127\218\44\136\11\148\53\33\118\175\209\129\234\116\238\49\27\169\190\11\145\57\192\254\252\16\44\85\100\239\88\209\131\59\129\110\235\183\21\82\30\195\177\234\144\31\133\17\37\138\68\189\103\198\105\213\203\48\12\98\18\147\121\163\169\19\238\95\193\26\228\169\187\249\221\198\162\52\233\37\83\240\114\213\20\243\79\36\96",224),Flag=llIllIlIlI("\36\249\108\10\73\44\135",124)});
-local lII1lllIl=l1ll1IlIIl:Panel();
-lII1lllIl:Slider({Name=llIllIlIlI("\87\52\124\23\222\89\221\169\26\173\119\241\92\164\84\85\237\152",158),Flag=llIllIlIlI("\138\20\218\127\202\136\161\56\122\45\78\37",183),Min=6,Max=20,Increment=1,Default=11,Suffix=llIllIlIlI("\201\126\229",86)});
-lIII1lIl1I:Toggle({Name=llIllIlIlI("\20\140\19\244\100\203\97\216\202\119\12\124",85),Description=llIllIlIlI("\175\5\86\55\173\109\165\213\103\142\89\213\125\132\180\172\8\33\47\187\39\147\2\99\185\27\179\47\243\20\17\26\174\254\174\206\80\10\213\249\70\184\113\177\28\171\128\140\40\15",126),Flag=llIllIlIlI("\197\73\1\120\54\182",141)});
-lIII1lIl1I:Toggle({Name=llIllIlIlI("\207\142\196\146\78\191\36\83\146\61\214\72\219\102\32\114\181\81\93\46\187\41",14),Description=llIllIlIlI("\212\106\215\78\32\251\90\167\112\57\137\203\209\105\57\63\28\147\38\155\165\4\171\117\243\79\225\235\78\235\134\221\213\27\171\46\64\158\59\222\77\201\58\44\53\140\18\19\101\189\83\185\203\127\203\86\197\109\211\203\166\28\104\34\245\56\139\14\50\253\18\160\42\232\95\9\94",65),Flag=llIllIlIlI("\102\236\187\49\148\52",255)});
-lIII1lIl1I:Toggle({Name=llIllIlIlI("\157\67\228\137\141\166\7\225\62\92\146\57\205\69\246\56\52\51",252),Description=llIllIlIlI("\119\172\189\181\244\212\212\191\70\178\36\76\233\53\205\64\227\60\51\43\153\236\17\48\176\85\169\192\116\197\40\202\123\201\137\218\20\117\32\86\35\151\77\118\196\13\173\104\146\83\93\19\187\220\241\200\94\240\147\168\72\170\28\248\26\163\254\255\100\81\4\110\202\113\229\212\97\38\150\72\191\51\104\42\215\168\159\191\116\217\114\11\186\5\230\138\118\158\200\202\75\43\117\79\242\77\200\181\79",234),Flag=llIllIlIlI("\176\11\157\40\30",40)});
-lIII1lIl1I:Toggle({Name=llIllIlIlI("\107\219\116\52\34\155\87\75\55\189\3\168",89),Description=llIllIlIlI("\239\99\56\40\36\27\78\43\159\101\190\204\110\229\74\136\114\243\168\169\28\96\223\184\118\129\53\65\255\2\186\2\182\71\4\22\136\185\163\221\175\6\134\235\1\148\55\172\70\200\143\139\36\90\113\92\215\123\90\124\145\49\134\45\149\36\45\99\171\204\193\167\85\224\108\12\178\245\24\134\34\252\233\229\65\42\25\63\230\84\249\155\113\210\102\22\241\24\13\77\203\171\234\207\113\205\68\52\132\21\246\102\143\210",106),Flag=llIllIlIlI("\208\107\228\79\5\33\133\238\93",72)});
-lIII1lIl1I:Label(llIllIlIlI("\242\64\236\125\23\72\251\3\141\92\174\243\245\87\69\95\97\253\94\250\133\46\139\152\28\236\30\67\101\142\160\238\248\105\132\88\114\168\94\245\116\57\136\151\144\109\56\63\11\147\39\211\171\5\236\55\241\77\228\235\83\249\142\219\150\4\227\47\83\150\122\192\71\156\117\61\54\208\87\107\45\185\0\190\130\96\142\82\194\44\222\131\165\78\96\35\186\58\134\24\50\253\9\168\47\188\72\30\17\189\255\182\203\91\179\130\237\94\229",97));
-
-local l1IIIllIl1=l11l11lllI:Section(llIllIlIlI("\232\83\229\158\239\78\165\35",113));
-local l11IIl1lIllI1=l1IIIllIl1:Toggle({Name=llIllIlIlI("\122\36\184\92\225",84),Flag=llIllIlIlI("\87\220\96\207\79\225\70",53)});
-l11IIl1lIllI1:Panel():Slider({Name=llIllIlIlI("\79\167\211\140\173\87\251\118\31\167",61),Flag=llIllIlIlI("\139\99\14\26\177\204\181\233\87\249",58),Min=16,Max=80,Increment=1,Default=40});
-l1IIIllIl1:Toggle({Name=llIllIlIlI("\240\170\11\224\123\245\70\237\233\76\253\136\221",196),Flag=llIllIlIlI("\27\138\84\38\151\79\220\117\198",50)});
-l1IIIllIl1:Toggle({Name=llIllIlIlI("\164\237\110\224\49\61\131\154",80),Flag=llIllIlIlI("\59\88\125\164\216",43)});
+return l1lI1II11I11,lII1llIIII,l1lI1lI1l end;
 
 
 
-local ll1lIlI1I=0;
-local lIl1ll11ll=RaycastParams.new();
-lIl1ll11ll.FilterType=Enum.RaycastFilterType.Exclude;
-local function l1Il1ll1ll1(lI111111Il1I,llI11II1IIl,lllllIllIll1I) 
-local l1llllI1ll1ll=lI111111Il1I.Position - llI11II1IIl;
-l1llllI1ll1ll=Vector3.new(l1llllI1ll1ll.X,0,l1llllI1ll1ll.Z);
-if l1llllI1ll1ll.Magnitude < 0.1 then 
-l1llllI1ll1ll=- lI111111Il1I.CFrame.LookVector end;
+local lIIIll11=lI111IlI:Tab({Name=l1ll1lI111Ill("\243\188\79\234\4\172",28),Icon=l1ll1lI111Ill("\178\166\14\67\228\160",127),Hint=l1ll1lI111Ill("\98\170\24\102\152\164\234\205\111\146\185\163\106\63\99\151\40\32\128\134\113\43\106",143)});
+local lI1111l1=lI111IlI:Tab({Name=l1ll1lI111Ill("\94\33\157\111",37),Icon=l1ll1lI111Ill("\230\179\15\115",97),Hint=l1ll1lI111Ill("\26\126\34\166\29\166\94\0\148\172\173\239\74\70\119",171)});
 
-l1llllI1ll1ll=l1llllI1ll1ll.Unit;
-local lIII111l1Il=(lllllIllIll1I + 4) - (lI111111Il1I.Position - llI11II1IIl).Magnitude;
-local ll11II1lIIII1=math.clamp(lIII111l1Il,4,14);
-lIl1ll11ll.FilterDescendantsInstances={llll11IIl1II.Character};
-for lI1IlII1III1l,lIllIlIIIIII in ipairs({l1llllI1ll1ll,(l1llllI1ll1ll + lI111111Il1I.CFrame.RightVector).Unit,(l1llllI1ll1ll - lI111111Il1I.CFrame.RightVector).Unit,lI111111Il1I.CFrame.RightVector,- lI111111Il1I.CFrame.RightVector}) do 
-local lllIIIIll1111=workspace:Raycast(lI111111Il1I.Position,lIllIlIIIIII * (ll11II1lIIII1 + 2),lIl1ll11ll);
-if not lllIIIIll1111 then 
-lI111111Il1I.CFrame=lI111111Il1I.CFrame + (lIllIlIIIIII * ll11II1lIIII1);
+local l1l1I1II=lIIIll11:Section(l1ll1lI111Ill("\148\226\23\24\180\69\67\235\182\189\184\8\132",108));
+local lIll11111l=l1l1I1II:Toggle({Name=l1ll1lI111Ill("\192\90\160\149\56\203\202\128\122\243\16\188\250\33",230),Description=l1ll1lI111Ill("\79\78\12\177\216\198\62\138\77\226\178\3\58\221\135\37\204\255\151\40\40\34\173\24\238\88\31\214\229\183\184\184\24\113\44\158\232\186\95\167\107\194\145\35\73\117\107\197\39\5\188\67\8\28\206\98\216\46\96\191\206\128\152\88\175\135\208\63\218\144\119\200\26\168\188\82\50\16\81\169\11\55\87\175\188\234\244\84\176\93\85\217\191\171",40),Flag=l1ll1lI111Ill("\77\213\162\254\168\10\233",146)});
+local l11I1l1ll=lIll11111l:Panel();
+l11I1l1ll:Slider({Name=l1ll1lI111Ill("\216\171\14\250\232\227\69\3\80\199\51\219\97\146\117\31\66\7",165),Flag=l1ll1lI111Ill("\168\28\112\62\209\100\233\115\1\164\225\180",154),Min=6,Max=20,Increment=1,Default=11,Suffix=l1ll1lI111Ill("\213\32\112",170)});
+l1l1I1II:Toggle({Name=l1ll1lI111Ill("\236\146\144\106\190\129\210\124\34\156\106\196",196),Description=l1ll1lI111Ill("\115\41\198\127\131\117\4\171\220\142\232\84\179\222\192\137\212\205\127\243\9\171\227\93\2\27\66\238\61\78\69\255\178\18\254\70\190\18\52\199\189\248\128\112\146\177\244\105\52\35",156),Flag=l1ll1lI111Ill("\157\211\169\245\108\116",227)});
+l1l1I1II:Toggle({Name=l1ll1lI111Ill("\114\177\26\115\152\182\238\193\116\222\171\235\100\36\106\219\8\110\131\207\109\32",143),Description=l1ll1lI111Ill("\66\97\193\63\129\178\85\104\113\59\232\10\57\112\211\250\234\24\176\234\4\77\164\154\242\173\0\170\166\242\76\24\3\144\61\223\97\215\52\17\76\11\219\109\93\21\184\214\147\54\197\72\234\182\68\121\196\143\50\138\206\133\34\103\99\179\29\255\19\52\157\239\171\234\190\72\54",253),Flag=l1ll1lI111Ill("\239\130\242\64\83\101",228)});
+l1l1I1II:Toggle({Name=l1ll1lI111Ill("\87\59\247\22\120\106\216\250\228\31\170\234\11\75\240\216\254\171",53),Description=l1ll1lI111Ill("\44\235\68\6\72\175\139\217\228\2\237\198\245\11\24\65\184\123\202\120\37\119\78\86\18\229\96\74\8\251\157\203\32\142\112\169\168\14\127\48\129\39\132\252\152\51\120\105\201\20\164\64\7\135\174\174\252\64\90\34\52\148\233\249\65\228\7\204\216\42\91\8\104\193\44\94\253\24\67\73\228\116\145\121\107\179\192\217\214\105\187\129\198\59\211\139\45\217\49\185\247\80\42\41\80\253\1\63\19",110),Flag=l1ll1lI111Ill("\5\146\235\78\53",32)});
+l1l1I1II:Toggle({Name=l1ll1lI111Ill("\33\49\87\224\186\224\161\67\170\28\92\197",88),Description=l1ll1lI111Ill("\24\33\146\212\40\38\112\54\150\46\63\103\222\150\236\75\165\81\226\85\240\157\193\165\95\234\212\138\79\17\92\225\65\197\110\42\132\68\93\0\166\77\71\0\241\231\209\47\209\106\197\183\8\103\111\129\62\208\187\183\97\98\32\206\98\230\7\31\167\241\255\186\92\171\109\39\130\134\190\69\245\94\163\153\45\87\7\34\207\63\24\80\65\65\0\245\6\154\103\113\199\214\148\146\120\134\133\223\116\102\144\101\152\112",255),Flag=l1ll1lI111Ill("\92\129\25\121\236\187\250\193\119",143)});
+local llI1I1l1Il1I;
+l1l1I1II:Toggle({Name=l1ll1lI111Ill("\216\22\51\112\245\246\226\20\165\171",71),Description=l1ll1lI111Ill("\218\177\110\136\248\245\88\59\127\215\39\37\135\219\36\16\122\42\142\121\104\127\196\141\203\71\188\84\179\70\252\141\131\141\16\227\131\199\36\21\70\247\18\203\111\41\196\249\65\1\190\68\76\87\172\249\227\38\213\121\220\162\13\40\44\112\55\195\184\190\18\111\115\196\96\239\13\66\138\215\177\225\79\179\40\52\140\196\195\84\240\31\243\157\38\8\11\87\207\122\1\72\232\20\83\206\74\159\49\34\201\177\144\142\120\133\157\217\105\57\35\97\212\40\211\243\67\41\122\114\187\27\54\99\157\163\252\2\229\169\2\76\163\140\179\189\2\254\232\248\95\74\86\148\48\154\103\218\125\6\68\13\213\58\119\1\187\218\195\34\145\89\163\187\11\109\193\206\41\197\204\142\109\104\34\164\30\186\68\58\145\250\166\190\162\85\109\103\142\238\178\89\225\36",181),Flag=l1ll1lI111Ill("\146\65\91\11\206\133\219",39),Callback=function(lIlIIll11ll1) 
+if llI1I1l1Il1I then 
+llI1I1l1Il1I(lIlIIll11ll1) end end});
+
+
+l1l1I1II:Label(l1ll1lI111Ill("\158\146\216\37\140\101\175\186\15\60\195\130\50\207\230\219\45\111\42\162\30\227\31\1\158\172\179\242\66\22\99\42\148\251\240\64\169\5\202\140\54\89\37\38\151\53\27\251\7\65\19\203\112\136\56\46\179\205\137\154\116\161\141\223\122\214\215\119\200\59\174\249\69\124\24\76\241\72\116\111\225\171\244\230\25\173\26\75\192\236\243\178\2\214\163\231\86\40\114\128\105\208\157\209\109\92\101\47\150\101\92\114\199\137\135\26\182\83\177",59));
+
+local lIlIIIllIl1Il=lI1111l1:Section(l1ll1lI111Ill("\174\72\227\31\190\151\58\92",29));
+local lIlll1I1l1=lIlIIIllIl1Il:Toggle({Name=l1ll1lI111Ill("\6\131\193\132\65",10),Flag=l1ll1lI111Ill("\126\168\54\58\134\199\96",237)});
+lIlll1I1l1:Panel():Slider({Name=l1ll1lI111Ill("\178\66\24\90\245\16\220\100\37\142",186),Flag=l1ll1lI111Ill("\12\241\116\54\141\1\91\36\174\66",223),Min=16,Max=80,Increment=1,Default=40});
+lIlIIIllIl1Il:Toggle({Name=l1ll1lI111Ill("\57\180\208\136\210\84\168\159\133\137\193\156\101",194),Flag=l1ll1lI111Ill("\46\152\28\244\85\24\129\229\179",189)});
+lIlIIIllIl1Il:Toggle({Name=l1ll1lI111Ill("\232\128\211\10\249\103\217\133",75),Flag=l1ll1lI111Ill("\126\17\138\108\35",37)});
+
+
+
+local llIIIl11IlllI=0;
+local l111IlI1I=RaycastParams.new();
+l111IlI1I.FilterType=Enum.RaycastFilterType.Exclude;
+local function l1I1l1lIlI1(ll1I1lll,lII1Il1lII,l1lIII11Il) 
+local l1I1lllllI11I=ll1I1lll.Position - lII1Il1lII;
+l1I1lllllI11I=Vector3.new(l1I1lllllI11I.X,0,l1I1lllllI11I.Z);
+if l1I1lllllI11I.Magnitude < 0.1 then 
+l1I1lllllI11I=- ll1I1lll.CFrame.LookVector end;
+
+l1I1lllllI11I=l1I1lllllI11I.Unit;
+local llIl1Il1ll=(l1lIII11Il + 4) - (ll1I1lll.Position - lII1Il1lII).Magnitude;
+local lI11ll1l=math.clamp(llIl1Il1ll,4,14);
+l111IlI1I.FilterDescendantsInstances={ll1llIlI1111l.Character};
+for lIl1IIl11,l11l1ll11I in ipairs({l1I1lllllI11I,(l1I1lllllI11I + ll1I1lll.CFrame.RightVector).Unit,(l1I1lllllI11I - ll1I1lll.CFrame.RightVector).Unit,ll1I1lll.CFrame.RightVector,- ll1I1lll.CFrame.RightVector}) do 
+local l1IIIlIl1Ill=workspace:Raycast(ll1I1lll.Position,l11l1ll11I * (lI11ll1l + 2),l111IlI1I);
+if not l1IIIlIl1Ill then 
+ll1I1lll.CFrame=ll1I1lll.CFrame + (l11l1ll11I * lI11ll1l);
 return true end end;
 
 
 return false end;
 
-llll1IlI1IlI(lI1111III.Heartbeat,function() 
-if (not lllI1Ill.m_dodge) or ((os.clock() - ll1lIlI1I) < 0.12) then 
+lIIII1l1l1ll(lll1lI1I.Heartbeat,function() 
+if (not llllII1I1.m_dodge) or ((os.clock() - llIIIl11IlllI) < 0.12) then 
 return  end;
 
-local lI1l1IlIl1,lll1I1IlIl1l,l1IIIlI11I1=lll1II11();
-if not l1IIIlI11I1 then 
+local ll11lllIl,l1llIll11I1I1,llll11IIll11=llIl1II1();
+if not llll11IIll11 then 
 return  end;
 
-local lI1I1111l1II=lllI1Ill.m_dodgeRange or 11;
-local l11lll11lI1l1,lI1l1llII1l=llllll1ll1l1(l1IIIlI11I1.Position,lI1I1111l1II);
-if l11lll11lI1l1 and lI1l1llII1l then 
-local lIIll1Ill11I=l11lll11lI1l1.Character.HumanoidRootPart;
-if l1Il1ll1ll1(l1IIIlI11I1,lIIll1Ill11I.Position,lI1I1111l1II) then 
-ll1lIlI1I=os.clock() end end end);
+local lIIl1Illl11lI=llllII1I1.m_dodgeRange or 11;
+local ll1IllIlll1,lIIll1llIlIll=lII1II1I11(llll11IIll11.Position,lIIl1Illl11lI);
+if ll1IllIlll1 and lIIll1llIlIll then 
+local ll1llIII11l11=ll1IllIlll1.Character.HumanoidRootPart;
+if l1I1l1lIlI1(llll11IIll11,ll1llIII11l11.Position,lIIl1Illl11lI) then 
+llIIIl11IlllI=os.clock() end end end);
 
 
 
 
 
-local ll1IlIlIl=Vector3.zero;
-llll1IlI1IlI(lI1111III.Heartbeat,function() 
-local l111II1l,lllI1lI1,llIlI11IlI11=lll1II11();
-if not llIlI11IlI11 then 
+local lIll1lI1lII=Vector3.zero;
+lIIII1l1l1ll(lll1lI1I.Heartbeat,function() 
+local lI11l11lIl1I,lIl1l1Illl,l11ll1I11lII=llIl1II1();
+if not l11ll1I11lII then 
 return  end;
 
-local lII1l1l111=llIlI11IlI11.AssemblyLinearVelocity;
-if lllI1Ill.m_noKB and (not lllI1lI1.Sit) then 
-local l11lIllI=Vector3.new(lII1l1l111.X,0,lII1l1l111.Z);
-if (l11lIllI.Magnitude > math.max(lllI1lI1.WalkSpeed * 1.8,45)) or ((lII1l1l111 - ll1IlIlIl).Magnitude > 70) then 
-llIlI11IlI11.AssemblyLinearVelocity=(lllI1lI1.MoveDirection * lllI1lI1.WalkSpeed) + Vector3.new(0,math.min(lII1l1l111.Y,50) * 0.3,0);
-llIlI11IlI11.AssemblyAngularVelocity=Vector3.zero end end;
+local l1lII11llI=l11ll1I11lII.AssemblyLinearVelocity;
+if llllII1I1.m_noKB and (not lIl1l1Illl.Sit) then 
+local lll11IlI1l=Vector3.new(l1lII11llI.X,0,l1lII11llI.Z);
+if (lll11IlI1l.Magnitude > math.max(lIl1l1Illl.WalkSpeed * 1.8,45)) or ((l1lII11llI - lIll1lI1lII).Magnitude > 70) then 
+l11ll1I11lII.AssemblyLinearVelocity=(lIl1l1Illl.MoveDirection * lIl1l1Illl.WalkSpeed) + Vector3.new(0,math.min(l1lII11llI.Y,50) * 0.3,0);
+l11ll1I11lII.AssemblyAngularVelocity=Vector3.zero end end;
 
 
-ll1IlIlIl=llIlI11IlI11.AssemblyLinearVelocity end);
+lIll1lI1lII=l11ll1I11lII.AssemblyLinearVelocity end);
 
 
 
-local ll1II1lII11I,llll111IlIII;
-local function llllIII11I(l1II11Il1II) 
-local ll111III1I=l1II11Il1II:WaitForChild(llIllIlIlI("\213\97\199\97\223\193\121\9",104),10);
-local llI1I1I1I11=l1II11Il1II:WaitForChild(llIllIlIlI("\229\81\215\113\47\49\105\25\119\44\181\61\129\221\119\229",88),10);
-if (not ll111III1I) or (not llI1I1I1I11) then 
+local llIIlI11,lI1llIlI1I1I;
+local function lll1lllI1II11(lI1ll1ll1ll1I) 
+local l1II1111=lI1ll1ll1ll1I:WaitForChild(l1ll1lI111Ill("\81\203\154\114\199\57\166\250",251),10);
+local lIIIlllIII=lI1ll1ll1ll1I:WaitForChild(l1ll1lI111Ill("\37\190\89\8\86\237\151\205\150\26\235\198\205\74\30\93",110),10);
+if (not l1II1111) or (not lIIIlllIII) then 
 return  end;
 
-if lllI1Ill.m_back and ll1II1lII11I then 
+if llllII1I1.m_back and llIIlI11 then 
 task.wait(0.6);
-local l1llI1II1=ll1II1lII11I;
-if llll111IlIII then 
-local lIlI11lI11=Vector3.new(l1llI1II1.X - llll111IlIII.X,0,l1llI1II1.Z - llll111IlIII.Z);
-l1llI1II1=l1llI1II1 + ((((lIlI11lI11.Magnitude > 0.1) and lIlI11lI11.Unit) or Vector3.new(1,0,0)) * 25) end;
+local l1111l11I1l11=llIIlI11;
+if lI1llIlI1I1I then 
+local ll11IIlIIl=Vector3.new(l1111l11I1l11.X - lI1llIlI1I1I.X,0,l1111l11I1l11.Z - lI1llIlI1I1I.Z);
+l1111l11I1l11=l1111l11I1l11 + ((((ll11IIlIIl.Magnitude > 0.1) and ll11IIlIIl.Unit) or Vector3.new(1,0,0)) * 25) end;
 
 pcall(function() 
-llI1I1I1I11.CFrame=CFrame.new(l1llI1II1 + Vector3.new(0,3,0)) end) end;
+lIIIlllIII.CFrame=CFrame.new(l1111l11I1l11 + Vector3.new(0,3,0)) end) end;
 
 
-local ll1111ll=ll111III1I.Health;
-local l1lIll1llllll=0;
-llll1IlI1IlI(ll111III1I.HealthChanged,function(lllIIlll) 
-if ((lllIIlll < ll1111ll) and lllI1Ill.m_who) and ((os.clock() - l1lIll1llllll) > 2) then 
-local lIll1IlIll1II,lI11I1Illl11I,l11I1lIII1=llllll1ll1l1(llI1I1I1I11.Position,14);
-if lIll1IlIll1II then 
-l1lIll1llllll=os.clock();
-llII11IlIIIIl:Notify({Title=llIllIlIlI("\241\173\25\169\119\229\18",196) .. lIll1IlIll1II.DisplayName,Content=llIllIlIlI("\156",94) .. (lIll1IlIll1II.Name .. (llIllIlIlI("\88\206",93) .. (l11I1lIII1.Name .. llIllIlIlI("\20",200)))),Type=llIllIlIlI("\44\98\27\238\78\193\177",175)}) end end;
+local l1lIIllII1=l1II1111.Health;
+local ll1lIlllIl1l=0;
+lIIII1l1l1ll(l1II1111.HealthChanged,function(ll111l1Il) 
+if ((ll111l1Il < l1lIIllII1) and llllII1I1.m_who) and ((os.clock() - ll1lIlllIl1l) > 2) then 
+local lIIII1lI,ll1IlIIIl,l11l111l=lII1II1I11(lIIIlllIII.Position,14);
+if lIIII1lI then 
+ll1lIlllIl1l=os.clock();
+l1III11ll:Notify({Title=l1ll1lI111Ill("\200\67\82\81\78\244\76",50) .. lIIII1lI.DisplayName,Content=l1ll1lI111Ill("\121",219) .. (lIIII1lI.Name .. (l1ll1lI111Ill("\200\254",216) .. (l11l111l.Name .. l1ll1lI111Ill("\82",145)))),Type=l1ll1lI111Ill("\191\151\43\129\193\139\70",248)}) end end;
 
 
-ll1111ll=lllIIlll end);
+l1lIIllII1=ll111l1Il end);
 
-llll1IlI1IlI(ll111III1I.Died,function() 
-ll1II1lII11I=llI1I1I1I11.Position;
-local l1l111ll11III=llllll1ll1l1(llI1I1I1I11.Position,20);
-llll111IlIII=(((l1l111ll11III and l1l111ll11III.Character) and l1l111ll11III.Character:FindFirstChild(llIllIlIlI("\81\136\44\161\112\219\140\150\14\126\54\83\238\140\7\116",166))) and l1l111ll11III.Character.HumanoidRootPart.Position) or nil end) end;
-
-
-if llll11IIl1II.Character then 
-task.spawn(llllIII11I,llll11IIl1II.Character) end;
-
-llll1IlI1IlI(llll11IIl1II.CharacterAdded,function(ll1l11ll) 
-task.spawn(llllIII11I,ll1l11ll) end);
+lIIII1l1l1ll(l1II1111.Died,function() 
+llIIlI11=lIIIlllIII.Position;
+local lIllIl1Il=lII1II1I11(lIIIlllIII.Position,20);
+lI1llIlI1I1I=(((lIllIl1Il and lIllIl1Il.Character) and lIllIl1Il.Character:FindFirstChild(l1ll1lI111Ill("\105\155\42\103\198\203\150\214\93\129\131\199\65\39\141\127",159))) and lIllIl1Il.Character.HumanoidRootPart.Position) or nil end) end;
 
 
+if ll1llIlI1111l.Character then 
+task.spawn(lll1lllI1II11,ll1llIlI1111l.Character) end;
 
-local l1l111ll={};
-llll1IlI1IlI(lI1111III.Stepped,function() 
-local llllI11I1II1l=llll11IIl1II.Character;
-if not llllI11I1II1l then 
+lIIII1l1l1ll(ll1llIlI1111l.CharacterAdded,function(lI1I1l1IIl) 
+task.spawn(lll1lllI1II11,lI1I1l1IIl) end);
+
+
+
+local l11llllII1ll1={};
+lIIII1l1l1ll(lll1lI1I.Stepped,function() 
+local l11Ill11ll1=ll1llIlI1111l.Character;
+if not l11Ill11ll1 then 
 return  end;
 
-if lllI1Ill.m_noTouch then 
-for l1Il11llll1,l1lll1lllIIl in ipairs(llllI11I1II1l:GetDescendants()) do 
-if (l1lll1lllIIl:IsA(llIllIlIlI("\187\151\43\112\13\90\192\101",204)) and l1lll1lllIIl.CanTouch) and (not l1lll1lllIIl:FindFirstAncestorOfClass(llIllIlIlI("\44\137\240\171",93))) then 
-l1lll1lllIIl.CanTouch=false;
-l1l111ll[l1lll1lllIIl]=true end end elseif next(l1l111ll) then 
+if llllII1I1.m_noTouch then 
+for l11I1l1III1,lllIlIII1l in ipairs(l11Ill11ll1:GetDescendants()) do 
+if (lllIlIII1l:IsA(l1ll1lI111Ill("\207\74\167\44\72\195\172\253",142)) and lllIlIII1l.CanTouch) and (not lllIlIII1l:FindFirstAncestorOfClass(l1ll1lI111Ill("\203\17\51\111",71))) then 
+lllIlIII1l.CanTouch=false;
+l11llllII1ll1[lllIlIII1l]=true end end elseif next(l11llllII1ll1) then 
 
 
 
-for l1l1lII1 in pairs(l1l111ll) do 
+for lI1lllIl in pairs(l11llllII1ll1) do 
 pcall(function() 
-l1l1lII1.CanTouch=true end) end;
+lI1lllIl.CanTouch=true end) end;
 
 
-l1l111ll={} end end);
+l11llllII1ll1={} end end);
 
 
 
 
-local l1IlI11I;
-llll1IlI1IlI(lI1111III.Heartbeat,function() 
-local l1I11IIII,l1llI1I11=lll1II11();
-if not l1llI1I11 then 
+local lI1IlIlI;
+lIIII1l1l1ll(lll1lI1I.Heartbeat,function() 
+local l1IIIIIl1l11l,ll11l1111lIl1=llIl1II1();
+if not ll11l1111lIl1 then 
 return  end;
 
-if lllI1Ill.m_speed then 
-l1IlI11I=l1IlI11I or l1llI1I11.WalkSpeed;
-l1llI1I11.WalkSpeed=lllI1Ill.m_speedVal or 40 elseif l1IlI11I then 
+if llllII1I1.m_speed then 
+lI1IlIlI=lI1IlIlI or ll11l1111lIl1.WalkSpeed;
+ll11l1111lIl1.WalkSpeed=llllII1I1.m_speedVal or 40 elseif lI1IlIlI then 
 
-l1llI1I11.WalkSpeed=l1IlI11I;
-l1IlI11I=nil end end);
-
-
-llll1IlI1IlI(l11l1lllll.JumpRequest,function() 
-local l111IIlIIIll,ll1I11111l1I=lll1II11();
-if lllI1Ill.m_infJump and ll1I11111l1I then 
-ll1I11111l1I:ChangeState(Enum.HumanoidStateType.Jumping) end end);
+ll11l1111lIl1.WalkSpeed=lI1IlIlI;
+lI1IlIlI=nil end end);
 
 
-llll1IlI1IlI(llll11IIl1II.Idled,function() 
-if lllI1Ill.m_afk then 
-local l1IlIII1I=game:GetService(llIllIlIlI("\147\53\129\47\87\234\7\226\65\233\88",17));
-l1IlIII1I:CaptureController();
-l1IlIII1I:ClickButton2(Vector2.new()) end end);
+lIIII1l1l1ll(l1I1II1l.JumpRequest,function() 
+local l11l11IlI,lIl1IIII=llIl1II1();
+if llllII1I1.m_infJump and lIl1IIII then 
+lIl1IIII:ChangeState(Enum.HumanoidStateType.Jumping) end end);
+
+
+lIIII1l1l1ll(ll1llIlI1111l.Idled,function() 
+if llllII1I1.m_afk then 
+local llI1l1ll111lI=game:GetService(l1ll1lI111Ill("\214\149\229\190\2\231\216\206\90\11\85",147));
+llI1l1ll111lI:CaptureController();
+llI1l1ll111lI:ClickButton2(Vector2.new()) end end);
 
 
 
-local function lIIIIlIlIl111() 
-for lI1llIl1I,l11IIl1I in ipairs(llll1ll1I) do 
+
+local l1Il1111I={};
+local function ll111I1ll1l(llI1III1II1I1,ll1l1I1lII1I) 
+local lII1lI1IlI11=llI1III1II1I1:FindFirstChildOfClass(l1ll1lI111Ill("\41\219\106\39\134\11\86\22",223));
+local ll111lIl1lI=lII1lI1IlI11 and (lII1lI1IlI11:FindFirstChildOfClass(l1ll1lI111Ill("\83\35\137\60\193\234\174\53",116)) or Instance.new(l1ll1lI111Ill("\144\80\254\91\249\128\192\176",111),lII1lI1IlI11));
+local l11l1Il11IIl=ll1l1I1lII1I:FindFirstChild(l1ll1lI111Ill("\34\201\124\151\50\6\177",157));
+local function lI1I11I1(lI1lIlII111I,lIIIIIlI) 
+local lI1lIllllIII=l11l1Il11IIl and l11l1Il11IIl:FindFirstChild(lI1lIlII111I);
+local l1lllII1llI=lI1lIllllIII and lI1lIllllIII:FindFirstChildOfClass(l1ll1lI111Ill("\179\195\169\28\225\202\136\72\30",148));
+return (l1lllII1llI and l1lllII1llI.AnimationId) or lIIIIIlI end;
+
+local llI1lI11I={};
+for lIllI11IllI1,l1Il1Il1 in pairs({idle=lI1I11I1(l1ll1lI111Ill("\48\26\91\182",187),l1ll1lI111Ill("\91\12\95\130\42\213\122\58\121\8\29\85\232\35\20\92\238\200\129\101\223\32",203)),walk=lI1I11I1(l1ll1lI111Ill("\179\20\232\217",166),l1ll1lI111Ill("\146\255\17\174\67\230\81\234\155\201\250\94\175\139\209\16\71\26\238\103\146\51",92)),run=lI1I11I1(l1ll1lI111Ill("\50\136\103",252),l1ll1lI111Ill("\125\140\148\210\98\53\154\127\216\58\205\185\23\97\63\21\168\72\107\52\176\226",215)),jump=lI1I11I1(l1ll1lI111Ill("\185\66\232\122",45),l1ll1lI111Ill("\137\200\116\33\104\37\134\6\41\107\143\205\180\90\253\5\92\12\169\192\155\246",17)),fall=lI1I11I1(l1ll1lI111Ill("\59\186\72\245",94),l1ll1lI111Ill("\2\79\161\62\211\118\33\154\11\89\74\238\63\27\65\224\183\139\126\214\38\141",204))}) do 
+local lIl11I1IllII=Instance.new(l1ll1lI111Ill("\49\180\223\140\221\73\181\149\203",194));
+lIl11I1IllII.AnimationId=l1Il1Il1;
+local lIIIlIl1ll,llI1IlI11l=pcall(ll111lIl1lI.LoadAnimation,ll111lIl1lI,lIl11I1IllII);
+if lIIIlIl1ll then 
+llI1lI11I[lIllI11IllI1]=llI1IlI11l;
+llI1IlI11l.Looped=lIllI11IllI1 ~= l1ll1lI111Ill("\142\32\201\226",134) end end;
+
+
+local l1ll1l11I;
+local function l1l1llIIl11l(llI11I1I1,lIllII11Il1l) 
+if l1ll1l11I ~= llI11I1I1 then 
+if l1ll1l11I and llI1lI11I[l1ll1l11I] then 
+llI1lI11I[l1ll1l11I]:Stop(0.15) end;
+
+l1ll1l11I=llI11I1I1;
+if llI1lI11I[llI11I1I1] then 
+llI1lI11I[llI11I1I1]:Play(0.15) end end;
+
+
+if llI1lI11I[llI11I1I1] and lIllII11Il1l then 
+llI1lI11I[llI11I1I1]:AdjustSpeed(lIllII11Il1l) end end;
+
+
+return function() 
+local l1lllIII=lII1lI1IlI11:GetState();
+local llIllIIIl=llI1III1II1I1.HumanoidRootPart.AssemblyLinearVelocity;
+local llI1IlIIl1l1=Vector3.new(llIllIIIl.X,0,llIllIIIl.Z).Magnitude;
+if l1lllIII == Enum.HumanoidStateType.Jumping then 
+l1l1llIIl11l(l1ll1lI111Ill("\202\168\68\255",28)) elseif l1lllIII == Enum.HumanoidStateType.Freefall then 
+
+l1l1llIIl11l(l1ll1lI111Ill("\175\239\171\47",43)) elseif llI1IlIIl1l1 > 1 then 
+
+l1l1llIIl11l((((llI1IlIIl1l1 > 20) and llI1lI11I.run) and l1ll1lI111Ill("\43\11\89",187)) or l1ll1lI111Ill("\207\231\165\20",136),math.clamp(llI1IlIIl1l1 / 16,0.5,2.5)) else 
+
+l1l1llIIl11l(l1ll1lI111Ill("\12\199\152\212",58)) end end end;
+
+
+
+local function llllll1lll() 
+local lllIl111lIlll,l111IlIII=l1Il1111I.real,l1Il1111I.clone;
+if l1Il1111I.conn then 
+l1Il1111I.conn:Disconnect() end;
+
+if lllIl111lIlll and lllIl111lIlll.Parent then 
+local lll1I1IlI1Il=lllIl111lIlll:FindFirstChild(l1ll1lI111Ill("\88\56\212\30\238\74\13\170\208\178\255\85\96\111\35\131",172));
+local lllll1Il=l111IlIII and l111IlIII:FindFirstChild(l1ll1lI111Ill("\0\3\180\14\70\10\200\115\170\50\99\162\250\132\202\77",120));
+if lll1I1IlI1Il then 
+lll1I1IlI1Il.Anchored=false;
+lll1I1IlI1Il.CFrame=((lllll1Il and lllll1Il.CFrame) or l1Il1111I.from) or lll1I1IlI1Il.CFrame;
+lll1I1IlI1Il.AssemblyLinearVelocity=Vector3.zero end;
+
+ll1llIlI1111l.Character=lllIl111lIlll;
+local lI1lI1Il=lllIl111lIlll:FindFirstChildOfClass(l1ll1lI111Ill("\211\191\1\129\213\153\42\246",113));
+if lI1lI1Il then 
+workspace.CurrentCamera.CameraSubject=lI1lI1Il end end;
+
+
+if l111IlIII then 
+l111IlIII:Destroy() end;
+
+if l1Il1111I.pad then 
+l1Il1111I.pad:Destroy() end;
+
+l1Il1111I={} end;
+
+local function l11I1I1lIlIl() 
+local l1Ill111I1II,lIlll1lI,ll1lII11l=llIl1II1();
+if (not l1Ill111I1II) or l1Il1111I.real then 
+return false end;
+
+l1Il1111I.from=ll1lII11l.CFrame;
+l1Ill111I1II.Archivable=true;
+local llll11I1l11=l1Ill111I1II:Clone();
+l1Ill111I1II.Archivable=false;
+for lllI1lll1,ll1Ill1II1lI in ipairs(llll11I1l11:GetDescendants()) do 
+if (ll1Ill1II1lI:IsA(l1ll1lI111Ill("\14\184\86\240\184\230",94)) or ll1Ill1II1lI:IsA(l1ll1lI111Ill("\200\90\167\147\49\184\207\155\116\235\16",230))) or ll1Ill1II1lI:IsA(l1ll1lI111Ill("\151\241\180\86",245)) then 
+ll1Ill1II1lI:Destroy() elseif ll1Ill1II1lI:IsA(l1ll1lI111Ill("\202\215\234\74\56\68\147\35",184)) then 
+
+ll1Ill1II1lI.CanTouch=false end end;
+
+
+llll11I1l11.Name=ll1llIlI1111l.Name .. l1ll1lI111Ill("\223\168\29\77\40\219",137);
+
+local lIIIIlI1l=ll1lII11l.Position + Vector3.new(0,1500,0);
+local lIIll1lIII1lI=Instance.new(l1ll1lI111Ill("\16\93\37\126",83));
+lIIll1lIII1lI.Anchored,lIIll1lIII1lI.Size,lIIll1lIII1lI.Transparency,lIIll1lIII1lI.CFrame=true,Vector3.new(12,1,12),1,CFrame.new(lIIIIlI1l - Vector3.new(0,3.5,0));
+lIIll1lIII1lI.Parent=workspace;
+lIlll1lI:UnequipTools();
+ll1lII11l.CFrame=CFrame.new(lIIIIlI1l);
+l1Il1111I.real,l1Il1111I.clone,l1Il1111I.pad=l1Ill111I1II,llll11I1l11,lIIll1lIII1lI;
+llll11I1l11.Parent=workspace;
+llll11I1l11.HumanoidRootPart.CFrame=l1Il1111I.from;
+ll1llIlI1111l.Character=llll11I1l11;
+workspace.CurrentCamera.CameraSubject=llll11I1l11:FindFirstChildOfClass(l1ll1lI111Ill("\87\139\177\226\111\57\102\159",199));
+task.delay(0.5,function() 
+if (l1Il1111I.real == l1Ill111I1II) and ll1lII11l.Parent then 
+ll1lII11l.CFrame=CFrame.new(lIIIIlI1l);
+ll1lII11l.Anchored=true end end);
+
+
+local lllI1lIl=ll111I1ll1l(llll11I1l11,l1Ill111I1II);
+l1Il1111I.conn=lll1lI1I.Heartbeat:Connect(function() 
+if ((not llll11I1l11.Parent) or (not l1Ill111I1II.Parent)) or (lIlll1lI.Health <= 0) then 
+llllll1lll();
 pcall(function() 
-l11IIl1I:Disconnect() end) end;
+l1III11ll.Options.m_ghost:Set(false) end);
 
+return  end;
 
-llll1ll1I={};
-for lI11lII1I1 in pairs(l1l111ll) do 
+pcall(lllI1lIl) end);
+
+return true end;
+
+llI1I1l1Il1I=function(lI1lll1lI1) 
+if lI1lll1lI1 then 
+if not l11I1I1lIlIl() then 
+task.defer(function() 
 pcall(function() 
-lI11lII1I1.CanTouch=true end) end;
+l1III11ll.Options.m_ghost:Set(false) end) end) end else 
 
 
-l1l111ll={} end;
 
-llII11IlIIIIl:OnUnload(lIIIIlIlIl111);
+
+llllll1lll() end end;
+
+
+
+local function lllIlll1111ll() 
+llllll1lll();
+for lIl1111IIIlI,lll1llI1ll1 in ipairs(lll1ll1l) do 
+pcall(function() 
+lll1llI1ll1:Disconnect() end) end;
+
+
+lll1ll1l={};
+for l1I111lIl1 in pairs(l11llllII1ll1) do 
+pcall(function() 
+l1I111lIl1.CanTouch=true end) end;
+
+
+l11llllII1ll1={} end;
+
+l1III11ll:OnUnload(lllIlll1111ll);
 if getgenv then 
 getgenv().NOCTURNE_MICUP_STOP=function() 
-lIIIIlIlIl111();
+lllIlll1111ll();
 pcall(function() 
-llII11IlIIIIl:Unload() end) end;
+l1III11ll:Unload() end) end;
 
 
-getgenv().NOCTURNE_MICUP={UI=llII11IlIIIIl,Flags=lllI1Ill,Options=llII11IlIIIIl.Options,armedNear=llllll1ll1l1,slideAway=l1Il1ll1ll1} end;
+getgenv().NOCTURNE_MICUP={UI=l1III11ll,Flags=llllII1I1,Options=l1III11ll.Options,armedNear=lII1II1I11,slideAway=l1I1l1lIlI1,ghost=function() return l1Il1111I end} end;
 
-lI1l1III1II:LoadConfig(llIllIlIlI("\136\225\105\150\54\173\20\221",148)) end)(...)
+lI111IlI:LoadConfig(l1ll1lI111Ill("\161\31\146\222\159\44\218\207",114));
+pcall(function() 
+l1III11ll.Options.m_ghost:Set(false) end) end)(...)
