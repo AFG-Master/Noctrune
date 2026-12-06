@@ -22,6 +22,28 @@ genv.RobloxBridgeStop = function()
 end
 genv.RobloxBridgeURL = BRIDGE_URL
 
+-- NOCTURNE "Load when I join" (hub Misc > Server hops): the hub writes Nocturne/autoload.txt.
+-- Once per join (the kit reloads this stub when it sleeps), and never twice if the hub is already there.
+if not genv.NocHubAutoTried then
+	genv.NocHubAutoTried = true
+	task.spawn(function()
+		local okF, on = pcall(isfile, "Nocturne/autoload.txt")
+		if not (okF and on) then
+			return
+		end
+		if not game:IsLoaded() then
+			game.Loaded:Wait()
+		end
+		task.wait(4)
+		if genv.NOCTURNE or genv.Nocturne_Unload then
+			return
+		end
+		pcall(function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/AFG-Master/Noctrune/main/scripts/nocturne.lua"))()
+		end)
+	end)
+end
+
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local httpRequest = (syn and syn.request) or (http and http.request) or http_request or request
