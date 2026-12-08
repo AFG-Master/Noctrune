@@ -96,12 +96,34 @@ local function post(route, data)
 			return nil
 		end
 	end
-	local ok, res = pcall(httpRequest, {
+	local req = {
 		Url = BRIDGE_URL .. "/" .. route,
 		Method = "POST",
 		Headers = { ["Content-Type"] = "application/json" },
 		Body = encoded,
-	})
+	}
+	-- Big bodies go packed with lz4 (Delta's lz4compress); the Worker unpacks them. If it ever answers 400
+	-- the body goes again as plain JSON and packing stays off for this session.
+	local packed = false
+	local lz4c = genv.lz4compress or genv.lz4_compress
+	if lz4c and not genv.BRIDGE_NOPACK and #encoded > 1500 and route ~= "poll" and route ~= "peek" then
+		local okC, c = pcall(lz4c, encoded)
+		if okC and type(c) == "string" and #c < #encoded * 0.9 then
+			packed = true
+			req.Body = c
+			req.Headers = { ["Content-Type"] = "application/octet-stream", ["x-enc"] = "lz4", ["x-raw"] = tostring(#encoded) }
+		end
+	end
+	local ok, res = pcall(httpRequest, req)
+	if packed and (not ok or not res or res.StatusCode == 400) then
+		genv.BRIDGE_NOPACK = true
+		ok, res = pcall(httpRequest, {
+			Url = req.Url,
+			Method = "POST",
+			Headers = { ["Content-Type"] = "application/json" },
+			Body = encoded,
+		})
+	end
 	if not ok or not res or res.StatusCode ~= 200 then
 		return nil
 	end
