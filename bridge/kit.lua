@@ -151,6 +151,7 @@ do
 	X.getloadedmodules = pick("getloadedmodules")
 	X.getrunningscripts = pick("getrunningscripts")
 	X.getgc = pick("getgc")
+	X.filtergc = pick("filtergc")
 	X.getconnections = pick("getconnections", "get_signal_cons")
 	X.firesignal = pick("firesignal")
 	X.hookmetamethod = pick("hookmetamethod")
@@ -1759,6 +1760,22 @@ function B.sendData(key, data)
 	return res and res.ok and ("sent " .. tostring(res.chars or 0) .. " chars") or "send failed"
 end
 
+-- True when this phone controls the part's physics (Delta isnetworkowner). Nil when the executor can't tell.
+function B.owns(part)
+	local f = genv.isnetworkowner
+	if not f or typeof(part) ~= "Instance" then
+		return nil
+	end
+	if part:IsA("Model") then
+		part = part.PrimaryPart or part:FindFirstChildWhichIsA("BasePart", true)
+	end
+	if not part then
+		return nil
+	end
+	local ok, r = pcall(f, part)
+	return ok and r or nil
+end
+
 -- Names a function by the hub flags / fields it uses (works on obfuscated one-line builds).
 local function fnHint(f)
 	if not X.getconstants or type(f) ~= "function" then
@@ -2613,7 +2630,17 @@ function B.findFunctions(q)
 	local isExec = getfenv(0).isexecutorclosure or genv.isexecutorclosure
 	local islc = getfenv(0).islclosure or genv.islclosure
 	local hits = {}
-	for _, f in ipairs(X.getgc(false)) do
+	-- filtergc (new Delta) narrows by constants inside the engine: ~3 ms instead of walking 170k functions
+	local pool
+	-- (it never returns executor closures, so hub functions still take the full scan)
+	if X.filtergc and q.const and q.game then
+		local want = type(q.const) == "table" and q.const or { q.const }
+		local okF, found = pcall(X.filtergc, "function", { Constants = want, IgnoreExecutor = true }, false)
+		if okF and type(found) == "table" then
+			pool = found
+		end
+	end
+	for _, f in ipairs(pool or X.getgc(false)) do
 		if type(f) == "function" and (not islc or islc(f)) and (q.game or not isExec or isExec(f)) then
 			local ok, src, line, name = pcall(debug.info, f, "sln")
 			if ok and (not q.source or tostring(src):find(q.source, 1, true)) and (not q.line or line == q.line)
