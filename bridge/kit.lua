@@ -1627,6 +1627,16 @@ local EC = genv.BridgeErrors or { queue = {}, recent = {}, last = {} }
 genv.BridgeErrors = EC
 local ERR_FILE = "bridge_errors.json"
 
+-- Ask the owner's iPhone shortcut for a REAL screenshot (Worker route shotask, rate-limited there to one per
+-- 20 s). Used on test failures and on errors from our own code (hub / jobs), so Claude can see the moment later
+-- with the screenshot tool (recent=true). Does nothing visible in the game.
+function B.screenshot(note)
+	task.spawn(function()
+		pcall(post, "shotask", { note = tostring(note or "from the game"):sub(1, 200) })
+	end)
+	return "asked"
+end
+
 local function pushError(msg, trace, source)
 	msg = tostring(msg)
 	local key = msg:sub(1, 200)
@@ -1646,6 +1656,11 @@ local function pushError(msg, trace, source)
 	table.insert(EC.recent, e)
 	if #EC.recent > 100 then
 		table.remove(EC.recent, 1)
+	end
+	-- our own code broke (hub or a Claude job): ask for a screenshot of that moment
+	local mine = (msg .. " " .. tostring(trace)):lower()
+	if mine:find("nocturne", 1, true) or mine:find("claude#", 1, true) then
+		B.screenshot("error: " .. msg:sub(1, 150))
 	end
 	if X.writefile then
 		pcall(X.writefile, ERR_FILE, HttpService:JSONEncode(EC.queue))
@@ -2377,6 +2392,10 @@ function B.runTests(list, opts)
 		else
 			fail = fail + 1
 			table.insert(results, ("FAIL %s: %s"):format(t.name, tostring(msg)))
+			if fail == 1 then
+				-- first failure of the run: a real screenshot of that moment (screenshot tool, recent=true)
+				B.screenshot("test FAIL " .. t.name .. ": " .. tostring(msg):sub(1, 120))
+			end
 		end
 		task.wait(0.15)
 	end
