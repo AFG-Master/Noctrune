@@ -637,6 +637,209 @@ function B.press(target, method)
 	return ("Tapped %s at %d,%d"):format(shortPath(btn), c.X, c.Y)
 end
 
+-- Drag a GUI object like a finger would. target = path / name / Instance (any GuiObject) or a
+-- point {x, y} (GUI space, the same as AbsolutePosition). to = {x, y} / Vector2 where the finger
+-- ends (GUI space), or {dx = , dy = } relative to the start. opts: method "auto" (finger, then
+-- signal if nothing moved) | "touch" | "mouse" | "signal" (fake input fired to the object's and
+-- UserInputService's handlers), time (0.35 s), steps (12), hold (s before moving), watch (object
+-- whose position is checked; default the target). Returns a report string, and moved (px).
+local function dragPoint(o)
+	return o.AbsolutePosition + o.AbsoluteSize / 2
+end
+local function toTap(p, gui)
+	local c = p + B.tapOffset
+	if gui and not gui.IgnoreGuiInset then
+		c = c + GuiService:GetGuiInset()
+	end
+	return c
+end
+local function fakeInput(kind, pos)
+	local fns = {}
+	local inp = {
+		UserInputType = kind,
+		UserInputState = Enum.UserInputState.Begin,
+		KeyCode = Enum.KeyCode.Unknown,
+		Position = Vector3.new(pos.X, pos.Y, 0),
+		Delta = Vector3.new(0, 0, 0),
+	}
+	inp.Changed = {
+		Connect = function(_, fn)
+			table.insert(fns, fn)
+			return { Disconnect = function()
+				for i, f in ipairs(fns) do
+					if f == fn then
+						table.remove(fns, i)
+						break
+					end
+				end
+			end, Connected = true }
+		end,
+	}
+	inp._fire = function(prop)
+		for _, fn in ipairs(table.clone(fns)) do
+			task.spawn(pcall, fn, prop)
+		end
+	end
+	return inp
+end
+local function callHandlers(sig, ...)
+	if not X.getconnections then
+		return 0
+	end
+	local ok, cons = pcall(X.getconnections, sig)
+	local n = 0
+	for _, c in ipairs(ok and cons or {}) do
+		local f = c.Function
+		if type(f) == "function" then
+			n = n + 1
+			task.spawn(pcall, f, ...)
+		end
+	end
+	return n
+end
+
+function B.drag(target, to, opts)
+	opts = opts or {}
+	local obj, from
+	if type(target) == "table" then
+		from = Vector2.new(target.x or target[1], target.y or target[2])
+	elseif typeof(target) == "Vector2" then
+		from = target
+	else
+		obj = B.get(target) or findButton(target)
+		if not obj or not obj:IsA("GuiObject") then
+			return "No GUI object matches " .. tostring(target), 0
+		end
+		from = dragPoint(obj)
+	end
+	local goal
+	if typeof(to) == "Vector2" then
+		goal = to
+	elseif type(to) == "table" and (to.dx or to.dy) then
+		goal = from + Vector2.new(to.dx or 0, to.dy or 0)
+	elseif type(to) == "table" then
+		goal = Vector2.new(to.x or to[1], to.y or to[2])
+	else
+		local dest = B.get(to)
+		if not (dest and dest:IsA("GuiObject")) then
+			return "No end point given", 0
+		end
+		goal = dragPoint(dest)
+	end
+	local watch = opts.watch and B.get(opts.watch) or obj
+	local gui = obj and obj:FindFirstAncestorWhichIsA("ScreenGui")
+	local steps = math.max(2, opts.steps or 12)
+	local dt = (opts.time or 0.35) / steps
+	local function lerp(i)
+		return from + (goal - from) * (i / steps)
+	end
+	local before = watch and watch.AbsolutePosition
+	local from0, goal0 = from, goal
+	local function movedBy()
+		return watch and (watch.AbsolutePosition - before).Magnitude or 0
+	end
+
+	local function viaFinger(useMouse)
+		assert(VIM, "No VirtualInputManager")
+		local endHit = B.buttonAt(toTap(goal, gui).X, toTap(goal, gui).Y)
+		if endHit and looksPaid(endHit) then
+			error("Refused: the drag would end on a paid button (" .. shortPath(endHit) .. ")", 0)
+		end
+		local id = 7
+		local function send(state, p)
+			local c = toTap(p, gui)
+			if useMouse then
+				if state == 0 then
+					VIM:SendMouseMoveEvent(c.X, c.Y, game)
+					VIM:SendMouseButtonEvent(c.X, c.Y, 0, true, game, 0)
+				elseif state == 1 then
+					VIM:SendMouseMoveEvent(c.X, c.Y, game)
+				else
+					VIM:SendMouseButtonEvent(c.X, c.Y, 0, false, game, 0)
+				end
+			else
+				VIM:SendTouchEvent(id, state, c.X, c.Y)
+			end
+		end
+		send(0, from)
+		task.wait(math.max(dt, opts.hold or 0))
+		for i = 1, steps do
+			send(1, lerp(i))
+			task.wait(dt)
+		end
+		send(2, goal)
+		task.wait(0.15)
+	end
+
+	local function viaSignal()
+		local kind = Enum.UserInputType.Touch
+		local inp = fakeInput(kind, from)
+		local n = 0
+		if obj then
+			n = n + callHandlers(obj.InputBegan, inp, false)
+		end
+		n = n + callHandlers(UIS.InputBegan, inp, false)
+		task.wait(math.max(dt, opts.hold or 0))
+		local last = from
+		for i = 1, steps do
+			local p = lerp(i)
+			inp.UserInputState = Enum.UserInputState.Change
+			inp.Delta = Vector3.new(p.X - last.X, p.Y - last.Y, 0)
+			inp.Position = Vector3.new(p.X, p.Y, 0)
+			last = p
+			inp._fire("Position")
+			if obj then
+				callHandlers(obj.InputChanged, inp, false)
+			end
+			callHandlers(UIS.InputChanged, inp, false)
+			callHandlers(UIS.TouchMoved, inp, false)
+			task.wait(dt)
+		end
+		inp.UserInputState = Enum.UserInputState.End
+		inp._fire("UserInputState")
+		if obj then
+			callHandlers(obj.InputEnded, inp, false)
+		end
+		callHandlers(UIS.InputEnded, inp, false)
+		callHandlers(UIS.TouchEnded, inp, false)
+		task.wait(0.15)
+		return n
+	end
+
+	local method = opts.method or "auto"
+	local used, extra = method, ""
+	if method == "signal" then
+		extra = (" (%d begin handlers)"):format(viaSignal())
+	elseif method == "mouse" then
+		viaFinger(true)
+	elseif method == "touch" then
+		viaFinger(false)
+	else
+		used = "touch"
+		local start = before
+		local ok = pcall(viaFinger, false)
+		local want = watch and (start + (goal - from))
+		if not ok or (watch and movedBy() < 3) then
+			before = watch and watch.AbsolutePosition
+			used = "signal"
+			extra = (" (%d begin handlers; finger drag moved nothing)"):format(viaSignal())
+		elseif want and (watch.AbsolutePosition - want).Magnitude > 12 then
+			-- Fake touches stop at Roblox's own top bar: finish the rest with signals.
+			local rest = want - watch.AbsolutePosition
+			from = dragPoint(obj or watch)
+			goal = from + rest
+			used = "touch + signal"
+			extra = (" (finger stopped %d px short)"):format(rest.Magnitude)
+			viaSignal()
+		end
+		before = start
+	end
+	local m = movedBy()
+	local where = watch and (" now at %d,%d"):format(watch.AbsolutePosition.X, watch.AbsolutePosition.Y) or ""
+	return ("Dragged %s %d,%d -> %d,%d by %s%s: moved %d px%s"):format(
+		obj and shortPath(obj) or "point", from0.X, from0.Y, goal0.X, goal0.Y, used, extra, m, where), m
+end
+
 function B.key(code, hold)
 	assert(VIM, "No VirtualInputManager")
 	local kc = typeof(code) == "EnumItem" and code or Enum.KeyCode[code]
