@@ -2226,6 +2226,64 @@ function B.perf(seconds, opts)
 	return table.concat(out, "\n")
 end
 
+-- Leftover check: what a feature leaves behind after it is switched off.
+-- Counts things that should go back to where they were: per-frame/input connections, objects in the
+-- camera, workspace and Lighting top level, character parts, and whole ScreenGuis (not frames inside them,
+-- so a pop-up inside the hub's own GUI doesn't count).
+local LEFT_SIGNALS = {
+	{ "Heartbeat", function() return RunService.Heartbeat end },
+	{ "RenderStepped", function() return RunService.RenderStepped end },
+	{ "Stepped", function() return RunService.Stepped end },
+	{ "InputBegan", function() return UIS.InputBegan end },
+	{ "InputChanged", function() return UIS.InputChanged end },
+	{ "JumpRequest", function() return UIS.JumpRequest end },
+}
+function B.leftoverSnap()
+	local snap = {}
+	if X.getconnections then
+		-- only executor-made connections (hub, kit, scripts): the game connects and disconnects all the time
+		local isExec = getfenv(0).isexecutorclosure or genv.isexecutorclosure
+		for _, sig in ipairs(LEFT_SIGNALS) do
+			local ok, list = pcall(X.getconnections, sig[2]())
+			local n = 0
+			if ok then
+				for _, c in ipairs(list) do
+					local f = c.Function
+					if not isExec or (type(f) == "function" and select(2, pcall(isExec, f)) == true) then
+						n = n + 1
+					end
+				end
+			end
+			snap["conn:" .. sig[1]] = n
+		end
+	end
+	local cam = workspace.CurrentCamera
+	snap["camera objects"] = cam and #cam:GetDescendants() or 0
+	snap["workspace top"] = #workspace:GetChildren()
+	snap["Lighting top"] = #game:GetService("Lighting"):GetChildren()
+	local char = LocalPlayer.Character
+	snap["character parts"] = char and #char:GetDescendants() or 0
+	local pg = LocalPlayer:FindFirstChildOfClass("PlayerGui")
+	snap["PlayerGui guis"] = pg and #pg:GetChildren() or 0
+	local okH, hui = pcall(function()
+		return gethui and gethui()
+	end)
+	snap["gethui guis"] = okH and hui and #hui:GetChildren() or 0
+	return snap
+end
+function B.leftoverDiff(a, b, slack)
+	slack = slack or 0
+	local out = {}
+	for k, v in pairs(b) do
+		local d = v - (a[k] or 0)
+		if d > slack then
+			table.insert(out, ("+%d %s"):format(d, k))
+		end
+	end
+	table.sort(out)
+	return out
+end
+
 -- Auto test runner -------------------------------------------------------------------
 -- Each test is Lua code with T available: T.set(flag, value), T.wait(s), T.expect(ok, msg),
 -- T.near(a, b, tol, msg), T.fps(seconds), T.errors() (new errors since the test started).
@@ -2267,6 +2325,11 @@ function B.runTests(list, opts)
 			task.wait(s or 1)
 			c:Disconnect()
 			return n / (os.clock() - t0)
+		end
+		-- T.snap() then later T.leftovers(snap) -> list of what grew ({} = clean)
+		T.snap = B.leftoverSnap
+		function T.leftovers(a, slack)
+			return B.leftoverDiff(a, B.leftoverSnap(), slack)
 		end
 		function T.errors()
 			local new = {}
@@ -2337,7 +2400,28 @@ function B.hubToggleTests(filter)
 	table.sort(names)
 	local list = {}
 	for _, k in ipairs(names) do
-		table.insert(list, { name = k, code = ("T.set(%q, true) T.wait(0.5) local f = T.fps(0.5) T.set(%q, false) T.wait(0.3) return ('%%.0f fps'):format(f)"):format(k, k) })
+		-- on -> FPS -> off -> nothing left behind (1 s to let it tidy up; the snapshot is taken twice so
+		-- things the game itself adds/removes in that time don't count)
+		table.insert(list, { name = k, code = ([[
+local a = T.snap()
+T.set(%q, true) T.wait(0.5) local f = T.fps(0.5) T.set(%q, false) T.wait(1)
+local left = T.leftovers(a)
+if #left > 0 then T.wait(1.5) left = T.leftovers(a) end
+local quiet = {}
+for _, x in ipairs(left) do if not x:find("workspace top") then table.insert(quiet, x) end end
+if #quiet > 0 then
+	-- retry once from a fresh snapshot: only what comes back again is a real leak (the game and the
+	-- previous toggle's tidy-up change counts too)
+	T.wait(1)
+	local a2 = T.snap()
+	T.set(%q, true) T.wait(0.5) T.set(%q, false) T.wait(2)
+	local again, set2 = {}, {}
+	for _, x in ipairs(T.leftovers(a2)) do set2[x:match("^%%+%%d+ (.+)$") or x] = x end
+	for _, x in ipairs(quiet) do local key = x:match("^%%+%%d+ (.+)$") or x if set2[key] then table.insert(again, set2[key]) end end
+	T.expect(#again == 0, "left behind after off (twice): " .. table.concat(again, ", "))
+	quiet = {}
+end
+return ('%%.0f fps%%s'):format(f, #left > 0 and ("  (game churn: " .. table.concat(left, ", ") .. ")") or "")]]):format(k, k, k, k) })
 	end
 	return list
 end
@@ -3101,6 +3185,7 @@ do
 				pcall(e.finish, reason or "stopped by owner")
 			end
 		end
+		pcall(B.stopNamed)
 		task.spawn(post, "stopall", { player = LocalPlayer.Name })
 		return ("Stopped %d jobs"):format(n)
 	end
@@ -3934,6 +4019,236 @@ end
 local jobs = genv.BridgeJobs or {}
 genv.BridgeJobs = jobs
 
+-- Job sandbox -------------------------------------------------------------------------
+-- Everything a job's own code makes (Instance.new, :Clone(), :Connect()/:Once(), task.spawn/delay/defer)
+-- is tracked and removed when the job ends or is stopped. JOB.keep(x) keeps one thing, JOB.keep() keeps
+-- all, and a "--@keep" line at the top turns the sandbox off for that job. Code is compiled as
+-- "claude#<id>", so a namecall hook can tell which job made a connection or a clone.
+-- "--@name <x>" (hot reload): a new job with the same name replaces the running one (stopped + cleaned).
+local SB = genv.BridgeSandbox or { jobs = {}, named = {} }
+genv.BridgeSandbox = SB
+SB.jobs = SB.jobs or {}
+SB.named = SB.named or {}
+-- The nearest Lua caller above the hook decides: only a job's OWN code is tracked (a job that calls hub or
+-- kit functions that connect things never gets those, so cleanup can't break the hub).
+local function sbJobOfCaller()
+	-- 1 = pcall, 2 = this function, 3 = the hook, 4+ = [C] wrapper then the caller
+	for level = 4, 9 do
+		local ok, src = pcall(debug.info, level, "s")
+		if not ok or src == nil then
+			return nil
+		end
+		src = tostring(src)
+		if src ~= "[C]" then
+			local id = src:match("claude#(%d+)$")
+			return id and SB.jobs[tonumber(id)] or nil
+		end
+	end
+	return nil
+end
+local function sbInstallHook()
+	if genv.BridgeSandboxHook or not (X.hookmetamethod and X.getnamecallmethod) then
+		return
+	end
+	local old
+	-- Same rule as the remote hook: no namecalls before old() runs.
+	local handler = function(self, ...)
+		if next(SB.jobs) then
+			local m = X.getnamecallmethod()
+			if m == "Connect" or m == "Once" or m == "ConnectParallel" or m == "Clone" then
+				local box = sbJobOfCaller()
+				if box and not box.keepAll then
+					local r = old(self, ...)
+					if r ~= nil then
+						table.insert(m == "Clone" and box.inst or box.conns, r)
+					end
+					return r
+				end
+			end
+		end
+		return old(self, ...)
+	end
+	old = X.hookmetamethod(game, "__namecall", X.newcclosure and X.newcclosure(handler) or handler)
+	genv.BridgeSandboxHook = true
+end
+-- Connections a job makes with sig:Connect() can't be hooked cheaply (signals go through __index and
+-- swapping it lagged the whole game, 2026-12-08). Instead, at cleanup the usual signals are scanned once with
+-- getconnections and connections whose function was written in this job ("claude#<id>") are disconnected.
+local function sbSignals()
+	local list = {}
+	local function add(o, names)
+		if o then
+			for _, n in ipairs(names) do
+				local ok, sig = pcall(function()
+					return o[n]
+				end)
+				if ok and typeof(sig) == "RBXScriptSignal" then
+					table.insert(list, sig)
+				end
+			end
+		end
+	end
+	add(RunService, { "Heartbeat", "RenderStepped", "Stepped", "PreSimulation", "PostSimulation", "PreRender" })
+	add(UIS, { "InputBegan", "InputChanged", "InputEnded", "JumpRequest", "TouchStarted", "TouchMoved", "TouchEnded", "TouchTap" })
+	add(LocalPlayer, { "CharacterAdded", "CharacterRemoving", "Idled", "Chatted" })
+	add(Players, { "PlayerAdded", "PlayerRemoving" })
+	add(workspace, { "ChildAdded", "ChildRemoved", "DescendantAdded", "DescendantRemoving" })
+	add(workspace.CurrentCamera, { "Changed" })
+	local char = LocalPlayer.Character
+	add(char, { "ChildAdded", "ChildRemoved", "DescendantAdded" })
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	add(hum, { "Died", "StateChanged", "Running", "HealthChanged", "Touched", "Seated", "Jumping", "FreeFalling" })
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	add(root, { "Touched", "TouchEnded" })
+	return list
+end
+local function sbScanConns(box)
+	if not X.getconnections or box.keepConns then
+		return 0
+	end
+	local tag = "claude#" .. tostring(box.id)
+	local n = 0
+	for _, sig in ipairs(sbSignals()) do
+		local ok, conns = pcall(X.getconnections, sig)
+		if ok and type(conns) == "table" then
+			for _, c in ipairs(conns) do
+				local f = c.Function
+				if type(f) == "function" and not box.kept[f] then
+					local okS, src = pcall(debug.info, f, "s")
+					if okS and src == tag then
+						if pcall(function()
+							c:Disconnect()
+						end) then
+							n = n + 1
+						end
+					end
+				end
+			end
+		end
+	end
+	return n
+end
+pcall(sbInstallHook)
+
+local function sbClean(box)
+	if not box or box.cleaned or box.keepAll then
+		return ""
+	end
+	box.cleaned = true
+	local nI, nC, nT = 0, 0, 0
+	local me = coroutine.running()
+	for _, th in ipairs(box.threads) do
+		if th ~= me and not box.kept[th] and coroutine.status(th) ~= "dead" then
+			if pcall(task.cancel, th) then
+				nT = nT + 1
+			end
+		end
+	end
+	for _, c in ipairs(box.conns) do
+		if not box.kept[c] and typeof(c) == "RBXScriptConnection" and c.Connected then
+			c:Disconnect()
+			nC = nC + 1
+		end
+	end
+	local okScan, scanned = pcall(sbScanConns, box)
+	nC = nC + (okScan and scanned or 0)
+	for i = #box.inst, 1, -1 do
+		local o = box.inst[i]
+		if not box.kept[o] and typeof(o) == "Instance" and o.Parent then
+			pcall(o.Destroy, o)
+			nI = nI + 1
+		end
+	end
+	SB.jobs[box.id] = nil
+	if nI + nC + nT == 0 then
+		return ""
+	end
+	return ("[cleaned up] %d object%s, %d connection%s, %d thread%s"):format(nI, nI == 1 and "" or "s", nC, nC == 1 and "" or "s", nT, nT == 1 and "" or "s")
+end
+
+-- Stop a named job (hot reload slot): running -> finish(); already returned -> run its onStop + clean.
+local function sbStopNamed(name, reason)
+	local slot = SB.named[name]
+	if not slot then
+		return nil
+	end
+	SB.named[name] = nil
+	local running = genv.BridgeJobs and genv.BridgeJobs[slot.id]
+	if running and running.finish then
+		running.finish(reason)
+		return "stopped running '" .. name .. "'"
+	end
+	for _, f in ipairs(slot.stopFns or {}) do
+		pcall(f)
+	end
+	slot.box.keepAll = false
+	local note = sbClean(slot.box)
+	return "stopped '" .. name .. "' " .. note
+end
+function B.stopNamed(name)
+	if name then
+		return sbStopNamed(name, "stopped") or ("nothing named " .. tostring(name))
+	end
+	local out = {}
+	for n in pairs(SB.named) do
+		table.insert(out, sbStopNamed(n, "stopped"))
+	end
+	return #out > 0 and table.concat(out, "\n") or "no named jobs"
+end
+function B.named()
+	local out = {}
+	for n, slot in pairs(SB.named) do
+		table.insert(out, ("%s (job %s, %d objects, %d connections, %d threads)"):format(n, tostring(slot.id), #slot.box.inst, #slot.box.conns, #slot.box.threads))
+	end
+	return #out > 0 and table.concat(out, "\n") or "no named jobs"
+end
+
+local function sbEnv(box, baseEnv)
+	local function trackThread(th)
+		if typeof(th) == "thread" then
+			table.insert(box.threads, th)
+		end
+		return th
+	end
+	local tsk = setmetatable({
+		spawn = function(...)
+			return trackThread(task.spawn(...))
+		end,
+		defer = function(...)
+			return trackThread(task.defer(...))
+		end,
+		delay = function(...)
+			return trackThread(task.delay(...))
+		end,
+	}, { __index = task })
+	local inst = setmetatable({
+		new = function(cls, parent)
+			local o = Instance.new(cls)
+			if not box.keepAll then
+				table.insert(box.inst, o)
+			end
+			if parent then
+				o.Parent = parent
+			end
+			return o
+		end,
+	}, { __index = Instance })
+	return {
+		task = tsk,
+		Instance = inst,
+		spawn = tsk.spawn,
+		delay = tsk.delay,
+		-- chunks a job loads itself (the hub, a module) run in the normal environment and are never cleaned
+		loadstring = function(src, name)
+			local f, e = loadstring(src, name)
+			if f then
+				pcall(setfenv, f, baseEnv)
+			end
+			return f, e
+		end,
+	}
+end
+
 local function runJob(job)
 	local output = {}
 	local function capture(prefix, ...)
@@ -3950,25 +4265,54 @@ local function runJob(job)
 		end
 	end
 
-	local fn, compileErr = loadstring(job.code, "=claude")
+	local head = tostring(job.code):sub(1, 400)
+	local keepAll = head:find("%-%-@keep") ~= nil
+	local jobName = head:match("%-%-@name[ \t]+([%w_%-%.]+)")
+	local fn, compileErr = loadstring(job.code, "=claude#" .. tostring(job.id))
 	if not fn then
 		post("result", { id = job.id, status = "done", ok = false, output = "", error = "Compile error: " .. tostring(compileErr) })
 		return
 	end
 
-	local entry = { id = job.id, started = os.clock(), stopFns = {}, stopped = false }
+	-- Hot reload: stop and clean the job running under the same name first.
+	if jobName and SB.named[jobName] then
+		local prevId = SB.named[jobName].id
+		sbStopNamed(jobName, "replaced by job " .. job.id)
+		capture("[replaced] ", "earlier '" .. jobName .. "' (job " .. tostring(prevId) .. ")")
+	end
+
+	local box = { id = job.id, inst = {}, conns = {}, threads = {}, kept = {}, keepAll = keepAll }
+	SB.jobs[job.id] = box
+	local entry = { id = job.id, started = os.clock(), stopFns = {}, stopped = false, box = box }
 	jobs[job.id] = entry
+	if jobName then
+		SB.named[jobName] = { id = job.id, box = box, stopFns = entry.stopFns }
+	end
 	local JOB = {
 		id = job.id,
+		name = jobName,
 		stopped = function()
 			return entry.stopped
 		end,
 		onStop = function(f)
 			table.insert(entry.stopFns, f)
 		end,
+		-- keep(x): leave x after the job ends; keep(): leave everything
+		keep = function(x)
+			if x == nil then
+				box.keepAll = true
+			else
+				box.kept[x] = true
+				-- a kept connection can't be matched to getconnections entries: skip the scan for this job
+				if typeof(x) == "RBXScriptConnection" then
+					box.keepConns = true
+				end
+			end
+			return x
+		end,
 	}
 	local baseEnv = getfenv(0)
-	setfenv(fn, setmetatable({
+	local env = {
 		print = function(...)
 			capture("", ...)
 			print(...)
@@ -3979,7 +4323,13 @@ local function runJob(job)
 		end,
 		JOB = JOB,
 		B = B,
-	}, { __index = baseEnv, __newindex = baseEnv }))
+	}
+	if not keepAll then
+		for k, v in pairs(sbEnv(box, baseEnv)) do
+			env[k] = v
+		end
+	end
+	setfenv(fn, setmetatable(env, { __index = baseEnv, __newindex = baseEnv }))
 
 	local finished, ok, err = false, true, nil
 	entry.thread = task.spawn(function()
@@ -4006,6 +4356,13 @@ local function runJob(job)
 			finished = true
 			capture("[stopped] ", reason or "stopped")
 		end
+		local note = sbClean(box)
+		if note ~= "" then
+			capture("", note)
+		end
+		if jobName and SB.named[jobName] and SB.named[jobName].id == job.id then
+			SB.named[jobName] = nil
+		end
 	end
 
 	-- Persistent jobs restart from the top after I die/respawn (and the Worker re-sends them after a rejoin).
@@ -4023,7 +4380,11 @@ local function runJob(job)
 			end
 			entry.stopFns = {}
 			pcall(task.cancel, entry.thread)
-			capture("[restarting after respawn] ", restarts)
+			-- clean what the last run made, then start a fresh box for the next run
+			local note = sbClean(box)
+			box.cleaned, box.inst, box.conns, box.threads = false, {}, {}, {}
+			SB.jobs[job.id] = box
+			capture("[restarting after respawn] ", restarts, note)
 			char:WaitForChild("HumanoidRootPart", 15)
 			task.wait(2)
 			finished = false
@@ -4060,6 +4421,21 @@ local function runJob(job)
 					break
 				end
 				task.wait(0.2)
+			end
+		end
+	end
+	-- Finished on its own: clean up what it left (a named job stays alive until replaced or stopped
+	-- only while its own code is still running, so a finished one is cleaned too).
+	if not entry.stopped then
+		if jobName and SB.named[jobName] and SB.named[jobName].id == job.id then
+			-- a named job keeps what it set up until it is replaced or stopped (B.stopNamed / stop dot)
+			if #box.inst + #box.conns + #box.threads > 0 then
+				capture("", ("[running as '%s'] %d objects, %d connections, %d threads kept until replaced or stopped"):format(jobName, #box.inst, #box.conns, #box.threads))
+			end
+		else
+			local note = sbClean(box)
+			if note ~= "" then
+				capture("", note)
 			end
 		end
 	end
