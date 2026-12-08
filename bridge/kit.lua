@@ -4268,7 +4268,13 @@ local function sbEnv(box, baseEnv)
 	}
 end
 
+genv.BridgeSeenJobs = genv.BridgeSeenJobs or {}
 local function runJob(job)
+	-- a job can arrive twice (WebSocket push, then the poll after a missed ack): run it once
+	if genv.BridgeSeenJobs[job.id] then
+		return
+	end
+	genv.BridgeSeenJobs[job.id] = true
 	local output = {}
 	local function capture(prefix, ...)
 		if #output >= MAX_LINES then
@@ -4482,6 +4488,71 @@ local function confirmErrors(n)
 	end
 end
 
+-- Push channel (2026-12-08): a WebSocket to the Worker's BridgeHub Durable Object. Jobs arrive the moment
+-- Claude sends them (~0.1 s); each is acked ("ack <id>") or the Worker gives it to the normal poll after 3 s.
+-- The long poll keeps running as the backup (stops, status, events). BRIDGE_NO_WS = true turns it off.
+local WSS = { last = 0, on = false }
+genv.BridgeWS = WSS
+local function wsLoop()
+	local lib = getfenv(0).WebSocket or genv.WebSocket
+	local connect = lib and (lib.connect or lib.Connect)
+	if not connect or genv.BRIDGE_NO_WS then
+		return
+	end
+	local url = BRIDGE_URL:gsub("^http", "ws") .. "/ws?player=" .. HttpService:UrlEncode(LocalPlayer.Name) .. "&session=" .. SESSION
+	local fails = 0
+	while running and fails < 30 do
+		local ok, ws = pcall(connect, url)
+		if ok and ws then
+			fails = 0
+			WSS.ws, WSS.on = ws, true
+			local closed = false
+			pcall(function()
+				ws.OnMessage:Connect(function(m)
+					WSS.pong = tick()
+					if m == "pong" then
+						return
+					end
+					local okD, d = pcall(HttpService.JSONDecode, HttpService, tostring(m))
+					if okD and type(d) == "table" and type(d.jobs) == "table" then
+						for _, job in ipairs(d.jobs) do
+							pcall(ws.Send, ws, "ack " .. tostring(job.id))
+							WSS.last = tick()
+							task.spawn(runJob, job)
+						end
+					end
+				end)
+			end)
+			pcall(function()
+				ws.OnClose:Connect(function()
+					closed = true
+				end)
+			end)
+			local lastPing = tick()
+			WSS.pong = tick()
+			while running and not closed do
+				task.wait(0.5)
+				-- no answer to the keep-alive for 50 s = dead socket (OnClose doesn't always fire on iOS)
+				if tick() - WSS.pong > 50 then
+					closed = true
+				elseif tick() - lastPing > 20 then
+					lastPing = tick()
+					if not pcall(ws.Send, ws, "ping") then
+						closed = true
+					end
+				end
+			end
+			WSS.on = false
+			pcall(ws.Close, ws)
+		else
+			fails = fails + 1
+		end
+		if running then
+			task.wait(math.min(30, 1 + fails * 2))
+		end
+	end
+end
+
 task.spawn(function()
 	local first = post("poll", { info = gameInfo(), version = LOOP_VERSION, session = SESSION, player = LocalPlayer.Name })
 	if first then
@@ -4501,6 +4572,7 @@ task.spawn(function()
 	else
 		notify("Bridge couldn't connect. Check BRIDGE_URL.")
 	end
+	task.spawn(wsLoop)
 
 	local lastInfo, lastJob = tick(), 0
 	local res = first
@@ -4530,14 +4602,14 @@ task.spawn(function()
 		if next(jobs) ~= nil or stay then
 			lastActive = tick()
 		end
-		if idleMin > 0 and tick() - math.max(lastActive, lastJob) > idleMin * 60 and not genv.BRIDGE_NEVER_SLEEP then
+		if idleMin > 0 and tick() - math.max(lastActive, lastJob, WSS.last) > idleMin * 60 and not genv.BRIDGE_NEVER_SLEEP then
 			B.sleep("idle " .. idleMin .. " min")
 			break
 		end
 		-- Long poll: the Worker holds the request until a job arrives (up to 12 s), so jobs start at once.
 		-- If long polls keep failing, fall back to short polls (fast after a job, slower when idle).
 		if lpOff or not res then
-			task.wait((tick() - lastJob < 120) and 0.5 or 2)
+			task.wait((tick() - math.max(lastJob, WSS.last) < 120) and 0.5 or 2)
 		else
 			task.wait(0.05)
 		end
