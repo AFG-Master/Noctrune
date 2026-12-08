@@ -4072,7 +4072,8 @@ local function sbInstallHook()
 	local old
 	-- Same rule as the remote hook: no namecalls before old() runs.
 	local handler = function(self, ...)
-		if next(SB.jobs) then
+		-- only executor code (our jobs): the game's and Roblox's own scripts (menus!) pass straight through
+		if next(SB.jobs) and (not X.checkcaller or X.checkcaller()) then
 			local m = X.getnamecallmethod()
 			if m == "Connect" or m == "Once" or m == "ConnectParallel" or m == "Clone" then
 				local box = sbJobOfCaller()
@@ -4150,6 +4151,9 @@ end
 pcall(sbInstallHook)
 
 local function sbClean(box)
+	if box then
+		SB.jobs[box.id] = nil
+	end
 	if not box or box.cleaned or box.keepAll then
 		return ""
 	end
@@ -4307,7 +4311,9 @@ local function runJob(job)
 	end
 
 	local box = { id = job.id, inst = {}, conns = {}, threads = {}, kept = {}, keepAll = keepAll }
-	SB.jobs[job.id] = box
+	if not keepAll then
+		SB.jobs[job.id] = box
+	end
 	local entry = { id = job.id, started = os.clock(), stopFns = {}, stopped = false, box = box }
 	jobs[job.id] = entry
 	if jobName then
@@ -4408,7 +4414,9 @@ local function runJob(job)
 			-- clean what the last run made, then start a fresh box for the next run
 			local note = sbClean(box)
 			box.cleaned, box.inst, box.conns, box.threads = false, {}, {}, {}
-			SB.jobs[job.id] = box
+			if not box.keepAll then
+				SB.jobs[job.id] = box
+			end
 			capture("[restarting after respawn] ", restarts, note)
 			char:WaitForChild("HumanoidRootPart", 15)
 			task.wait(2)
