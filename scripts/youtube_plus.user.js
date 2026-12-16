@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YT Plus
 // @namespace    haris.ytplus
-// @version      1.4.2
+// @version      1.5.0
 // @description  YouTube without ads, plus background play, Picture-in-Picture, sponsor skipping and clean-up options. Made for the Userscripts app in iPhone Safari.
 // @match        https://m.youtube.com/*
 // @match        https://www.youtube.com/*
@@ -17,7 +17,8 @@
 (function () {
   'use strict';
   if (window.__ytplus) return;
-  window.__ytplus = { version: '1.4.2' };
+  try { if (window.top !== window.self || !/(^|\.)youtube\.com$/.test(location.hostname)) return; } catch (e) { return; }
+  window.__ytplus = { version: '1.5.0' };
 
   // ------------------------------------------------------------------
   // Native references (taken before YouTube or we patch anything)
@@ -26,6 +27,7 @@
   var nativeStringify = JSON.stringify;
   var nativeFetch = window.fetch ? window.fetch.bind(window) : null;
   var nativeToString = Function.prototype.toString;
+  var nativeEval = window.eval;
 
   // Test mode: change nothing in YouTube's code (read before anything is patched)
   var NOPATCH = false;
@@ -70,7 +72,9 @@
     shortsAsVideo: false, // open Shorts in the normal player
     blockOn: false,       // hide videos from blocked channels / with blocked words
     blockList: '',
-    testNoPatch: false,   // test mode: no changes to YouTube's code (finding the start delay)
+    testNoPatch: false,
+    bridge: false,        // Claude bridge: lets Claude run tests in this page
+    bridgeUrl: '',   // test mode: no changes to YouTube's code (finding the start delay)
     speed: 1,
     quality: 'auto',
     btnX: -1,
@@ -282,6 +286,7 @@
           if (bg.want && S.background) keepPlaying('left');
         } else {
           blog('back in Safari');
+          br.lastInfo = 0; bridgeSchedule(true);
         }
       }
       if (S.background && !NOPATCH) e.stopImmediatePropagation();
@@ -902,6 +907,7 @@
     ['shortsAsVideo', 'Shorts in normal player', 'Speed, seek, PiP and repeat work on Shorts'],
     ['blockOn', 'Block channels / words', 'Edit the list below'],
     ['sec', 'Testing'],
+    ['bridge', 'Claude bridge', 'Lets Claude test YT Plus live in this page. Set the link below'],
     ['testNoPatch', 'Test mode: no changes to YouTube', 'Only for finding the start delay. Ads, PiP fix and background play are off. Reload after switching'],
     ['sec', 'Screen'],
     ['fillScreen', 'Fill screen in fullscreen', 'No black sides: zooms in, crops a little top and bottom']
@@ -928,6 +934,11 @@
     if (k === 'adStrip') toast(NOTE_RELOAD);
     if (k === 'fillScreen') updateFill();
     if (k === 'testNoPatch') toast('Reload the page to apply');
+    if (k === 'bridge' || k === 'bridgeUrl') {
+      if (S.bridge && !bridgeBase()) toast('Set the bridge link first');
+      else if (k === 'bridge') toast(S.bridge ? 'Claude bridge on' : 'Claude bridge off');
+      br.lastInfo = 0; bridgeSchedule(true);
+    }
   }
 
   var PICKERS = {
@@ -1023,6 +1034,16 @@
       toast(t ? 'Block list saved' : 'Block list cleared');
     });
     blBtns.appendChild(blB);
+    var brB = el('button', 'yp-act', 'Bridge link');
+    brB.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var t = window.prompt('Paste your bridge link (https://...workers.dev/SECRET):', S.bridgeUrl || '');
+      if (t === null) return;
+      setSetting('bridgeUrl', t.trim());
+      if (bridgeBase()) { if (!S.bridge) { setSetting('bridge', true); refreshSwitches(); } toast('Bridge link saved'); }
+      else if (t.trim()) toast('That link does not look right');
+    });
+    blBtns.appendChild(brB);
     panel.appendChild(blBtns);
 
     var logBtns = el('div', 'yp-btns');
@@ -1311,6 +1332,98 @@
     }
   }
 
+  // ------------------------------------------------------------------
+  // 12. Claude bridge: Claude sends JavaScript to a mailbox (your own Cloudflare
+  //     Worker), this page picks it up, runs it and sends the result back.
+  //     Off by default; only checks in while the bridge switch is on.
+  // ------------------------------------------------------------------
+  var br = { fastUntil: 0, lastJob: 0, lastInfo: 0, timer: 0, policy: null };
+  function bridgeBase() {
+    var u = String(S.bridgeUrl || '').trim().replace(/\/+$/, '').replace(/\/(mcp|status|poll)$/, '');
+    return /^https:\/\/[\w.-]+\/[A-Za-z0-9]{16,}$/.test(u) ? u : null;
+  }
+  function browserName() {
+    var ua = navigator.userAgent;
+    return /EdgiOS/.test(ua) ? 'Edge' : /CriOS/.test(ua) ? 'Chrome' : /FxiOS/.test(ua) ? 'Firefox' : /Safari/.test(ua) ? 'Safari' : 'other';
+  }
+  function pageInfo() {
+    var v = mainVideo(), p = playerEl(), q = null;
+    try { q = p && p.getPlaybackQuality ? p.getPlaybackQuality() : null; } catch (e) {}
+    return {
+      url: location.href, title: document.title, browser: browserName(),
+      ytplus: window.__ytplus.version, loader: window.__ytplusLoader ? window.__ytplusLoader.ran : 'none',
+      testMode: NOPATCH, visible: !reallyHidden(),
+      video: v ? { time: Math.round(v.currentTime * 10) / 10, duration: Math.round(v.duration || 0), paused: v.paused,
+        rate: v.playbackRate, quality: q, pip: v.webkitPresentationMode || null, ad: isAdShowing() } : null
+    };
+  }
+  function bridgePost(path, obj) {
+    return nativeFetch(bridgeBase() + '/' + path, {
+      method: 'POST', headers: { 'Content-Type': 'text/plain' }, credentials: 'omit', cache: 'no-store',
+      body: nativeStringify.call(JSON, obj)
+    }).then(function (r) { return r.text(); }).then(function (t) { return nativeParse.call(JSON, t); });
+  }
+  function bridgeSchedule(now) {
+    clearTimeout(br.timer);
+    if (!S.bridge || !nativeFetch || !bridgeBase()) return;
+    var t = Date.now();
+    var d = now ? 50 : reallyHidden() ? 15000 : t < br.fastUntil ? 600 : t - br.lastJob > 600000 ? 8000 : 2500;
+    br.timer = setTimeout(bridgePoll, d);
+  }
+  function bridgePoll() {
+    var body = {};
+    if (Date.now() - br.lastInfo > 10000) { body.info = pageInfo(); br.lastInfo = Date.now(); }
+    bridgePost('poll', body).then(function (d) {
+      var jobs = (d && d.jobs) || [];
+      if (jobs.length) { br.lastJob = Date.now(); br.fastUntil = Date.now() + 120000; jobs.forEach(bridgeRun); }
+    }).catch(function () {}).then(function () { bridgeSchedule(false); });
+  }
+  function fmtVal(x) {
+    if (typeof x === 'string') return x;
+    if (x instanceof Element) return '<' + x.tagName.toLowerCase() + (x.id ? '#' + x.id : '') + (x.className && typeof x.className === 'string' ? '.' + x.className.trim().split(/\s+/).join('.') : '') + '>';
+    if (x instanceof Error) return x.name + ': ' + x.message;
+    var seen = [];
+    try {
+      return nativeStringify.call(JSON, x, function (k, v) {
+        if (v instanceof Element) return fmtVal(v);
+        if (typeof v === 'function') return '[function ' + (v.name || '') + ']';
+        if (v && typeof v === 'object') { if (seen.indexOf(v) !== -1) return '[circular]'; seen.push(v); }
+        return v;
+      }, 1);
+    } catch (e) { return String(x); }
+  }
+  function compile(src) {
+    var code = '(async function (log, console) {\n' + src + '\n})';
+    if (window.trustedTypes && trustedTypes.createPolicy) {
+      if (!br.policy) { try { br.policy = trustedTypes.createPolicy('ytplus-bridge', { createScript: function (x) { return x; } }); } catch (e) {} }
+      if (br.policy) { var f = nativeEval.call(window, br.policy.createScript(code)); if (typeof f === 'function') return f; }
+    }
+    return nativeEval.call(window, code);
+  }
+  function bridgeRun(job) {
+    var out = [];
+    var log = function () { out.push(Array.prototype.map.call(arguments, fmtVal).join(' ')); };
+    var con = Object.create(console);
+    con.log = con.info = con.warn = con.error = con.debug = log;
+    var fn;
+    try { fn = compile(job.code); }
+    catch (e) { bridgePost('result', { id: job.id, ok: false, error: 'Could not compile: ' + e.message }).catch(function () {}); return; }
+    var finished = false;
+    setTimeout(function () {
+      if (!finished) bridgePost('result', { id: job.id, status: 'running', ok: true, output: out.join('\n') }).catch(function () {});
+    }, 20000);
+    Promise.resolve().then(function () { return fn.call(window, log, con); }).then(function (r) {
+      finished = true;
+      if (r !== undefined) out.push('=> ' + fmtVal(r));
+      return bridgePost('result', { id: job.id, ok: true, output: out.join('\n') });
+    }, function (e) {
+      finished = true;
+      return bridgePost('result', { id: job.id, ok: false, output: out.join('\n'), error: String((e && (e.stack || e.message)) || e) });
+    }).catch(function () {});
+  }
+  // Check in straight away when you come back to the browser
+  window.addEventListener('pageshow', function () { bridgeSchedule(true); });
+
   var lastVid = null;
   var watchedPlayer = null;
   // React the moment the player switches into an ad
@@ -1344,6 +1457,7 @@
     new MutationObserver(function (m, o) { if (document.documentElement) { attachStyle(); o.disconnect(); } })
       .observe(document, { childList: true });
   }
+  bridgeSchedule(true);
   setInterval(fastTick, 250);
   setInterval(slowTick, 1000);
   setInterval(stillWatchingTick, 20000);
