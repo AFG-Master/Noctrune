@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YT Plus
 // @namespace    haris.ytplus
-// @version      1.5.0
+// @version      1.5.1
 // @description  YouTube without ads, plus background play, Picture-in-Picture, sponsor skipping and clean-up options. Made for the Userscripts app in iPhone Safari.
 // @match        https://m.youtube.com/*
 // @match        https://www.youtube.com/*
@@ -18,7 +18,7 @@
   'use strict';
   if (window.__ytplus) return;
   try { if (window.top !== window.self || !/(^|\.)youtube\.com$/.test(location.hostname)) return; } catch (e) { return; }
-  window.__ytplus = { version: '1.5.0' };
+  window.__ytplus = { version: '1.5.1' };
 
   // ------------------------------------------------------------------
   // Native references (taken before YouTube or we patch anything)
@@ -32,6 +32,13 @@
   // Test mode: change nothing in YouTube's code (read before anything is patched)
   var NOPATCH = false;
   try { NOPATCH = /"testNoPatch":true/.test(localStorage.getItem('ytplus.settings.v1') || ''); } catch (e) {}
+  // Finer test switch: turn off single groups of changes (testOff: "tostring,strip,vis,media,pip,timing")
+  var OFF = {};
+  try {
+    var offM = /"testOff":"([a-z,]*)"/.exec(localStorage.getItem('ytplus.settings.v1') || '');
+    if (offM) offM[1].split(',').forEach(function (k) { if (k) OFF[k] = true; });
+  } catch (e) {}
+  function off(k) { return NOPATCH || !!OFF[k]; }
 
   // Make patched functions look native to page code that checks toString().
   var disguised = new WeakMap();
@@ -44,7 +51,7 @@
     return nativeToString.call(this);
   };
   disguise(patchedToString, nativeToString);
-  if (!NOPATCH) { try { Function.prototype.toString = patchedToString; } catch (e) {} }
+  if (!off('tostring')) { try { Function.prototype.toString = patchedToString; } catch (e) {} }
 
   // ------------------------------------------------------------------
   // Settings (saved in this site's localStorage, come back as left)
@@ -73,6 +80,7 @@
     blockOn: false,       // hide videos from blocked channels / with blocked words
     blockList: '',
     testNoPatch: false,
+    testOff: '',
     bridge: false,        // Claude bridge: lets Claude run tests in this page
     bridgeUrl: '',   // test mode: no changes to YouTube's code (finding the start delay)
     speed: 1,
@@ -132,10 +140,10 @@
     return reviver === undefined ? nativeParse.call(this, text) : nativeParse.call(this, text, reviver);
   };
   disguise(patchedParse, nativeParse);
-  if (!NOPATCH) { try { JSON.parse = patchedParse; } catch (e) {} }
+  if (!off('strip')) { try { JSON.parse = patchedParse; } catch (e) {} }
 
   // Response.json(): only YouTube's own API calls (/youtubei/v1/player, /next ...)
-  if (!NOPATCH && window.Response && Response.prototype.json) {
+  if (!off('strip') && window.Response && Response.prototype.json) {
     var nativeJson = Response.prototype.json;
     var patchedJson = function json() {
       if (stripOn() && this.url && this.url.indexOf('/youtubei/') !== -1 && typeof this.text === 'function') {
@@ -150,7 +158,7 @@
   // First page load: the player data is set as a global by an inline script
   (function () {
     var val;
-    if (NOPATCH) return;
+    if (off('strip')) return;
     try {
       Object.defineProperty(window, 'ytInitialPlayerResponse', {
         configurable: true,
@@ -171,7 +179,7 @@
     catch (e) { return false; }
   }
   function spoofProp(prop, fake) {
-    if (NOPATCH) return;
+    if (off('vis')) return;
     var d = Object.getOwnPropertyDescriptor(DP, prop);
     if (!d || !d.get) return;
     var getter = function () { return S.background ? fake : d.get.call(this); };
@@ -187,9 +195,9 @@
 
   // Also hide focus loss (some players pause on window blur)
   window.addEventListener('blur', function (e) {
-    if (S.background && !NOPATCH && e.target === window) e.stopImmediatePropagation();
+    if (S.background && !off('vis') && e.target === window) e.stopImmediatePropagation();
   }, true);
-  if (!NOPATCH && DP.hasFocus) {
+  if (!off('vis') && DP.hasFocus) {
     var nativeHasFocus = DP.hasFocus;
     var patchedHasFocus = function hasFocus() { return S.background ? true : nativeHasFocus.call(this); };
     disguise(patchedHasFocus, nativeHasFocus);
@@ -224,7 +232,7 @@
     if (action === 'pause' || action === 'stop') { bg.lastUserPause = Date.now(); bg.want = false; }
     if (action === 'play') { bg.want = true; bg.lastUserPause = 0; }
   }
-  if (!NOPATCH && ms && typeof ms.setActionHandler === 'function') {
+  if (!off('media') && ms && typeof ms.setActionHandler === 'function') {
     msSet = ms.setActionHandler.bind(ms);
     var patchedSet = function setActionHandler(action, handler) {
       var wrapped = handler;
@@ -289,7 +297,7 @@
           br.lastInfo = 0; bridgeSchedule(true);
         }
       }
-      if (S.background && !NOPATCH) e.stopImmediatePropagation();
+      if (S.background && !off('vis')) e.stopImmediatePropagation();
     }, true);
   });
 
@@ -400,7 +408,7 @@
     if (ph.m[name] == null) ph.m[name] = now - ph.t0;
   }
   function isPlayerUrl(u) { return typeof u === 'string' && u.indexOf('/youtubei/v1/player') !== -1; }
-  if (!NOPATCH && nativeFetch) {
+  if (!off('timing') && nativeFetch) {
     var timedFetch = function fetch(input, init) {
       var u = typeof input === 'string' ? input : (input && input.url) || '';
       var p = nativeFetch.apply(window, arguments);
@@ -413,7 +421,7 @@
     disguise(timedFetch, window.fetch);
     try { window.fetch = timedFetch; } catch (e) {}
   }
-  if (!NOPATCH && window.XMLHttpRequest) {
+  if (!off('timing') && window.XMLHttpRequest) {
     var XP = XMLHttpRequest.prototype, nOpen = XP.open, nSend = XP.send;
     var pOpen = function open(m, u) { this.__ypPlayer = isPlayerUrl(String(u)); return nOpen.apply(this, arguments); };
     var pSend = function send() {
@@ -444,7 +452,7 @@
   document.addEventListener('playing', function (e) {
     if (!startTimer.t || !(e.target instanceof HTMLVideoElement) || isAdShowing()) return;
     var ms = Date.now() - startTimer.t;
-    var mode = NOPATCH ? 'TEST no changes' : stripOn() ? 'strip on' : 'strip off';
+    var mode = NOPATCH ? 'TEST no changes' : (S.testOff ? 'TEST off ' + S.testOff : stripOn() ? 'strip on' : 'strip off');
     var st = startStats[mode] || (startStats[mode] = []);
     st.push(ms); if (st.length > 10) st.shift();
     try { localStorage.setItem('ytplus.starts', nativeStringify.call(JSON, startStats)); } catch (err) {}
@@ -663,7 +671,7 @@
       try { EP[fn] = patchedFs; } catch (e) {}
     });
   }
-  if (!NOPATCH) lockPip();
+  if (!off('pip')) lockPip();
 
   // YouTube listens for PiP starting and pauses / undoes it: keep these events from it
   ['webkitpresentationmodechanged', 'enterpictureinpicture', 'leavepictureinpicture'].forEach(function (type) {
@@ -672,7 +680,7 @@
       if (!(v instanceof HTMLVideoElement)) return;
       if (inPip(v)) { pip.enteredAt = Date.now(); blog('PiP: on'); }
       else if (type !== 'enterpictureinpicture') blog('PiP: off');
-      if (S.allowPip && !NOPATCH) e.stopImmediatePropagation();
+      if (S.allowPip && !off('pip')) e.stopImmediatePropagation();
     }, true);
   });
   // If something pauses the video right as PiP starts, play it again
@@ -1352,7 +1360,7 @@
     return {
       url: location.href, title: document.title, browser: browserName(),
       ytplus: window.__ytplus.version, loader: window.__ytplusLoader ? window.__ytplusLoader.ran : 'none',
-      testMode: NOPATCH, visible: !reallyHidden(),
+      testMode: NOPATCH, testOff: S.testOff || '', visible: !reallyHidden(),
       video: v ? { time: Math.round(v.currentTime * 10) / 10, duration: Math.round(v.duration || 0), paused: v.paused,
         rate: v.playbackRate, quality: q, pip: v.webkitPresentationMode || null, ad: isAdShowing() } : null
     };
