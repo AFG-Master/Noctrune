@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YT Plus
 // @namespace    haris.ytplus
-// @version      1.2.0
+// @version      1.3.0
 // @description  YouTube without ads, plus background play, Picture-in-Picture, sponsor skipping and clean-up options. Made for the Userscripts app in iPhone Safari.
 // @match        https://m.youtube.com/*
 // @match        https://www.youtube.com/*
@@ -17,7 +17,7 @@
 (function () {
   'use strict';
   if (window.__ytplus) return;
-  window.__ytplus = { version: '1.2.0' };
+  window.__ytplus = { version: '1.3.0' };
 
   // ------------------------------------------------------------------
   // Native references (taken before YouTube or we patch anything)
@@ -56,6 +56,7 @@
     hideShorts: false,
     hideComments: false,
     hideEndCards: false,
+    fillScreen: false,    // zoom wide videos to fill the screen in fullscreen (no black sides)
     speed: 1,
     quality: 'auto',
     btnX: -1,
@@ -743,7 +744,10 @@
     'background:rgba(20,20,24,.92);color:#fff;padding:9px 16px;border-radius:20px;',
     'font:14px -apple-system,BlinkMacSystemFont,sans-serif;pointer-events:none;opacity:0;transition:opacity .2s}',
     '#ytplus-toast.show{opacity:1}',
-    'html.ytplus-fs #ytplus-btn{display:none}'
+    'html.ytplus-fs #ytplus-btn{display:none}',
+    // Fill screen: the video covers the whole screen (crops a little instead of black sides)
+    'html.ytplus-fill .html5-video-container{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}',
+    'html.ytplus-fill .html5-video-player video{object-fit:cover!important;width:100%!important;height:100%!important;left:0!important;top:0!important;transform:none!important}'
   ].join('');
 
   var SVGNS = 'http://www.w3.org/2000/svg';
@@ -794,7 +798,9 @@
     ['sec', 'Clean up'],
     ['hideShorts', 'Hide Shorts', null],
     ['hideComments', 'Hide comments', null],
-    ['hideEndCards', 'Hide end screen cards', null]
+    ['hideEndCards', 'Hide end screen cards', null],
+    ['sec', 'Screen'],
+    ['fillScreen', 'Fill screen in fullscreen', 'No black sides: zooms in, crops a little top and bottom']
   ];
 
   function setSetting(k, v) {
@@ -805,6 +811,7 @@
     if (k === 'speed') { var vid = mainVideo(); if (vid && !isAdShowing()) vid.playbackRate = Number(v) || 1; }
     if (k === 'quality') applyPlayback();
     if (k === 'adStrip') toast(NOTE_RELOAD);
+    if (k === 'fillScreen') updateFill();
   }
 
   function buildPanel() {
@@ -945,6 +952,32 @@
     });
   }
 
+  // Fullscreen = real fullscreen, or the player covering a landscape screen
+  function updateFill() {
+    var root = document.documentElement;
+    if (!root) return;
+    var fs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    var on = false;
+    if (S.fillScreen) {
+      var v = mainVideo(), p = playerEl();
+      var wide = !v || !v.videoWidth || v.videoWidth >= v.videoHeight;  // never crop Shorts / tall videos
+      var w = window.innerWidth, h = window.innerHeight;
+      var covers = false;
+      if (p && w > h) {
+        var r = p.getBoundingClientRect();
+        covers = r.width >= w * 0.9 && r.height >= h * 0.9;
+      }
+      on = wide && (fs || covers);
+    }
+    if (root.classList.contains('ytplus-fill') !== on) root.classList.toggle('ytplus-fill', on);
+  }
+  ['fullscreenchange', 'webkitfullscreenchange', 'resize', 'orientationchange'].forEach(function (t) {
+    window.addEventListener(t, function () { updateFill(); setTimeout(updateFill, 350); }, true);
+  });
+  document.addEventListener('fullscreenchange', updateFill, true);
+  document.addEventListener('webkitfullscreenchange', updateFill, true);
+  document.addEventListener('loadedmetadata', updateFill, true);
+
   function mountUi() {
     if (!document.body) return;
     if (!btn) {
@@ -958,6 +991,7 @@
     if (!toastEl.isConnected) document.body.appendChild(toastEl);
     var fs = !!(document.fullscreenElement || document.webkitFullscreenElement);
     document.documentElement.classList.toggle('ytplus-fs', fs);
+    updateFill();
   }
 
   // ------------------------------------------------------------------
