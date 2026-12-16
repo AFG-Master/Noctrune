@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YT Plus
 // @namespace    haris.ytplus
-// @version      1.3.0
+// @version      1.4.0
 // @description  YouTube without ads, plus background play, Picture-in-Picture, sponsor skipping and clean-up options. Made for the Userscripts app in iPhone Safari.
 // @match        https://m.youtube.com/*
 // @match        https://www.youtube.com/*
@@ -17,7 +17,7 @@
 (function () {
   'use strict';
   if (window.__ytplus) return;
-  window.__ytplus = { version: '1.3.0' };
+  window.__ytplus = { version: '1.4.0' };
 
   // ------------------------------------------------------------------
   // Native references (taken before YouTube or we patch anything)
@@ -57,6 +57,15 @@
     hideComments: false,
     hideEndCards: false,
     fillScreen: false,    // zoom wide videos to fill the screen in fullscreen (no black sides)
+    resume: false,        // start each video where you stopped last time
+    speedPerChannel: false, // remember the speed you pick for each channel
+    repeat: false,        // play the video again when it ends
+    sbIntro: false,       // SponsorBlock extra: skip intros and outros
+    sbMusic: false,       // SponsorBlock extra: skip non-music parts of music videos
+    dislikes: false,      // show dislike counts (Return YouTube Dislike)
+    shortsAsVideo: false, // open Shorts in the normal player
+    blockOn: false,       // hide videos from blocked channels / with blocked words
+    blockList: '',
     speed: 1,
     quality: 'auto',
     btnX: -1,
@@ -348,7 +357,7 @@
       ad.active = false;
       if (v) {
         v.muted = ad.muted;
-        try { v.playbackRate = Number(S.speed) || 1; } catch (e) {}
+        try { v.playbackRate = wantedSpeed(); } catch (e) {}
       }
     }
 
@@ -367,6 +376,8 @@
 
   // Start timer: logs how long each video took to start, and if an ad was in the way
   var startTimer = { t: 0, ad: false, src: '' };
+  var startStats = {};
+  try { startStats = nativeParse.call(JSON, localStorage.getItem('ytplus.starts') || '{}') || {}; } catch (e) { startStats = {}; }
   window.addEventListener('click', function () { if (!startTimer.t) startTimer.tap = Date.now(); }, true);
   document.addEventListener('loadstart', function (e) {
     var v = e.target;
@@ -379,7 +390,14 @@
   }, true);
   document.addEventListener('playing', function (e) {
     if (!startTimer.t || !(e.target instanceof HTMLVideoElement) || isAdShowing()) return;
-    blog('video started in ' + (Date.now() - startTimer.t) + 'ms' + (startTimer.ad ? ' (an ad was skipped first)' : ''));
+    var ms = Date.now() - startTimer.t;
+    var mode = stripOn() ? 'strip on' : 'strip off';
+    var st = startStats[mode] || (startStats[mode] = []);
+    st.push(ms); if (st.length > 10) st.shift();
+    try { localStorage.setItem('ytplus.starts', nativeStringify.call(JSON, startStats)); } catch (err) {}
+    var avg = Math.round(st.reduce(function (a, b) { return a + b; }, 0) / st.length);
+    blog('video started in ' + ms + 'ms' + (startTimer.ad ? ' (an ad was skipped first)' : '') +
+      ' | ' + mode + ' average ' + avg + 'ms over ' + st.length);
     startTimer.t = 0; startTimer.tap = 0;
   }, true);
 
@@ -404,8 +422,15 @@
   // ------------------------------------------------------------------
   // 6. SponsorBlock (free community data, sponsor.ajay.app)
   // ------------------------------------------------------------------
-  var SB_CATS = ['sponsor', 'selfpromo', 'interaction'];
-  var SB_NAMES = { sponsor: 'sponsor', selfpromo: 'self-promo', interaction: 'subscribe reminder' };
+  function sbCats() {
+    var c = [];
+    if (S.sponsorblock) c.push('sponsor', 'selfpromo', 'interaction');
+    if (S.sbIntro) c.push('intro', 'outro');
+    if (S.sbMusic) c.push('music_offtopic');
+    return c;
+  }
+  var SB_NAMES = { sponsor: 'sponsor', selfpromo: 'self-promo', interaction: 'subscribe reminder',
+    intro: 'intro', outro: 'outro', music_offtopic: 'non-music part' };
   var sb = { vid: null, segs: [], done: {} };
 
   function sha256hex(text) {
@@ -419,8 +444,9 @@
 
   function sbLoad(vid) {
     sb.vid = vid; sb.segs = []; sb.done = {};
-    if (!S.sponsorblock || !vid || !nativeFetch) return;
-    var cats = encodeURIComponent(nativeStringify.call(JSON, SB_CATS));
+    var cats = sbCats();
+    if (!cats.length || !vid || !nativeFetch) return;
+    cats = encodeURIComponent(nativeStringify.call(JSON, cats));
     sha256hex(vid).then(function (hash) {
       // The hash-prefix lookup does not tell the server which video is playing
       var url = hash
@@ -447,7 +473,7 @@
 
   document.addEventListener('timeupdate', function (e) {
     var v = e.target;
-    if (!S.sponsorblock || !sb.segs.length || !(v instanceof HTMLVideoElement) || isAdShowing()) return;
+    if (!sb.segs.length || !(v instanceof HTMLVideoElement) || isAdShowing()) return;
     if (currentVideoId() !== sb.vid) return;
     var t = v.currentTime;
     for (var i = 0; i < sb.segs.length; i++) {
@@ -466,13 +492,25 @@
   // ------------------------------------------------------------------
   var QUALITIES = ['auto', 'hd1080', 'hd720', 'large', 'medium'];
   var QUALITY_NAMES = { auto: 'Auto', hd1080: '1080p', hd720: '720p', large: '480p', medium: '360p' };
-  var SPEEDS = [1, 1.25, 1.5, 1.75, 2];
+  var SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3];
+  var CH_KEY = 'ytplus.chspeed';
+  var chSpeeds = {};
+  try { chSpeeds = nativeParse.call(JSON, localStorage.getItem(CH_KEY) || '{}') || {}; } catch (e) { chSpeeds = {}; }
+  function channelName() {
+    try { var d = playerEl() && playerEl().getVideoData && playerEl().getVideoData(); if (d && d.author) return d.author; } catch (e) {}
+    return null;
+  }
+  // The speed this video should play at: the channel's own, else your default
+  function wantedSpeed() {
+    if (S.speedPerChannel) { var ch = channelName(); if (ch && chSpeeds[ch]) return chSpeeds[ch]; }
+    return Number(S.speed) || 1;
+  }
 
   function applyPlayback() {
     var v = mainVideo();
     if (!v || isAdShowing()) return;
-    var sp = Number(S.speed) || 1;
-    if (sp !== 1 && v.playbackRate !== sp) { try { v.playbackRate = sp; } catch (e) {} }
+    var sp = wantedSpeed();
+    if (v.playbackRate !== sp) { try { v.playbackRate = sp; } catch (e) {} }
     if (S.quality !== 'auto') {
       var p = playerEl();
       try {
@@ -484,8 +522,8 @@
   document.addEventListener('playing', function (e) {
     var v = e.target;
     if (v instanceof HTMLVideoElement && !isAdShowing()) {
-      var sp = Number(S.speed) || 1;
-      if (sp !== 1 && v.playbackRate !== sp) { try { v.playbackRate = sp; } catch (err) {} }
+      var sp = wantedSpeed();
+      if (v.playbackRate !== sp) { try { v.playbackRate = sp; } catch (err) {} }
     }
   }, true);
   document.addEventListener('loadedmetadata', function (e) {
@@ -793,26 +831,56 @@
     ['autoPip', 'Auto PiP', 'Fullscreen uses the iPhone player: swipe home and the video floats'],
     ['stillWatching', 'Skip "Continue watching?"', null],
     ['sponsorblock', 'Skip sponsors', 'SponsorBlock: sponsors, self-promo, subscribe reminders'],
-    ['speed', 'Default speed', null],
+    ['sbIntro', 'Skip intros and outros', 'SponsorBlock'],
+    ['sbMusic', 'Skip non-music parts', 'SponsorBlock: talking in music videos'],
+    ['speed', 'Speed', 'With per channel on: saved for this video\'s channel'],
+    ['speedPerChannel', 'Remember speed per channel', 'The speed you pick on a video is kept for its channel'],
+    ['resume', 'Resume where you left', 'Videos start where you stopped'],
+    ['repeat', 'Repeat videos', 'Play the video again when it ends'],
+    ['sleep', 'Sleep timer', 'Stops the video (not saved)'],
     ['quality', 'Default quality', 'May be ignored on iPhone'],
     ['sec', 'Clean up'],
     ['hideShorts', 'Hide Shorts', null],
     ['hideComments', 'Hide comments', null],
     ['hideEndCards', 'Hide end screen cards', null],
+    ['dislikes', 'Show dislikes', 'Return YouTube Dislike counts'],
+    ['shortsAsVideo', 'Shorts in normal player', 'Speed, seek, PiP and repeat work on Shorts'],
+    ['blockOn', 'Block channels / words', 'Edit the list below'],
     ['sec', 'Screen'],
     ['fillScreen', 'Fill screen in fullscreen', 'No black sides: zooms in, crops a little top and bottom']
   ];
+
+  function setSpeedPick(v) {
+    var ch = S.speedPerChannel && currentVideoId() ? channelName() : null;
+    if (!ch) { setSetting('speed', v); return; }
+    chSpeeds[ch] = Number(v) || 1;
+    try { localStorage.setItem(CH_KEY, nativeStringify.call(JSON, chSpeeds)); } catch (e) {}
+    var vid = mainVideo(); if (vid && !isAdShowing()) vid.playbackRate = chSpeeds[ch];
+    toast(chSpeeds[ch] + 'x for ' + ch);
+  }
 
   function setSetting(k, v) {
     S[k] = v;
     save();
     buildCss();
-    if (k === 'sponsorblock') sbLoad(currentVideoId());
-    if (k === 'speed') { var vid = mainVideo(); if (vid && !isAdShowing()) vid.playbackRate = Number(v) || 1; }
+    if (k === 'speed') { var vid = mainVideo(); if (vid && !isAdShowing()) vid.playbackRate = wantedSpeed(); }
+    if (k === 'sponsorblock' || k === 'sbIntro' || k === 'sbMusic') sbLoad(currentVideoId());
+    if (k === 'blockOn' || k === 'blockList') blockScan(true);
+    if (k === 'dislikes') { ryd.vid = null; rydTick(); }
     if (k === 'quality') applyPlayback();
     if (k === 'adStrip') toast(NOTE_RELOAD);
     if (k === 'fillScreen') updateFill();
   }
+
+  var PICKERS = {
+    // With "per channel" on and a video open, the pick is saved for that channel only
+    speed: { list: SPEEDS, get: function () { return wantedSpeed(); }, set: function (v) { setSpeedPick(v); },
+      label: function () { return wantedSpeed() + 'x'; } },
+    quality: { list: QUALITIES, get: function () { return S.quality; }, set: function (v) { setSetting('quality', v); },
+      label: function () { return QUALITY_NAMES[S.quality]; } },
+    sleep: { list: [0, 15, 30, 45, 60, 90, -1], get: function () { return sleep.choice; }, set: function (v) { setSleep(v); },
+      label: function () { return sleep.choice === 0 ? 'Off' : sleep.choice === -1 ? 'End' : sleep.choice + 'm'; } }
+  };
 
   function buildPanel() {
     panel = el('div');
@@ -838,16 +906,15 @@
       if (r[2]) txt.appendChild(el('div', 'yp-desc', r[2]));
       row.appendChild(txt);
       var ctl;
-      if (k === 'speed' || k === 'quality') {
+      if (PICKERS[k]) {
         ctl = el('button', 'yp-pick');
-        var list = k === 'speed' ? SPEEDS : QUALITIES;
-        var label = function () { return k === 'speed' ? (Number(S.speed) + 'x') : QUALITY_NAMES[S.quality]; };
-        ctl.textContent = label();
+        var pk = PICKERS[k];
+        ctl.textContent = pk.label();
         ctl.addEventListener('click', function (e) {
           e.stopPropagation();
-          var i = list.indexOf(k === 'speed' ? Number(S.speed) : S.quality);
-          setSetting(k, list[(i + 1) % list.length]);
-          ctl.textContent = label();
+          var i = pk.list.indexOf(pk.get());
+          pk.set(pk.list[(i + 1) % pk.list.length]);
+          ctl.textContent = pk.label();
         });
       } else {
         ctl = el('button', 'yp-sw' + (S[k] ? ' on' : ''));
@@ -879,6 +946,27 @@
     btns.appendChild(pipB); btns.appendChild(lockB);
     panel.appendChild(btns);
 
+    var abBtns = el('div', 'yp-btns');
+    var abB = el('button', 'yp-act', 'Loop A-B: set A');
+    abB.addEventListener('click', function (e) { e.stopPropagation(); abB.textContent = abStep(); });
+    var abX = el('button', 'yp-act', 'Clear loop');
+    abX.addEventListener('click', function (e) { e.stopPropagation(); abClear(); abB.textContent = 'Loop A-B: set A'; });
+    abBtns.appendChild(abB); abBtns.appendChild(abX);
+    panel.appendChild(abBtns);
+
+    var blBtns = el('div', 'yp-btns');
+    var blB = el('button', 'yp-act', 'Edit block list');
+    blB.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var t = window.prompt('Channels or words to hide, separated by commas:', S.blockList || '');
+      if (t === null) return;
+      setSetting('blockList', t);
+      if (t && !S.blockOn) { setSetting('blockOn', true); refreshSwitches(); }
+      toast(t ? 'Block list saved' : 'Block list cleared');
+    });
+    blBtns.appendChild(blB);
+    panel.appendChild(blBtns);
+
     var logBtns = el('div', 'yp-btns');
     var logB = el('button', 'yp-act', 'Log');
     var clrB = el('button', 'yp-act', 'Clear log');
@@ -903,6 +991,13 @@
     ['click', 'touchstart', 'pointerdown'].forEach(function (t) {
       panel.addEventListener(t, function (e) { e.stopPropagation(); });
     });
+  }
+  function refreshSwitches() {
+    var rows = panel.querySelectorAll('.yp-row');
+    for (var i = 0; i < rows.length; i++) {
+      var k = rows[i].getAttribute('data-key'), sw = rows[i].querySelector('.yp-sw');
+      if (sw) { sw.classList.toggle('on', !!S[k]); sw.setAttribute('aria-checked', S[k] ? 'true' : 'false'); }
+    }
   }
   function openPanel() { panel.classList.add('open'); }
   function closePanel() { panel.classList.remove('open'); }
@@ -997,13 +1092,175 @@
   // ------------------------------------------------------------------
   // 10. Main loop
   // ------------------------------------------------------------------
+  // ------------------------------------------------------------------
+  // 11. Extras: resume, repeat, A-B loop, sleep timer, dislikes,
+  //     Shorts in the normal player, block list
+  // ------------------------------------------------------------------
+  // Resume: remember where each video was stopped
+  var RES_KEY = 'ytplus.resume';
+  var resume = {};
+  try { resume = nativeParse.call(JSON, localStorage.getItem(RES_KEY) || '{}') || {}; } catch (e) { resume = {}; }
+  var resumeSavedAt = 0, resumedVid = null;
+  function saveResume(v, vid, force) {
+    if (!S.resume || !vid || isAdShowing() || !isFinite(v.duration)) return;
+    if (!force && Date.now() - resumeSavedAt < 5000) return;
+    resumeSavedAt = Date.now();
+    if (v.currentTime > 30 && v.currentTime < v.duration - 20 && v.duration > 120) resume[vid] = [Math.floor(v.currentTime), Date.now()];
+    else if (resume[vid]) delete resume[vid];
+    var keys = Object.keys(resume);
+    if (keys.length > 300) {
+      keys.sort(function (a, b) { return resume[a][1] - resume[b][1]; });
+      for (var i = 0; i < keys.length - 300; i++) delete resume[keys[i]];
+    }
+    try { localStorage.setItem(RES_KEY, nativeStringify.call(JSON, resume)); } catch (e) {}
+  }
+  function fmtTime(t) { t = Math.floor(t); var m = Math.floor(t / 60), s = t % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
+  document.addEventListener('loadedmetadata', function (e) {
+    var v = e.target, vid = currentVideoId();
+    if (!S.resume || !(v instanceof HTMLVideoElement) || isAdShowing() || !vid || vid === resumedVid) return;
+    resumedVid = vid;
+    if (/[?&#]t=/.test(location.href)) return;  // a link with its own start time wins
+    var r = resume[vid];
+    if (r && v.currentTime < 5) { try { v.currentTime = r[0]; toast('Resumed at ' + fmtTime(r[0])); } catch (err) {} }
+  }, true);
+  document.addEventListener('pause', function (e) { if (e.target instanceof HTMLVideoElement) saveResume(e.target, currentVideoId(), true); }, true);
+
+  // A-B loop
+  var ab = { a: null, b: null };
+  function abStep() {
+    var v = mainVideo();
+    if (!v) { toast('No video playing'); return 'Loop A-B: set A'; }
+    if (ab.a === null || ab.b !== null) { ab.a = v.currentTime; ab.b = null; toast('A set at ' + fmtTime(ab.a)); return 'Loop A-B: set B'; }
+    if (v.currentTime <= ab.a + 1) { toast('B must be after A'); return 'Loop A-B: set B'; }
+    ab.b = v.currentTime; ab.vid = currentVideoId();
+    toast('Looping ' + fmtTime(ab.a) + ' to ' + fmtTime(ab.b));
+    try { v.currentTime = ab.a; } catch (e) {}
+    return 'Loop A-B: new A';
+  }
+  function abClear() { ab.a = ab.b = null; toast('Loop cleared'); }
+
+  // Sleep timer (checked on every video tick, so it also works with the screen off)
+  var sleep = { choice: 0, at: 0, stoppedAt: 0 };
+  function sleptRecently() { return Date.now() - sleep.stoppedAt < 5000; }
+  function setSleep(m) {
+    sleep.choice = m;
+    sleep.at = m > 0 ? Date.now() + m * 60000 : 0;
+    toast(m === 0 ? 'Sleep timer off' : m === -1 ? 'Stops at the end of this video' : 'Stops in ' + m + ' min');
+  }
+  function sleepNow(v) {
+    sleep.choice = 0; sleep.at = 0; sleep.stoppedAt = Date.now();
+    bg.want = false; bg.lastUserPause = Date.now();
+    try { v.pause(); } catch (e) {}
+    blog('sleep timer: stopped');
+    toast('Sleep timer: stopped');
+  }
+
+  document.addEventListener('timeupdate', function (e) {
+    var v = e.target;
+    if (!(v instanceof HTMLVideoElement) || isAdShowing()) return;
+    var vid = currentVideoId();
+    saveResume(v, vid, false);
+    if (ab.b !== null && ab.vid === vid && v.currentTime >= ab.b) { try { v.currentTime = ab.a; } catch (err) {} }
+    if (sleep.at && Date.now() >= sleep.at) sleepNow(v);
+    else if (sleep.choice === -1 && isFinite(v.duration) && v.currentTime >= v.duration - 0.6) sleepNow(v);
+    else if (S.repeat && !sleptRecently() && ab.b === null && isFinite(v.duration) && v.duration > 1 && v.currentTime >= v.duration - 0.35) {
+      try { v.currentTime = 0; v.play().catch(function () {}); } catch (err) {}
+    }
+  }, true);
+  document.addEventListener('ended', function (e) {
+    var v = e.target;
+    if (!(v instanceof HTMLVideoElement) || isAdShowing()) return;
+    if (sleep.choice === -1) { sleepNow(v); return; }
+    if (S.repeat && !sleptRecently()) { try { v.currentTime = 0; v.play().catch(function () {}); } catch (err) {} }
+  }, true);
+
+  // Dislike counts (returnyoutubedislikeapi.com, free)
+  var ryd = { vid: null, text: '' };
+  function fmtCount(n) {
+    if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M';
+    if (n >= 1e3) return (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/, '') + 'K';
+    return String(n);
+  }
+  function dislikeButton() {
+    return document.querySelector('dislike-button-view-model button, ytm-segmented-like-dislike-button-renderer .YtSegmentedLikeDislikeButtonViewModelSegmentedButtonsWrapper > *:last-child button, #segmented-dislike-button button, ytd-toggle-button-renderer#dislike-button button') ||
+      document.querySelector('button[aria-label*="islike"]');
+  }
+  function rydTick() {
+    var vid = currentVideoId();
+    var old = document.getElementById('ytplus-dislikes');
+    if (!S.dislikes || !vid) { if (old) old.remove(); return; }
+    if (vid !== ryd.vid) {
+      ryd.vid = vid; ryd.text = '';
+      if (old) old.remove();
+      if (!nativeFetch) return;
+      nativeFetch('https://returnyoutubedislikeapi.com/votes?videoId=' + encodeURIComponent(vid), { credentials: 'omit' })
+        .then(function (r) { return r.ok ? r.text() : null; })
+        .then(function (t) {
+          if (!t || ryd.vid !== vid) return;
+          var d = nativeParse.call(JSON, t);
+          if (d && typeof d.dislikes === 'number') { ryd.text = fmtCount(d.dislikes); rydTick(); }
+        }).catch(function () {});
+      return;
+    }
+    if (!ryd.text) return;
+    var b = dislikeButton();
+    if (!b) return;
+    if (old && b.contains(old) && old.textContent === ryd.text) return;
+    if (old) old.remove();
+    var span = el('span', null, ryd.text);
+    span.id = 'ytplus-dislikes';
+    span.style.cssText = 'margin-left:6px;font-weight:500;pointer-events:none';
+    b.appendChild(span);
+  }
+
+  // Shorts in the normal player
+  function shortsTick() {
+    if (!S.shortsAsVideo) return;
+    var m = location.pathname.match(/^\/shorts\/([\w-]{6,})/);
+    if (m) location.replace('/watch?v=' + m[1]);
+  }
+  window.addEventListener('click', function (e) {
+    if (!S.shortsAsVideo || !e.target || !e.target.closest) return;
+    var a = e.target.closest('a[href*="/shorts/"]');
+    if (!a) return;
+    var m = (a.getAttribute('href') || '').match(/\/shorts\/([\w-]{6,})/);
+    if (!m) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    location.href = '/watch?v=' + m[1];
+  }, true);
+
+  // Block list: hide videos from these channels / with these words
+  var ITEM_SEL = 'ytm-video-with-context-renderer, ytm-compact-video-renderer, ytm-rich-item-renderer, ytm-video-card-renderer,' +
+    ' ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer, ytd-grid-video-renderer';
+  var blockGen = 0;
+  function blockWords() {
+    return String(S.blockList || '').toLowerCase().split(',').map(function (w) { return w.trim(); }).filter(Boolean);
+  }
+  function blockScan(all) {
+    if (all) blockGen++;
+    var words = S.blockOn ? blockWords() : [];
+    var items = document.querySelectorAll(all ? ITEM_SEL : ITEM_SEL.split(',').map(function (x) { return x.trim() + ':not([data-yp-b="' + blockGen + '"])'; }).join(','));
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      it.setAttribute('data-yp-b', String(blockGen));
+      var hide = false;
+      if (words.length) {
+        var t = (it.textContent || '').toLowerCase();
+        for (var j = 0; j < words.length && !hide; j++) if (t.indexOf(words[j]) !== -1) hide = true;
+      }
+      if (hide) it.style.setProperty('display', 'none', 'important');
+      else if (it.style.display === 'none') it.style.removeProperty('display');
+    }
+  }
+
   var lastVid = null;
   var watchedPlayer = null;
   // React the moment the player switches into an ad
   var playerObserver = new MutationObserver(function () { adTick(); });
   function fastTick() {
     var vid = currentVideoId();
-    if (vid !== lastVid) { lastVid = vid; sbLoad(vid); }
+    if (vid !== lastVid) { lastVid = vid; sbLoad(vid); ab.a = ab.b = null; }
+    shortsTick();
     if (isAdShowing() || ad.active) adTick();
   }
   function slowTick() {
@@ -1019,6 +1276,8 @@
       watchedPlayer = p;
     }
     fastTick();
+    if (S.dislikes) rydTick();
+    if (S.blockOn && S.blockList) blockScan(false);
   }
 
   buildCss();
