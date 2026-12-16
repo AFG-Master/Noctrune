@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YT Plus
 // @namespace    haris.ytplus
-// @version      1.4.0
+// @version      1.4.1
 // @description  YouTube without ads, plus background play, Picture-in-Picture, sponsor skipping and clean-up options. Made for the Userscripts app in iPhone Safari.
 // @match        https://m.youtube.com/*
 // @match        https://www.youtube.com/*
@@ -17,7 +17,7 @@
 (function () {
   'use strict';
   if (window.__ytplus) return;
-  window.__ytplus = { version: '1.4.0' };
+  window.__ytplus = { version: '1.4.1' };
 
   // ------------------------------------------------------------------
   // Native references (taken before YouTube or we patch anything)
@@ -378,13 +378,54 @@
   var startTimer = { t: 0, ad: false, src: '' };
   var startStats = {};
   try { startStats = nativeParse.call(JSON, localStorage.getItem('ytplus.starts') || '{}') || {}; } catch (e) { startStats = {}; }
-  window.addEventListener('click', function () { if (!startTimer.t) startTimer.tap = Date.now(); }, true);
+  window.addEventListener('click', function () { if (!startTimer.t) startTimer.tap = Date.now(); ph.t0 = Date.now(); ph.m = {}; ph.from = 'tap'; ph.ads = stripCount; }, true);
+
+  // Start steps: where the time goes between your tap and the first frame
+  var ph = { t0: 0, m: {}, from: '', ads: 0 };
+  function phMark(name) {
+    var now = Date.now();
+    if (!ph.t0 || now - ph.t0 > 20000) { ph.t0 = now; ph.m = {}; ph.from = name; ph.ads = stripCount; }
+    if (ph.m[name] == null) ph.m[name] = now - ph.t0;
+  }
+  function isPlayerUrl(u) { return typeof u === 'string' && u.indexOf('/youtubei/v1/player') !== -1; }
+  if (nativeFetch) {
+    var timedFetch = function fetch(input, init) {
+      var u = typeof input === 'string' ? input : (input && input.url) || '';
+      var p = nativeFetch.apply(window, arguments);
+      if (isPlayerUrl(u)) {
+        phMark('info asked');
+        p.then(function () { phMark('info got'); }, function () { phMark('info failed'); });
+      }
+      return p;
+    };
+    disguise(timedFetch, window.fetch);
+    try { window.fetch = timedFetch; } catch (e) {}
+  }
+  if (window.XMLHttpRequest) {
+    var XP = XMLHttpRequest.prototype, nOpen = XP.open, nSend = XP.send;
+    var pOpen = function open(m, u) { this.__ypPlayer = isPlayerUrl(String(u)); return nOpen.apply(this, arguments); };
+    var pSend = function send() {
+      if (this.__ypPlayer) {
+        phMark('info asked');
+        this.addEventListener('loadend', function () { phMark('info got'); });
+      }
+      return nSend.apply(this, arguments);
+    };
+    disguise(pOpen, nOpen); disguise(pSend, nSend);
+    try { XP.open = pOpen; XP.send = pSend; } catch (e) {}
+  }
+  ['loadedmetadata', 'canplay', 'waiting'].forEach(function (t) {
+    document.addEventListener(t, function (e) {
+      if (e.target instanceof HTMLVideoElement && !isAdShowing() && startTimer.t) phMark(t === 'loadedmetadata' ? 'video info' : t === 'canplay' ? 'can play' : 'buffering');
+    }, true);
+  });
   document.addEventListener('loadstart', function (e) {
     var v = e.target;
     if (!(v instanceof HTMLVideoElement) || isAdShowing()) return;
     var src = v.currentSrc || v.src || '';
     if (src === startTimer.src) return;
     startTimer.src = src;
+    phMark('video load');
     startTimer.t = (startTimer.tap && Date.now() - startTimer.tap < 4000) ? startTimer.tap : Date.now();
     startTimer.ad = false;
   }, true);
@@ -396,8 +437,15 @@
     st.push(ms); if (st.length > 10) st.shift();
     try { localStorage.setItem('ytplus.starts', nativeStringify.call(JSON, startStats)); } catch (err) {}
     var avg = Math.round(st.reduce(function (a, b) { return a + b; }, 0) / st.length);
+    phMark('playing');
+    var steps = [];
+    ['info asked', 'info got', 'info failed', 'video load', 'video info', 'buffering', 'can play', 'playing'].forEach(function (n) {
+      if (ph.m[n] != null) steps.push(n + ' ' + ph.m[n]);
+    });
     blog('video started in ' + ms + 'ms' + (startTimer.ad ? ' (an ad was skipped first)' : '') +
       ' | ' + mode + ' average ' + avg + 'ms over ' + st.length);
+    blog('   steps from ' + ph.from + ': ' + steps.join(', ') + (stripCount > ph.ads ? ' | ads removed from data' : ' | no ads in data'));
+    ph.t0 = 0;
     startTimer.t = 0; startTimer.tap = 0;
   }, true);
 
