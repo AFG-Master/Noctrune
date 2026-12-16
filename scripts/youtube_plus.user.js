@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YT Plus
 // @namespace    haris.ytplus
-// @version      1.1.0
+// @version      1.2.0
 // @description  YouTube without ads, plus background play, Picture-in-Picture, sponsor skipping and clean-up options. Made for the Userscripts app in iPhone Safari.
 // @match        https://m.youtube.com/*
 // @match        https://www.youtube.com/*
@@ -17,7 +17,7 @@
 (function () {
   'use strict';
   if (window.__ytplus) return;
-  window.__ytplus = { version: '1.1.0' };
+  window.__ytplus = { version: '1.2.0' };
 
   // ------------------------------------------------------------------
   // Native references (taken before YouTube or we patch anything)
@@ -79,107 +79,67 @@
   }
 
   // ------------------------------------------------------------------
-  // 1. Strip ads out of YouTube's data (player + feeds + search)
+  // 1. Strip video ads out of YouTube's data (fast)
+  //    Only the player's ad keys are renamed, straight in the text, so
+  //    nothing walks YouTube's big data trees. Feed ads are hidden by CSS.
   // ------------------------------------------------------------------
-  var AD_KEYS = {
-    // player response
-    adPlacements: 1, playerAds: 1, adSlots: 1, adBreakHeartbeatParams: 1,
-    enforcementMessageViewModel: 1,
-    // feed / search / watch-next renderers
-    adSlotRenderer: 1, adSlotAndLayoutMetadata: 1, displayAdRenderer: 1,
-    promotedSparklesWebRenderer: 1, promotedSparklesTextSearchRenderer: 1,
-    promotedVideoRenderer: 1, compactPromotedVideoRenderer: 1,
-    searchPyvRenderer: 1, inFeedAdLayoutRenderer: 1, bannerPromoRenderer: 1,
-    statementBannerRenderer: 1, brandVideoSingletonRenderer: 1,
-    brandVideoShelfRenderer: 1, actionCompanionAdRenderer: 1,
-    companionAdRenderer: 1, movieOfferModuleRenderer: 1,
-    merchandiseShelfRenderer: 1, mealbarPromoRenderer: 1
-  };
-
-  function isAdItem(it) {
-    if (!it || typeof it !== 'object' || Array.isArray(it)) return false;
-    for (var k in it) {
-      if (AD_KEYS[k]) return true;
-      var v = it[k];
-      // richItemRenderer / richSectionRenderer wrap the real thing in .content
-      if (v && typeof v === 'object' && v.content && typeof v.content === 'object') {
-        for (var k2 in v.content) if (AD_KEYS[k2]) return true;
-      }
-    }
-    return false;
-  }
-
+  var AD_TEST = /"(?:adPlacements|playerAds|adSlots|adBreakHeartbeatParams)"/;
+  var AD_SWAP = /"(adPlacements|playerAds|adSlots|adBreakHeartbeatParams)"(\s*:)/g;
   var stripCount = 0;
-  function pruneTree(o, depth) {
-    if (!o || typeof o !== 'object' || depth > 64) return;
-    if (Array.isArray(o)) {
-      for (var i = o.length - 1; i >= 0; i--) {
-        if (isAdItem(o[i])) { o.splice(i, 1); stripCount++; }
-        else pruneTree(o[i], depth + 1);
-      }
-      return;
-    }
-    for (var k in o) {
-      if (AD_KEYS[k]) { delete o[k]; stripCount++; }
-      else {
-        var v = o[k];
-        if (v && typeof v === 'object') pruneTree(v, depth + 1);
-      }
-    }
+  function stripOn() { return S.adblock && S.adStrip; }
+  function stripText(t) {
+    if (typeof t !== 'string' || t.length < 64 || !AD_TEST.test(t)) return t;
+    stripCount++;
+    return t.replace(AD_SWAP, '"$1_off"$2');
   }
-
-  function looksLikeYoutubeData(o) {
-    return !!(o && typeof o === 'object' && !Array.isArray(o) &&
-      (o.responseContext || o.playerResponse || o.playabilityStatus ||
-       o.streamingData || o.adPlacements || o.playerAds || o.response));
-  }
-
-  function cleanData(o) {
-    if (!S.adblock || !S.adStrip || !o || typeof o !== 'object') return o;
+  var AD_PROPS = ['adPlacements', 'playerAds', 'adSlots', 'adBreakHeartbeatParams'];
+  function stripObj(o) {
+    if (!stripOn() || !o || typeof o !== 'object') return o;
     try {
-      if (Array.isArray(o)) {
-        // mobile "pbj" responses are short arrays of {response, playerResponse}
-        if (o.length <= 12) {
-          for (var i = 0; i < o.length; i++) if (looksLikeYoutubeData(o[i])) pruneTree(o[i], 0);
+      [o, o.playerResponse].forEach(function (x) {
+        if (!x || typeof x !== 'object') return;
+        for (var i = 0; i < AD_PROPS.length; i++) {
+          if (AD_PROPS[i] in x) { delete x[AD_PROPS[i]]; stripCount++; }
         }
-      } else if (looksLikeYoutubeData(o)) {
-        pruneTree(o, 0);
-      }
+      });
     } catch (e) {}
     return o;
   }
   window.__ytplus.stripped = function () { return stripCount; };
 
-  // JSON.parse: catches responses YouTube reads as text
+  // JSON.parse: catches player data YouTube reads as text
   var patchedParse = function parse(text, reviver) {
-    var r = nativeParse.apply(this, arguments);
-    return (r && typeof r === 'object') ? cleanData(r) : r;
+    if (typeof text === 'string' && stripOn()) text = stripText(text);
+    return reviver === undefined ? nativeParse.call(this, text) : nativeParse.call(this, text, reviver);
   };
   disguise(patchedParse, nativeParse);
   try { JSON.parse = patchedParse; } catch (e) {}
 
-  // Response.json(): catches /youtubei/v1/player, /next, /browse, /search
+  // Response.json(): only YouTube's own API calls (/youtubei/v1/player, /next ...)
   if (window.Response && Response.prototype.json) {
     var nativeJson = Response.prototype.json;
     var patchedJson = function json() {
-      return nativeJson.apply(this, arguments).then(cleanData);
+      if (stripOn() && this.url && this.url.indexOf('/youtubei/') !== -1 && typeof this.text === 'function') {
+        return this.text().then(function (t) { return nativeParse.call(JSON, stripText(t)); });
+      }
+      return nativeJson.apply(this, arguments);
     };
     disguise(patchedJson, nativeJson);
     try { Response.prototype.json = patchedJson; } catch (e) {}
   }
 
-  // First page load: the data is set as globals by inline scripts
-  ['ytInitialPlayerResponse', 'ytInitialData'].forEach(function (name) {
+  // First page load: the player data is set as a global by an inline script
+  (function () {
     var val;
     try {
-      Object.defineProperty(window, name, {
+      Object.defineProperty(window, 'ytInitialPlayerResponse', {
         configurable: true,
         enumerable: true,
         get: function () { return val; },
-        set: function (v) { val = cleanData(v); }
+        set: function (v) { val = stripObj(v); }
       });
     } catch (e) {}
-  });
+  })();
 
   // ------------------------------------------------------------------
   // 2. Background play: YouTube never learns the page went to background
@@ -301,6 +261,7 @@
           var recently = Date.now() - bg.lastPlaying < 2500;
           bg.want = !!v && (playing || recently) && !userPausedRecently();
           blog('left Safari: playing=' + playing + ', keep going=' + bg.want);
+          if (playing) autoPipOnLeave();
           if (bg.want && S.background) keepPlaying('left');
         } else {
           blog('back in Safari');
@@ -365,7 +326,13 @@
     if (S.adblock && showing && v) {
       if (!ad.active) { ad.active = true; ad.muted = v.muted; }
       v.muted = true;
-      try { if (v.playbackRate !== 16) v.playbackRate = 16; } catch (e) {}
+      if (v.playbackRate < 2) {
+        var rates = [16, 8, 4, 2];
+        for (var ri = 0; ri < rates.length; ri++) {
+          try { v.playbackRate = rates[ri]; if (v.playbackRate === rates[ri]) break; } catch (e) {}
+        }
+      }
+      startTimer.ad = true;
       // Jump to the end only when the ad is its own video (source changed) or very short.
       // An ad stitched into the real video is only sped through, so the video is never skipped.
       var src = v.currentSrc || v.src || '';
@@ -396,6 +363,24 @@
       }
     }
   }
+
+  // Start timer: logs how long each video took to start, and if an ad was in the way
+  var startTimer = { t: 0, ad: false, src: '' };
+  window.addEventListener('click', function () { if (!startTimer.t) startTimer.tap = Date.now(); }, true);
+  document.addEventListener('loadstart', function (e) {
+    var v = e.target;
+    if (!(v instanceof HTMLVideoElement) || isAdShowing()) return;
+    var src = v.currentSrc || v.src || '';
+    if (src === startTimer.src) return;
+    startTimer.src = src;
+    startTimer.t = (startTimer.tap && Date.now() - startTimer.tap < 4000) ? startTimer.tap : Date.now();
+    startTimer.ad = false;
+  }, true);
+  document.addEventListener('playing', function (e) {
+    if (!startTimer.t || !(e.target instanceof HTMLVideoElement) || isAdShowing()) return;
+    blog('video started in ' + (Date.now() - startTimer.t) + 'ms' + (startTimer.ad ? ' (an ad was skipped first)' : ''));
+    startTimer.t = 0; startTimer.tap = 0;
+  }, true);
 
   // ------------------------------------------------------------------
   // 5. "Still watching?" and keep-alive
@@ -495,43 +480,153 @@
       } catch (e) {}
     }
   }
+  document.addEventListener('playing', function (e) {
+    var v = e.target;
+    if (v instanceof HTMLVideoElement && !isAdShowing()) {
+      var sp = Number(S.speed) || 1;
+      if (sp !== 1 && v.playbackRate !== sp) { try { v.playbackRate = sp; } catch (err) {} }
+    }
+  }, true);
   document.addEventListener('loadedmetadata', function (e) {
     if (e.target instanceof HTMLVideoElement) {
       ensureMediaHandlers();
-      setTimeout(applyPlayback, 300);
+      allowPipOn(e.target);
+      applyPlayback();
+    }
+  }, true);
+
+  // --- Picture-in-Picture ---
+  // YouTube turns PiP off on the video and throws it back out of PiP.
+  // These locks are set before YouTube's code runs, so it can't do either.
+  var VP = window.HTMLVideoElement ? HTMLVideoElement.prototype : null;
+  var pip = { mine: 0, enteredAt: 0 };
+  function inPip(v) {
+    return !!v && (v.webkitPresentationMode === 'picture-in-picture' || document.pictureInPictureElement === v);
+  }
+  function lockPip() {
+    if (!VP) return;
+    // 1. disablePictureInPicture stays false
+    var d = Object.getOwnPropertyDescriptor(VP, 'disablePictureInPicture');
+    if (d && d.get && d.set) {
+      var g = function () { return S.allowPip ? false : d.get.call(this); };
+      var st = function (val) { d.set.call(this, S.allowPip ? false : val); };
+      disguise(g, d.get); disguise(st, d.set);
+      try { Object.defineProperty(VP, 'disablePictureInPicture', { configurable: true, enumerable: d.enumerable, get: g, set: st }); } catch (e) {}
+    }
+    // 2. the attribute version too
+    var EP = Element.prototype, nativeSetAttr = EP.setAttribute;
+    var patchedSetAttr = function setAttribute(name, value) {
+      if (S.allowPip && typeof name === 'string' && name.length === 23 &&
+          name.toLowerCase() === 'disablepictureinpicture' && this instanceof HTMLVideoElement) return;
+      return nativeSetAttr.apply(this, arguments);
+    };
+    disguise(patchedSetAttr, nativeSetAttr);
+    try { EP.setAttribute = patchedSetAttr; } catch (e) {}
+    // 3. YouTube can't switch the video back out of PiP (only you can)
+    var nativeMode = VP.webkitSetPresentationMode;
+    if (typeof nativeMode === 'function') {
+      var patchedMode = function webkitSetPresentationMode(mode) {
+        if (S.allowPip && !pip.ours && mode !== 'picture-in-picture' && inPip(this)) {
+          blog('PiP: blocked YouTube closing it');
+          return;
+        }
+        return nativeMode.apply(this, arguments);
+      };
+      disguise(patchedMode, nativeMode);
+      try { VP.webkitSetPresentationMode = patchedMode; } catch (e) {}
+      pip.setMode = function (v, mode) { pip.ours = true; try { nativeMode.call(v, mode); } finally { pip.ours = false; } };
+    }
+    if (typeof document.exitPictureInPicture === 'function') {
+      var nativeExit = document.exitPictureInPicture;
+      var patchedExit = function exitPictureInPicture() {
+        if (S.allowPip && !pip.ours) { blog('PiP: blocked YouTube closing it'); return Promise.resolve(); }
+        return nativeExit.apply(this, arguments);
+      };
+      disguise(patchedExit, nativeExit);
+      try { document.exitPictureInPicture = patchedExit; } catch (e) {}
+      pip.exit = function () { pip.ours = true; try { return nativeExit.call(document); } finally { pip.ours = false; } };
+    }
+    // 4. Auto PiP: when YouTube asks for fullscreen, use the iPhone's own video
+    //    player instead. Swiping home from it floats the video.
+    ['requestFullscreen', 'webkitRequestFullscreen', 'webkitRequestFullScreen'].forEach(function (fn) {
+      var nativeFs = EP[fn];
+      if (typeof nativeFs !== 'function') return;
+      var patchedFs = function () {
+        var v = S.autoPip && S.allowPip ? (this instanceof HTMLVideoElement ? this : (this.querySelector && this.querySelector('video'))) : null;
+        if (v && typeof v.webkitEnterFullscreen === 'function') {
+          allowPipOn(v);
+          try { v.webkitEnterFullscreen(); blog('fullscreen: iPhone player (auto PiP ready)'); return Promise.resolve(); }
+          catch (e) { blog('fullscreen: iPhone player failed: ' + e.message); }
+        }
+        return nativeFs.apply(this, arguments);
+      };
+      disguise(patchedFs, nativeFs);
+      try { EP[fn] = patchedFs; } catch (e) {}
+    });
+  }
+  lockPip();
+
+  // YouTube listens for PiP starting and pauses / undoes it: keep these events from it
+  ['webkitpresentationmodechanged', 'enterpictureinpicture', 'leavepictureinpicture'].forEach(function (type) {
+    window.addEventListener(type, function (e) {
+      var v = e.target;
+      if (!(v instanceof HTMLVideoElement)) return;
+      if (inPip(v)) { pip.enteredAt = Date.now(); blog('PiP: on'); }
+      else if (type !== 'enterpictureinpicture') blog('PiP: off');
+      if (S.allowPip) e.stopImmediatePropagation();
+    }, true);
+  });
+  // If something pauses the video right as PiP starts, play it again
+  document.addEventListener('pause', function (e) {
+    var v = e.target;
+    if (!(v instanceof HTMLVideoElement) || !S.allowPip || userPausedRecently()) return;
+    if (inPip(v) && Date.now() - pip.enteredAt < 2000) {
+      v.play().then(function () { blog('PiP: undid a pause'); }).catch(function () {});
     }
   }, true);
 
   function allowPipOn(v) {
     if (!S.allowPip || !v) return;
     if (v.hasAttribute('disablepictureinpicture')) v.removeAttribute('disablepictureinpicture');
-    try { if (v.disablePictureInPicture) v.disablePictureInPicture = false; } catch (e) {}
-    try { if (v.hasAttribute('x-webkit-airplay') === false) v.setAttribute('x-webkit-airplay', 'allow'); } catch (e) {}
     var auto = !!S.autoPip;
-    try { if (v.autoPictureInPicture !== auto) v.autoPictureInPicture = auto; } catch (e) {}
-    if (auto !== v.hasAttribute('autopictureinpicture')) {
-      if (auto) v.setAttribute('autopictureinpicture', ''); else v.removeAttribute('autopictureinpicture');
-    }
+    try { if ('autoPictureInPicture' in v && v.autoPictureInPicture !== auto) v.autoPictureInPicture = auto; } catch (e) {}
   }
 
+  // Must run straight from your tap (iPhone only allows PiP from a tap)
   function togglePip() {
     var v = mainVideo();
     if (!v) { toast('No video playing'); return; }
+    if (!S.allowPip) { setSetting('allowPip', true); }
     allowPipOn(v);
-    v.removeAttribute('disablepictureinpicture');
     try {
-      if (typeof v.webkitSetPresentationMode === 'function' &&
-          (!v.webkitSupportsPresentationMode || v.webkitSupportsPresentationMode('picture-in-picture'))) {
-        v.webkitSetPresentationMode(v.webkitPresentationMode === 'picture-in-picture' ? 'inline' : 'picture-in-picture');
+      if (inPip(v)) {
+        if (pip.setMode && v.webkitPresentationMode === 'picture-in-picture') pip.setMode(v, 'inline');
+        else if (pip.exit) pip.exit();
         return;
       }
-      if (document.pictureInPictureElement) { document.exitPictureInPicture(); return; }
-      if (v.requestPictureInPicture) {
-        v.requestPictureInPicture().catch(function (err) { toast('PiP not allowed: ' + err.message); });
-        return;
-      }
-    } catch (e) { toast('PiP error: ' + e.message); return; }
-    toast('PiP not supported here');
+      if (pip.setMode && (!v.webkitSupportsPresentationMode || v.webkitSupportsPresentationMode('picture-in-picture'))) {
+        pip.setMode(v, 'picture-in-picture');
+      } else if (v.requestPictureInPicture) {
+        v.requestPictureInPicture().catch(function (err) {
+          blog('PiP: refused (' + err.name + ')');
+          toast('PiP refused: ' + err.message);
+        });
+      } else { toast('PiP not supported here'); return; }
+      if (v.paused && !isAdShowing()) v.play().catch(function () {});
+      setTimeout(function () {
+        if (!inPip(v)) { blog('PiP: did not start (mode=' + v.webkitPresentationMode + ')'); toast('PiP did not start'); }
+      }, 1200);
+    } catch (e) { blog('PiP error: ' + e.message); toast('PiP error: ' + e.message); }
+  }
+
+  // Leaving Safari with Auto PiP on: try to float the inline video too
+  // (iPhone may refuse without a tap; the fullscreen route above always works)
+  function autoPipOnLeave() {
+    if (!S.autoPip || !S.allowPip) return;
+    var v = mainVideo();
+    if (!v || v.paused || inPip(v) || !pip.setMode) return;
+    try { pip.setMode(v, 'picture-in-picture'); } catch (e) {}
+    setTimeout(function () { blog('auto PiP on leave: ' + (inPip(v) ? 'worked' : 'refused by iPhone')); }, 400);
   }
 
   // ------------------------------------------------------------------
@@ -590,10 +685,19 @@
 
   var styleEl = document.createElement('style');
   styleEl.id = 'ytplus-style';
+  // Only the selectors for this site (mobile or desktop): fewer rules = faster pages
+  var MOBILE = location.hostname.indexOf('m.') === 0;
+  function forSite(list) {
+    return list.filter(function (sel) {
+      var t = sel.replace(/^[^a-z]*/, '');
+      return MOBILE ? !/^(ytd-|tp-yt-|#player-ads|#masthead-ad)/.test(t) : !/^ytm-/.test(t);
+    });
+  }
   function buildCss() {
     var out = [];
     for (var k in CSS) {
-      if (S[k]) out.push(CSS[k].join(',\n') + ' { display: none !important; }');
+      var list = S[k] ? forSite(CSS[k]) : [];
+      if (list.length) out.push(list.join(',\n') + ' { display: none !important; }');
     }
     out.push(UI_CSS);
     styleEl.textContent = out.join('\n');
@@ -682,7 +786,7 @@
     ['sec', 'Playback'],
     ['background', 'Background play', 'Keeps audio going with Safari closed or screen locked'],
     ['allowPip', 'Allow Picture-in-Picture', null],
-    ['autoPip', 'Auto PiP when leaving Safari', 'Video floats on the home screen (if iPhone allows)'],
+    ['autoPip', 'Auto PiP', 'Fullscreen uses the iPhone player: swipe home and the video floats'],
     ['stillWatching', 'Skip "Continue watching?"', null],
     ['sponsorblock', 'Skip sponsors', 'SponsorBlock: sponsors, self-promo, subscribe reminders'],
     ['speed', 'Default speed', null],
@@ -769,14 +873,14 @@
     panel.appendChild(btns);
 
     var logBtns = el('div', 'yp-btns');
-    var logB = el('button', 'yp-act', 'Background log');
+    var logB = el('button', 'yp-act', 'Log');
     var clrB = el('button', 'yp-act', 'Clear log');
     var logBox = el('pre', 'yp-log');
     logB.addEventListener('click', function (e) {
       e.stopPropagation();
       var open = logBox.style.display !== 'block';
       logBox.style.display = open ? 'block' : 'none';
-      logBox.textContent = bgLog.length ? bgLog.slice().reverse().join('\n') : 'Nothing yet. Play a video, leave Safari, come back.';
+      logBox.textContent = bgLog.length ? bgLog.slice().reverse().join('\n') : 'Nothing yet. Play a video, try PiP or leave Safari, come back.';
       if (open) logBox.scrollIntoView({ block: 'nearest' });
     });
     clrB.addEventListener('click', function (e) {
@@ -860,14 +964,27 @@
   // 10. Main loop
   // ------------------------------------------------------------------
   var lastVid = null;
-  function tick() {
+  var watchedPlayer = null;
+  // React the moment the player switches into an ad
+  var playerObserver = new MutationObserver(function () { adTick(); });
+  function fastTick() {
+    var vid = currentVideoId();
+    if (vid !== lastVid) { lastVid = vid; sbLoad(vid); }
+    if (isAdShowing() || ad.active) adTick();
+  }
+  function slowTick() {
     attachStyle();
     mountUi();
     adTick();
     var v = mainVideo();
     if (v) allowPipOn(v);
-    var vid = currentVideoId();
-    if (vid !== lastVid) { lastVid = vid; sbLoad(vid); }
+    var p = playerEl();
+    if (p && p !== watchedPlayer) {
+      playerObserver.disconnect();
+      playerObserver.observe(p, { attributes: true, attributeFilter: ['class'] });
+      watchedPlayer = p;
+    }
+    fastTick();
   }
 
   buildCss();
@@ -876,21 +993,12 @@
     new MutationObserver(function (m, o) { if (document.documentElement) { attachStyle(); o.disconnect(); } })
       .observe(document, { childList: true });
   }
-  setInterval(tick, 300);
+  setInterval(fastTick, 250);
+  setInterval(slowTick, 1000);
   setInterval(stillWatchingTick, 20000);
-  document.addEventListener('DOMContentLoaded', tick);
-
-  // React instantly when the player switches into an ad
-  var watchedPlayer = null;
-  var playerObserver = new MutationObserver(adTick);
-  setInterval(function () {
-    var p = playerEl();
-    if (p && p !== watchedPlayer) {
-      playerObserver.disconnect();
-      playerObserver.observe(p, { attributes: true, attributeFilter: ['class'] });
-      watchedPlayer = p;
-    }
-  }, 1000);
+  document.addEventListener('DOMContentLoaded', slowTick);
+  window.addEventListener('yt-navigate-finish', slowTick);
+  window.addEventListener('state-navigateend', slowTick);
 
   window.__ytplus.settings = S;
   window.__ytplus.set = setSetting;
