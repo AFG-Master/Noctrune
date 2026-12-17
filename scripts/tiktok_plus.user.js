@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Plus
 // @namespace    haris.ttplus
-// @version      3.5.0
+// @version      3.5.1
 // @description  Clean full-screen TikTok player for iPhone Safari: just the video, thumb swiping, background play with auto-next, no ads. Opens on For You and on any video you tap (profiles, Liked, Favorites, Reposts). Use with "Request Desktop Website" on.
 // @match        https://www.tiktok.com/*
 // @match        https://m.tiktok.com/*
@@ -45,7 +45,7 @@
   try { main(); } catch (err) { fatal('start', err); }
 
   function main() {
-  var VERSION = '3.5.0';
+  var VERSION = '3.5.1';
   var API = window.__ttplus = { version: VERSION };
 
   // ------------------------------------------------------------------
@@ -294,9 +294,13 @@
       bg.want = !!v && (playing || Date.now() - bg.lastPlaying < 2500) && !userPausedRecently();
       dropSpare();
       log('left Safari: playing=' + playing + ', keep going=' + bg.want + ', open=' + P.open);
-      if (S.autoPip && playing && v && !inPip(v) && typeof v.webkitSetPresentationMode === 'function') {
-        try { v.webkitSetPresentationMode('picture-in-picture'); } catch (err) {}
-        setTimeout(function () { log('auto PiP: ' + (inPip(v) ? 'on' : 'refused by iPhone')); }, 400);
+      if (S.autoPip && playing && v && !inPip(v)) {
+        applyAutoPip();
+        // Safari's own auto PiP starts it as you leave; asking after leaving gets closed again
+        if (!('autoPictureInPicture' in v) && typeof v.webkitSetPresentationMode === 'function') {
+          try { v.webkitSetPresentationMode('picture-in-picture'); } catch (err) {}
+        }
+        setTimeout(function () { log('auto PiP: ' + (inPip(v) ? 'on' : 'not on')); }, 1500);
       }
       if (bg.want && S.background) keepPlaying('left');
     } else {
@@ -444,6 +448,17 @@
   API.player = P;
   function ids() { return P.list ? P.list.ids : []; }
 
+  // Safari's built-in auto PiP: only the video on screen gets it
+  function applyAutoPip() {
+    [P.video, P.spare].forEach(function (x) {
+      if (!x || !('autoPictureInPicture' in x)) return;
+      var want = !!S.autoPip && x === P.video && P.open;
+      if (x.autoPictureInPicture !== want) {
+        try { x.autoPictureInPicture = want; } catch (e) {}
+        if (want) x.setAttribute('autopictureinpicture', ''); else x.removeAttribute('autopictureinpicture');
+      }
+    });
+  }
   function makeVideo() {
     var x = document.createElement('video');
     x.setAttribute('playsinline', ''); x.setAttribute('webkit-playsinline', '');
@@ -997,6 +1012,7 @@
   function setSetting(k, v) {
     S[k] = v; save(); buildCss();
     if (k === 'fit') applyFit();
+    if (k === 'autoPip') applyAutoPip();
     if (k === 'hideUpsells') dropAppBanner();
     if (k === 'bestQuality') { details = {}; }
     if (k === 'bridge' || k === 'bridgeUrl') {
@@ -1261,6 +1277,7 @@
       scanPage();
       autoTick();
       if (P.open) pauseSiteVideos();
+      applyAutoPip();
       document.documentElement.setAttribute('data-ttplus', VERSION);
     } catch (err) {
       if (!tickFailed) { tickFailed = true; fatal('loop', err); log('error: ' + err.message); }
