@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Plus
 // @namespace    haris.ttplus
-// @version      3.7.0
+// @version      3.7.1
 // @description  Clean full-screen TikTok player for iPhone Safari: just the video, thumb swiping, background play with auto-next, no ads. Opens on For You and on any video you tap (profiles, Liked, Favorites, Reposts). Use with "Request Desktop Website" on.
 // @match        https://www.tiktok.com/*
 // @match        https://m.tiktok.com/*
@@ -45,7 +45,7 @@
   try { main(); } catch (err) { fatal('start', err); }
 
   function main() {
-  var VERSION = '3.7.0';
+  var VERSION = '3.7.1';
   var API = window.__ttplus = { version: VERSION };
 
   // ------------------------------------------------------------------
@@ -169,7 +169,12 @@
   function srcsOf(v) {
     var out = [];
     function add(u) { if (u && typeof u === 'string' && out.indexOf(u) === -1) out.push(u); }
-    var br = (v.bitrateInfo || []).filter(function (b) { return b && b.PlayAddr && b.PlayAddr.UrlList && b.PlayAddr.UrlList.length; });
+    // "adapt" levels are picture only (no sound): never use them
+    var br = (v.bitrateInfo || []).filter(function (b) {
+      if (!b || !b.PlayAddr || !b.PlayAddr.UrlList || !b.PlayAddr.UrlList.length) return false;
+      if (/^adapt/i.test(b.GearName || '')) return false;
+      return !/\/media-(video|audio)-/.test(b.PlayAddr.UrlList[0]);
+    });
     br.sort(function (a, b) { return (a.Bitrate || 0) - (b.Bitrate || 0); });
     br.forEach(function (b) { add(b.PlayAddr.UrlList[0]); });
     add(v.playAddr);
