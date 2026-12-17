@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Plus
 // @namespace    haris.ttplus
-// @version      3.1.1
+// @version      3.2.0
 // @description  Clean full-screen TikTok player for iPhone Safari: just the video, thumb swiping, background play with auto-next, no ads. Opens on For You and on any video you tap (profiles, Liked, Favorites, Reposts). Use with "Request Desktop Website" on.
 // @match        https://www.tiktok.com/*
 // @match        https://m.tiktok.com/*
@@ -45,7 +45,7 @@
   try { main(); } catch (err) { fatal('start', err); }
 
   function main() {
-  var VERSION = '3.1.1';
+  var VERSION = '3.2.0';
   var API = window.__ttplus = { version: VERSION };
 
   // ------------------------------------------------------------------
@@ -63,7 +63,9 @@
     adblock: true,         // skip sponsored videos
     hidePaid: true,        // skip "Paid partnership" posts
     hideUpsells: true,     // "Open in app" / get app banners on TikTok's site
-    hints: 0               // how many times the gesture hint was shown
+    hints: 0,              // how many times the gesture hint was shown
+    bridge: false,         // Claude bridge: lets Claude run tests in this page
+    bridgeUrl: ''
   };
   var S = {};
   (function () {
@@ -905,7 +907,9 @@
     ['sec', 'Clean up'],
     ['adblock', 'Skip ads', null],
     ['hidePaid', 'Skip paid partnerships', null],
-    ['hideUpsells', 'Hide app banners', '"Open in app", get app, coins']
+    ['hideUpsells', 'Hide app banners', '"Open in app", get app, coins'],
+    ['sec', 'Testing'],
+    ['bridge', 'Claude bridge', 'Lets Claude test TikTok Plus live here. Set the link below']
   ];
   var panelSync = [];
   function syncPanel() { panelSync.forEach(function (f) { f(); }); }
@@ -914,6 +918,11 @@
     if (k === 'fit') applyFit();
     if (k === 'hideUpsells') dropAppBanner();
     if (k === 'bestQuality') { details = {}; }
+    if (k === 'bridge' || k === 'bridgeUrl') {
+      if (S.bridge && !bridgeBase()) toast('Set the bridge link first');
+      else if (k === 'bridge') toast(S.bridge ? 'Claude bridge on' : 'Claude bridge off');
+      br.lastInfo = 0; bridgeSchedule(true);
+    }
   }
   function buildPanel() {
     panel = el('div'); panel.id = 'ttp-panel';
@@ -962,6 +971,18 @@
     });
     b1.appendChild(closeB); b1.appendChild(logB);
     panel.appendChild(b1);
+    var b2 = el('div', 'btns');
+    var brB = el('button', 'act', 'Bridge link');
+    brB.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var t = window.prompt('Paste your bridge link (https://...workers.dev/SECRET/tt):', S.bridgeUrl || '');
+      if (t === null) return;
+      setSetting('bridgeUrl', t.trim());
+      if (bridgeBase()) { if (!S.bridge) setSetting('bridge', true); syncPanel(); toast('Bridge link saved'); }
+      else if (t.trim()) toast('That link does not look right');
+    });
+    b2.appendChild(brB);
+    panel.appendChild(b2);
     panel.appendChild(pre);
     ['click', 'touchstart', 'pointerdown'].forEach(function (t) {
       panel.addEventListener(t, function (e) { e.stopPropagation(); });
@@ -1058,6 +1079,87 @@
   // ------------------------------------------------------------------
   // 9. Main loop
   // ------------------------------------------------------------------
+  // ------------------------------------------------------------------
+  // 9. Claude bridge: Claude sends JavaScript to a mailbox (the owner's own
+  //    Cloudflare Worker, link ending in /tt), this page runs it and sends the
+  //    result back. Off by default; only checks in while the switch is on.
+  // ------------------------------------------------------------------
+  var br = { fastUntil: 0, lastJob: 0, lastInfo: 0, timer: 0 };
+  function bridgeBase() {
+    var u = String(S.bridgeUrl || '').trim().replace(/\/+$/, '').replace(/\/(mcp|status|poll)$/, '');
+    if (/^https:\/\/[\w.-]+\/[A-Za-z0-9]{16,}$/.test(u)) u += '/tt';   // plain link: use the TikTok mailbox
+    return /^https:\/\/[\w.-]+\/[A-Za-z0-9]{16,}\/tt$/.test(u) ? u : null;
+  }
+  function bridgeInfo() {
+    var v = P.video;
+    return {
+      url: location.href, title: document.title, ttplus: VERSION,
+      loader: window.__ttplusLoader ? window.__ttplusLoader.ran : 'none',
+      visible: !document.hidden, playerOpen: P.open, index: P.idx, videos: P.open ? ids().length : 0,
+      video: P.open && v ? { time: Math.round(v.currentTime * 10) / 10, duration: Math.round(v.duration || 0), paused: v.paused, muted: v.muted } : null,
+      adsSkipped: adCount
+    };
+  }
+  function bridgePost(path, obj) {
+    return fetch(bridgeBase() + '/' + path, {
+      method: 'POST', headers: { 'Content-Type': 'text/plain' }, credentials: 'omit', cache: 'no-store',
+      body: JSON.stringify(obj)
+    }).then(function (r) { return r.text(); }).then(function (t) { return JSON.parse(t); });
+  }
+  function bridgeSchedule(now) {
+    clearTimeout(br.timer);
+    if (!S.bridge || !bridgeBase()) return;
+    var t = Date.now();
+    var d = now ? 50 : document.hidden ? 15000 : t < br.fastUntil ? 600 : t - br.lastJob > 600000 ? 8000 : 2500;
+    br.timer = setTimeout(bridgePoll, d);
+  }
+  function bridgePoll() {
+    var body = {};
+    if (Date.now() - br.lastInfo > 10000) { body.info = bridgeInfo(); br.lastInfo = Date.now(); }
+    bridgePost('poll', body).then(function (d) {
+      var jobs = (d && d.jobs) || [];
+      if (jobs.length) { br.lastJob = Date.now(); br.fastUntil = Date.now() + 120000; jobs.forEach(bridgeRun); }
+    }).catch(function () {}).then(function () { bridgeSchedule(false); });
+  }
+  function fmtVal(x) {
+    if (typeof x === 'string') return x;
+    if (x instanceof Element) return '<' + x.tagName.toLowerCase() + (x.id ? '#' + x.id : '') + '>';
+    if (x instanceof Error) return x.name + ': ' + x.message;
+    var seen = [];
+    try {
+      return JSON.stringify(x, function (k, v) {
+        if (v instanceof Element) return fmtVal(v);
+        if (typeof v === 'function') return '[function ' + (v.name || '') + ']';
+        if (v && typeof v === 'object') { if (seen.indexOf(v) !== -1) return '[circular]'; seen.push(v); }
+        return v;
+      }, 1);
+    } catch (e) { return String(x); }
+  }
+  function bridgeRun(job) {
+    var out = [];
+    var say = function () { out.push(Array.prototype.map.call(arguments, fmtVal).join(' ')); };
+    var con = Object.create(console);
+    con.log = con.info = con.warn = con.error = con.debug = say;
+    var fn;
+    try { fn = (0, eval)('(async function (log, console) {\n' + job.code + '\n})'); }
+    catch (e) { bridgePost('result', { id: job.id, ok: false, error: 'Could not compile: ' + e.message }).catch(function () {}); return; }
+    var finished = false;
+    setTimeout(function () {
+      if (!finished) bridgePost('result', { id: job.id, status: 'running', ok: true, output: out.join('\n') }).catch(function () {});
+    }, 20000);
+    Promise.resolve().then(function () { return fn.call(window, say, con); }).then(function (r) {
+      finished = true;
+      if (r !== undefined) out.push('=> ' + fmtVal(r));
+      return bridgePost('result', { id: job.id, ok: true, output: out.join('\n') });
+    }, function (e) {
+      finished = true;
+      return bridgePost('result', { id: job.id, ok: false, output: out.join('\n'), error: String((e && (e.stack || e.message)) || e) });
+    }).catch(function () {});
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { br.lastInfo = 0; bridgeSchedule(true); } });
+  window.addEventListener('pageshow', function () { bridgeSchedule(true); });
+  API.bridge = { info: bridgeInfo, poll: function () { bridgeSchedule(true); } };
+
   var tickFailed = false;
   function tick() {
     try {
@@ -1076,5 +1178,6 @@
   attachStyle();
   document.addEventListener('DOMContentLoaded', tick);
   setInterval(tick, 600);
+  bridgeSchedule(true);
   }
 })();
