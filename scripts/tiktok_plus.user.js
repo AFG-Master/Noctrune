@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Plus
 // @namespace    haris.ttplus
-// @version      3.2.0
+// @version      3.3.0
 // @description  Clean full-screen TikTok player for iPhone Safari: just the video, thumb swiping, background play with auto-next, no ads. Opens on For You and on any video you tap (profiles, Liked, Favorites, Reposts). Use with "Request Desktop Website" on.
 // @match        https://www.tiktok.com/*
 // @match        https://m.tiktok.com/*
@@ -45,7 +45,7 @@
   try { main(); } catch (err) { fatal('start', err); }
 
   function main() {
-  var VERSION = '3.2.0';
+  var VERSION = '3.3.0';
   var API = window.__ttplus = { version: VERSION };
 
   // ------------------------------------------------------------------
@@ -214,7 +214,7 @@
   // ------------------------------------------------------------------
   // 3. Background play (our own video element: TikTok can't silence it)
   // ------------------------------------------------------------------
-  var bg = { want: false, lastPlaying: 0, lastUserPause: 0, retryId: 0 };
+  var bg = { want: false, lastPlaying: 0, lastUserPause: 0, retryId: 0, leftAt: 0, interrupted: false };
   // only a real pause from you counts (tap on the video, lock-screen pause)
   function userPausedRecently() { return Date.now() - bg.lastUserPause < 1500; }
   function activeVideo() { return P.open && P.video ? P.video : null; }
@@ -240,6 +240,7 @@
               x.muted = true;
               x.play().then(function () {
                 x.muted = false;
+                bg.interrupted = true;   // a muted start can leave it silent: next tap uses a fresh player
                 log('started muted, sound on again: ' + (x.paused ? 'paused after unmute' : 'playing'));
               }).catch(function (e2) { x.muted = false; log('muted start blocked too: ' + (e2 && e2.name)); });
             }
@@ -255,6 +256,7 @@
     var v = activeVideo();
     if (document.hidden) {
       var playing = !!(v && !v.paused);
+      bg.leftAt = Date.now();
       bg.want = !!v && (playing || Date.now() - bg.lastPlaying < 2500) && !userPausedRecently();
       dropSpare();
       log('left Safari: playing=' + playing + ', keep going=' + bg.want + ', open=' + P.open);
@@ -278,8 +280,15 @@
     if (!(v instanceof HTMLVideoElement) || v !== activeVideo()) return;
     var hidden = document.hidden;
     if (userPausedRecently()) { bg.want = false; if (hidden) log('paused by you'); return; }
-    if (P.switching) return;
-    if (hidden) log('paused by Safari');
+    if (P.switching || v.ended) return;
+    // Another app (music, a call, Siri) took the sound. Forcing play now leaves this
+    // video silent until a reload, so stop here; the next play gets a fresh player.
+    if (!hidden || Date.now() - bg.leftAt > 2500) {
+      bg.want = false; bg.interrupted = true; ++bg.retryId;
+      log('paused by another app (sound taken): waiting for you');
+      return;
+    }
+    log('paused by Safari');
     if (S.background && (bg.want || !hidden)) keepPlaying('paused');
   }, true);
 
@@ -528,7 +537,38 @@
     root.addEventListener('touchcancel', end, { passive: true });
   }
 
+  // Swap the video for a brand-new element at the same spot (what a page reload does
+  // for the sound). Must run inside your tap.
+  function freshPlayer(why) {
+    var old = P.video;
+    if (!old || !old.getAttribute('src')) return old;
+    var x = makeVideo();
+    wire(x);
+    x.__id = old.__id;
+    x.loop = old.loop;
+    x.className = old.className;
+    x.style.cssText = old.style.cssText;
+    var t = old.currentTime || 0;
+    x.src = old.getAttribute('src');
+    try { x.currentTime = t; } catch (e) {}
+    x.addEventListener('loadedmetadata', function () { if (Math.abs(x.currentTime - t) > 1) { try { x.currentTime = t; } catch (e) {} } }, { once: true });
+    P.switching = true;
+    if (old.parentNode) old.parentNode.replaceChild(x, old);
+    P.video = x;
+    try { old.pause(); } catch (e) {}
+    old.muted = true; old.removeAttribute('src');
+    try { old.load(); } catch (e) {}
+    P.switching = false;
+    P.spareUnlocked = false;
+    bg.interrupted = false;
+    applyFit();
+    log('fresh player (' + why + ')');
+    return x;
+  }
+  API.fixSound = function () { var x = freshPlayer('fix sound'); bg.want = true; bg.lastUserPause = 0; x.play().catch(function () {}); };
+
   function togglePlay() {
+    if (P.video.paused && bg.interrupted) freshPlayer('after another app');
     unlockSpare();
     var v = P.video;
     if (v.paused) { bg.want = true; bg.lastUserPause = 0; v.play().catch(function () {}); }
@@ -748,7 +788,7 @@
       }
     } catch (e) {}
     var h = {
-      play: function () { noteMediaAction('play'); P.video.play().catch(function () {}); },
+      play: function () { noteMediaAction('play'); if (bg.interrupted) freshPlayer('lock screen play'); P.video.play().catch(function () {}); },
       pause: function () { noteMediaAction('pause'); P.video.pause(); },
       nexttrack: function () { noteMediaAction('nexttrack'); P.dir = 1; go(P.idx + 1, false); },
       previoustrack: function () { noteMediaAction('previoustrack'); P.dir = -1; go(P.idx - 1, false); },
@@ -981,6 +1021,9 @@
       if (bridgeBase()) { if (!S.bridge) setSetting('bridge', true); syncPanel(); toast('Bridge link saved'); }
       else if (t.trim()) toast('That link does not look right');
     });
+    var fixB = el('button', 'act', 'Fix sound');
+    fixB.addEventListener('click', function (e) { e.stopPropagation(); closePanel(); API.fixSound(); toast('Sound fixed'); });
+    b2.appendChild(fixB);
     b2.appendChild(brB);
     panel.appendChild(b2);
     panel.appendChild(pre);
