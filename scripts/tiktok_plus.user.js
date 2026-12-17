@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Plus
 // @namespace    haris.ttplus
-// @version      3.7.1
+// @version      3.7.2
 // @description  Clean full-screen TikTok player for iPhone Safari: just the video, thumb swiping, background play with auto-next, no ads. Opens on For You and on any video you tap (profiles, Liked, Favorites, Reposts). Use with "Request Desktop Website" on.
 // @match        https://www.tiktok.com/*
 // @match        https://m.tiktok.com/*
@@ -45,7 +45,7 @@
   try { main(); } catch (err) { fatal('start', err); }
 
   function main() {
-  var VERSION = '3.7.1';
+  var VERSION = '3.7.2';
   var API = window.__ttplus = { version: VERSION };
 
   // ------------------------------------------------------------------
@@ -793,6 +793,10 @@
 
   // load the next video into the spare player so a swipe starts instantly
   function preloadSpare() {
+    // the next video's info is fetched ahead always (also in PiP and the background),
+    // so "next" only has to load the video itself
+    var nid = ids()[P.idx + 1];
+    if (nid) getDetail(nid, P.list.meta[nid] && P.list.meta[nid].handle).catch(function () {});
     if (P.noSwap || document.hidden || inPip(P.video)) return;
     var id = ids()[P.idx + 1];
     if (!id || P.spareId === id) return;
