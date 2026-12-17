@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Plus
 // @namespace    haris.ttplus
-// @version      3.3.0
+// @version      3.4.0
 // @description  Clean full-screen TikTok player for iPhone Safari: just the video, thumb swiping, background play with auto-next, no ads. Opens on For You and on any video you tap (profiles, Liked, Favorites, Reposts). Use with "Request Desktop Website" on.
 // @match        https://www.tiktok.com/*
 // @match        https://m.tiktok.com/*
@@ -45,7 +45,7 @@
   try { main(); } catch (err) { fatal('start', err); }
 
   function main() {
-  var VERSION = '3.3.0';
+  var VERSION = '3.4.0';
   var API = window.__ttplus = { version: VERSION };
 
   // ------------------------------------------------------------------
@@ -64,6 +64,7 @@
     hidePaid: true,        // skip "Paid partnership" posts
     hideUpsells: true,     // "Open in app" / get app banners on TikTok's site
     hints: 0,              // how many times the gesture hint was shown
+    autoPip: false,        // float the video (Picture-in-Picture) when leaving Safari
     bridge: false,         // Claude bridge: lets Claude run tests in this page
     bridgeUrl: ''
   };
@@ -218,6 +219,39 @@
   // only a real pause from you counts (tap on the video, lock-screen pause)
   function userPausedRecently() { return Date.now() - bg.lastUserPause < 1500; }
   function activeVideo() { return P.open && P.video ? P.video : null; }
+  // --- Picture-in-Picture ---
+  function inPip(v) {
+    return !!v && (v.webkitPresentationMode === 'picture-in-picture' || document.pictureInPictureElement === v);
+  }
+  // Must run straight from a tap
+  function togglePip() {
+    var v = activeVideo();
+    if (!v || !v.getAttribute('src')) { toast('No video playing'); return; }
+    try {
+      if (inPip(v)) {
+        if (v.webkitSetPresentationMode) v.webkitSetPresentationMode('inline');
+        else if (document.exitPictureInPicture) document.exitPictureInPicture();
+        return;
+      }
+      if (bg.interrupted) v = freshPlayer('PiP after another app');
+      if (typeof v.webkitSetPresentationMode === 'function' &&
+          (!v.webkitSupportsPresentationMode || v.webkitSupportsPresentationMode('picture-in-picture'))) {
+        v.webkitSetPresentationMode('picture-in-picture');
+      } else if (v.requestPictureInPicture) {
+        v.requestPictureInPicture().catch(function (err) { log('PiP refused: ' + err.name); toast('PiP refused'); });
+      } else { toast('PiP not supported here'); return; }
+      if (v.paused) { bg.want = true; bg.lastUserPause = 0; v.play().catch(function () {}); }
+      setTimeout(function () { if (!inPip(v)) { log('PiP did not start'); toast('PiP did not start'); } }, 1200);
+    } catch (e) { log('PiP error: ' + e.message); toast('PiP error'); }
+  }
+  API.pip = togglePip;
+  ['webkitpresentationmodechanged', 'enterpictureinpicture', 'leavepictureinpicture'].forEach(function (t) {
+    document.addEventListener(t, function (e) {
+      if (e.target !== P.video) return;
+      if (inPip(P.video)) { if (t !== 'leavepictureinpicture') log('PiP: on'); }
+      else if (t !== 'enterpictureinpicture') log('PiP: off');
+    }, true);
+  });
   var ms = navigator.mediaSession;
   function noteMediaAction(a) {
     if (a === 'pause' || a === 'stop') { bg.lastUserPause = Date.now(); bg.want = false; }
@@ -260,6 +294,10 @@
       bg.want = !!v && (playing || Date.now() - bg.lastPlaying < 2500) && !userPausedRecently();
       dropSpare();
       log('left Safari: playing=' + playing + ', keep going=' + bg.want + ', open=' + P.open);
+      if (S.autoPip && playing && v && !inPip(v) && typeof v.webkitSetPresentationMode === 'function') {
+        try { v.webkitSetPresentationMode('picture-in-picture'); } catch (err) {}
+        setTimeout(function () { log('auto PiP: ' + (inPip(v) ? 'on' : 'refused by iPhone')); }, 400);
+      }
       if (bg.want && S.background) keepPlaying('left');
     } else {
       log('back in Safari');
@@ -273,6 +311,7 @@
       try { v.muted = true; v.pause(); } catch (err) {}
       return;
     }
+    if (v === P.video && inPip(v) && (bg.interrupted || !bg.want)) { bg.interrupted = false; bg.want = true; bg.lastUserPause = 0; log('played from PiP'); }
     if (document.hidden && v === P.video) log('playing in background');
   }, true);
   document.addEventListener('pause', function (e) {
@@ -281,6 +320,7 @@
     var hidden = document.hidden;
     if (userPausedRecently()) { bg.want = false; if (hidden) log('paused by you'); return; }
     if (P.switching || v.ended) return;
+    if (inPip(v) && !document.hidden) { bg.want = false; return; }
     // Another app (music, a call, Siri) took the sound. Forcing play now leaves this
     // video silent until a reload, so stop here; the next play gets a fresh player.
     if (!hidden || Date.now() - bg.leftAt > 2500) {
@@ -541,7 +581,7 @@
   // for the sound). Must run inside your tap.
   function freshPlayer(why) {
     var old = P.video;
-    if (!old || !old.getAttribute('src')) return old;
+    if (!old || !old.getAttribute('src') || inPip(old)) return old;   // a new element would close PiP
     var x = makeVideo();
     wire(x);
     x.__id = old.__id;
@@ -675,7 +715,7 @@
     P.cur = null;
     P.switching = true;
     // the spare already has this video: swap now (instant start)
-    var swap = !P.noSwap && !document.hidden && P.spareId === id;
+    var swap = !P.noSwap && !document.hidden && P.spareId === id && !inPip(P.video);   // in PiP keep the same element
     if (!swap) {
       try { P.video.pause(); } catch (e) {}
       if (slide && P.video.parentNode !== slide) slide.appendChild(P.video);
@@ -751,7 +791,7 @@
 
   // load the next video into the spare player so a swipe starts instantly
   function preloadSpare() {
-    if (P.noSwap || document.hidden) return;
+    if (P.noSwap || document.hidden || inPip(P.video)) return;
     var id = ids()[P.idx + 1];
     if (!id || P.spareId === id) return;
     getDetail(id, P.list.meta[id] && P.list.meta[id].handle).then(function (d) {
@@ -944,6 +984,7 @@
     ['background', 'Background play', 'Keeps playing with Safari closed or the screen locked'],
     ['autoNextBg', 'Auto next with screen off', 'Goes to the next video by itself, for music'],
     ['autoNextAlways', 'Auto next while watching', 'Off = the video repeats, like the app'],
+    ['autoPip', 'Auto Picture-in-Picture', 'Video floats when you leave Safari (if iPhone allows)'],
     ['sec', 'Clean up'],
     ['adblock', 'Skip ads', null],
     ['hidePaid', 'Skip paid partnerships', null],
@@ -1021,6 +1062,11 @@
       if (bridgeBase()) { if (!S.bridge) setSetting('bridge', true); syncPanel(); toast('Bridge link saved'); }
       else if (t.trim()) toast('That link does not look right');
     });
+    var pipB = el('button', 'act main', 'Picture-in-Picture');
+    pipB.addEventListener('click', function (e) { e.stopPropagation(); closePanel(); togglePip(); });
+    var b0 = el('div', 'btns');
+    b0.appendChild(pipB);
+    panel.appendChild(b0);
     var fixB = el('button', 'act', 'Fix sound');
     fixB.addEventListener('click', function (e) { e.stopPropagation(); closePanel(); API.fixSound(); toast('Sound fixed'); });
     b2.appendChild(fixB);
