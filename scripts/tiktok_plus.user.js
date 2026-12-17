@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Plus
 // @namespace    haris.ttplus
-// @version      3.6.0
+// @version      3.6.1
 // @description  Clean full-screen TikTok player for iPhone Safari: just the video, thumb swiping, background play with auto-next, no ads. Opens on For You and on any video you tap (profiles, Liked, Favorites, Reposts). Use with "Request Desktop Website" on.
 // @match        https://www.tiktok.com/*
 // @match        https://m.tiktok.com/*
@@ -45,7 +45,7 @@
   try { main(); } catch (err) { fatal('start', err); }
 
   function main() {
-  var VERSION = '3.6.0';
+  var VERSION = '3.6.1';
   var API = window.__ttplus = { version: VERSION };
 
   // ------------------------------------------------------------------
@@ -294,6 +294,7 @@
       bg.leftAt = Date.now();
       bg.want = !!v && (playing || Date.now() - bg.lastPlaying < 2500) && !userPausedRecently();
       dropSpare();
+      eqDetach();
       log('left Safari: playing=' + playing + ', keep going=' + bg.want + ', open=' + P.open);
       if (bg.want && S.background) keepPlaying('left');
     } else {
@@ -513,7 +514,7 @@
     } catch (e) { log('equalizer failed: ' + e.message); E.ctx = null; return false; }
   }
   function eqConnect(x) {
-    if (!x || x.__eq || !E.ctx || E.ctx.state !== 'running') return;
+    if (!x || x.__eq || !E.ctx || E.ctx.state !== 'running' || document.hidden) return;
     if (x.crossOrigin !== 'use-credentials') return;
     try { x.__eq = E.ctx.createMediaElementSource(x); x.__eq.connect(E.input); }
     catch (e) { x.__eq = true; log('equalizer: could not attach (' + e.message + ')'); }
@@ -538,6 +539,24 @@
       var src = sp.getAttribute('src');
       sp.crossOrigin = 'use-credentials';
       if (src) { sp.src = src; try { sp.load(); } catch (e) {} }
+    }
+  }
+  // iPhone stops the equalizer's sound when Safari is in the background: as you leave,
+  // swap to plain players (same video, same second) so the sound keeps going.
+  // The equalizer comes back when you return (on the next tick, or your next tap).
+  function eqDetach() {
+    if (!P.built) return;
+    var cur = P.video;
+    if (cur && cur.__eq && cur.__eq !== true && !inPip(cur)) {
+      freshPlayer('left Safari: equalizer paused');
+    }
+    if (P.spare && P.spare.__eq && P.spare.__eq !== true) {
+      var sp = makeVideo();
+      sp.muted = true;
+      wire(sp);
+      if (P.spare.parentNode) P.spare.parentNode.replaceChild(sp, P.spare);
+      try { P.spare.pause(); P.spare.removeAttribute('src'); P.spare.load(); } catch (e) {}
+      P.spare = sp; P.spareId = null; P.spareUnlocked = false;
     }
   }
   function eqTick() {
