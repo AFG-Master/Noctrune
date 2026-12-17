@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Plus
 // @namespace    haris.ttplus
-// @version      3.6.1
+// @version      3.6.2
 // @description  Clean full-screen TikTok player for iPhone Safari: just the video, thumb swiping, background play with auto-next, no ads. Opens on For You and on any video you tap (profiles, Liked, Favorites, Reposts). Use with "Request Desktop Website" on.
 // @match        https://www.tiktok.com/*
 // @match        https://m.tiktok.com/*
@@ -45,7 +45,7 @@
   try { main(); } catch (err) { fatal('start', err); }
 
   function main() {
-  var VERSION = '3.6.1';
+  var VERSION = '3.6.2';
   var API = window.__ttplus = { version: VERSION };
 
   // ------------------------------------------------------------------
@@ -267,12 +267,14 @@
         if (id !== bg.retryId || !document.hidden || !bg.want) return;
         var x = activeVideo();
         if (!x || !x.paused || x.ended || userPausedRecently()) return;
+        bg.tryAt = Date.now();
         x.play().then(function () { log('resumed (' + reason + ', ' + d + 'ms)'); })
           .catch(function (err) {
             log('play blocked: ' + (err && err.name) + ' (' + d + 'ms)');
             if (n % 2 === 1) {
               // iPhone sometimes allows a muted start; then turn the sound on
               x.muted = true;
+              bg.tryAt = Date.now();
               x.play().then(function () {
                 x.muted = false;
                 bg.interrupted = true;   // a muted start can leave it silent: next tap uses a fresh player
@@ -326,6 +328,7 @@
       log('paused by another app (sound taken): waiting for you');
       return;
     }
+    if (Date.now() - (bg.tryAt || 0) < 500) return;   // our own refused retry, not Safari
     log('paused by Safari');
     if (S.background && (bg.want || !hidden)) keepPlaying('paused');
   }, true);
@@ -523,7 +526,24 @@
   function eqGesture() {
     if (!eqOn() || !eqBuild()) return;
     if (E.ctx.state !== 'running') { try { E.ctx.resume(); } catch (e) {} }
+    if (!P.built) return;
+    plainReady();
+    // back from the background on a plain player: a tap moves it to an equalizer one
+    if (!document.hidden && P.video && P.video.crossOrigin !== 'use-credentials' && !inPip(P.video)) {
+      var was = !P.video.paused;
+      var x = freshPlayer('equalizer back');
+      if (was) { bg.want = true; x.play().catch(function () {}); }
+    }
+    eqSpareCors();
     eqConnect(P.video); eqConnect(P.spare);
+  }
+  function eqSpareCors() {
+    var sp = P.spare;
+    if (sp && sp.crossOrigin !== 'use-credentials' && !sp.__eq) {
+      var src = sp.getAttribute('src');
+      sp.crossOrigin = 'use-credentials';
+      if (src) { sp.src = src; try { sp.load(); } catch (e) {} }
+    }
   }
   // a player made before the equalizer was on can't use it: reload it with CORS
   function eqPrepare() {
@@ -542,21 +562,53 @@
     }
   }
   // iPhone stops the equalizer's sound when Safari is in the background: as you leave,
-  // swap to plain players (same video, same second) so the sound keeps going.
-  // The equalizer comes back when you return (on the next tick, or your next tap).
+  // the video moves to a plain player (same video, same second) so the sound keeps going.
+  // iPhone only lets a player start in the background if a tap "unlocked" it before,
+  // so two plain players are kept ready and unlocked on your taps.
+  function plainReady() {
+    P.plains = P.plains || [];
+    while (P.plains.length < 2) {
+      var x = document.createElement('video');
+      x.setAttribute('playsinline', ''); x.setAttribute('webkit-playsinline', '');
+      x.playsInline = true; x.preload = 'auto';
+      x.setAttribute('x-webkit-airplay', 'allow');
+      wire(x);
+      try { x.muted = true; var r = x.play(); if (r && r.catch) r.catch(function () {}); x.pause(); x.muted = false; } catch (e) {}
+      P.plains.push(x);
+    }
+  }
+  function plainTake() { return P.plains && P.plains.length ? P.plains.shift() : null; }
+  function moveTo(x, old) {
+    x.__id = old.__id; x.loop = old.loop;
+    x.className = old.className; x.style.cssText = old.style.cssText;
+    var src = old.getAttribute('src'), t = old.currentTime || 0;
+    if (src) {
+      x.src = src;
+      try { x.currentTime = t; } catch (e) {}
+      x.addEventListener('loadedmetadata', function () { if (Math.abs(x.currentTime - t) > 1) { try { x.currentTime = t; } catch (e) {} } }, { once: true });
+    }
+    if (old.parentNode) old.parentNode.replaceChild(x, old);
+    try { old.pause(); } catch (e) {}
+    old.muted = true; old.removeAttribute('src');
+    try { old.load(); } catch (e) {}
+  }
   function eqDetach() {
     if (!P.built) return;
-    var cur = P.video;
-    if (cur && cur.__eq && cur.__eq !== true && !inPip(cur)) {
-      freshPlayer('left Safari: equalizer paused');
+    var cur = P.video, x;
+    if (cur && cur.__eq && cur.__eq !== true && !inPip(cur) && (x = plainTake())) {
+      P.switching = true;
+      x.muted = cur.muted;
+      moveTo(x, cur);
+      P.video = x;
+      P.switching = false;
+      bg.interrupted = false;
+      applyFit();
+      log('left Safari: plain player (no equalizer in background)');
     }
-    if (P.spare && P.spare.__eq && P.spare.__eq !== true) {
-      var sp = makeVideo();
-      sp.muted = true;
-      wire(sp);
-      if (P.spare.parentNode) P.spare.parentNode.replaceChild(sp, P.spare);
-      try { P.spare.pause(); P.spare.removeAttribute('src'); P.spare.load(); } catch (e) {}
-      P.spare = sp; P.spareId = null; P.spareUnlocked = false;
+    if (P.spare && P.spare.__eq && P.spare.__eq !== true && (x = plainTake())) {
+      x.muted = true;
+      moveTo(x, P.spare);
+      P.spare = x; P.spareId = null; P.spareUnlocked = true;
     }
   }
   function eqTick() {
@@ -565,7 +617,7 @@
   }
   // any touch can start the audio engine (iPhone needs a tap for it)
   document.addEventListener('touchend', function () {
-    if (eqOn() && P.open && (!E.ctx || E.ctx.state !== 'running')) eqGesture();
+    if (eqOn() && P.open && (!E.ctx || E.ctx.state !== 'running' || (P.video && P.video.crossOrigin !== 'use-credentials') || !P.plains || P.plains.length < 2)) eqGesture();
   }, true);
   API.eq = { state: function () { return E.ctx ? E.ctx.state : 'none'; }, bands: eqBands, E: E };
   API.set = function (k, v) { setSetting(k, v); if (panel) syncPanel(); };
