@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Plus
 // @namespace    haris.ttplus
-// @version      3.4.0
+// @version      3.5.0
 // @description  Clean full-screen TikTok player for iPhone Safari: just the video, thumb swiping, background play with auto-next, no ads. Opens on For You and on any video you tap (profiles, Liked, Favorites, Reposts). Use with "Request Desktop Website" on.
 // @match        https://www.tiktok.com/*
 // @match        https://m.tiktok.com/*
@@ -45,7 +45,7 @@
   try { main(); } catch (err) { fatal('start', err); }
 
   function main() {
-  var VERSION = '3.4.0';
+  var VERSION = '3.5.0';
   var API = window.__ttplus = { version: VERSION };
 
   // ------------------------------------------------------------------
@@ -1050,7 +1050,9 @@
       pre.textContent = 'ads skipped: ' + adCount + ', this list: ' + ids().length + ' videos\n\n' +
         (logLines.length ? logLines.slice().reverse().join('\n') : 'Nothing yet.');
     });
-    b1.appendChild(closeB); b1.appendChild(logB);
+    var updB = el('button', 'act', 'Update now');
+    updB.addEventListener('click', function (e) { e.stopPropagation(); updateNow(); });
+    b1.appendChild(closeB); b1.appendChild(logB); b1.appendChild(updB);
     panel.appendChild(b1);
     var b2 = el('div', 'btns');
     var brB = el('button', 'act', 'Bridge link');
@@ -1245,8 +1247,9 @@
       return bridgePost('result', { id: job.id, ok: false, output: out.join('\n'), error: String((e && (e.stack || e.message)) || e) });
     }).catch(function () {});
   }
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) { br.lastInfo = 0; bridgeSchedule(true); } });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { br.lastInfo = 0; bridgeSchedule(true); updAuto(); } });
   window.addEventListener('pageshow', function () { bridgeSchedule(true); });
+  API.updateNow = updateNow;
   API.bridge = { info: bridgeInfo, poll: function () { bridgeSchedule(true); } };
 
   var tickFailed = false;
@@ -1267,6 +1270,72 @@
   attachStyle();
   document.addEventListener('DOMContentLoaded', tick);
   setInterval(tick, 600);
+
+  // ---- Updates: checked on every open (newest commit, so no 5 min GitHub cache);
+  // "Update now" fetches the newest copy and reloads straight away. Works with any loader.
+  var UPD = { raw: 'https://raw.githubusercontent.com/AFG-Master/Noctrune/', file: 'scripts/tiktok_plus.user.js',
+    key: 'ttplus.code', mark: '__ttplus', last: 0, busy: false };
+  function updVer(c) { var m = /@version\s+([\d.]+)/.exec(c || ''); return m ? m[1] : null; }
+  function updCmp(a, b) {
+    a = String(a || '0').split('.'); b = String(b || '0').split('.');
+    for (var i = 0; i < Math.max(a.length, b.length); i++) {
+      var d = (Number(a[i]) || 0) - (Number(b[i]) || 0);
+      if (d) return d > 0 ? 1 : -1;
+    }
+    return 0;
+  }
+  function updOk(c) { return !!c && c.indexOf('==UserScript==') !== -1 && c.indexOf(UPD.mark) !== -1 && !!updVer(c); }
+  function updGet(url, opt) {
+    opt = opt || {}; opt.cache = 'no-store'; opt.credentials = 'omit';
+    return fetch(url, opt).then(function (r) { return r.ok ? r.text() : null; }).catch(function () { return null; });
+  }
+  function updNewest() {
+    return updGet('https://api.github.com/repos/AFG-Master/Noctrune/commits/main',
+      { headers: { Accept: 'application/vnd.github.sha' } })
+      .then(function (sha) {
+        sha = (sha || '').trim();
+        return /^[0-9a-f]{40}$/.test(sha) ? updGet(UPD.raw + sha + '/' + UPD.file) : null;
+      })
+      .then(function (c) { return updOk(c) ? c : updGet(UPD.raw + 'main/' + UPD.file + '?t=' + Date.now()); })
+      .then(function (c) { return updOk(c) ? c : null; });
+  }
+  function updStored() { try { return localStorage.getItem(UPD.key); } catch (e) { return null; } }
+  function updSave(c) {
+    try { localStorage.setItem(UPD.key, c); localStorage.setItem(UPD.key + '.checked', String(Date.now())); return true; }
+    catch (e) { return false; }
+  }
+  function updAuto() {
+    if (UPD.busy || Date.now() - UPD.last < 2 * 60 * 1000) return;
+    UPD.busy = true; UPD.last = Date.now();
+    updNewest().then(function (c) {
+      UPD.busy = false;
+      if (!c) return;
+      var stored = updStored();
+      if (c === stored || updCmp(updVer(c), updVer(stored)) < 0) return;
+      updSave(c);
+      if (updCmp(updVer(c), VERSION) > 0) {
+        log('update ' + updVer(c) + ' downloaded: it starts next time you open the page');
+        toast('Update ' + updVer(c) + ' ready: reopen the page or tap Update now');
+      }
+    });
+  }
+  function updateNow() {
+    if (UPD.busy) return;
+    UPD.busy = true;
+    toast('Checking for updates...');
+    updNewest().then(function (c) {
+      UPD.busy = false; UPD.last = Date.now();
+      if (!c) { toast('Could not reach GitHub, try again'); return; }
+      if (updCmp(updVer(c), VERSION) < 0) { toast('Already the newest (' + VERSION + ')'); return; }
+      var same = c === updStored();
+      if (!same) updSave(c);
+      if (same && updVer(c) === VERSION) { toast('Already the newest (' + VERSION + ')'); return; }
+      toast('Updating to ' + updVer(c) + '...');
+      log('update now: ' + VERSION + ' -> ' + updVer(c));
+      setTimeout(function () { location.reload(); }, 700);
+    });
+  }
+  setTimeout(updAuto, 4000);
   bridgeSchedule(true);
   }
 })();

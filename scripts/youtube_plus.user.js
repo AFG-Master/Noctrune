@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YT Plus
 // @namespace    haris.ytplus
-// @version      1.5.1
+// @version      1.6.0
 // @description  YouTube without ads, plus background play, Picture-in-Picture, sponsor skipping and clean-up options. Made for the Userscripts app in iPhone Safari.
 // @match        https://m.youtube.com/*
 // @match        https://www.youtube.com/*
@@ -18,7 +18,8 @@
   'use strict';
   if (window.__ytplus) return;
   try { if (window.top !== window.self || !/(^|\.)youtube\.com$/.test(location.hostname)) return; } catch (e) { return; }
-  window.__ytplus = { version: '1.5.1' };
+  var VERSION = '1.6.0';
+  window.__ytplus = { version: VERSION };
 
   // ------------------------------------------------------------------
   // Native references (taken before YouTube or we patch anything)
@@ -295,6 +296,7 @@
         } else {
           blog('back in Safari');
           br.lastInfo = 0; bridgeSchedule(true);
+          updAuto();
         }
       }
       if (S.background && !off('vis')) e.stopImmediatePropagation();
@@ -1071,7 +1073,9 @@
       try { localStorage.removeItem(BGLOG_KEY); } catch (err) {}
       logBox.textContent = 'Cleared';
     });
-    logBtns.appendChild(logB); logBtns.appendChild(clrB);
+    var updB = el('button', 'yp-act', 'Update now');
+    updB.addEventListener('click', function (e) { e.stopPropagation(); updateNow(); });
+    logBtns.appendChild(logB); logBtns.appendChild(clrB); logBtns.appendChild(updB);
     panel.appendChild(logBtns);
     panel.appendChild(logBox);
 
@@ -1465,6 +1469,72 @@
     new MutationObserver(function (m, o) { if (document.documentElement) { attachStyle(); o.disconnect(); } })
       .observe(document, { childList: true });
   }
+
+  // ---- Updates: checked on every open (newest commit, so no 5 min GitHub cache);
+  // "Update now" fetches the newest copy and reloads straight away. Works with any loader.
+  var UPD = { raw: 'https://raw.githubusercontent.com/AFG-Master/Noctrune/', file: 'scripts/youtube_plus.user.js',
+    key: 'ytplus.code', mark: '__ytplus', last: 0, busy: false };
+  function updVer(c) { var m = /@version\s+([\d.]+)/.exec(c || ''); return m ? m[1] : null; }
+  function updCmp(a, b) {
+    a = String(a || '0').split('.'); b = String(b || '0').split('.');
+    for (var i = 0; i < Math.max(a.length, b.length); i++) {
+      var d = (Number(a[i]) || 0) - (Number(b[i]) || 0);
+      if (d) return d > 0 ? 1 : -1;
+    }
+    return 0;
+  }
+  function updOk(c) { return !!c && c.indexOf('==UserScript==') !== -1 && c.indexOf(UPD.mark) !== -1 && !!updVer(c); }
+  function updGet(url, opt) {
+    opt = opt || {}; opt.cache = 'no-store'; opt.credentials = 'omit';
+    return nativeFetch(url, opt).then(function (r) { return r.ok ? r.text() : null; }).catch(function () { return null; });
+  }
+  function updNewest() {
+    return updGet('https://api.github.com/repos/AFG-Master/Noctrune/commits/main',
+      { headers: { Accept: 'application/vnd.github.sha' } })
+      .then(function (sha) {
+        sha = (sha || '').trim();
+        return /^[0-9a-f]{40}$/.test(sha) ? updGet(UPD.raw + sha + '/' + UPD.file) : null;
+      })
+      .then(function (c) { return updOk(c) ? c : updGet(UPD.raw + 'main/' + UPD.file + '?t=' + Date.now()); })
+      .then(function (c) { return updOk(c) ? c : null; });
+  }
+  function updStored() { try { return localStorage.getItem(UPD.key); } catch (e) { return null; } }
+  function updSave(c) {
+    try { localStorage.setItem(UPD.key, c); localStorage.setItem(UPD.key + '.checked', String(Date.now())); return true; }
+    catch (e) { return false; }
+  }
+  function updAuto() {
+    if (UPD.busy || Date.now() - UPD.last < 2 * 60 * 1000) return;
+    UPD.busy = true; UPD.last = Date.now();
+    updNewest().then(function (c) {
+      UPD.busy = false;
+      if (!c) return;
+      var stored = updStored();
+      if (c === stored || updCmp(updVer(c), updVer(stored)) < 0) return;
+      updSave(c);
+      if (updCmp(updVer(c), VERSION) > 0) {
+        blog('update ' + updVer(c) + ' downloaded: it starts next time you open the page');
+        toast('Update ' + updVer(c) + ' ready: reopen the page or tap Update now');
+      }
+    });
+  }
+  function updateNow() {
+    if (UPD.busy) return;
+    UPD.busy = true;
+    toast('Checking for updates...');
+    updNewest().then(function (c) {
+      UPD.busy = false; UPD.last = Date.now();
+      if (!c) { toast('Could not reach GitHub, try again'); return; }
+      if (updCmp(updVer(c), VERSION) < 0) { toast('Already the newest (' + VERSION + ')'); return; }
+      var same = c === updStored();
+      if (!same) updSave(c);
+      if (same && updVer(c) === VERSION) { toast('Already the newest (' + VERSION + ')'); return; }
+      toast('Updating to ' + updVer(c) + '...');
+      blog('update now: ' + VERSION + ' -> ' + updVer(c));
+      setTimeout(function () { location.reload(); }, 700);
+    });
+  }
+  setTimeout(updAuto, 4000);
   bridgeSchedule(true);
   setInterval(fastTick, 250);
   setInterval(slowTick, 1000);
