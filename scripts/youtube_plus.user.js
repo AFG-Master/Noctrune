@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YT Plus
 // @namespace    haris.ytplus
-// @version      1.6.0
+// @version      1.6.1
 // @description  YouTube without ads, plus background play, Picture-in-Picture, sponsor skipping and clean-up options. Made for the Userscripts app in iPhone Safari.
 // @match        https://m.youtube.com/*
 // @match        https://www.youtube.com/*
@@ -18,7 +18,7 @@
   'use strict';
   if (window.__ytplus) return;
   try { if (window.top !== window.self || !/(^|\.)youtube\.com$/.test(location.hostname)) return; } catch (e) { return; }
-  var VERSION = '1.6.0';
+  var VERSION = '1.6.1';
   window.__ytplus = { version: VERSION };
 
   // ------------------------------------------------------------------
@@ -83,6 +83,7 @@
     testNoPatch: false,
     testOff: '',
     bridge: false,        // Claude bridge: lets Claude run tests in this page
+    devMode: false,       // show the test tools (tap the version 5 times)
     bridgeUrl: '',   // test mode: no changes to YouTube's code (finding the start delay)
     speed: 1,
     quality: 'auto',
@@ -825,6 +826,7 @@
     'display:flex;align-items:center;justify-content:center;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}',
     '#ytplus-btn.locked{border-color:rgba(255,80,80,.55)}',
     '#ytplus-btn svg{width:24px;height:24px;pointer-events:none}',
+    '#ytplus-panel:not(.yp-dev) .yp-devonly{display:none!important}',
     '#ytplus-panel{position:fixed;z-index:2147483647;left:0;right:0;bottom:0;max-height:82vh;overflow-y:auto;',
     '-webkit-overflow-scrolling:touch;background:#141418;color:#f1f1f1;border-radius:18px 18px 0 0;',
     'box-shadow:0 -6px 30px rgba(0,0,0,.6);padding:14px 16px calc(18px + env(safe-area-inset-bottom));',
@@ -969,6 +971,21 @@
     ht.appendChild(el('div', 'yp-title', 'YT Plus'));
     var sub = el('div', 'yp-sub', 'v' + window.__ytplus.version);
     ht.appendChild(sub);
+    // hidden test tools: tap the version 5 times
+    var devTaps = [];
+    sub.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var now = Date.now();
+      devTaps = devTaps.filter(function (t) { return now - t < 3000; });
+      devTaps.push(now);
+      if (devTaps.length >= 5) {
+        devTaps = [];
+        setSetting('devMode', !S.devMode);
+        panel.classList.toggle('yp-dev', !!S.devMode);
+        toast(S.devMode ? 'Test tools shown' : 'Test tools hidden');
+      }
+    });
+    if (S.devMode) panel.classList.add('yp-dev');
     var x = el('button', 'yp-x', '×');
     x.setAttribute('aria-label', 'Close');
     x.addEventListener('click', function (e) { e.stopPropagation(); closePanel(); });
@@ -976,9 +993,9 @@
     panel.appendChild(head);
 
     ROWS.forEach(function (r) {
-      if (r[0] === 'sec') { panel.appendChild(el('div', 'yp-sec', r[1])); return; }
+      if (r[0] === 'sec') { panel.appendChild(el('div', 'yp-sec' + (r[1] === 'Testing' ? ' yp-devonly' : ''), r[1])); return; }
       var k = r[0];
-      var row = el('div', 'yp-row');
+      var row = el('div', 'yp-row' + (k === 'bridge' || k === 'testNoPatch' ? ' yp-devonly' : ''));
       row.setAttribute('data-key', k);
       var txt = el('div', 'yp-txt');
       txt.appendChild(el('div', null, r[1]));
@@ -1044,7 +1061,7 @@
       toast(t ? 'Block list saved' : 'Block list cleared');
     });
     blBtns.appendChild(blB);
-    var brB = el('button', 'yp-act', 'Bridge link');
+    var brB = el('button', 'yp-act yp-devonly', 'Bridge link');
     brB.addEventListener('click', function (e) {
       e.stopPropagation();
       var t = window.prompt('Paste your bridge link (https://...workers.dev/SECRET):', S.bridgeUrl || '');
@@ -1057,8 +1074,8 @@
     panel.appendChild(blBtns);
 
     var logBtns = el('div', 'yp-btns');
-    var logB = el('button', 'yp-act', 'Log');
-    var clrB = el('button', 'yp-act', 'Clear log');
+    var logB = el('button', 'yp-act yp-devonly', 'Log');
+    var clrB = el('button', 'yp-act yp-devonly', 'Clear log');
     var logBox = el('pre', 'yp-log');
     logB.addEventListener('click', function (e) {
       e.stopPropagation();

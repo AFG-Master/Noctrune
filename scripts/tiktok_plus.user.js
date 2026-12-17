@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Plus
 // @namespace    haris.ttplus
-// @version      3.7.2
+// @version      3.7.3
 // @description  Clean full-screen TikTok player for iPhone Safari: just the video, thumb swiping, background play with auto-next, no ads. Opens on For You and on any video you tap (profiles, Liked, Favorites, Reposts). Use with "Request Desktop Website" on.
 // @match        https://www.tiktok.com/*
 // @match        https://m.tiktok.com/*
@@ -45,7 +45,7 @@
   try { main(); } catch (err) { fatal('start', err); }
 
   function main() {
-  var VERSION = '3.7.2';
+  var VERSION = '3.7.3';
   var API = window.__ttplus = { version: VERSION };
 
   // ------------------------------------------------------------------
@@ -64,6 +64,7 @@
     hideUpsells: true,     // "Open in app" / get app banners on TikTok's site
     hints: 0,              // how many times the gesture hint was shown
     bridge: false,         // Claude bridge: lets Claude run tests in this page
+    devMode: false,        // show the test tools (tap the version 5 times)
     bridgeUrl: ''
   };
   var S = {};
@@ -384,6 +385,7 @@
     'border-radius:18px 18px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.6);padding:14px 16px calc(18px + env(safe-area-inset-bottom));',
     'font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:none}',
     '#ttp-panel.open{display:block}',
+    '#ttp-panel:not(.dev) .devonly{display:none!important}',
     '#ttp-panel .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}',
     '#ttp-panel .tt{font-size:19px;font-weight:700}',
     '#ttp-panel .sub{font-size:12px;color:#9a9aa5}',
@@ -1013,16 +1015,32 @@
     var hd = el('div', 'hd');
     var ht = el('div');
     ht.appendChild(el('div', 'tt', 'TikTok Plus'));
-    ht.appendChild(el('div', 'sub', 'v' + VERSION));
+    var sub = el('div', 'sub', 'v' + VERSION);
+    ht.appendChild(sub);
+    // hidden test tools: tap the version 5 times
+    var devTaps = [];
+    sub.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var now = Date.now();
+      devTaps = devTaps.filter(function (t) { return now - t < 3000; });
+      devTaps.push(now);
+      if (devTaps.length >= 5) {
+        devTaps = [];
+        setSetting('devMode', !S.devMode);
+        panel.classList.toggle('dev', !!S.devMode);
+        toast(S.devMode ? 'Test tools shown' : 'Test tools hidden');
+      }
+    });
+    if (S.devMode) panel.classList.add('dev');
     var x = el('button', 'x'); x.appendChild(icon('close')); x.setAttribute('aria-label', 'Close');
     x.addEventListener('click', function (e) { e.stopPropagation(); closePanel(); });
     hd.appendChild(ht); hd.appendChild(x);
     panel.appendChild(hd);
     panel.appendChild(el('div', 'info', 'Swipe up / down for videos. Tap to pause. To close: swipe back from the left edge, swipe right, or tap the top-left corner. Hold on a video for this menu.'));
     ROWS.forEach(function (r) {
-      if (r[0] === 'sec') { panel.appendChild(el('div', 'sec', r[1])); return; }
+      if (r[0] === 'sec') { panel.appendChild(el('div', 'sec' + (r[1] === 'Testing' ? ' devonly' : ''), r[1])); return; }
       var k = r[0];
-      var row = el('div', 'row'); row.setAttribute('data-key', k);
+      var row = el('div', 'row' + (k === 'bridge' ? ' devonly' : '')); row.setAttribute('data-key', k);
       var tx = el('div', 'tx'); tx.appendChild(el('div', null, r[1]));
       if (r[2]) tx.appendChild(el('div', 'ds', r[2]));
       row.appendChild(tx);
@@ -1044,7 +1062,7 @@
     var b1 = el('div', 'btns');
     var closeB = el('button', 'act main', 'Close player');
     closeB.addEventListener('click', function (e) { e.stopPropagation(); closePanel(); closePlayer(); });
-    var logB = el('button', 'act', 'Log');
+    var logB = el('button', 'act devonly', 'Log');
     var pre = el('pre');
     logB.addEventListener('click', function (e) {
       e.stopPropagation();
@@ -1057,7 +1075,7 @@
     updB.addEventListener('click', function (e) { e.stopPropagation(); updateNow(); });
     b1.appendChild(closeB); b1.appendChild(logB); b1.appendChild(updB);
     panel.appendChild(b1);
-    var b2 = el('div', 'btns');
+    var b2 = el('div', 'btns devonly');
     var brB = el('button', 'act', 'Bridge link');
     brB.addEventListener('click', function (e) {
       e.stopPropagation();
