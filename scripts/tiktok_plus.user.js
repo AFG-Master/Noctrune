@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Plus
 // @namespace    haris.ttplus
-// @version      3.5.2
+// @version      3.6.0
 // @description  Clean full-screen TikTok player for iPhone Safari: just the video, thumb swiping, background play with auto-next, no ads. Opens on For You and on any video you tap (profiles, Liked, Favorites, Reposts). Use with "Request Desktop Website" on.
 // @match        https://www.tiktok.com/*
 // @match        https://m.tiktok.com/*
@@ -45,7 +45,7 @@
   try { main(); } catch (err) { fatal('start', err); }
 
   function main() {
-  var VERSION = '3.5.2';
+  var VERSION = '3.6.0';
   var API = window.__ttplus = { version: VERSION };
 
   // ------------------------------------------------------------------
@@ -63,6 +63,8 @@
     adblock: true,         // skip sponsored videos
     hidePaid: true,        // skip "Paid partnership" posts
     hideUpsells: true,     // "Open in app" / get app banners on TikTok's site
+    eq: 'off',             // equalizer preset
+    eqBands: [0, 0, 0, 0, 0], // custom equalizer (dB)
     hints: 0,              // how many times the gesture hint was shown
     bridge: false,         // Claude bridge: lets Claude run tests in this page
     bridgeUrl: ''
@@ -389,6 +391,11 @@
     '#ttp-panel .sw.on{background:#fe2c55}',
     '#ttp-panel .sw.on::after{left:25px}',
     '#ttp-panel .pick{flex:none;min-width:80px;height:36px;border-radius:10px;background:#2a2a33;color:#fff;border:0;font-size:15px;font-weight:600}',
+    '#ttp-panel .eqb{display:none;justify-content:space-between;gap:4px;padding:10px 0 12px;border-bottom:1px solid rgba(255,255,255,.07)}',
+    '#ttp-panel .eqc{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}',
+    '#ttp-panel .eqc input{-webkit-appearance:slider-vertical;writing-mode:vertical-lr;direction:rtl;width:34px;height:130px;accent-color:#fe2c55}',
+    '#ttp-panel .eqv{font-size:12px;font-weight:700;color:#fff}',
+    '#ttp-panel .eql{font-size:11px;color:#9a9aa5}',
     '#ttp-panel .btns{display:flex;gap:10px;margin-top:14px}',
     '#ttp-panel .act{flex:1;height:48px;border-radius:12px;border:0;background:#2a2a33;color:#fff;font-size:15px;font-weight:600}',
     '#ttp-panel .act.main{background:#fe2c55}',
@@ -444,8 +451,105 @@
     x.setAttribute('playsinline', ''); x.setAttribute('webkit-playsinline', '');
     x.playsInline = true; x.preload = 'auto';
     x.setAttribute('x-webkit-airplay', 'allow');
+    if (eqOn()) x.crossOrigin = 'use-credentials';
     return x;
   }
+
+  // ------------------------------------------------------------------
+  // Equalizer (Web Audio). Needs the video loaded with cookies + CORS,
+  // and the sound only goes through it once the audio engine is running
+  // (iPhone starts it on a tap), so it never makes the video silent.
+  // ------------------------------------------------------------------
+  var EQ_FREQ = [60, 230, 910, 3600, 14000];
+  var EQ_LABEL = ['60', '230', '1k', '4k', '14k'];
+  var EQ_ORDER = ['off', 'bass', 'superbass', 'vocal', 'treble', 'loud', 'custom'];
+  var EQ_NAMES = { off: 'Off', bass: 'Bass', superbass: 'Super bass', vocal: 'Vocal', treble: 'Treble', loud: 'Loud', custom: 'Custom' };
+  var EQ_PRESETS = {
+    off: [0, 0, 0, 0, 0], bass: [6, 4, 0, 0, 1], superbass: [10, 7, 1, 0, 0],
+    vocal: [-2, -1, 3, 4, 1], treble: [0, 0, 0, 4, 7], loud: [5, 2, 0, 2, 5]
+  };
+  var E = { ctx: null, input: null, filters: [], pre: null };
+  function eqOn() { return S.eq && S.eq !== 'off'; }
+  function eqBands() {
+    if (S.eq === 'custom') return (S.eqBands || [0, 0, 0, 0, 0]).slice(0, 5);
+    return (EQ_PRESETS[S.eq] || EQ_PRESETS.off).slice();
+  }
+  function eqApply() {
+    if (!E.ctx) return;
+    var b = eqOn() ? eqBands() : EQ_PRESETS.off, top = 0;
+    for (var i = 0; i < 5; i++) {
+      E.filters[i].gain.value = b[i];
+      if (b[i] > top) top = b[i];
+    }
+    // turn the level down by part of the boost so loud songs don't crackle
+    E.pre.gain.value = Math.pow(10, (-top * 0.5) / 20);
+  }
+  function eqBuild() {
+    if (E.ctx) return true;
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return false;
+    try {
+      var ctx = E.ctx = new C();
+      E.input = ctx.createGain();
+      E.pre = ctx.createGain();
+      var last = E.input;
+      last.connect(E.pre); last = E.pre;
+      for (var i = 0; i < 5; i++) {
+        var f = ctx.createBiquadFilter();
+        f.type = i === 0 ? 'lowshelf' : i === 4 ? 'highshelf' : 'peaking';
+        f.frequency.value = EQ_FREQ[i];
+        if (f.type === 'peaking') f.Q.value = 1.1;
+        last.connect(f); last = f;
+        E.filters.push(f);
+      }
+      var lim = ctx.createDynamicsCompressor();
+      lim.threshold.value = -2; lim.knee.value = 0; lim.ratio.value = 20;
+      lim.attack.value = 0.003; lim.release.value = 0.2;
+      last.connect(lim); lim.connect(ctx.destination);
+      ctx.onstatechange = function () { log('equalizer: ' + ctx.state); };
+      eqApply();
+      log('equalizer ready');
+      return true;
+    } catch (e) { log('equalizer failed: ' + e.message); E.ctx = null; return false; }
+  }
+  function eqConnect(x) {
+    if (!x || x.__eq || !E.ctx || E.ctx.state !== 'running') return;
+    if (x.crossOrigin !== 'use-credentials') return;
+    try { x.__eq = E.ctx.createMediaElementSource(x); x.__eq.connect(E.input); }
+    catch (e) { x.__eq = true; log('equalizer: could not attach (' + e.message + ')'); }
+  }
+  // called from taps: the only moment iPhone lets the audio engine start
+  function eqGesture() {
+    if (!eqOn() || !eqBuild()) return;
+    if (E.ctx.state !== 'running') { try { E.ctx.resume(); } catch (e) {} }
+    eqConnect(P.video); eqConnect(P.spare);
+  }
+  // a player made before the equalizer was on can't use it: reload it with CORS
+  function eqPrepare() {
+    if (!eqOn() || !P.built) return;
+    if (P.video && P.video.crossOrigin !== 'use-credentials') {
+      var was = !P.video.paused;
+      var x = freshPlayer('equalizer');
+      if (x.crossOrigin !== 'use-credentials') return;
+      if (was) { bg.want = true; x.play().catch(function () {}); }
+    }
+    var sp = P.spare;
+    if (sp && sp.crossOrigin !== 'use-credentials' && !sp.__eq) {
+      var src = sp.getAttribute('src');
+      sp.crossOrigin = 'use-credentials';
+      if (src) { sp.src = src; try { sp.load(); } catch (e) {} }
+    }
+  }
+  function eqTick() {
+    if (!E.ctx || !eqOn()) return;
+    if (E.ctx.state === 'running') { eqConnect(P.video); eqConnect(P.spare); }
+  }
+  // any touch can start the audio engine (iPhone needs a tap for it)
+  document.addEventListener('touchend', function () {
+    if (eqOn() && P.open && (!E.ctx || E.ctx.state !== 'running')) eqGesture();
+  }, true);
+  API.eq = { state: function () { return E.ctx ? E.ctx.state : 'none'; }, bands: eqBands, E: E };
+  API.set = function (k, v) { setSetting(k, v); if (panel) syncPanel(); };
 
   function buildPlayer() {
     if (P.built) return;
@@ -605,6 +709,7 @@
   function togglePlay() {
     if (P.video.paused && bg.interrupted) freshPlayer('after another app');
     unlockSpare();
+    eqGesture();
     var v = P.video;
     if (v.paused) { bg.want = true; bg.lastUserPause = 0; v.play().catch(function () {}); }
     else { bg.lastUserPause = Date.now(); bg.want = false; v.pause(); }
@@ -975,6 +1080,9 @@
     ['openInPlayer', 'Play tapped videos here', 'Profiles, Liked, Favorites, Reposts, search'],
     ['fit', 'Video size', 'Auto fills the screen for tall videos'],
     ['bestQuality', 'Best quality', 'Highest quality TikTok has (uses more data)'],
+    ['sec', 'Sound'],
+    ['eq', 'Equalizer', 'Bass, vocal, treble or your own'],
+    ['eqBands', null, null],
     ['sec', 'Background'],
     ['background', 'Background play', 'Keeps playing with Safari closed or the screen locked'],
     ['autoNextBg', 'Auto next with screen off', 'Goes to the next video by itself, for music'],
@@ -991,6 +1099,7 @@
   function setSetting(k, v) {
     S[k] = v; save(); buildCss();
     if (k === 'fit') applyFit();
+    if (k === 'eq' || k === 'eqBands') { eqPrepare(); eqGesture(); eqApply(); }
     if (k === 'hideUpsells') dropAppBanner();
     if (k === 'bestQuality') { details = {}; }
     if (k === 'bridge' || k === 'bridgeUrl') {
@@ -998,6 +1107,36 @@
       else if (k === 'bridge') toast(S.bridge ? 'Claude bridge on' : 'Claude bridge off');
       br.lastInfo = 0; bridgeSchedule(true);
     }
+  }
+  function buildEqBands() {
+    var box = el('div', 'eqb');
+    var inputs = [];
+    EQ_FREQ.forEach(function (fq, i) {
+      var col = el('div', 'eqc');
+      var val = el('div', 'eqv', '0');
+      var r = document.createElement('input');
+      r.type = 'range'; r.min = '-12'; r.max = '12'; r.step = '1'; r.value = '0';
+      r.addEventListener('input', function (e) {
+        e.stopPropagation();
+        var b = eqBands();
+        b[i] = Number(r.value);
+        S.eqBands = b;
+        if (S.eq !== 'custom') setSetting('eq', 'custom'); else setSetting('eqBands', b);
+        syncPanel();
+      });
+      col.appendChild(val); col.appendChild(r); col.appendChild(el('div', 'eql', EQ_LABEL[i]));
+      box.appendChild(col);
+      inputs.push([r, val]);
+    });
+    panelSync.push(function () {
+      box.style.display = eqOn() ? 'flex' : 'none';
+      var b = eqBands();
+      inputs.forEach(function (p, i) {
+        if (document.activeElement !== p[0]) p[0].value = String(b[i]);
+        p[1].textContent = (b[i] > 0 ? '+' : '') + b[i];
+      });
+    });
+    return box;
   }
   function buildPanel() {
     panel = el('div'); panel.id = 'ttp-panel';
@@ -1013,12 +1152,17 @@
     ROWS.forEach(function (r) {
       if (r[0] === 'sec') { panel.appendChild(el('div', 'sec', r[1])); return; }
       var k = r[0];
+      if (k === 'eqBands') { panel.appendChild(buildEqBands()); return; }
       var row = el('div', 'row'); row.setAttribute('data-key', k);
       var tx = el('div', 'tx'); tx.appendChild(el('div', null, r[1]));
       if (r[2]) tx.appendChild(el('div', 'ds', r[2]));
       row.appendChild(tx);
       var c;
-      if (k === 'fit') {
+      if (k === 'eq') {
+        c = el('button', 'pick');
+        c.addEventListener('click', function (e) { e.stopPropagation(); setSetting('eq', EQ_ORDER[(EQ_ORDER.indexOf(S.eq) + 1) % EQ_ORDER.length]); syncPanel(); });
+        panelSync.push(function () { c.textContent = EQ_NAMES[S.eq] || 'Off'; });
+      } else if (k === 'fit') {
         c = el('button', 'pick');
         c.addEventListener('click', function (e) { e.stopPropagation(); setSetting('fit', FITS[(FITS.indexOf(S.fit) + 1) % FITS.length]); syncPanel(); });
         panelSync.push(function () { c.textContent = FIT_NAMES[S.fit] || 'Auto'; });
@@ -1255,6 +1399,7 @@
       scanPage();
       autoTick();
       if (P.open) pauseSiteVideos();
+      eqTick();
       document.documentElement.setAttribute('data-ttplus', VERSION);
     } catch (err) {
       if (!tickFailed) { tickFailed = true; fatal('loop', err); log('error: ' + err.message); }
