@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Plus
 // @namespace    haris.ttplus
-// @version      3.6.3
+// @version      3.7.0
 // @description  Clean full-screen TikTok player for iPhone Safari: just the video, thumb swiping, background play with auto-next, no ads. Opens on For You and on any video you tap (profiles, Liked, Favorites, Reposts). Use with "Request Desktop Website" on.
 // @match        https://www.tiktok.com/*
 // @match        https://m.tiktok.com/*
@@ -45,7 +45,7 @@
   try { main(); } catch (err) { fatal('start', err); }
 
   function main() {
-  var VERSION = '3.6.3';
+  var VERSION = '3.7.0';
   var API = window.__ttplus = { version: VERSION };
 
   // ------------------------------------------------------------------
@@ -58,7 +58,6 @@
     background: true,      // keep playing with Safari closed / screen locked
     autoNextBg: true,      // next video by itself with the screen off (music)
     autoNextAlways: false, // next video by itself also while watching
-    bestQuality: true,     // highest quality TikTok offers
     fit: 'auto',           // auto | fill | fit
     adblock: true,         // skip sponsored videos
     hidePaid: true,        // skip "Paid partnership" posts
@@ -166,13 +165,13 @@
     if (S.hidePaid && it.adLabelVersion != null && it.adLabelVersion !== 0) return true;
     return false;
   }
-  // best quality first (highest bitrate), then the normal link as a fallback
+  // data saver: lowest quality first (smallest file, starts fastest), normal link as a fallback
   function srcsOf(v) {
     var out = [];
     function add(u) { if (u && typeof u === 'string' && out.indexOf(u) === -1) out.push(u); }
     var br = (v.bitrateInfo || []).filter(function (b) { return b && b.PlayAddr && b.PlayAddr.UrlList && b.PlayAddr.UrlList.length; });
-    br.sort(function (a, b) { return (b.Bitrate || 0) - (a.Bitrate || 0); });
-    if (S.bestQuality) br.forEach(function (b) { add(b.PlayAddr.UrlList[0]); });
+    br.sort(function (a, b) { return (a.Bitrate || 0) - (b.Bitrate || 0); });
+    br.forEach(function (b) { add(b.PlayAddr.UrlList[0]); });
     add(v.playAddr);
     if (v.PlayAddrStruct && v.PlayAddrStruct.UrlList) v.PlayAddrStruct.UrlList.forEach(add);
     br.forEach(function (b) { b.PlayAddr.UrlList.forEach(add); });
@@ -977,7 +976,6 @@
     ['autoOpen', 'Open For You in the player', 'Also opens video links in it'],
     ['openInPlayer', 'Play tapped videos here', 'Profiles, Liked, Favorites, Reposts, search'],
     ['fit', 'Video size', 'Auto fills the screen for tall videos'],
-    ['bestQuality', 'Best quality', 'Highest quality TikTok has (uses more data)'],
     ['sec', 'Background'],
     ['background', 'Background play', 'Keeps playing with Safari closed or the screen locked'],
     ['autoNextBg', 'Auto next with screen off', 'Goes to the next video by itself, for music'],
@@ -995,7 +993,6 @@
     S[k] = v; save(); buildCss();
     if (k === 'fit') applyFit();
     if (k === 'hideUpsells') dropAppBanner();
-    if (k === 'bestQuality') { details = {}; }
     if (k === 'bridge' || k === 'bridgeUrl') {
       if (S.bridge && !bridgeBase()) toast('Set the bridge link first');
       else if (k === 'bridge') toast(S.bridge ? 'Claude bridge on' : 'Claude bridge off');
